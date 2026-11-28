@@ -70,7 +70,7 @@ export const home = {
       sellers: 'Për shitësit',
       b: [
         ['Krahasoni', 'Specifikimet nga fleta teknike dhe ofertat e çdo shitësi në një tabelë: çmimi me TVSH, çmimi për Wp ose kWh, stoku, dërgesa në qytetin tuaj.'],
-        ['Porositni', 'Panelet, inverterin dhe baterinë nga një ose disa shitës në të njëjtën shportë. Paguani në dorëzim, me transfertë bankare ose me kartë.'],
+        ['Porositni', 'Panelet, inverterin dhe baterinë nga një ose disa shitës në të njëjtën shportë. Paguani në dorëzim ose me transfertë bankare.'],
         ['Merrni', 'Çdo shitës dërgon paketën e vet ose e tërhiqni te shitësi. Për një impiant të plotë kërkoni ofertë dhe instaluesit ju përgjigjen.'],
       ],
       s: [
@@ -161,7 +161,7 @@ export const home = {
       sellers: 'For sellers',
       b: [
         ['Compare', 'Datasheet specs and every seller’s offer in one table: price incl. VAT, price per Wp or kWh, stock, delivery to your city.'],
-        ['Order', 'Panels, inverter and battery from one or several sellers in the same basket. Pay cash on delivery, by bank transfer or by card.'],
+        ['Order', 'Panels, inverter and battery from one or several sellers in the same basket. Pay cash on delivery or by bank transfer.'],
         ['Receive', 'Each seller sends its own parcel, or you collect from the seller. For a complete installation, request a quote and installers answer.'],
       ],
       s: [

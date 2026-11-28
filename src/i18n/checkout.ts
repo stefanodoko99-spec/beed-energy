@@ -62,7 +62,7 @@ const sq = {
     checkout: 'Vazhdo me porosinë',
     continue: 'Vazhdo blerjet',
     fix: 'Rregulloni rreshtat e shënuar përpara se të vazhdoni.',
-    methods: 'Paguani në dorëzim, me transfertë bankare ose me kartë.',
+    methods: 'Paguani në dorëzim ose me transfertë bankare.',
     added: (name: string) => `U shtua në shportë: ${name}.`,
     /** A whole solar package at once (/api/cart add-many): the names joined with commas. */
     addedMany: (names: string) => `U shtuan në shportë: ${names}.`,
@@ -78,10 +78,10 @@ const sq = {
   },
   co: {
     title: 'Arka: përfundo porosinë në një faqe',
-    description: 'Plotësoni të dhënat e blerësit, zgjidhni dërgesën dhe pagesën: me para në dorë, me transfertë bankare ose me kartë. Totali përfshin TVSH-në.',
+    description: 'Plotësoni të dhënat e blerësit, zgjidhni dërgesën dhe pagesën: me para në dorë ose me transfertë bankare. Totali përfshin TVSH-në.',
     h1: 'Përfundo porosinë',
     eyebrow: 'Arka',
-    intro: 'Një faqe, katër hapa. Pagesa: në dorëzim (deri në një kufi), me transfertë bankare ose me kartë. Shitësit dërgojnë vetëm brenda Shqipërisë.',
+    intro: 'Një faqe, katër hapa. Pagesa: në dorëzim (deri në një kufi) ose me transfertë bankare. Shitësit dërgojnë vetëm brenda Shqipërisë.',
     s1: 'Blerësi',
     s2: 'Dërgesa',
     s3: 'Pagesa',
@@ -268,7 +268,7 @@ const en: Words = {
     checkout: 'Go to checkout',
     continue: 'Continue shopping',
     fix: 'Fix the marked lines before you continue.',
-    methods: 'Pay cash on delivery, by bank transfer or by card.',
+    methods: 'Pay cash on delivery or by bank transfer.',
     added: (name: string) => `Added to your basket: ${name}.`,
     addedMany: (names: string) => `Added to your basket: ${names}.`,
     clear: 'Empty the basket',
@@ -283,10 +283,10 @@ const en: Words = {
   },
   co: {
     title: 'Checkout: complete your order on one page',
-    description: 'Enter the buyer details, then choose delivery and payment: cash on delivery, bank transfer or card. The total includes VAT.',
+    description: 'Enter the buyer details, then choose delivery and payment: cash on delivery or bank transfer. The total includes VAT.',
     h1: 'Complete your order',
     eyebrow: 'Checkout',
-    intro: 'One page, four steps. Payment: cash on delivery (up to a limit), bank transfer or card. Sellers deliver only within Albania.',
+    intro: 'One page, four steps. Payment: cash on delivery (up to a limit) or bank transfer. Sellers deliver only within Albania.',
     s1: 'Buyer',
     s2: 'Delivery',
     s3: 'Payment',
@@ -411,5 +411,6 @@ const en: Words = {
   },
 };
 
+// Card payment is not offered until the POK keys are set (lib/payments.ts); add "ose me kartë" back then.
 export const checkoutWords = { sq, en };
 export const tco = (lang: Lang): Words => (lang === 'sq' ? sq : en);
