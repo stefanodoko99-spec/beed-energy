@@ -32,7 +32,7 @@ Useful flags: `npm run seed -- --force` overwrites settings, categories and prod
 ## Hosting: Hostinger (since 2026-11-28)
 The site is a Hostinger Web App deployed from this repository's `main`: every push builds and goes live. Settings in hPanel: application type Astro, Node.js 24, build script `build`, output directory `dist`, entry file `server/entry.mjs`. Environment variables there: `PUBLIC_ORIGIN=https://beedenergy.com` (canonical tags, sitemap, payment return URLs) and `TRUST_PROXY=1` (Hostinger's HTTPS proxy speaks for the visitor's address).
 
-Hostinger replaces the app's folder on every deploy, so the database and the photos live outside it, in `~/beed-energy-data` in the hosting account (`beed.db`, `media/`; `BEED_DATA_DIR` moves it). Back that folder up from the File Manager; it is the whole shop. The domain is registered at Hostinger and uses Hostinger's nameservers.
+Hostinger replaces the app's folder on every deploy, so the database and the photos live outside it, in the hosting account's home folder: `BEED_DATA_DIR=/home/u203491630/beed-site/beed-energy-data` (`beed.db`, `media/`), set in hPanel › Environment variables, because Hostinger's Node launcher does not run with the account's home as `~`. Back that folder up from the File Manager; it is the whole shop. The domain is registered at Hostinger and uses Hostinger's nameservers.
 
 Card payments stay off until the POK keys are set as environment variables (`POK_KEY_ID`, `POK_KEY_SECRET`, `POK_MERCHANT_ID`; `POK_ENV=staging` for POK's test API).
 
