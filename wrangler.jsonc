@@ -5,6 +5,11 @@
   // nodejs_compat covers node:crypto (scrypt for the staff password hashes) and node:async_hooks
   // (AsyncLocalStorage, which carries the D1 binding into src/lib/db.ts).
   "compatibility_flags": ["nodejs_compat"],
+  // The site answers only on its own domain: beedenergy.com and www.beedenergy.com are attached as custom domains in
+  // the Cloudflare dashboard (Workers › beed-energy › Domains), which `wrangler deploy` leaves alone while no routes
+  // are listed here. The account's workers.dev address and its preview addresses stay off.
+  "workers_dev": false,
+  "preview_urls": false,
   // `main` and the static assets are the adapter's: @astrojs/cloudflare points them at its own build
   // output, so setting them here only fights it.
   "observability": {

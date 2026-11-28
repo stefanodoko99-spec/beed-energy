@@ -30,7 +30,7 @@ Last updated 2026-10-27.
 - **POK card payments:** code follows the elixir.al integration; the hosted-page redirect field (`confirmUrl` / `checkoutUrl`) is a guess — confirm in POK's docs (docs.pokpay.io) with staging keys before launch. Without keys the site uses a local test gateway that is clearly labelled.
 - **BKT Virtual POS:** researched (memory/albania-card-payments.md), not built.
 - **Email** (order confirmations, price alerts, quote replies): not sent; alerts are stored in `price_alerts`.
-- **Hosting, domain, HTTPS:** since Stefano's update the site runs on Cloudflare Workers + D1 + KV; his fork deploys on every push to its `main` (`.github/workflows/deploy.yml`, his account's secrets). No custom domain is set in `wrangler.jsonc`. Luca's repo has no Cloudflare secrets, so a push there would fail the deploy job.
+- **Hosting, domain, HTTPS:** the site runs on Cloudflare Workers + D1 + KV and deploys on every push to `main` (`.github/workflows/deploy.yml`, the repository's Cloudflare secrets). It answers on https://beedenergy.com (www redirects to it), attached as custom domains in the Cloudflare dashboard; the workers.dev address is off (`wrangler.jsonc`). Luca's repo has no Cloudflare secrets, so a push there would fail the deploy job.
 - **Admin password:** set it yourself with `npm run admin:password -- you@example.com "Name"`; the developer sign-in button only exists with `DEV_LOGIN=1` on 127.0.0.1.
 
 ## Energy facts with open questions (research/albania-energy.md, research/tariffs-prices.md)

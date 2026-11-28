@@ -63,7 +63,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler d1 migrations apply beed-energy --remote
 
+      # canonical tags, sitemap.xml and robots.txt name the public domain whatever host a page is fetched on
       - name: Build
+        env:
+          PUBLIC_ORIGIN: https://beedenergy.com
         run: npm run build
 
       - name: Deploy

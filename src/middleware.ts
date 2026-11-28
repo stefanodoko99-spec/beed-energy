@@ -13,6 +13,10 @@ const CITY_PAGES = /^(?:\/produkt\/[^/]+|\/en\/product\/[^/]+|\/shporta|\/en\/ca
 
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const { pathname } = ctx.url;
+  // one address: www.beedenergy.com answers too (wrangler.jsonc) and sends visitors to the bare domain
+  if (ctx.url.hostname.startsWith('www.')) {
+    return new Response(null, { status: 301, headers: { Location: `https://${ctx.url.hostname.slice(4)}${pathname}${ctx.url.search}` } });
+  }
   ctx.locals.lang = langFromPath(pathname);
   ctx.locals.user = null;
 

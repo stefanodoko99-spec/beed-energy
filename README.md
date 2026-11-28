@@ -43,7 +43,7 @@ npm run admin:password -- you@example.com "Your Name" --remote
 ```
 Every push to `main` deploys by itself through `.github/workflows/deploy.yml`: type check, D1 migrations, build, `wrangler deploy`. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Workers Scripts, D1 and Workers KV Storage: Edit) and `CLOUDFLARE_ACCOUNT_ID`. The commands above are for the first setup and for deploying by hand.
 
-Card payments stay off until the POK keys are set as secrets: `npx wrangler secret put POK_KEY_ID` (and `POK_KEY_SECRET`, `POK_MERCHANT_ID`; `POK_ENV=staging` for POK's test API). Set `PUBLIC_ORIGIN` to the public address once the site has its own domain.
+Card payments stay off until the POK keys are set as secrets: `npx wrangler secret put POK_KEY_ID` (and `POK_KEY_SECRET`, `POK_MERCHANT_ID`; `POK_ENV=staging` for POK's test API). The public address is https://beedenergy.com: the deploy workflow builds with `PUBLIC_ORIGIN` set to it, and the domain (with www, which redirects) is attached to the Worker in the Cloudflare dashboard.
 
 ### How the database layer differs from node:sqlite
 D1 is async and has no interactive transactions: a batch runs a fixed list of statements atomically, with no reading back in between. So every query is awaited, and the writes that used to sit in `BEGIN … COMMIT` are now batches (`src/lib/db.ts`). Placing an order holds stock through the `CHECK (stock_qty >= 0)` on offers: a line that would oversell aborts the whole batch, and the buyer sees the current quote. Cancelling returns stock only if the order is still in the status that was read, so two cancels cannot return it twice.
