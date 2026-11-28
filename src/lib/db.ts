@@ -1,49 +1,89 @@
-// One D1 database for the whole marketplace. Rows come back as plain objects; callers pass
-// positional params, exactly as they did against node:sqlite — only now every call is awaited.
+// One SQLite database for the whole marketplace, a file opened with Node's own driver (node:sqlite). Rows come back
+// as plain objects; callers pass positional params and await every call, the shape the code took on Cloudflare D1,
+// so nothing outside this file changed when the site moved to Hostinger (2026-11-28).
 //
-// The binding comes from `cloudflare:workers`, which exposes the Worker's env to any module, so no
-// caller has to pass it along. Bindings are the same for every request an isolate serves.
-import { env } from 'cloudflare:workers';
-// Imported as types rather than pulled in globally: @cloudflare/workers-types replaces lib.dom, and
-// the browser scripts under src/scripts need the DOM.
-import type { D1Database, D1Result } from '@cloudflare/workers-types';
-
-export type { D1Database };
+// The file lives outside the app (lib/data-dir.ts): Hostinger replaces the app's folder on every deploy.
+// Migrations (migrations/*.sql, bundled into the build) are applied on first use and recorded in d1_migrations,
+// the table wrangler kept, so the database copied over from D1 carries on where it was.
+import { DatabaseSync, type SQLInputValue, type StatementSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { dataDir } from './data-dir';
 
 export type Row = Record<string, any>;
-export type SQLValue = string | number | bigint | ArrayBuffer | null;
+export type SQLValue = string | number | bigint | boolean | ArrayBuffer | Uint8Array | null | undefined;
 
-export function db(): D1Database {
-  const binding = env.DB;
-  if (!binding) throw new Error('D1 binding "DB" is missing: check d1_databases in wrangler.jsonc.');
-  return binding;
+const MIGRATIONS = import.meta.glob<string>('../../migrations/*.sql', { query: '?raw', import: 'default', eager: true });
+
+let handle: DatabaseSync | null = null;
+
+export function db(): DatabaseSync {
+  if (handle) return handle;
+  const dir = dataDir();
+  mkdirSync(dir, { recursive: true });
+  const d = new DatabaseSync(join(dir, 'beed.db'));
+  // D1 enforced foreign keys; WAL lets readers carry on while an order is written
+  d.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA synchronous = NORMAL;');
+  migrate(d);
+  handle = d;
+  return d;
 }
 
-/** D1 rejects `undefined`; the old node:sqlite layer accepted it and stored NULL. */
-function clean(params: SQLValue[]): SQLValue[] {
-  return params.map((p) => (p === undefined ? null : p));
+function migrate(d: DatabaseSync) {
+  d.exec('CREATE TABLE IF NOT EXISTS d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)');
+  const done = new Set((d.prepare('SELECT name FROM d1_migrations').all() as { name: string }[]).map((r) => r.name));
+  for (const [path, sql] of Object.entries(MIGRATIONS).sort(([a], [b]) => a.localeCompare(b))) {
+    const name = path.split('/').pop()!;
+    if (done.has(name)) continue;
+    d.exec('BEGIN IMMEDIATE');
+    try {
+      d.exec(sql);
+      d.prepare('INSERT INTO d1_migrations (name) VALUES (?)').run(name);
+      d.exec('COMMIT');
+    } catch (e) {
+      d.exec('ROLLBACK');
+      throw e;
+    }
+  }
 }
 
-function prepare(sql: string, params: SQLValue[]) {
-  const s = db().prepare(sql);
-  return params.length ? s.bind(...clean(params)) : s;
+/** node:sqlite takes neither undefined nor booleans nor ArrayBuffers; D1 took all three. */
+function clean(params: SQLValue[]): SQLInputValue[] {
+  return params.map((p) => {
+    if (p === undefined) return null;
+    if (typeof p === 'boolean') return p ? 1 : 0;
+    if (p instanceof ArrayBuffer) return new Uint8Array(p);
+    return p;
+  });
+}
+
+const cache = new Map<string, StatementSync>();
+function prepare(sql: string): StatementSync {
+  let s = cache.get(sql);
+  if (!s) {
+    s = db().prepare(sql);
+    cache.set(sql, s);
+  }
+  return s;
 }
 
 export async function all<T = Row>(sql: string, ...params: SQLValue[]): Promise<T[]> {
-  const { results } = await prepare(sql, params).all<T>();
-  return results ?? [];
+  return prepare(sql).all(...clean(params)) as T[];
 }
 
 export async function get<T = Row>(sql: string, ...params: SQLValue[]): Promise<T | undefined> {
-  const row = await prepare(sql, params).first<T>();
-  return row ?? undefined;
+  return (prepare(sql).get(...clean(params)) as T | undefined) ?? undefined;
 }
 
 export type RunResult = { changes: number; id: number };
 
+function runSync(sql: string, params: SQLValue[]): RunResult {
+  const r = prepare(sql).run(...clean(params));
+  return { changes: Number(r.changes ?? 0), id: Number(r.lastInsertRowid ?? 0) };
+}
+
 export async function run(sql: string, ...params: SQLValue[]): Promise<RunResult> {
-  const { meta } = await prepare(sql, params).run();
-  return { changes: Number(meta.changes ?? 0), id: Number(meta.last_row_id ?? 0) };
+  return runSync(sql, params);
 }
 
 export type Stmt = { sql: string; params: SQLValue[] };
@@ -54,24 +94,26 @@ export function stmt(sql: string, ...params: SQLValue[]): Stmt {
 }
 
 /**
- * D1's replacement for BEGIN IMMEDIATE … COMMIT. The statements run in order inside a single
- * transaction and either all land or none do: a constraint failure anywhere rolls the batch back
- * and throws. Two consequences the old tx() callers have to respect:
- *
- *  - No branching mid-flight. Every statement is fixed before the batch starts, so a decision that
- *    depends on an earlier statement's result has to be pushed into SQL — a WHERE guard, or a CHECK
- *    constraint that aborts the (await batch (that is how stock is held in orders.ts)).
- *  - last_insert_rowid() does carry across statements, so rows that reference a row inserted
- *    earlier in the same batch can still find its id.
+ * The statements run in order inside one transaction and either all land or none do: a constraint failure anywhere
+ * rolls the batch back and throws. The callers were written for D1's batch, so they keep its rules: every statement
+ * is fixed before the batch starts (a decision that depends on an earlier result lives in SQL, a WHERE guard or a
+ * CHECK constraint, as stock is held in orders.ts), and last_insert_rowid() carries across statements.
  */
 export async function batch(stmts: Stmt[]): Promise<RunResult[]> {
   if (!stmts.length) return [];
   const d = db();
-  const results = await d.batch(stmts.map((s) => (s.params.length ? d.prepare(s.sql).bind(...clean(s.params)) : d.prepare(s.sql))));
-  return results.map((r: D1Result) => ({ changes: Number(r.meta?.changes ?? 0), id: Number(r.meta?.last_row_id ?? 0) }));
+  d.exec('BEGIN IMMEDIATE');
+  try {
+    const out = stmts.map((s) => runSync(s.sql, s.params));
+    d.exec('COMMIT');
+    return out;
+  } catch (e) {
+    d.exec('ROLLBACK');
+    throw e;
+  }
 }
 
-/** True when an error is SQLite refusing the write (CHECK, UNIQUE, FK) rather than D1 falling over. */
+/** True when an error is SQLite refusing the write (CHECK, UNIQUE, FK) rather than the database falling over. */
 export function isConstraintError(err: unknown): boolean {
   return /SQLITE_CONSTRAINT|constraint failed/i.test(String((err as Error)?.message ?? err));
 }

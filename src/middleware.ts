@@ -20,11 +20,9 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   ctx.locals.lang = langFromPath(pathname);
   ctx.locals.user = null;
 
-  // Card orders nobody paid give their stock back; throttled to once every 5 minutes. waitUntil keeps
-  // the sweep alive after the response goes out — a promise nobody holds is cancelled when the
-  // Worker's request ends, so on Cloudflare it has to be handed to the runtime explicitly.
-  const sweep = maybeSweepUnpaidCardOrders();
-  if (sweep) ctx.locals.cfContext?.waitUntil(sweep);
+  // Card orders nobody paid give their stock back; throttled to once every 5 minutes. It runs alongside the
+  // request (a Node server keeps it going after the response); a failure is logged, never thrown at the visitor.
+  void maybeSweepUnpaidCardOrders();
 
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
   const isAdminApi = pathname.startsWith('/api/admin/');

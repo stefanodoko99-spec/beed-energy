@@ -30,8 +30,8 @@ Last updated 2026-10-27.
 - **POK card payments:** code follows the elixir.al integration; the hosted-page redirect field (`confirmUrl` / `checkoutUrl`) is a guess — confirm in POK's docs (docs.pokpay.io) with staging keys before launch. Without keys the site uses a local test gateway that is clearly labelled.
 - **BKT Virtual POS:** researched (memory/albania-card-payments.md), not built.
 - **Email** (order confirmations, price alerts, quote replies): not sent; alerts are stored in `price_alerts`.
-- **Hosting, domain, HTTPS:** the site runs on Cloudflare Workers + D1 + KV and deploys on every push to `main` (`.github/workflows/deploy.yml`, the repository's Cloudflare secrets). It answers on https://beedenergy.com (www redirects to it), attached as custom domains in the Cloudflare dashboard; the workers.dev address is off (`wrangler.jsonc`). Luca's repo has no Cloudflare secrets, so a push there would fail the deploy job.
-- **Admin password:** set it yourself with `npm run admin:password -- you@example.com "Name"`; the developer sign-in button only exists with `DEV_LOGIN=1` on 127.0.0.1.
+- **Hosting, domain, HTTPS:** a Hostinger Web App deployed from GitHub `main` (README "Hosting"), on https://beedenergy.com (www redirects to it). The database and photos are in `~/beed-energy-data` on the hosting account, outside the deployed app; nothing backs it up automatically yet.
+- **Admin password:** the live site has no admin account yet; set one with `npm run admin:password -- you@example.com "Name"` on a copy of the live `beed.db` (README); the developer sign-in button only exists with `DEV_LOGIN=1` on 127.0.0.1.
 
 ## Energy facts with open questions (research/albania-energy.md, research/tariffs-prices.md)
 - Price paid for surplus solar power under the May 2026 net-billing rules: **not found** in the research (not the same as "not published"); the calculator values it at 0 as an assumption and the house's layer 05 says so, citing Instruction 3/2019 point 17.

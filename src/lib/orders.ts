@@ -313,16 +313,14 @@ export async function sweepUnpaidCardOrders(): Promise<number> {
 }
 
 /**
- * Runs the sweep at most once every 5 minutes. Returns the promise so the caller can hand it to
- * waitUntil: on Workers a promise nobody holds is cancelled as soon as the response is sent.
- * `lastSweep` is per isolate, which is all the throttle needs to be.
+ * Runs the sweep at most once every 5 minutes, alongside the request that triggered it. `lastSweep` is per server
+ * process, which is all the throttle needs to be.
  */
 export function maybeSweepUnpaidCardOrders(): Promise<number> | null {
   const now = Date.now();
   if (now - lastSweep < 5 * 60 * 1000) return null;
   lastSweep = now;
-  // Deliberately not awaited: the caller hands this promise to waitUntil so the sweep outlives the
-  // response instead of holding it up.
+  // Deliberately not awaited by the caller: the sweep runs on after the response instead of holding it up.
   return sweepUnpaidCardOrders().catch((e) => {
     console.error('[orders] sweep failed', e);
     return 0;

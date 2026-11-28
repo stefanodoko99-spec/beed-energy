@@ -1,15 +1,24 @@
-// Product photos. The bytes live in the MEDIA KV namespace; product_images keeps the public path, size
-// and alt text. Keys are content hashes, so a path never changes meaning and can be cached for a year.
-//
-// KV rather than R2 only because R2 is not enabled on the account. Switching means changing the three
-// storage calls below (put, getWithMetadata, delete) to an R2 bucket; nothing outside this file knows.
-import { env } from 'cloudflare:workers';
+// Product and project photos. The bytes are files in the data folder (lib/data-dir.ts: media/<key>, outside the app
+// so a deploy keeps them); product_images keeps the public path, size and alt text. Keys are content hashes, so a
+// path never changes meaning and can be cached for a year. Until 2026-11-28 they were in Cloudflare KV; the three
+// storage calls below are all that changed.
+import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { dirname, join, normalize } from 'node:path';
+import { dataDir } from './data-dir';
 
 export const MEDIA_PREFIX = '/media/';
 /** After the browser has resized it (src/scripts/admin/photos.ts) a photo is ~100–400 KB; this allows an unresized phone photo. */
 export const MAX_BYTES = 8 * 1024 * 1024;
 
 const TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as const;
+const BY_EXT: Record<string, string> = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+
+/** The file behind a key; null for a key that would leave the media folder. */
+function fileOf(key: string): string | null {
+  const root = join(dataDir(), 'media');
+  const f = normalize(join(root, key));
+  return f.startsWith(root + '/') ? f : null;
+}
 type ImageType = keyof typeof TYPES;
 
 export class MediaError extends Error {
@@ -81,19 +90,27 @@ async function putImage(folder: string, file: File): Promise<{ path: string; wid
   const type = sniff(bytes);
   if (!type) throw new MediaError('type');
   const key = `${folder}/${(await sha256Hex(data)).slice(0, 20)}.${TYPES[type]}`;
-  await env.MEDIA.put(key, data, { metadata: { type } });
+  const f = fileOf(key)!;
+  await mkdir(dirname(f), { recursive: true });
+  await writeFile(f, bytes);
   const size = imageSize(bytes, type);
   return { path: MEDIA_PREFIX + key, width: size?.width ?? null, height: size?.height ?? null };
 }
 
 export async function getMedia(key: string): Promise<{ body: ArrayBuffer; type: string } | null> {
-  const r = await env.MEDIA.getWithMetadata<{ type?: string }>(key, 'arrayBuffer');
-  if (!r.value) return null;
-  return { body: r.value, type: r.metadata?.type ?? 'application/octet-stream' };
+  const f = fileOf(key);
+  if (!f) return null;
+  try {
+    const b = await readFile(f);
+    return { body: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer, type: BY_EXT[key.split('.').pop() ?? ''] ?? 'application/octet-stream' };
+  } catch {
+    return null;
+  }
 }
 
 /** Removes the stored file behind a product_images path. Paths from elsewhere are left alone. */
 export async function deleteMedia(path: string): Promise<void> {
   if (!path.startsWith(MEDIA_PREFIX)) return;
-  await env.MEDIA.delete(path.slice(MEDIA_PREFIX.length));
+  const f = fileOf(path.slice(MEDIA_PREFIX.length));
+  if (f) await unlink(f).catch(() => {});
 }

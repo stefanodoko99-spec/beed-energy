@@ -1,27 +1,27 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
+import node from '@astrojs/node';
 
-// PUBLIC_ORIGIN (e.g. https://beed.al) is the address buyers use when the server sits behind a proxy:
-// canonical URLs, payment return/webhook URLs and Secure cookies follow it. Unset in local dev.
 const site = /^https?:\/\/[^/]+\/?$/.test(process.env.PUBLIC_ORIGIN ?? '') ? process.env.PUBLIC_ORIGIN : undefined;
 
+// A Node server since 2026-11-28 (Hostinger Web Apps, deployed from GitHub; entry file dist/server/entry.mjs).
 export default defineConfig({
   site,
   output: 'server',
-  // Adapter v14 wires the bindings itself through @cloudflare/vite-plugin, which reads
-  // wrangler.jsonc: `astro dev` gets the same DB binding as the Worker, backed by the local D1 file
-  // under .wrangler/state.
-  // imageService 'passthrough': the site draws its own SVG and serves its own files, so nothing goes
-  // through astro:assets and the Cloudflare Images binding would be provisioned for nothing.
-  adapter: cloudflare({ imageService: 'passthrough' }),
+  adapter: node({ mode: 'standalone' }),
   server: { port: 3810, host: '127.0.0.1' },
   trailingSlash: 'ignore',
   build: { inlineStylesheets: 'auto' },
   devToolbar: { enabled: false },
-  security: { checkOrigin: true },
+  security: {
+    checkOrigin: true,
+    // Hostinger serves https in front of the Node server: the X-Forwarded-Host/-Proto it sends are trusted for
+    // these hosts only, so the origin check and Astro.url see https://beedenergy.com, not the internal http hop
+    allowedDomains: [
+      { hostname: 'beedenergy.com', protocol: 'https' },
+      { hostname: 'www.beedenergy.com', protocol: 'https' },
+    ],
+  },
   vite: {
-    // Never inline a bundled <script> into the page: the CSP allows script files ('self') and one hashed snippet.
     build: { assetsInlineLimit: 0 },
     server: { watch: { ignored: ['**/research/**', '**/data/**', '**/tools/**', '**/.probes/**'] } },
   },
