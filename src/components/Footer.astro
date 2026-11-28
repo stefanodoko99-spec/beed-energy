@@ -62,7 +62,7 @@ const solarCities = await all<{ slug: string; name_sq: string; name_en: string }
           {g.cats.map((c) => (
             <li>
               <a class="fcat" href={categoryHref(lang, c)}>
-                <span class="fcat__name">{categoryName(lang, c)}</span>
+                <span class="fcat__name">{categoryName(lang, c)}</span>{' '}
                 <span class="fcat__meta mono">{t.menu.products(c.product_count ?? 0)}{c.min_price ? <> · {t.menu.from} {lek(c.min_price, lang)}</> : <> · {t.menu.empty}</>}</span>
                 <span class="fcat__arrow" aria-hidden="true">→</span>
               </a>

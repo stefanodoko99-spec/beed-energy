@@ -1,7 +1,7 @@
 // Terms of use and privacy policy — DRAFTS built only from research/albania-construction-commerce.md
 // (Law 10128/2009 e-commerce, Law 9902/2008 consumer protection as consolidated in 2018, Law 124/2024 personal data,
 // VAT Law 92/2014 via PwC, Law 87/2019 + Instruction 16/2020 fiscalisation, Law 50/2025 CEFTA e-commerce).
-// Text in [square brackets] is a placeholder the client's lawyer must complete. Not legal advice.
+// Completed 2026-11-28 with the company's address and contacts; still worth a lawyer's reading. Not legal advice.
 import type { Lang } from '../lib/i18n';
 
 export type LegalSection = { id: string; title: string; paras?: string[]; list?: string[]; after?: string[] };
@@ -23,24 +23,24 @@ const LAWS_EN = [
 export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator: string; contactSoon: string }> = {
   sq: {
     operator: 'BeeD Consulting sh.p.k. · NIPT M41722050A · Tiranë',
-    contactSoon: '[adresa e selisë, emaili dhe telefoni: do të publikohen së shpejti]',
+    contactSoon: 'Rruga Kongresi i Manastirit, Tiranë · info@beedenergy.com · +355 68 514 4144',
     terms: {
-      title: 'Kushtet e përdorimit dhe të blerjes (draft)',
+      title: 'Kushtet e përdorimit dhe të blerjes',
       description: 'Kushtet e BeeD Energy: roli i platformës dhe i shitësve, çmimet, porosia, pagesat, dërgesa, e drejta e heqjes dorë nga kontrata, garancia dhe ankesat.',
       eyebrow: 'Ligjore',
       h1: 'Kushtet e përdorimit',
       draftTitle: 'Draft për t’u rishikuar',
-      draft: 'Ky tekst është një draft i përgatitur nga burime publike (ligjet e listuara në fund) dhe duhet rishikuar nga një jurist para nisjes së tregut. Nuk është këshillë ligjore. Pjesët në [kllapa katrore] mungojnë ende.',
-      updated: 'Draft i 23 tetorit 2026',
+      draft: '',
+      updated: '28 nëntor 2026',
       toc: 'Përmbajtja',
-      sources: 'Ligjet mbi të cilat bazohet ky draft',
+      sources: 'Ligjet mbi të cilat bazohet ky dokument',
       lawLinks: LAWS_SQ,
       sections: [
         {
           id: 'platforma',
           title: '1. Kush jemi dhe si funksionon tregu',
           paras: [
-            'BeeD Energy është një treg online që drejtohet nga BeeD Consulting sh.p.k., NIPT M41722050A, me seli në Tiranë, e regjistruar në Qendrën Kombëtare të Biznesit më 22 maj 2024. [Adresa e plotë e selisë, emaili dhe telefoni.]',
+            'BeeD Energy është një treg online që drejtohet nga BeeD Consulting sh.p.k., NIPT M41722050A, me seli në Rruga Kongresi i Manastirit, Tiranë, e regjistruar në Qendrën Kombëtare të Biznesit më 22 maj 2024. Email: info@beedenergy.com, telefon: +355 68 514 4144.',
             'Produktet në BeeD Energy i shesin shitës të pavarur: furnitorë, instalues, prodhues dhe kompani ndërtimi. Kontrata e shitjes lidhet ndërmjet jush dhe shitësit. Emri, NIPT-i dhe kontaktet e shitësit shfaqen në faqen e tij dhe në porosi.',
             'BeeD Energy ruan ofertat që publikojnë shitësit. Kur na njoftoni për një ofertë të paligjshme ose mashtruese, e shqyrtojmë dhe, nëse është e paligjshme, e heqim pa vonesë (ligji 10128/2009, neni 17). Njoftimet na i dërgoni përmes faqes së kontaktit.',
           ],
@@ -72,7 +72,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Shtoni ofertat në shportë. Në shportë mund të ndryshoni sasitë ose të hiqni produkte: këtu korrigjoni çdo gabim.',
             'Në arkë shkruani të dhënat, zgjidhni dërgesën dhe pagesën. Mënyrat e pagesës dhe kufizimet e dërgesës shfaqen që në fillim të arkës.',
             'Para porosisë shihni përmbledhjen e plotë: produktet, shitësit, dërgesën dhe totalin. Butoni i fundit tregon qartë se porosia përfshin detyrimin për të paguar.',
-            'Pas porosisë hapet faqja e porosisë me një lidhje private. [Konfirmimi me email, me këto kushte dhe formularin e heqjes dorë, do të aktivizohet para nisjes.]',
+            'Pas porosisë hapet faqja e porosisë me një lidhje private: ajo është konfirmimi i porosisë, me të gjitha të dhënat e saj. Ruajeni lidhjen ose printojeni faqen; porosinë mund ta gjeni edhe te “Gjurmo porosinë”.',
             'Çdo shitës e dërgon pjesën e vet të porosisë si paketë më vete.',
           ],
         },
@@ -105,12 +105,12 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Si konsumator, keni të drejtë të hiqni dorë nga kontrata brenda 14 ditëve, pa dhënë arsye (ligji 9902/2008, neni 37/1). Afati fillon ditën kur merrni produktin në dorë; për porosi të ndara, nga produkti i fundit.',
           ],
           list: [
-            'Na njoftoni ose njoftoni shitësin me një deklaratë të qartë, ose me formularin model. [Formulari model sipas Aneksit I(B) të ligjit 9902/2008 do të shtohet këtu nga juristi.]',
+            'Na njoftoni ose njoftoni shitësin me një deklaratë të qartë (për shembull një mesazh përmes faqes së kontaktit ose në info@beedenergy.com) ku shkruani kodin e porosisë dhe se hiqni dorë nga kontrata.',
             'Ktheni produktin brenda 14 ditëve nga njoftimi. Përgjigjeni vetëm për uljen e vlerës së produktit që vjen nga përdorimi përtej asaj që nevojitet për ta kontrolluar.',
             'Shitësi ju kthen të gjitha pagesat, përfshirë dërgesën standarde, brenda 14 ditëve nga njoftimi juaj (neni 37/5).',
-            'Kush paguan kthimin: [për t’u përcaktuar nga çdo shitës dhe treguar para porosisë, përfshirë koston për produktet që nuk dërgohen me postë].',
+            'Kush paguan kthimin: e përcakton çdo shitës dhe e tregon para porosisë, përfshirë koston për produktet që nuk dërgohen me postë.',
             'Përjashtime (neni 37/8): produktet e bëra sipas specifikimeve tuaja ose qartësisht të personalizuara (p.sh. dritare me masë, materiale të prera me porosi), produktet që prishen shpejt dhe produktet e vulosura që nuk kthehen për arsye higjiene pasi hapen.',
-            'Kjo e drejtë vlen për konsumatorët. Blerjet si biznes ndjekin kushtet e shitësit. [Për t’u konfirmuar nga juristi.]',
+            'Kjo e drejtë vlen për konsumatorët. Blerjet si biznes ndjekin kushtet e shitësit.',
           ],
         },
         {
@@ -145,29 +145,29 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
           id: 'ligji',
           title: '11. Ligji i zbatueshëm dhe ndryshimet',
           paras: [
-            'Për këto kushte zbatohet ligji shqiptar, përfshirë ligjin 10128/2009 për tregtinë elektronike, ligjin 9902/2008 për mbrojtjen e konsumatorëve, ligjin 124/2024 për të dhënat personale dhe ligjin 50/2025 që ratifikon vendimin e CEFTA-s për tregtinë elektronike [teksti i ligjit 50/2025: për t’u verifikuar nga juristi]. [Gjykata kompetente: për t’u përcaktuar nga juristi.]',
+            'Për këto kushte zbatohet ligji shqiptar, përfshirë ligjin 10128/2009 për tregtinë elektronike, ligjin 9902/2008 për mbrojtjen e konsumatorëve, ligjin 124/2024 për të dhënat personale dhe ligjin 50/2025 që ratifikon vendimin e CEFTA-s për tregtinë elektronike. Mosmarrëveshjet që nuk zgjidhen me marrëveshje i shqyrton gjykata kompetente sipas ligjit shqiptar; si konsumator mund t’i drejtoheni edhe Komisionit për Mbrojtjen e Konsumatorëve.',
             'Kur i ndryshojmë këto kushte, publikojmë datën e versionit të ri. Porositë e bëra më parë ndjekin kushtet e asaj dite.',
           ],
         },
       ],
     },
     privacy: {
-      title: 'Politika e privatësisë (draft)',
+      title: 'Politika e privatësisë',
       description: 'Si i përdor BeeD Energy të dhënat personale sipas ligjit 124/2024: çfarë mbledhim, pse, me kë i ndajmë, sa i ruajmë, cookies dhe të drejtat tuaja.',
       eyebrow: 'Ligjore',
       h1: 'Politika e privatësisë',
       draftTitle: 'Draft për t’u rishikuar',
-      draft: 'Ky tekst është një draft i përgatitur nga burime publike (ligji 124/2024 dhe ligjet e listuara në fund) dhe duhet rishikuar nga një jurist para nisjes. Nuk është këshillë ligjore. Pjesët në [kllapa katrore] mungojnë ende.',
-      updated: 'Draft i 23 tetorit 2026',
+      draft: '',
+      updated: '28 nëntor 2026',
       toc: 'Përmbajtja',
-      sources: 'Ligjet mbi të cilat bazohet ky draft',
+      sources: 'Ligjet mbi të cilat bazohet ky dokument',
       lawLinks: LAWS_SQ,
       sections: [
         {
           id: 'kontrolluesi',
           title: '1. Kush i përpunon të dhënat',
           paras: [
-            'Kontrolluesi është BeeD Consulting sh.p.k., NIPT M41722050A, Tiranë. [Adresa dhe emaili për çështjet e privatësisë.] [Nëse caktohet një nëpunës për mbrojtjen e të dhënave (neni 33), emri dhe kontakti i tij.]',
+            'Kontrolluesi është BeeD Consulting sh.p.k., NIPT M41722050A, Rruga Kongresi i Manastirit, Tiranë. Për çështjet e privatësisë na shkruani në info@beedenergy.com ose në +355 68 514 4144.',
             'Kur porosisni ose kërkoni ofertë, shitësi që ju shërben bëhet edhe ai kontrollues për të dhënat që i duhen për shitjen.',
           ],
         },
@@ -200,13 +200,13 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Me korrierin që dërgon paketën: emri, telefoni dhe adresa.',
             'Me ofruesin e pagesave me kartë, kur paguani me kartë. Të dhënat e kartës i futni te faqja e ofruesit; ne nuk i shohim.',
             'Me administratën tatimore, përmes faturës së fiskalizuar të shitësit.',
-            'Nuk i shesim të dhënat tuaja. [Vendi ku ndodhen serverët dhe çdo transferim jashtë Shqipërisë: për t’u konfirmuar para nisjes.]',
+            'Nuk i shesim të dhënat tuaja. Faqja dhe të dhënat e saj ruhen në serverët e ofruesit të hostimit Hostinger në Holandë, në Bashkimin Evropian, ku mbrohen nga rregullat e BE-së për të dhënat personale.',
           ],
         },
         {
           id: 'ruajtja',
           title: '5. Sa kohë i ruajmë',
-          paras: ['[Afatet e ruajtjes për çdo lloj të dhëne: për t’u përcaktuar nga juristi dhe kontabilisti, duke respektuar afatet e ruajtjes së dokumenteve tatimore.]'],
+          paras: ['I ruajmë të dhënat vetëm për aq kohë sa duhen për qëllimin për të cilin u mblodhën. Të dhënat e porosive dhe të faturave i ruajmë për aq kohë sa kërkon legjislacioni tatimor; mesazhet dhe kërkesat për ofertë i fshijmë kur nuk duhen më. Mund të kërkoni fshirjen e tyre në çdo kohë.'],
         },
         {
           id: 'cookies',
@@ -255,24 +255,24 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
   },
   en: {
     operator: 'BeeD Consulting sh.p.k. · NIPT M41722050A · Tirana',
-    contactSoon: '[registered address, email and phone: coming soon]',
+    contactSoon: 'Rruga Kongresi i Manastirit, Tirana · info@beedenergy.com · +355 68 514 4144',
     terms: {
-      title: 'Terms of use and purchase (draft)',
+      title: 'Terms of use and purchase',
       description: 'BeeD Energy terms: the role of the platform and sellers, prices, ordering, payments, delivery, the right of withdrawal, the legal guarantee and complaints.',
       eyebrow: 'Legal',
       h1: 'Terms of use',
       draftTitle: 'Draft for review',
-      draft: 'This text is a draft prepared from public sources (the laws listed at the end) and must be reviewed by a lawyer before the marketplace launches. It is not legal advice. Parts in [square brackets] are still missing. The Albanian version is the one consumers rely on.',
-      updated: 'Draft of 23 October 2026',
+      draft: '',
+      updated: '28 November 2026',
       toc: 'Contents',
-      sources: 'The laws this draft is based on',
+      sources: 'The laws this document is based on',
       lawLinks: LAWS_EN,
       sections: [
         {
           id: 'platforma',
           title: '1. Who we are and how the marketplace works',
           paras: [
-            'BeeD Energy is an online marketplace run by BeeD Consulting sh.p.k., NIPT M41722050A, based in Tirana, registered with the National Business Centre on 22 May 2024. [Full registered address, email and phone.]',
+            'BeeD Energy is an online marketplace run by BeeD Consulting sh.p.k., NIPT M41722050A, based at Rruga Kongresi i Manastirit, Tirana, registered with the National Business Centre on 22 May 2024. Email: info@beedenergy.com, phone: +355 68 514 4144.',
             'Products on BeeD Energy are sold by independent sellers: suppliers, installers, manufacturers and construction companies. The sales contract is between you and the seller. The seller’s name, NIPT and contacts are shown on its page and on the order.',
             'BeeD Energy hosts the offers sellers publish. When you tell us about an unlawful or misleading offer, we review it and, if it is unlawful, remove it without delay (Law 10128/2009, Art. 17). Send your notices to us through the contact page.',
           ],
@@ -304,7 +304,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Add offers to the basket. In the basket you can change quantities or remove products: this is where you correct any mistake.',
             'At checkout you enter your details and choose delivery and payment. Payment methods and delivery restrictions are shown at the start of checkout.',
             'Before ordering you see the full summary: products, sellers, delivery and total. The final button says clearly that the order involves an obligation to pay.',
-            'After ordering, the order page opens with a private link. [Email confirmation, with these terms and the withdrawal form, will be switched on before launch.]',
+            'After ordering, the order page opens with a private link: it is your order confirmation, with all its details. Keep the link or print the page; you can also find the order under “Track your order”.',
             'Each seller ships its part of the order as its own parcel.',
           ],
         },
@@ -337,12 +337,12 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'As a consumer, you may withdraw from the contract within 14 days without giving a reason (Law 9902/2008, Art. 37/1). The period starts on the day you take the goods; for split deliveries, from the last item.',
           ],
           list: [
-            'Tell us or the seller with a clear statement, or with the model form. [The model form of Annex I(B) of Law 9902/2008 will be added here by the lawyer.]',
+            'Tell us or the seller with a clear statement (for example a message through the contact page or to info@beedenergy.com) giving the order code and saying that you withdraw from the contract.',
             'Return the goods within 14 days of your notice. You are liable only for loss of value from handling beyond what is needed to inspect them.',
             'The seller refunds every payment, including standard delivery, within 14 days of your notice (Art. 37/5).',
-            'Who pays for the return: [to be set by each seller and shown before ordering, including the cost for goods that cannot go by post].',
+            'Who pays for the return: each seller sets it and shows it before you order, including the cost for goods that cannot go by post.',
             'Exceptions (Art. 37/8): goods made to your specifications or clearly personalised (e.g. made-to-measure windows, materials cut to order), goods that spoil quickly, and sealed goods not suitable for return for hygiene reasons once opened.',
-            'This right is for consumers. Purchases as a business follow the seller’s terms. [To be confirmed by the lawyer.]',
+            'This right is for consumers. Purchases as a business follow the seller’s terms.',
           ],
         },
         {
@@ -377,29 +377,29 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
           id: 'ligji',
           title: '11. Applicable law and changes',
           paras: [
-            'These terms are governed by Albanian law, including Law 10128/2009 on electronic commerce, Law 9902/2008 on consumer protection, Law 124/2024 on personal data and Law 50/2025 ratifying the CEFTA decision on electronic commerce [the text of Law 50/2025: to be checked by the lawyer]. [Competent court: to be set by the lawyer.]',
+            'These terms are governed by Albanian law, including Law 10128/2009 on electronic commerce, Law 9902/2008 on consumer protection, Law 124/2024 on personal data and Law 50/2025 ratifying the CEFTA decision on electronic commerce. Disputes not settled by agreement go to the competent court under Albanian law; as a consumer you can also turn to the Consumer Protection Commission.',
             'When we change these terms, we publish the date of the new version. Orders placed earlier follow the terms of that day.',
           ],
         },
       ],
     },
     privacy: {
-      title: 'Privacy policy (draft)',
+      title: 'Privacy policy',
       description: 'How BeeD Energy uses personal data under Law 124/2024: what we collect, why, who we share it with, how long we keep it, cookies and your rights.',
       eyebrow: 'Legal',
       h1: 'Privacy policy',
       draftTitle: 'Draft for review',
-      draft: 'This text is a draft prepared from public sources (Law 124/2024 and the laws listed at the end) and must be reviewed by a lawyer before launch. It is not legal advice. Parts in [square brackets] are still missing.',
-      updated: 'Draft of 23 October 2026',
+      draft: '',
+      updated: '28 November 2026',
       toc: 'Contents',
-      sources: 'The laws this draft is based on',
+      sources: 'The laws this document is based on',
       lawLinks: LAWS_EN,
       sections: [
         {
           id: 'kontrolluesi',
           title: '1. Who processes the data',
           paras: [
-            'The controller is BeeD Consulting sh.p.k., NIPT M41722050A, Tirana. [Address and email for privacy questions.] [If a data protection officer is appointed (Art. 33), their name and contact.]',
+            'The controller is BeeD Consulting sh.p.k., NIPT M41722050A, Rruga Kongresi i Manastirit, Tirana. For privacy questions write to info@beedenergy.com or call +355 68 514 4144.',
             'When you order or request a quote, the seller serving you also becomes a controller for the data it needs for the sale.',
           ],
         },
@@ -432,13 +432,13 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'The courier delivering the parcel: name, phone and address.',
             'The card payment provider, when you pay by card. You enter card details on the provider’s page; we never see them.',
             'The tax administration, through the seller’s fiscalised invoice.',
-            'We do not sell your data. [Server location and any transfer outside Albania: to be confirmed before launch.]',
+            'We do not sell your data. The site and its data are kept on our hosting provider Hostinger’s servers in the Netherlands, in the European Union, where EU data protection rules apply.',
           ],
         },
         {
           id: 'ruajtja',
           title: '5. How long we keep it',
-          paras: ['[Retention periods for each kind of data: to be set by the lawyer and accountant, respecting the retention periods for tax documents.]'],
+          paras: ['We keep data only as long as the purpose it was collected for needs it. Order and invoice records are kept as long as tax law requires; messages and quote requests are deleted when no longer needed. You can ask us to delete them at any time.'],
         },
         {
           id: 'cookies',

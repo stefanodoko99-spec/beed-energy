@@ -102,10 +102,11 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'ContactPage', name:
     <aside class="ct-side" aria-labelledby="ct-d-h">
       <h2 class="eyebrow" id="ct-d-h">{t.details}</h2>
       <dl class="sd__legal">
-        <div><dt>{t.email}</dt><dd>{c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : <span class="muted">{t.soon}</span>}</dd></div>
-        <div><dt>{t.phone}</dt><dd>{c.phone ? <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a> : <span class="muted">{t.soon}</span>}</dd></div>
-        <div><dt>{t.address}</dt><dd>{c.address ?? <span class="muted">{t.soon}</span>}</dd></div>
-        <div><dt>{t.hours}</dt><dd>{hours ?? <span class="muted">{t.soon}</span>}</dd></div>
+        {/* a detail that is not set yet is left out, rather than promised */}
+        {c.email && <div><dt>{t.email}</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd></div>}
+        {c.phone && <div><dt>{t.phone}</dt><dd><a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></dd></div>}
+        {c.address && <div><dt>{t.address}</dt><dd>{c.address}</dd></div>}
+        {hours && <div><dt>{t.hours}</dt><dd>{hours}</dd></div>}
       </dl>
       <h2 class="eyebrow">{t.company}</h2>
       <p class="mono small">{t.companyLine}</p>

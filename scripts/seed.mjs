@@ -79,7 +79,7 @@ try {
          zone = excluded.zone, pv_yield = excluded.pv_yield, pv_monthly_json = excluded.pv_monthly_json, pv_slope = excluded.pv_slope,
          pv_azimuth = excluded.pv_azimuth, sort = excluded.sort`).run(
       c.slug, c.name_sq, c.name_en, y?.lat ?? c.lat ?? null, y?.lon ?? c.lon ?? null, c.zone,
-      y?.yield_kwh_per_kwp_year ?? null, y ? JSON.stringify(y.monthly_kwh_per_kwp) : null,
+      y?.yield_kwh_per_kwp_year != null ? Math.round(y.yield_kwh_per_kwp_year) : null, y ? JSON.stringify(y.monthly_kwh_per_kwp) : null,
       y?.optimal_slope_deg ?? null, y?.optimal_azimuth_deg ?? null, i,
     );
   });

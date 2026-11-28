@@ -86,8 +86,8 @@ const jsonld = [
                   <a class="catrow" href={href(lang, 'category', { slug: lang === 'sq' ? c.slug_sq : c.slug_en })}>
                     <span class="catrow__key key">{String(n).padStart(2, '0')}</span>
                     <span class="catrow__fig" aria-hidden="true">{c.cover && <img class="ph" src={c.cover} alt="" loading="lazy" decoding="async" />}</span>
-                    <span class="catrow__name">{name}</span>
-                    <span class="catrow__count">{t.products(c.product_count ?? 0)}</span>
+                    <span class="catrow__name">{name}</span>{' '}
+                    <span class="catrow__count">{t.products(c.product_count ?? 0)}</span>{' '}
                     <span class="catrow__price">{c.min_price ? <><span class="muted">{t.from}</span> <span class="price">{price(c.min_price, lang)}</span></> : <span class="muted">{L.emptyCat}</span>}</span>
                     <span class="catrow__arrow" aria-hidden="true">→</span>
                   </a>

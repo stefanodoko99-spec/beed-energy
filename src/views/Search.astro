@@ -80,7 +80,7 @@ const catLink = (c: (typeof cats)[number]) => href(lang, 'category', { slug: lan
               <li>
                 <a class="catrow catrow--slim" href={catLink(c)}>
                   <span class="catrow__key key">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="catrow__name">{lang === 'sq' ? c.name_sq : c.name_en}</span>
+                  <span class="catrow__name">{lang === 'sq' ? c.name_sq : c.name_en}</span>{' '}
                   <span class="catrow__count">{t.products(c.product_count ?? 0)}{c.min_price ? ` · ${t.from} ${price(c.min_price, lang)}` : ''}</span>
                   <span class="catrow__arrow" aria-hidden="true">→</span>
                 </a>

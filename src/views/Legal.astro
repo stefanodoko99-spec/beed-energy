@@ -30,10 +30,12 @@ const alternate = href(other(lang), doc);
       { label: lang === 'sq' ? 'Versioni' : 'Version', value: d.updated },
       { label: lang === 'sq' ? 'Seksione' : 'Sections', value: d.sections.length },
     ]} />
-    <div class="notice lg-draft" role="note">
-      <p class="lg-draft__t"><span class="tag tag--copper">{d.draftTitle}</span></p>
-      <p>{d.draft}</p>
-    </div>
+    {d.draft && (
+      <div class="notice lg-draft" role="note">
+        <p class="lg-draft__t"><span class="tag tag--copper">{d.draftTitle}</span></p>
+        <p>{d.draft}</p>
+      </div>
+    )}
   </header>
 
   <div class="wrap lg">

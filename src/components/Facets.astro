@@ -66,7 +66,7 @@ const val = (v: number | null) => (v === null ? '' : String(v).replace('.', lang
             <li>
               <label class="check facet__opt">
                 <input type="checkbox" name={fc.key} value={v.value} checked={v.checked} />
-                <span class="facet__label" translate={fc.key === 'brand' ? 'no' : undefined}>{lang === 'sq' ? v.label_sq : v.label_en}</span>
+                <span class="facet__label" translate={fc.key === 'brand' ? 'no' : undefined}>{lang === 'sq' ? v.label_sq : v.label_en}</span>{' '}
                 <span class="facet__count">{v.count}</span>
               </label>
             </li>

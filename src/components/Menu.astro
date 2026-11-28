@@ -40,9 +40,10 @@ const links = [
               n++;
               return (
                 <a class="menu__cat" href={categoryHref(lang, c)}>
-                  <span class="n">{String(n).padStart(2, '0')}</span>
-                  <span class="name">{categoryName(lang, c)}</span>
-                  <span class="meta">{t.menu.products(c.product_count ?? 0)}<br />{c.min_price ? `${t.menu.from} ${lek(c.min_price, lang)}` : t.menu.empty}</span>
+                  {/* the spaces between the parts keep them apart when the row is read as text (screen readers, copy) */}
+                  <span class="n">{String(n).padStart(2, '0')}</span>{' '}
+                  <span class="name">{categoryName(lang, c)}</span>{' '}
+                  <span class="meta">{t.menu.products(c.product_count ?? 0)}<br />{' '}{c.min_price ? `${t.menu.from} ${lek(c.min_price, lang)}` : t.menu.empty}</span>
                 </a>
               );
             })}

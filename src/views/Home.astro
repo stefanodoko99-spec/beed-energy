@@ -191,7 +191,7 @@ const jsonld = [
       </li>
       <li class="vcard vcard--b" style="--d:0.87s">
         <a href={batteriesCat ? catHref(batteriesCat) : href(lang, 'shop')}>
-          <span class="vcard__title">{t.hero.battery}</span>
+          <span class="vcard__title">{t.hero.battery}</span>{' '}
           {batteriesCat && <span class="vcard__meta mono">{t.products(batteriesCat.product_count ?? 0)}{batteriesCat.min_price ? ` · ${t.from} ${lek(batteriesCat.min_price, lang)}` : ''}</span>}
           <img class="vcard__img" src="/scenes/battery-grass-1024.webp" srcset="/scenes/battery-grass-640.webp 640w, /scenes/battery-grass-1024.webp 1024w, /scenes/battery-grass-1536.webp 1536w" sizes="(max-width: 900px) 90vw, 33vw" width="1024" height="1024" alt="" loading="lazy" decoding="async" />
         </a>
@@ -268,13 +268,13 @@ const jsonld = [
             const face = faces.get(first.id);
             return (
               <a class="cine__tag" data-tag={l.n} tabindex="-1" href={face ? href(lang, 'product', { slug: face.slug }) : catHref(first)}>
-                <span class="cine__tag-head"><span class="cine__tag-n mono">{pad(l.n)} / {total}</span><span class="cine__tag-cat">{shelves.map((c) => (lang === 'sq' ? c.name_sq : c.name_en)).join(' + ')}</span></span>
+                <span class="cine__tag-head"><span class="cine__tag-n mono">{pad(l.n)} / {total}</span>{' '}<span class="cine__tag-cat">{shelves.map((c) => (lang === 'sq' ? c.name_sq : c.name_en)).join(' + ')}</span></span>{' '}
                 {face && (
                   <span class="cine__tag-pick">
                     <span class="cine__tag-fig"><ProductPhoto src={face.image} brand={face.brand} model={face.model} /></span>
                     <span class="cine__tag-name"><b>{face.brand}</b> {face.model.split(' (')[0]}</span>
                   </span>
-                )}
+                )}{' '}
                 <span class="cine__tag-meta mono">{t.products(count)} · {lows.length ? <>{t.from} {lek(Math.min(...lows), lang)}</> : t.noOffers} <span class="arrow">→</span></span>
               </a>
             );
@@ -317,7 +317,7 @@ const jsonld = [
                     return (
                       <li>
                         <a href={href(lang, 'category', { slug: lang === 'sq' ? c.slug_sq : c.slug_en })}>
-                          <span class="chapter__cat">{lang === 'sq' ? c.name_sq : c.name_en}</span>
+                          <span class="chapter__cat">{lang === 'sq' ? c.name_sq : c.name_en}</span>{' '}
                           <span class="mono small chapter__meta">{catMeta(c)}</span>
                           <span class="arrow" aria-hidden="true">→</span>
                         </a>
