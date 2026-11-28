@@ -21,7 +21,6 @@ export const common = {
       operator: 'Tregu drejtohet nga BeeD Consulting sh.p.k. · NIPT M41722050A · Tiranë',
       prices: 'Çmimet janë në lekë dhe përfshijnë TVSH-në 20% (për shitësit e regjistruar për TVSH).',
       terms: 'Kushtet e përdorimit', privacy: 'Privatësia', returns: 'Kthimet dhe e drejta e heqjes dorë nga kontrata', delivery: 'Dërgesa', payments: 'Pagesat',
-      demo: 'Prototip: shitësit, çmimet dhe stoku janë shembuj deri në nisjen e tregut.',
       top: 'Kthehu lart',
       // the footer as a mini website (2026-11-01): a closing hero, the shop, the tools, the map of the site
       heroEyebrow: 'Gati për diellin?',
@@ -60,7 +59,6 @@ export const common = {
       operator: 'The marketplace is run by BeeD Consulting sh.p.k. · NIPT M41722050A · Tirana',
       prices: 'Prices are in lekë (ALL) and include 20% VAT (for VAT-registered sellers).',
       terms: 'Terms of use', privacy: 'Privacy', returns: 'Returns and withdrawal', delivery: 'Delivery', payments: 'Payments',
-      demo: 'Prototype: sellers, prices and stock are samples until the marketplace launches.',
       top: 'Back to top',
       heroEyebrow: 'Ready for the sun?',
       heroTitle: 'Switch your home on with the sun.',
