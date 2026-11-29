@@ -6,10 +6,11 @@
 import type { APIRoute } from 'astro';
 import { all } from '../lib/db';
 import { href, type RouteKey } from '../lib/i18n';
+import { POSTS } from '../lib/blog';
 
-const STATIC: RouteKey[] = ['home', 'shop', 'guide', 'packages', 'calculator', 'sellers', 'sell', 'quote', 'about', 'contact', 'terms', 'privacy', 'quiz', 'builder', 'installers', 'projects', 'track'];
+const STATIC: RouteKey[] = ['home', 'shop', 'guide', 'packages', 'calculator', 'sellers', 'sell', 'quote', 'about', 'contact', 'terms', 'privacy', 'quiz', 'builder', 'installers', 'projects', 'track', 'blog'];
 
-type Entry = { sq: string; en: string; lastmod?: string | null };
+type Entry = { sq: string; en: string | null; lastmod?: string | null }; // en null: the page is in Albanian only (blog articles)
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** "2026-10-27 09:12:00" (SQLite, UTC) → "2026-10-27"; anything else → none. */
@@ -29,12 +30,16 @@ export const GET: APIRoute = async ({ url, site }) => {
   const cities = await all<{ slug: string }>('SELECT slug FROM cities WHERE pv_yield IS NOT NULL ORDER BY sort');
   for (const c of cities) entries.push({ sq: href('sq', 'solarCity', { slug: c.slug }), en: href('en', 'solarCity', { slug: c.slug }) });
 
+  for (const p of POSTS) entries.push({ sq: href('sq', 'blogPost', { slug: p.slug }), en: null, lastmod: p.updatedAt ?? p.publishedAt });
+
   const alternates = (e: Entry) =>
-    `<xhtml:link rel="alternate" hreflang="sq" href="${esc(origin + e.sq)}"/>` +
-    `<xhtml:link rel="alternate" hreflang="en" href="${esc(origin + e.en)}"/>` +
-    `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin + e.sq)}"/>`;
+    e.en === null
+      ? `<xhtml:link rel="alternate" hreflang="sq" href="${esc(origin + e.sq)}"/>`
+      : `<xhtml:link rel="alternate" hreflang="sq" href="${esc(origin + e.sq)}"/>` +
+        `<xhtml:link rel="alternate" hreflang="en" href="${esc(origin + e.en)}"/>` +
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin + e.sq)}"/>`;
   const urls = entries.flatMap((e) =>
-    [e.sq, e.en].map((path) => `<url><loc>${esc(origin + path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}${alternates(e)}</url>`),
+    (e.en === null ? [e.sq] : [e.sq, e.en]).map((path) => `<url><loc>${esc(origin + path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}${alternates(e)}</url>`),
   );
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
   return new Response(xml, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });

@@ -1,0 +1,268 @@
+{
+  "slug": "tarifat-e-energjise-elektrike-2026",
+  "title": "Çmimi i energjisë elektrike 2026: tarifat për familjet",
+  "description": "Tarifat e ERE-s për vitin 2026: 8,5 lekë/kWh deri në 700 kWh në muaj dhe 9,5 lekë/kWh mbi këtë prag. Ja sa kursen një familje për çdo kWh që prodhon vetë.",
+  "excerpt": "Çfarë paguajnë familjet për energjinë elektrike në vitin 2026, si funksionon pragu prej 700 kWh, çfarë ndryshoi në vitin 2025 dhe sa vlen çdo kWh që prodhoni vetë me panele diellore.",
+  "tag": "Tarifa",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "çmimi i energjisë elektrike 2026",
+    "tarifat e energjisë elektrike",
+    "sa kushton 1 kWh e dritave",
+    "çmimi i dritave për familjet",
+    "tarifa ERE 2026",
+    "fatura e dritave mbi 700 kWh",
+    "sa kursen fotovoltaiku"
+  ],
+  "lede": "Në vitin 2026, familjet që furnizohen nga Furnizuesi i Shërbimit Universal (FSHU) paguajnë 8,5 lekë/kWh kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh për të gjithë konsumin e muajit kur e kalojnë këtë prag, sipas Vendimit nr. 322 të ERE-s, datë 15.12.2025 [1]. Njoftimi i ERE-s i janarit 2025 i jep këto çmime pa TVSH [3] dhe ne supozojmë se kjo vlen edhe për vitin 2026; me TVSH-në 20 %, ato bëhen 10,2 dhe 11,4 lekë/kWh (llogaritja jonë). Struktura është e njëjtë me atë që hyri në fuqi më 1 shkurt 2025 [2]. Çdo kWh që prodhoni dhe konsumoni vetë ju kursen të paktën këtë çmim, dhe më shumë nëse ju mban nën pragun prej 700 kWh në muaj, ndërsa për tepricën që shkon në rrjet nuk kemi gjetur ende një çmim kompensimi të publikuar.",
+  "sections": [
+    {
+      "id": "tarifat-per-familjet-2026",
+      "h2": "Cilat janë tarifat e energjisë elektrike në vitin 2026?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Për familjet ka dy çmime: 8,5 lekë/kWh deri në 700 kWh në muaj dhe 9,5 lekë/kWh mbi këtë prag. Ato vlejnë nga 1 janari deri më 31 dhjetor 2026 dhe janë miratuar me Vendimin nr. 322 të ERE-s, datë 15.12.2025 [1]."
+        },
+        {
+          "type": "p",
+          "text": "Tabela më poshtë përmbledh kategoritë kryesore të klientëve të FSHU-së. Kolona me TVSH është llogaritja jonë me normën standarde të TVSH-së prej 20 %."
+        },
+        {
+          "type": "table",
+          "caption": "Çmimet e FSHU-së për vitin 2026, lekë/kWh (burimi: ERE [1]; kolona me TVSH: llogaritja jonë; për kategoritë jofamiljare supozojmë se çmimet janë pa TVSH (shih shënimin))",
+          "head": ["Kategoria", "Pa TVSH", "Me TVSH 20 %", "Në orët e pikut"],
+          "rows": [
+            ["Klientë familjarë, deri në 700 kWh në muaj", "8,5", "10,2", "—"],
+            ["Klientë familjarë, mbi 700 kWh në muaj (për të gjithë konsumin)", "9,5", "11,4", "—"],
+            ["Mjediset e përbashkëta të pallateve (ndriçimi, pompat, ashensorët)", "9,5", "11,4", "—"],
+            ["Klientë jofamiljarë të lidhur në 0,4 kV", "14", "16,8", "16,1"],
+            ["Pikat e karikimit për makinat elektrike mbi 11 kW, në 0,4 kV", "22", "26,4", "25,3"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Orët e pikut vlejnë vetëm për kategoritë që kanë çmim për orët e pikut: nga 1 nëntori deri më 31 mars, ora 18:00–22:00, dhe nga 1 prilli deri më 31 tetor, ora 19:00–23:00 [1]. Për familjet nuk ka çmim të veçantë për orët e pikut. Bizneset zakonisht e zbresin TVSH-në, prandaj për to vlen çmimi 14 lekë/kWh."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Njoftimi i bordit të ERE-s, datë 08.01.2025, i jep çmimet për familjet, 8,5 dhe 9,5 lekë/kWh, pa TVSH [3]. Tabela e vitit 2026 përsërit të njëjtat vlera, por nuk e specifikon sërish nëse ato janë me apo pa TVSH [1]. Ne supozojmë se baza është e njëjtë; kontrollojeni në faturën tuaj. Edhe për çmimet e bizneseve dhe të pikave të karikimit supozojmë se janë pa TVSH; burimet nuk e thonë shprehimisht."
+        }
+      ]
+    },
+    {
+      "id": "pragu-700-kwh",
+      "h2": "Si funksionon pragu prej 700 kWh në muaj?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pragu nuk zbatohet me shkallë: nëse në një muaj konsumoni 701 kWh ose më shumë, i gjithë konsumi i atij muaji faturohet me 9,5 lekë/kWh, që nga kWh-ja e parë [1]. Kjo do të thotë se disa kWh mbi prag mund ta rrisin ndjeshëm faturën."
+        },
+        {
+          "type": "p",
+          "text": "Një shembull (llogaritja jonë, pa TVSH): 750 kWh në muaj kushtojnë 750 × 9,5 = 7 125 lekë, ndërsa 700 kWh kushtojnë 700 × 8,5 = 5 950 lekë. Dallimi është 1 175 lekë për vetëm 50 kWh, pra 23,5 lekë për çdo kWh. Me TVSH-në 20 %, faturat bëhen 8 550 dhe 7 140 lekë, ndërsa dallimi rritet në 1 410 lekë."
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "Sipas raportit vjetor të ERE-s për vitin 2025, rreth 87 % e klientëve familjarë konsumojnë më pak se 700 kWh në muaj [4]."
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Nëse në dimër ose në verë e kaloni shpesh pragun prej 700 kWh, energjia që prodhoni vetë në ato muaj vlen më shumë se tarifa, sepse mund t'ju kthejë nën prag. Konsumin mujor e gjeni në faturat e mëparshme."
+        }
+      ]
+    },
+    {
+      "id": "tarifat-e-rrjetit-dhe-tvsh",
+      "h2": "Çfarë janë tarifat e rrjetit dhe TVSH-ja?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Përveç çmimeve të shitjes, ERE-ja miraton edhe tarifat për transmetimin dhe shpërndarjen e energjisë. Në të njëjtën tabelë për vitin 2026 ato paraqiten si më poshtë [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tarifa e transmetimit (OST): 0,85 lekë/kWh (Vendimi nr. 279, datë 16.12.2024), e vlefshme nga 1 janari 2025 deri më 31 dhjetor 2027.",
+            "Tarifa e shpërndarjes në 0,4 kV: 6,42 lekë/kWh; në 20/10/6 kV: 3,99 lekë/kWh; në 35 kV: 1,55 lekë/kWh (Vendimi nr. 312, datë 12.12.2025).",
+            "Tarifa fikse për leximin „zero“ të matësit: 200 lekë në muaj.",
+            "Energjia reaktive: 1,92 lekë/kVArh."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Tabela e ERE-s i jep tarifat e shpërndarjes, tarifën fikse për leximin „zero“ dhe çmimin e energjisë reaktive (Vendimi nr. 312) si të vlefshme vetëm nga 1 janari deri më 30 prill 2026. Deri më 23 tetor 2026 nuk gjetëm në faqen e tarifave të ERE-s një tabelë më të re, prandaj tarifa e shpërndarjes pas 1 majit 2026 nuk është verifikuar. Nuk kemi verifikuar as se si shfaqen këto tarifa në faturën e një familjeje."
+        },
+        {
+          "type": "p",
+          "text": "Norma standarde e TVSH-së në Shqipëri është 20 %. Duke supozuar se çmimet e ERE-s për familjet janë pa TVSH, në këtë artikull çdo shifër e japim edhe pa TVSH, edhe me TVSH (llogaritja jonë)."
+        }
+      ]
+    },
+    {
+      "id": "cfare-ndryshoi-ne-2025",
+      "h2": "Çfarë ndryshoi në vitin 2025?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Struktura aktuale me dy çmime dhe me pragun prej 700 kWh u vendos me Vendimin nr. 10 të ERE-s, datë 08.01.2025, dhe u zbatua nga 1 shkurti deri më 31 dhjetor 2025 [2]. Për vitin 2026 ERE-ja i la të njëjtat vlera [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Para Vendimit nr. 10, çmimet përcaktoheshin nga Vendimi nr. 74 i ERE-s, datë 13.04.2022, vlefshmëria e të cilit u shty deri më 31.01.2025 [2].",
+            "Çmimi për klientët jofamiljarë në 0,4 kV mbeti 14 lekë/kWh [4].",
+            "Me Vendimin nr. 255, datë 15.10.2025, nga 1 nëntori 2025 u shtua një tarifë e re për pikat e karikimit të makinave elektrike mbi 11 kW: 22 lekë/kWh dhe 25,3 lekë/kWh në orët e pikut. Për karikuesit shtëpiakë deri në 11 kW vlen ende çmimi i kategorisë së klientit [4]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Nuk e kemi verifikuar sa paguanin saktësisht familjet para 1 shkurtit 2025. Edhe raporti vjetor i ERE-s nuk është konsekuent: në një vend e quan çmimin 8,5 lekë/kWh „ulje“, ndërsa në një vend tjetër thotë se ai „mbeti“ i njëjtë [4]."
+        },
+        {
+          "type": "p",
+          "text": "Për krahasim, ERE-ja citon të dhënat e Eurostatit për vitin 2025: çmimi mesatar për familjet në vendet e rajonit ishte 13,16 lekë/kWh pa TVSH [4]."
+        }
+      ]
+    },
+    {
+      "id": "sa-kurseni-per-kwh",
+      "h2": "Sa kurseni për çdo kWh që prodhoni vetë?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Çdo kWh që prodhojnë panelet tuaja dhe që e konsumoni në shtëpi është një kWh që nuk e blini nga rrjeti. Për një familje nën pragun prej 700 kWh kjo vlen 10,2 lekë me TVSH, ndërsa mbi prag 11,4 lekë (llogaritja jonë bazuar në çmimet e ERE-s [1])."
+        },
+        {
+          "type": "p",
+          "text": "Tabela tregon kursimin vjetor për 1 kWp panele me orientim optimal në disa qytete, sipas prodhimit të llogaritur nga PVGIS-i i Komisionit Evropian [8]."
+        },
+        {
+          "type": "table",
+          "caption": "Kursimi në vitin e parë për 1 kWp, nëse e gjithë energjia konsumohet në shtëpi (llogaritja jonë)",
+          "head": ["Qyteti", "Prodhimi, kWh/kWp në vit", "Kursimi me 10,2 lekë/kWh", "Kursimi me 11,4 lekë/kWh"],
+          "rows": [
+            ["Tirana", "1 435", "14 637 lekë", "16 359 lekë"],
+            ["Durrësi", "1 517", "15 473 lekë", "17 294 lekë"],
+            ["Fieri", "1 521", "15 514 lekë", "17 339 lekë"],
+            ["Shkodra", "1 428", "14 566 lekë", "16 279 lekë"],
+            ["Korça", "1 371", "13 984 lekë", "15 629 lekë"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Llogaritja supozon se 100 % e energjisë së prodhuar konsumohet në shtëpi, se panelet kanë orientim optimal dhe se bëhet fjalë për vitin e parë të funksionimit. Supozojmë një rënie prodhimi prej rreth 0,5 % në vit (mediana e matjeve sipas Jordan & Kurtz, NREL, 2013) [10], prandaj mesatarja për 25 vjet është afërsisht 94 % e prodhimit të vitit të parë (llogaritja jonë). Kursimi real varet nga sasia e energjisë që përdorni gjatë ditës."
+        },
+        {
+          "type": "p",
+          "text": "Për të parë shifrat për çatinë dhe konsumin tuaj, përdorni [kalkulatorin diellor](/kalkulatori-diellor). Shifrat për qytetin tuaj i gjeni edhe në faqe të tilla si [energjia diellore në Tiranë](/energji-diellore/tirane)."
+        }
+      ]
+    },
+    {
+      "id": "teprica-ne-rrjet",
+      "h2": "Po energjia që shkon në rrjet?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Për tepricën që vetëprodhuesit i japin rrjetit nuk kemi gjetur ende një çmim kompensimi të publikuar. Sipas pv magazine, rregullat e majit 2026 përcaktuan procedurën e kompensimit me faturim neto (net billing) [9]; nuk kemi gjetur një çmim të publikuar në lekë/kWh për tepricën. Prandaj ju këshillojmë që sistemi të llogaritet sipas konsumit tuaj, jo sipas shitjes së tepricës."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ligji nr. 24/2023 parashikon për vetëprodhuesit deri në 500 kW një skemë me faturim neto (net billing), ku çmimin e energjisë së injektuar e përcakton ERE-ja sipas një metodologjie të miratuar nga Këshilli i Ministrave [5].",
+            "Faqja e ERE-s për vetëprodhuesit thotë se teprica kompensohet sipas rregullave të miratuara nga ERE-ja, por nuk jep asnjë çmim [6].",
+            "Udhëzimi nr. 3, datë 20.06.2019, përcaktonte se, deri në miratimin e metodologjisë, teprica mujore i kalon FSHU-së pa kundërshpërblim [7]. Nuk e kemi verifikuar nëse kjo pikë zbatohet ende pas rregullave të reja të vitit 2026.",
+            "Projektvendimi për metodologjinë e çmimit të vetëprodhuesve u dërgua për komente më 19 dhjetor 2025 dhe, sipas raportit vjetor të ERE-s (mars 2026), ishte në procesin e miratimit përfundimtar [4]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Sipas pv magazine, në maj 2026 u miratuan rregullat për kompensimin e vetëprodhuesve me faturim neto [9], por nuk kemi gjetur sa lekë/kWh paguhen për tepricën. Në kalkulator energjinë që shkon në rrjet e llogarisim me 0 lekë, derisa të publikohet një çmim."
+        },
+        {
+          "type": "p",
+          "text": "Nëse jeni në mëdyshje për madhësinë e sistemit ose për një bateri që ruan energjinë e ditës për mbrëmjen, plotësoni pyetësorin [Cili sistem më duhet](/cili-sistem) ose [kërkoni një ofertë](/kerko-oferte)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sa kushton 1 kWh energji elektrike për familjet në vitin 2026?",
+      "a": "Sipas Vendimit nr. 322 të ERE-s, familjet paguajnë 8,5 lekë/kWh pa TVSH kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh kur e kalojnë këtë prag. Me TVSH-në 20 %, këto çmime bëhen 10,2 dhe 11,4 lekë/kWh."
+    },
+    {
+      "q": "Nëse kaloj 700 kWh në muaj, a paguaj 9,5 lekë vetëm për kWh-të shtesë?",
+      "a": "Jo. Kur konsumi i muajit arrin 701 kWh ose më shumë, i gjithë konsumi i atij muaji faturohet me 9,5 lekë/kWh, që nga kWh-ja e parë."
+    },
+    {
+      "q": "A ndryshuan tarifat e energjisë elektrike në vitin 2026?",
+      "a": "Jo për familjet. Për vitin 2026 ERE-ja mbajti të njëjtat çmime dhe të njëjtin prag prej 700 kWh që vlenin nga 1 shkurti 2025."
+    },
+    {
+      "q": "Sa kursen një familje me panele diellore për çdo kWh?",
+      "a": "Çdo kWh që prodhoni dhe konsumoni vetë ju kursen çmimin që përndryshe do ta paguanit, pra 10,2 ose 11,4 lekë me TVSH. Në Tiranë 1 kWp prodhon rreth 1 435 kWh në vit, që sipas llogaritjes sonë vlen rreth 14 600 lekë në vitin e parë."
+    },
+    {
+      "q": "A paguhet energjia që panelet i japin rrjetit?",
+      "a": "Nuk kemi gjetur ende një çmim kompensimi të publikuar për vetëprodhuesit. Udhëzimi nr. 3/2019 përcaktonte që teprica mujore i kalon FSHU-së pa pagesë deri në miratimin e metodologjisë; për rregullat e majit 2026 për faturimin neto nuk kemi gjetur një çmim të publikuar. Prandaj sistemi duhet llogaritur kryesisht sipas konsumit tuaj."
+    }
+  ],
+  "sources": [
+    {
+      "label": "ERE, Tarifat dhe çmimet e energjisë elektrike dhe gazit natyror për vitin 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "ERE, Vendimi nr. 10, datë 08.01.2025",
+      "url": "https://ere.gov.al/media/files/2025/01/13/Vendim_Nr_10_2025.pdf"
+    },
+    {
+      "label": "ERE, njoftim për mbledhjen e bordit, 08.01.2025",
+      "url": "https://ere.gov.al/media/files/2025/01/09/Njoftim_Mbledhje_Bordi_nr._02_dt._08.01.2025.pdf"
+    },
+    {
+      "label": "ERE, Raporti vjetor 2025 (botimi në anglisht)",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "Ligji nr. 24/2023 „Për nxitjen e përdorimit të energjisë nga burimet e rinovueshme“ (përkthim i ERE-s)",
+      "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
+    },
+    {
+      "label": "ERE, faqja për vetëprodhuesit",
+      "url": "https://ere.gov.al/sq/eficence/veteprodhuesi"
+    },
+    {
+      "label": "Ministria e Infrastrukturës dhe Energjisë, Udhëzimi nr. 3, datë 20.06.2019",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "Komisioni Evropian, JRC PVGIS",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc"
+    },
+    {
+      "label": "pv magazine, Albania's solar market shifts toward storage, market integration, 27.08.2026",
+      "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/"
+    },
+    {
+      "label": "Jordan & Kurtz, Photovoltaic Degradation Rates — An Analytical Review, NREL, 2013",
+      "url": "https://www.osti.gov/biblio/1045052"
+    }
+  ],
+  "related": [
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Udhëzuesi i energjisë së rinovueshme", "href": "/energji-e-rinovueshme" },
+    { "label": "Cili sistem më duhet", "href": "/cili-sistem" },
+    { "label": "Paketat diellore", "href": "/paketa-diellore" }
+  ],
+  "shopCategories": ["solar-panels", "batteries", "energy-monitoring"]
+}

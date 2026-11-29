@@ -1,0 +1,260 @@
+{
+  "slug": "si-te-beheni-vetprodhues-energjie",
+  "title": "Si të bëheni vetëprodhues energjie: leja, OSSH-ja dhe teprica",
+  "description": "Si të bëheni vetëprodhues energjie në Shqipëri: Ligji 24/2023, leja e bashkisë, dokumentet për OSSH-në, afatet dhe çfarë ndodh me tepricën.",
+  "excerpt": "Hapat, dokumentet dhe afatet për t’u bërë vetëprodhues energjie me panele diellore në Shqipëri, si dhe çfarë dihet e çfarë nuk dihet ende për çmimin e energjisë që i jepni rrjetit.",
+  "tag": "Rregulla",
+  "keywords": [
+    "si të bëhem vetëprodhues energjie",
+    "vetëprodhues energjie leje",
+    "leje për panele diellore në çati",
+    "net metering Shqipëri",
+    "shitja e energjisë diellore OSHEE",
+    "dokumentet për impiant fotovoltaik vetëprodhues",
+    "ligji 24/2023 vetëprodhues",
+    "teprica e energjisë diellore çmimi"
+  ],
+  "publishedAt": "2026-11-29",
+  "lede": "Për t’u bërë vetëprodhues energjie në Shqipëri, ju duhen tri gjëra: një impiant diellor i përmasuar sipas konsumit tuaj vjetor, leja e bashkisë për punime me deklaratë paraprake dhe miratimi i OSSH-së, e cila përgjigjet brenda 30 ditëve pune [2]. Ligji 24/2023 lejon impiante deri në 500 kW dhe parashikon faturim neto për energjinë që i jepni rrjetit [1]. Deri më 23 tetor 2026, kur i lexuam burimet, nuk gjetëm asnjë çmim të publikuar në lekë/kWh për këtë tepricë, prandaj vlera kryesore e impiantit është energjia që e konsumoni vetë.",
+  "sections": [
+    {
+      "id": "kush-mund-te-behet-veteprodhues",
+      "h2": "Kush mund të bëhet vetëprodhues?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vetëprodhues mund të bëhet një familje, një biznes ose një institucion që prodhon energji nga burime të rinovueshme për nevojat e veta. Ligji 24/2023 «Për nxitjen e përdorimit të energjisë nga burimet e rinovueshme» u jep vetëprodhuesve të drejtën të prodhojnë, të konsumojnë, të ruajnë dhe të shesin energjinë që u tepron, me një impiant deri në 500 kW (neni 20) [1]."
+        },
+        {
+          "type": "p",
+          "text": "Procedurën praktike të lidhjes me rrjetin e përcakton ende Udhëzimi nr. 3, datë 20.6.2019, i Ministrisë së Infrastrukturës dhe Energjisë. Sipas tij, një familje ose një ndërmarrje e vogël a e mesme mund të vendosë deri në 500 kWp panele diellore mbi ndërtesën e vet [2]. Udhëzimi u nxor në zbatim të ligjit të vjetër (7/2017), por mbetet në fuqi derisa të miratohen aktet e reja nënligjore (Ligji 24/2023, neni 31) [1]."
+        },
+        {
+          "type": "p",
+          "text": "Ligji lejon gjithashtu që vetëprodhuesit në të njëjtën ndërtesë, përfshirë një pallat, të veprojnë së bashku dhe ta ndajnë energjinë mes tyre (neni 20, pika 8) [1]."
+        }
+      ]
+    },
+    {
+      "id": "sa-i-madh-impianti",
+      "h2": "Sa i madh mund të jetë impianti juaj?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aq sa e kërkon konsumi juaj vjetor, jo aq sa e lejon kufiri ligjor. Tavani është 500 kW; madhësinë e cakton konsumi i dy viteve të fundit ose një auditim energjetik [2]."
+        },
+        {
+          "type": "p",
+          "text": "Udhëzimi 3/2019 llogarit 1 400 kWh në vit për çdo kWp, njësoj për të gjitha zonat e vendit (pikat 4 dhe 6). OSSH-ja mund ta shkëpusë një impiant të projektuar për të prodhuar më shumë se konsumi vjetor i klientit (pika 15) [2]."
+        },
+        {
+          "type": "table",
+          "caption": "Llogaritja jonë me formulën e Udhëzimit 3/2019: konsumi vjetor pjesëtuar me 1 400 kWh/kWp",
+          "head": ["Konsumi mujor", "Konsumi vjetor", "Madhësia e përafërt"],
+          "rows": [
+            ["250 kWh", "3 000 kWh", "2,1 kWp"],
+            ["350 kWh", "4 200 kWh", "3 kWp"],
+            ["500 kWh", "6 000 kWh", "4,3 kWp"],
+            ["700 kWh", "8 400 kWh", "6 kWp"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Prodhimi real ndryshon sipas qytetit. Sipas PVGIS, me pjerrësinë optimale, 1 kWp prodhon nga 1 358 kWh në vit në Kukës deri në 1 521 kWh në Fier, ndërsa në Tiranë 1 435 kWh [9]. Për të vlerësuar prodhimin në qytetin tuaj, përdorni [kalkulatorin diellor](/kalkulatori-diellor)."
+        }
+      ]
+    },
+    {
+      "id": "hapat-dhe-dokumentet",
+      "h2": "Cilat janë hapat dhe dokumentet?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Procedura ka gjashtë hapa, nga faturat e konsumit deri te vendosja e dy matësve. Hapat bazohen në Udhëzimin 3/2019 dhe në listën e dokumenteve që OSHEE-ja publikoi në nëntor 2023 [2][3]."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Mblidhni faturat e dy viteve të fundit, sepse konsumi vjetor është baza e përmasimit. Në vend të tyre mund të paraqitni një auditim energjetik [2].",
+            "Një projektues i licencuar harton projektin dhe raportin teknik. Lista e OSHEE-së kërkon licencën e inxhinierit projektues, e cila duhet të përmbajë pikën 10C për projektim dhe NP-10 për zbatim [3].",
+            "Merrni lejen e bashkisë për punime me deklaratë paraprake, sipas VKM-së 408/2015. Impianti vendoset në ndërtesën tuaj [2].",
+            "Dorëzojini OSSH-së kërkesën së bashku me dokumentet: deklaratën e konsumit mesatar vjetor ose auditimin, projektin, propozimin për matësin dypalësh, raportin teknik, të dhënat e inverterit dhe të matësit të prodhimit, licencën e projektuesit, lejen e bashkisë, kartën e identitetit dhe numrin e kontratës ekzistuese. Nuk duhet të keni detyrime të papaguara [3].",
+            "Prisni përgjigjen e OSSH-së, e cila duhet të vijë brenda 30 ditëve pune [2].",
+            "Pas miratimit, instaloni impiantin brenda 6 muajve. Me shpenzimet tuaja vendoset një matës inteligjent dypalësh në pikën e lidhjes me rrjetin; vendoset gjithashtu një matës prodhimi pas inverterit [2]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Sipas pv magazine, rregullat e nxjerra në maj 2026 përcaktojnë procedurën e lidhjes dhe të kompensimit për vetëprodhuesit me faturim neto [6]. Ne nuk i kemi lexuar këto rregulla, prandaj nuk e dimë nëse kanë ndryshuar hapat ose dokumentet e mësipërme. Pyesni OSSH-në se cilën procedurë ndjek sot."
+        }
+      ]
+    },
+    {
+      "id": "afatet",
+      "h2": "Sa kohë zgjat procedura?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Udhëzimi 3/2019 i jep OSSH-së 30 ditë pune për t’u përgjigjur, ndërsa juve 6 muaj për instalimin pas miratimit [2]. Afatet e tjera jepen në tabelën më poshtë."
+        },
+        {
+          "type": "table",
+          "caption": "Afatet sipas Udhëzimit 3/2019",
+          "head": ["Hapi", "Afati", "Kush vepron"],
+          "rows": [
+            ["Përgjigjja ndaj kërkesës", "30 ditë pune", "OSSH-ja"],
+            ["Njoftimi për dokumentet që mungojnë", "5 ditë", "OSSH-ja"],
+            ["Plotësimi i dokumenteve që mungojnë", "10 ditë", "Ju"],
+            ["Instalimi pas miratimit", "6 muaj", "Ju dhe instaluesi"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Nuk e kemi verifikuar afatin e bashkisë për deklaratën paraprake, as nëse rregullat e majit 2026 i kanë ndryshuar afatet e tabelës. Pyesni bashkinë tuaj dhe OSSH-në para se të planifikoni punimet."
+        }
+      ]
+    },
+    {
+      "id": "teprica",
+      "h2": "Çfarë ndodh me energjinë që tepron?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sipas burimeve që kemi lexuar, ende nuk ka një çmim të publikuar në lekë/kWh për tepricën e një vetëprodhuesi. Rregullat kanë ndryshuar disa herë, prandaj është mirë t’i njihni të gjitha."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Udhëzimi 3/2019 e bën balancën neto çdo muaj. Energjia mbi konsumin e muajit do t’i shitej Furnizuesit të Shërbimit Universal (FSHU) pasi të miratohej metodologjia e çmimit; deri atëherë, sipas pikës 17, teprica i kalon FSHU-së pa kundërshpërblim [2].",
+            "Ligji 24/2023 kalon në faturimin neto (net billing): çmimin e energjisë së dorëzuar në rrjet e cakton ERE-ja dhe ai duhet të pasqyrojë vlerën e kësaj energjie në treg (neni 20). Neni 20 zbatohet që nga 1 janari 2024 [1].",
+            "Dispozita kalimtare e ligjit (neni 30, pika 9) parashikonte, deri më 1 janar 2024, matje neto (net metering) me balancë vjetore për çdo pikë matjeje [1]. Udhëzimi 3/2019, që mbetet në fuqi derisa të miratohen aktet e reja, flet për balancë mujore. Nuk e kemi verifikuar se cila balancë zbatohet sot në praktikë.",
+            "Faqja e ERE-s për vetëprodhuesit thotë se teprica kompensohet sipas rregullave të miratuara nga ERE-ja, por nuk publikon asnjë çmim [5]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "Çmimi prej 10 lekë/kWh që ERE-ja ka caktuar për vitin 2026 (Vendimi 324, 15.12.2025) vlen për prodhuesit ekzistues me përparësi, jo për vetëprodhuesit me panele në çati [7]."
+        },
+        {
+          "type": "p",
+          "text": "Për një familje, çdo kWh që e konsumoni vetë ju kursen tarifën e FSHU-së: 8,5 lekë/kWh deri në 700 kWh në muaj dhe 9,5 lekë/kWh mbi këtë kufi, për gjithë sasinë e muajit [7]. Në njoftimin e janarit 2025, ERE-ja i dha këto çmime pa TVSH [8]; tabela e vitit 2026 nuk e thotë, prandaj supozojmë se vlen e njëjta gjë. Me TVSH-në 20%, ato do të ishin 10,2 dhe 11,4 lekë/kWh (llogaritja jonë)."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Në [kalkulatorin diellor](/kalkulatori-diellor) tepricën e llogarisim me 0 lekë, derisa të publikohet një çmim. Nëse çmimi del mbi zero, kursimi juaj do të jetë më i madh."
+        }
+      ]
+    },
+    {
+      "id": "statusi-2025-2026",
+      "h2": "Çfarë ka ndryshuar në vitet 2025–2026 dhe çfarë nuk dihet ende?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Numri i vetëprodhuesve po rritet shpejt: në vitin 2025 OSSH-ja miratoi 1 135 nga 1 261 aplikues, 27,96% më shumë se në vitin 2024, dhe numri i tyre arriti në 3 551, sipas Raportit vjetor 2025 të ERE-s [4]. Po aty, ERE-ja përmend edhe 1 139 vetëprodhues të rinj të lidhur, çka përbën një mospërputhje të vogël."
+        },
+        {
+          "type": "table",
+          "caption": "Vetëprodhuesit në fund të vitit 2025 sipas kategorisë (ERE, Raporti vjetor 2025)",
+          "head": ["Kategoria", "Vetëprodhues"],
+          "rows": [
+            ["Jofamiljarë", "2 377"],
+            ["Familjarë", "1 089"],
+            ["Institucione publike", "69"],
+            ["Institucione jobuxhetore", "16"],
+            ["Gjithsej", "3 551"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Projektvendimi i Këshillit të Ministrave për metodologjinë e çmimit, me një çmim tavan dhe një çmim dysheme për vetëprodhuesit, u dërgua për komente më 19 dhjetor 2025. Në mars 2026 ishte në fazën e miratimit përfundimtar; pas miratimit, ERE-ja do të caktojë çmimin [4].",
+            "Sipas pv magazine, rregullat e majit 2026 përcaktojnë procedurën e lidhjes dhe të kompensimit me faturim neto [6].",
+            "Sipas të njëjtit burim, Ligji 59/2026 për sektorin e energjisë elektrike hyri në fuqi në korrik 2026 dhe njeh «klientët aktivë», të cilët prodhojnë, konsumojnë, ruajnë dhe shesin energji [6]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Ende nuk kemi verifikuar: nëse metodologjia e çmimit u miratua pas marsit 2026 dhe cili është çmimi i tepricës; nëse balanca bëhet sot çdo muaj apo çdo vit; nëse rregullat e majit 2026 ndryshuan dokumentet dhe afatet; si ndikon Ligji 59/2026 në vetëprodhuesit. Drejtojini këto pyetje me shkrim OSSH-së dhe instaluesit para se të nënshkruani një kontratë."
+        },
+        {
+          "type": "p",
+          "text": "Nëse po planifikoni një impiant, në BeeD Energy mund të [kërkoni ofertë](/kerko-oferte) ose të gjeni [instalues](/instaluesit). Përgjigjet e pyetjeve të tjera për energjinë diellore gjenden te [udhëzuesi i energjisë së rinovueshme](/energji-e-rinovueshme#faq)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "A më duhet leje për panele diellore në çati?",
+      "a": "Po. Sipas Udhëzimit 3/2019, impianti i një vetëprodhuesi është punim me deklaratë paraprake (VKM 408/2015), prandaj ju duhet leja e bashkisë, ndërsa OSSH-ja duhet t’ju miratojë si vetëprodhues. OSSH-ja përgjigjet brenda 30 ditëve pune dhe, pas miratimit, keni 6 muaj për instalimin."
+    },
+    {
+      "q": "Sa i madh mund të jetë impianti i një vetëprodhuesi?",
+      "a": "Ligji 24/2023 lejon deri në 500 kW, por madhësinë e cakton konsumi juaj vjetor i dy viteve të fundit, me 1 400 kWh për çdo kWp sipas Udhëzimit 3/2019. Për shembull, 4 200 kWh në vit i përgjigjen rreth 3 kWp (llogaritja jonë)."
+    },
+    {
+      "q": "Sa më paguajnë për energjinë që i jap rrjetit?",
+      "a": "Deri në tetor 2026 nuk gjetëm asnjë çmim të publikuar në lekë/kWh për tepricën e vetëprodhuesve. Udhëzimi 3/2019 e kalonte tepricën mujore te FSHU-ja pa kundërshpërblim, ndërsa Ligji 24/2023 parashikon faturim neto me një çmim që e cakton ERE-ja."
+    },
+    {
+      "q": "Cilat dokumente kërkon OSSH-ja për një impiant vetëprodhues?",
+      "a": "Sipas listës së OSHEE-së (nëntor 2023): kërkesën, deklaratën e konsumit mesatar vjetor ose auditimin, projektin dhe raportin teknik, propozimin për matësin dypalësh, të dhënat e inverterit dhe të matësit të prodhimit, licencën e projektuesit, lejen e bashkisë, kartën e identitetit dhe numrin e kontratës. Gjithashtu, nuk duhet të keni detyrime të papaguara."
+    },
+    {
+      "q": "Sa vetëprodhues energjie ka në Shqipëri?",
+      "a": "Sipas Raportit vjetor 2025 të ERE-s, në fund të vitit 2025 kishte 3 551 vetëprodhues, nga të cilët 1 089 familjarë. Vetëm në vitin 2025, OSSH-ja miratoi 1 135 nga 1 261 aplikues."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ligji 24/2023 për nxitjen e përdorimit të energjisë nga burimet e rinovueshme (përkthimi i ERE-s)",
+      "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
+    },
+    {
+      "label": "Ministria e Infrastrukturës dhe Energjisë, Udhëzimi nr. 3, datë 20.6.2019",
+      "url": "https://web.archive.org/web/20250420015647/https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "OSHEE, dokumentacioni për impiant fotovoltaik vetëprodhues (2023)",
+      "url": "https://oshee.al/wp-content/uploads/2023/11/Dokumentacion-per-impiant-PV-vetprodhues.pdf"
+    },
+    {
+      "label": "ERE, Raporti vjetor 2025",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "ERE, faqja për vetëprodhuesit",
+      "url": "https://ere.gov.al/sq/eficence/veteprodhuesi"
+    },
+    {
+      "label": "pv magazine, 27.8.2026",
+      "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/"
+    },
+    {
+      "label": "ERE, tarifat për vitin 2026 (Vendimet 322/2025 dhe 324/2025)",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "ERE, njoftim për mbledhjen e bordit, 8.1.2025",
+      "url": "https://ere.gov.al/media/files/2025/01/09/Njoftim_Mbledhje_Bordi_nr._02_dt._08.01.2025.pdf"
+    },
+    {
+      "label": "Komisioni Evropian (JRC), PVGIS",
+      "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/"
+    }
+  ],
+  "related": [
+    { "label": "Udhëzuesi i energjisë së rinovueshme", "href": "/energji-e-rinovueshme" },
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Instaluesit", "href": "/instaluesit" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
+  ],
+  "shopCategories": ["solar-panels", "inverters"]
+}

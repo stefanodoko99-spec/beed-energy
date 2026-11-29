@@ -1,0 +1,229 @@
+{
+  "slug": "sa-prodhon-paneli-diellor-ne-shqiperi",
+  "title": "Sa prodhon një panel diellor në Shqipëri: të dhëna për 14 qytete",
+  "description": "Sa kWh prodhon 1 kWp panele diellore në Shqipëri: të dhëna nga PVGIS-i për 14 qytete, ndikimi i orientimit, vera kundrejt dimrit dhe sa panele ju duhen.",
+  "excerpt": "Në Shqipëri, 1 kWp panele diellore prodhon rreth 1 360 deri në 1 520 kWh në vit, sipas qytetit. Këtu gjeni tabelën për 14 qytete, ndikimin e llojit të çatisë dhe një shembull llogaritjeje për një familje.",
+  "tag": "Prodhimi",
+  "keywords": [
+    "sa prodhon paneli diellor",
+    "sa prodhon 1 kW panele diellore",
+    "prodhimi i paneleve diellore në Shqipëri",
+    "sa panele diellore më duhen për shtëpi",
+    "panele diellore Tiranë prodhimi",
+    "fotovoltaik sa kWh prodhon",
+    "orientimi i paneleve diellore"
+  ],
+  "publishedAt": "2026-11-29",
+  "lede": "Në Shqipëri, një sistem fotovoltaik me fuqi 1 kWp, i vendosur me pjerrësi optimale dhe i kthyer nga jugu, prodhon rreth 1 360 deri në 1 520 kWh energji elektrike në vit, sipas qytetit [1]. Fieri dhe Durrësi kanë prodhimin më të lartë, ndërsa Kukësi dhe Korça më të ulëtin. Në korrik një panel prodhon rreth dy deri në dy herë e gjysmë më shumë se në dhjetor, sipas qytetit (llogaritja jonë nga të dhënat e PVGIS-it). Në Tiranë, një tarracë me panele të kthyera nga lindja dhe nga perëndimi prodhon rreth 16 % më pak se vendosja optimale (llogaritja jonë).",
+  "sections": [
+    {
+      "id": "cfare-do-te-thote-kwh-per-kwp",
+      "h2": "Çfarë do të thotë kWh për kWp?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prodhimi në kWh për kWp tregon sa energji prodhon në një vit çdo kilovat i fuqisë nominale të paneleve. Me këtë vlerë mund të krahasoni qytetet dhe sistemet me madhësi të ndryshme."
+        },
+        {
+          "type": "p",
+          "text": "Kilovati pik (kWp) është fuqia nominale e paneleve në kushtet standarde të testimit. Për shembull, dy panele nga 485 W secili kanë së bashku 0,97 kWp. Nëse në qytetin tuaj prodhimi është 1 435 kWh/kWp në vit, një sistem 3 kWp prodhon rreth 3 × 1 435 = 4 305 kWh në vit (llogaritja jonë)."
+        },
+        {
+          "type": "p",
+          "text": "Shifrat në këtë artikull vijnë nga PVGIS 5.3, mjeti i Qendrës së Përbashkët Kërkimore (JRC) të Komisionit Evropian. U përdorën të dhënat satelitore të rrezatimit për vitet 2005–2023 dhe një humbje totale e sistemit prej 14 % [1]. Sipas manualit të PVGIS-it, këto 14 % përfshijnë humbjet në kabllo, në inverter dhe nga papastërtia mbi panelet [2]."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "PVGIS-i nuk e merr parasysh plakjen e paneleve. Manuali thotë se prodhimi mesatar gjatë jetës së sistemit është disa për qind më i ulët se në vitet e para [2]. Në literaturë, mediana e degradimit të matur është rreth 0,5 % në vit [4]. Prodhimi i një viti të caktuar ndryshon gjithashtu sipas motit: devijimi standard nga një vit në tjetrin është rreth 52–66 kWh/kWp, pra afërsisht 4 % e prodhimit vjetor (llogaritja jonë) [1]."
+        }
+      ]
+    },
+    {
+      "id": "prodhimi-sipas-qytetit",
+      "h2": "Sa prodhon 1 kWp në secilin qytet?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prodhimi vjetor shkon nga rreth 1 358 kWh/kWp në Kukës deri në 1 521 kWh/kWp në Fier. Në qytetet bregdetare dhe në ato të ultësirës prodhimi është më i lartë, ndërsa në qytetet malore më i ulët."
+        },
+        {
+          "type": "table",
+          "caption": "Prodhimi i 1 kWp me pjerrësi optimale, PVGIS 5.3, humbje 14 % (kWh për kWp) [1]",
+          "head": ["Qyteti", "Në vit", "Dhjetor", "Korrik"],
+          "rows": [
+            ["Fier", "1 521", "85,7", "166,6"],
+            ["Durrës", "1 517", "81,3", "168,6"],
+            ["Sarandë", "1 500", "81,4", "167,6"],
+            ["Lushnjë", "1 494", "85,2", "163,9"],
+            ["Vlorë", "1 489", "81,3", "165,7"],
+            ["Lezhë", "1 474", "79,1", "166,4"],
+            ["Elbasan", "1 451", "83,8", "160,6"],
+            ["Berat", "1 448", "81,4", "162,5"],
+            ["Tiranë", "1 435", "81,8", "161,1"],
+            ["Shkodër", "1 428", "77,0", "162,0"],
+            ["Gjirokastër", "1 384", "71,4", "162,2"],
+            ["Pogradec", "1 379", "63,9", "161,8"],
+            ["Korçë", "1 371", "69,9", "156,8"],
+            ["Kukës", "1 358", "63,9", "159,5"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tirana renditet pak më poshtë se Durrësi. Një nga arsyet është se PVGIS-i merr parasysh horizontin e terrenit, përfshirë malin e Dajtit në lindje [1]. Të dhënat e plota për secilin qytet gjenden në faqen përkatëse, për shembull [Tiranë](/energji-diellore/tirane), [Fier](/energji-diellore/fier) ose [Korçë](/energji-diellore/korce)."
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "Udhëzimi nr. 3, datë 20.6.2019, i Ministrisë së Infrastrukturës dhe Energjisë e përcakton fuqinë e impiantit të vetëprodhuesit duke u bazuar në një prodhim mesatar prej 1 400 kWh/kWp, pavarësisht nga rajoni, derisa të miratohet harta e rrezatimit [3]. Kjo vlerë është afër mesatares aritmetike të 14 qyteteve, rreth 1 446 kWh/kWp (llogaritja jonë)."
+        }
+      ]
+    },
+    {
+      "id": "orientimi-dhe-pjerresia",
+      "h2": "Si ndikojnë orientimi dhe pjerrësia e çatisë?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Në një çati të pjerrët të kthyer nga jugu humbja është e vogël ose zero, ndërsa në një tarracë me panele të kthyera nga lindja dhe nga perëndimi humbet rreth 16 % e prodhimit vjetor. Këto shifra vlejnë për Tiranën, ku u bënë llogaritjet për disa lloje çatish [1]."
+        },
+        {
+          "type": "table",
+          "caption": "Tiranë: prodhimi vjetor sipas llojit të çatisë (kWh për kWp) [1]; përqindja kundrejt vendosjes optimale është llogaritje e jona",
+          "head": ["Vendosja", "Në vit", "Kundrejt optimales"],
+          "rows": [
+            ["Optimale, 36°, pothuajse nga jugu", "1 435", "100 %"],
+            ["Çati e pjerrët 30°, nga jugu, me ajrim nga pas", "1 429", "99,5 %"],
+            ["Çati e pjerrët 30°, nga jugu, panele ngjitur me çatinë", "1 369", "95,4 %"],
+            ["Tarracë 10°, nga jugu", "1 321", "92,1 %"],
+            ["Horizontale, 0°", "1 220", "85,0 %"],
+            ["Tarracë 10°, lindje-perëndim (mesatare)", "1 209", "84,2 %"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Me drejtim nga jugu, pjerrësitë nga 30° deri në 36° japin pothuajse të njëjtin prodhim [1].",
+            "Kur panelet janë ngjitur me çatinë dhe nuk ajrosen nga pas, ato nxehen më shumë dhe prodhojnë më pak. Sipas manualit të PVGIS-it, ato mund të nxehen deri në 15 °C më shumë [2]; në Tiranë kjo do të thotë rreth 4,2 % më pak prodhim (llogaritja jonë) [1].",
+            "Panelet e kthyera nga lindja dhe nga perëndimi prodhojnë më pak gjatë vitit, por e shpërndajnë prodhimin më shumë në mëngjes dhe pasdite."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Raportet e Tiranës mund të përdoren si përafrim edhe për qytetet e tjera. Për shembull, një tarracë lindje-perëndim në Fier do të prodhonte rreth 0,842 × 1 521 ≈ 1 281 kWh/kWp në vit. Kjo është llogaritje e jona dhe jo rezultat i drejtpërdrejtë i PVGIS-it për Fierin."
+        }
+      ]
+    },
+    {
+      "id": "vera-dhe-dimri",
+      "h2": "Sa ndryshon prodhimi midis verës dhe dimrit?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Në korrik një panel prodhon rreth dy deri në dy herë e gjysmë më shumë se në dhjetor, sipas qytetit (llogaritja jonë nga të dhënat e PVGIS-it). Në Tiranë, 1 kWp me pjerrësi optimale jep rreth 161 kWh në korrik dhe rreth 82 kWh në dhjetor [1]."
+        },
+        {
+          "type": "p",
+          "text": "Në Tiranë, muajt nga prilli deri në shtator japin rreth 852 kWh nga 1 435 kWh gjithsej në vit, pra rreth 59 % të prodhimit vjetor. Vetëm qershori, korriku dhe gushti japin rreth 32 %, ndërsa dhjetori, janari dhe shkurti rreth 18 % (llogaritja jonë sipas të dhënave mujore të PVGIS-it) [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Në dimër, ndryshimet midis qyteteve janë më të mëdha: në dhjetor Fieri jep 85,7 kWh/kWp, ndërsa Kukësi dhe Pogradeci 63,9 kWh/kWp [1].",
+            "Pjerrësia ka më shumë rëndësi në dimër. Në Tiranë, në dhjetor, një tarracë 10° nga jugu jep rreth 55 kWh/kWp dhe një tarracë lindje-perëndim rreth 41 kWh/kWp, kundrejt rreth 77 kWh/kWp të një çatie 30° nga jugu [1].",
+            "Në verë, panelet pak të pjerrëta prodhojnë njësoj ose pak më shumë se ato më të pjerrëta: në korrik tarraca 10° nga jugu jep rreth 173 kWh/kWp [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Nëse konsumi juaj rritet shumë në dimër, për shembull për shkak të ngrohjes me pompë nxehtësie, llogaritni sistemin sipas muajve, jo vetëm sipas totalit vjetor. Prodhimin mujor për qytetin dhe çatinë tuaj mund ta shihni te [kalkulatori diellor](/kalkulatori-diellor)."
+        }
+      ]
+    },
+    {
+      "id": "sa-panele-ju-duhen",
+      "h2": "Sa panele dhe sa sipërfaqe çatie ju duhen?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pjesëtojeni konsumin tuaj vjetor në kWh me prodhimin për kWp në qytetin tuaj: rezultati është fuqia e sistemit në kWp. Pastaj pjesëtojeni këtë fuqi me fuqinë e një paneli për të gjetur numrin e paneleve."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Mblidhni kWh-të nga faturat e 12 muajve të fundit.",
+            "Pjesëtojeni totalin me prodhimin vjetor për kWp nga tabela më sipër, sipas qytetit dhe llojit të çatisë.",
+            "Pjesëtojeni rezultatin me fuqinë e një paneli në kWp; mos e kaloni konsumin vjetor kur e rrumbullakoni.",
+            "Shumëzoni numrin e paneleve me sipërfaqen e një paneli dhe shtoni hapësirë për skajet dhe kalimet."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Shembull me supozime: një familje që konsumon 300 kWh në muaj, pra 3 600 kWh në vit. Në Tiranë, me pjerrësi optimale, asaj i duhen rreth 3 600 / 1 435 ≈ 2,5 kWp. Me panele 485 W, kjo i përgjigjet rreth 5 panele, gjithsej 2,43 kWp, që prodhojnë rreth 3 480 kWh në vit (llogaritja jonë). Mos e kaloni konsumin vjetor: sipas Udhëzimit nr. 3/2019, OSHEE mund ta shkëpusë një impiant të projektuar për të prodhuar më shumë se konsumi vjetor [3]. Konsumi prej 300 kWh në muaj është vetëm shembull, jo mesatare zyrtare."
+        },
+        {
+          "type": "p",
+          "text": "Një panel 485 W i markës Trina Solar ka përmasat 1 762 × 1 134 mm [5], pra rreth 2,0 m². Kjo jep rreth 4,1 m² sipërfaqe paneli për çdo kWp, dhe për 5 panele rreth 10 m² vetëm për panelet (llogaritja jonë). Në çati duhet edhe hapësirë rreth skajeve. Në tarracë, rreshtat e pjerrët duhet të vendosen në largësi të mjaftueshme, që të mos i bëjnë hije njëri-tjetrit, prandaj sipërfaqja e nevojshme është dukshëm më e madhe."
+        },
+        {
+          "type": "p",
+          "text": "Për një përgjigje më të saktë, provoni [pyetësorin për zgjedhjen e sistemit](/cili-sistem) ose [kërkoni ofertë](/kerko-oferte): instaluesi duhet t'i kontrollojë në vend çatinë, hijet dhe lidhjen me rrjetin."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sa kWh prodhon 1 kW panele diellore në Shqipëri?",
+      "a": "Sipas PVGIS-it, 1 kWp me pjerrësi optimale prodhon rreth 1 358 kWh në vit në Kukës dhe deri në 1 521 kWh në Fier. Në Tiranë prodhimi është rreth 1 435 kWh në vit."
+    },
+    {
+      "q": "Sa prodhojnë panelet diellore në dimër?",
+      "a": "Në dhjetor, 1 kWp prodhon rreth 64 deri në 86 kWh, sipas qytetit, pra rreth 40 deri në 52 % të prodhimit të korrikut (llogaritja jonë). Në Tiranë, dhjetori, janari dhe shkurti japin së bashku rreth 18 % të prodhimit vjetor."
+    },
+    {
+      "q": "A prodhojnë panelet në tarracë më pak sesa në një çati të pjerrët?",
+      "a": "Po, nëse vendosen me pjerrësi të vogël. Në Tiranë, panelet 10° nga jugu prodhojnë rreth 92 % të prodhimit optimal, ndërsa panelet 10° lindje-perëndim rreth 84 %."
+    },
+    {
+      "q": "Sa panele diellore duhen për një shtëpi?",
+      "a": "Pjesëtoni konsumin vjetor në kWh me prodhimin për kWp në qytetin tuaj, pastaj rezultatin me fuqinë e një paneli. Për shembull, për 3 600 kWh në vit në Tiranë duhen rreth 2,5 kWp, pra rreth 5 panele nga 485 W."
+    },
+    {
+      "q": "Sa sipërfaqe çatie zë 1 kWp panele diellore?",
+      "a": "Vetë panelet zënë rreth 4 m² për çdo kWp, sipas përmasave të një paneli 485 W. Në praktikë duhet më shumë hapësirë për skajet, kalimet dhe, në tarracë, për largësinë midis rreshtave."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Komisioni Evropian, JRC: PVGIS 5.3",
+      "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/"
+    },
+    {
+      "label": "JRC: manuali i përdoruesit të PVGIS-it",
+      "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/pvgis-user-manual_en"
+    },
+    {
+      "label": "Ministria e Infrastrukturës dhe Energjisë, Udhëzimi nr. 3, datë 20.6.2019",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "Jordan dhe Kurtz, NREL: shkalla e degradimit të paneleve (2013)",
+      "url": "https://www.osti.gov/biblio/1045052"
+    },
+    {
+      "label": "Trina Solar: fleta teknike e panelit Vertex S+ 485 W",
+      "url": "https://www-cdn.trinasolar.com/wwwstorage/sites/3/dt-m-0138-g-en-a-datasheet-vertex-sgen3-neg9rp.28z-2026-a-20260811022447788004.pdf"
+    }
+  ],
+  "related": [
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Energjia diellore në Tiranë", "href": "/energji-diellore/tirane" },
+    { "label": "Cili sistem më duhet?", "href": "/cili-sistem" },
+    { "label": "Paketat diellore", "href": "/paketa-diellore" }
+  ],
+  "shopCategories": ["solar-panels", "mounting-systems", "inverters"]
+}

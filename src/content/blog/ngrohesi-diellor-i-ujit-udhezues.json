@@ -1,0 +1,273 @@
+{
+  "slug": "ngrohesi-diellor-i-ujit-udhezues",
+  "title": "Ngrohësi diellor i ujit: si funksionon dhe sa litra ju duhen",
+  "description": "Si funksionon ngrohësi diellor i ujit: pllakë apo tuba vakuumi, sa litra për person, krahasimi me fotovoltaikun dhe kujdesi në dimër.",
+  "excerpt": "Kolektori, depozita dhe rezistenca rezervë, llojet e sistemeve dhe sa litra i duhen një familjeje. Krahasimi me panelet fotovoltaike dhe çfarë dimë për ngrohësit diellorë në Shqipëri.",
+  "tag": "Ujë i ngrohtë",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "ngrohës uji diellor",
+    "bojler diellor",
+    "kolektor diellor",
+    "bojler diellor për 4 veta",
+    "sa litra bojler diellor",
+    "ngrohës diellor me tuba vakuumi",
+    "ngrohës diellor çmimi"
+  ],
+  "lede": "Ngrohësi diellor i ujit e ngroh ujin me një kolektor në çati dhe e ruan në një depozitë të izoluar; në ditët pa diell e ndihmon një rezistencë elektrike. Për një familje me 4–5 veta, një prodhues grek jep, ndër të tjera, një sistem me depozitë prej 151 litrash dhe kolektor 2,60 m² [1]. Krahasuar me bojlerin elektrik, ai mund t'ju kursejë një pjesë të madhe të energjisë për ujë të ngrohtë, por kursimi i saktë varet nga konsumi, vendndodhja dhe instalimi.",
+  "sections": [
+    {
+      "id": "si-funksionon",
+      "h2": "Si funksionon një ngrohës uji diellor?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kolektori e shndërron rrezatimin e diellit në nxehtësi dhe ia kalon ujit, i cili ruhet në një depozitë të izoluar për mbrëmjen dhe mëngjesin. Kur dielli nuk mjafton, uji ngrohet me energji elektrike."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kolektori diellor: zakonisht një kuti e izoluar me një pllakë absorbuese të errët nën xham [2].",
+            "Depozita: te Calpak Mark-5 është prej çeliku të emaluar, me izolim poliuretani prej 50 mm [1].",
+            "Rezistenca elektrike rezervë: 3,5 kW te i njëjti model [1]. Sipas DOE-së, pothuajse çdo sistem diellor ka nevojë për një ngrohës rezervë për ditët me re dhe për periudhat kur konsumi rritet [2].",
+            "Anoda e magnezit: e mbron depozitën nga korrozioni [1]."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Në sistemin me termosifon, uji i ngrohtë ngjitet vetë në depozitë, sepse është më i lehtë se uji i ftohtë, i cili zbret poshtë. Prandaj kolektori duhet të vendoset më poshtë se depozita [2]. Ky sistem nuk ka pompë dhe vazhdon të punojë edhe kur ndërpritet energjia elektrike [2]. Sistemet me pompë qarkulluese e qarkullojnë ujin ose një lëng antingrirës me anë të një pompe dhe një kontrolluesi; zakonisht janë më të shtrenjta, por edhe më efikase [2]. Në sistemet me pompë, depozita nuk ka nevojë të jetë mbi kolektor."
+        }
+      ]
+    },
+    {
+      "id": "pllake-apo-tuba-vakuumi",
+      "h2": "Kolektor me pllakë të sheshtë apo me tuba vakuumi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kolektori me pllakë të sheshtë është lloji më i zakonshëm në shtëpi; ai me tuba vakuumi humbet më pak nxehtësi, por është më pak i përhapur [2]. Zgjedhja varet nga klima, buxheti dhe sasia e ujit të ngrohtë që ju duhet."
+        },
+        {
+          "type": "table",
+          "caption": "Dy llojet kryesore të kolektorëve (sipas DOE-së)",
+          "head": ["Lloji", "Si është ndërtuar", "Çfarë duhet të dini"],
+          "rows": [
+            [
+              "Me pllakë të sheshtë",
+              "Kuti e izoluar me pllakë absorbuese të errët nën xham ose plastikë",
+              "Lloji më i zakonshëm për banesat [2]"
+            ],
+            [
+              "Me tuba vakuumi",
+              "Rreshta tubash xhami; ndërmjet tubit të jashtëm dhe tubit metalik absorbues ka vakuum",
+              "Vakuumi eliminon humbjet e nxehtësisë nëpërmjet përçimit dhe konveksionit; në SHBA përdoret më shumë në objektet tregtare [2]"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Termosifon apo sistem me pompë",
+          "head": ["", "Termosifon (pasiv)", "Me pompë (aktiv)"],
+          "rows": [
+            ["Pompë dhe kontrollues", "Jo", "Po"],
+            ["Kur ndërpritet energjia elektrike", "Vazhdon të punojë [2]", "Qarkullimi ndalet"],
+            ["Çmimi", "Zakonisht më i ulët [2]", "Zakonisht më i lartë [2]"],
+            ["Efikasiteti", "Zakonisht më i ulët [2]", "Zakonisht më i lartë [2]"],
+            ["Mirëmbajtja", "Kërkon pak mirëmbajtje [2]", "Sipas manualit të prodhuesit [2]"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Kur krahasoni modele, shikoni vëllimin e depozitës në litra, sipërfaqen e kolektorit në m², materialin e depozitës dhe fuqinë e rezistencës elektrike. Modelet që kemi në katalog i gjeni te [ngrohësit diellorë të ujit](/dyqani/ngrohes-uji-diellor)."
+        }
+      ]
+    },
+    {
+      "id": "sa-litra-ju-duhen",
+      "h2": "Sa litra ju duhen për familjen?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Për një familje me 4–5 veta, Calpak jep modelin 160/2.6, me depozitë prej 151 litrash dhe kolektor 2,60 m², por edhe dy modele me depozitë 192 litra [1]. Me 151 litra, kjo i bie rreth 30–38 litra për person (llogaritja jonë)."
+        },
+        {
+          "type": "table",
+          "caption": "Disa modele të gamës Calpak Mark-5: numri i personave sipas prodhuesit [1]",
+          "head": ["Modeli", "Vëllimi i depozitës", "Kolektori", "Numri i personave"],
+          "rows": [
+            ["160/2.1", "151 L", "2,09 m²", "3–4"],
+            ["160/2.6", "151 L", "2,60 m²", "4–5"],
+            ["200/3", "192 L", "3,00 m²", "5–6"],
+            ["300/4.2", "295 L", "4,18 m²", "7–8"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Rregullat ndryshojnë nga një burim në tjetrin. Sipas DOE-së, në jug të SHBA-së instaluesit zakonisht llogaritin rreth 2 m² kolektor për secilin prej dy anëtarëve të parë të familjes dhe 0,7 m² për çdo anëtar tjetër. Synimi është të mbulohet 90–100% e nevojës për ujë të ngrohtë gjatë verës [2]. Nëse familja juaj bën shumë dushe në mbrëmje ose ka pjatalarëse dhe rrobalarëse që marrin ujë të ngrohtë, zgjidhni modelin më të madh."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Një litër ujë peshon rreth 1 kg, prandaj një depozitë prej 151 litrash, plot me ujë, peshon mbi 150 kg, pa llogaritur peshën e vetë depozitës. DOE-ja këshillon që instaluesi ta kontrollojë me kujdes çatinë [2]."
+        }
+      ]
+    },
+    {
+      "id": "krahasimi-me-fotovoltaikun",
+      "h2": "Ngrohës diellor apo panele fotovoltaike me bojler elektrik?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Të dyja zgjidhjet e shfrytëzojnë diellin për ujin e ngrohtë: ngrohësi diellor e ruan energjinë drejtpërdrejt si ujë të ngrohtë, ndërsa panelet fotovoltaike prodhojnë energji elektrike, të cilën mund ta përdorni për bojlerin ose për çdo pajisje tjetër."
+        },
+        {
+          "type": "p",
+          "text": "Calpak deklaron se modeli 160/2.6 jep 2 323 kWh nxehtësi në vit në kushtet e provës për Athinën dhe 1 277 kWh për Würzburgun në Gjermani, me ujë në 50 °C [1]. Nëse kjo sasi nxehtësie do të prodhohej me bojler elektrik, me tarifën 8,5 lekë/kWh [3], do të kushtonte rreth 19 700 lekë në vit pa TVSH (llogaritja jonë, me shifrën e provës për Athinën). Për të prodhuar po ato 2 323 kWh me panele në Tiranë, ku 1 kWp prodhon rreth 1 435 kWh në vit [4], duhen rreth 1,6 kWp (llogaritja jonë)."
+        },
+        {
+          "type": "table",
+          "caption": "Krahasim i thjeshtë",
+          "head": ["", "Ngrohës uji diellor", "Panele fotovoltaike + bojler"],
+          "rows": [
+            ["Çfarë prodhon", "Nxehtësi në ujë", "Energji elektrike"],
+            ["Ku ruhet energjia", "Në depozitë", "Te bojleri, në bateri ose në rrjet"],
+            [
+              "Teprica",
+              "Mbetet në depozitë",
+              "Mund të përdoret për pajisje të tjera; si vetëprodhues mund ta jepni në rrjet, por nuk kemi gjetur një çmim të publikuar për tepricën"
+            ],
+            ["Përdorimi", "Vetëm për ujë të ngrohtë", "Për gjithë shtëpinë"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Në fund të vitit 2025, 3 551 familje, biznese dhe institucione prodhonin vetë energji diellore [5]. Nëse po mendoni për panele, provoni [kalkulatorin diellor](/kalkulatori-diellor) për qytetin tuaj."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Supozojmë se bojleri elektrik e shndërron pothuajse çdo kWh në nxehtësi dhe nuk i llogaritim humbjet e depozitës. Shifrat e Calpak-ut janë për Athinën dhe Würzburgun, jo për Shqipërinë, dhe kursimi real varet nga sasia e ujit të ngrohtë që përdorni. Familjet që konsumojnë mbi 700 kWh në muaj paguajnë 9,5 lekë/kWh për gjithë konsumin [3]. Njoftimi i ERE-s i 8 janarit 2025 i jep këto çmime “pa TVSH”; tabela e vitit 2026 nuk e thotë, prandaj supozojmë të njëjtën bazë. Me TVSH 20%, 8,5 lekë/kWh bëhen 10,2 lekë/kWh dhe kostoja e shembullit bëhet rreth 23 700 lekë në vit (llogaritja jonë)."
+        }
+      ]
+    },
+    {
+      "id": "ne-shqiperi",
+      "h2": "Sa përdoren ngrohësit diellorë në Shqipëri?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nuk gjetëm një shifër zyrtare të përditësuar për ngrohësit diellorë të ujit në Shqipëri. Shifrat e fundit që mund të konfirmojmë vijnë nga programi UNDP/GEF, nga një prezantim i marsit 2013 [6]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sipas programit, në Shqipëri ishin instaluar gjithsej 111 920 m² kolektorë diellorë, me shumë gjasë deri në vitin 2012; viti nuk tregohet në grafik [6].",
+            "Programi synonte shitje vjetore prej 20 000 m² dhe gjithsej 520 000 m² kolektorë të instaluar deri në vitin 2020 [6]. Nuk dimë nëse ky objektiv u arrit.",
+            "Harta e programit tregon mbi 2 700 orë diell në vit për bregdetin Fier–Vlorë dhe 2 500–2 700 orë për Durrësin, Tiranën, Lushnjën, Beratin dhe Sarandën [6]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Në vitin 2013, Plani Kombëtar i Veprimit për Burimet e Rinovueshme parashikonte ngrohës diellorë të detyrueshëm në ndërtesat e reja ose të rinovuara, ndërsa ligji i kohës i bënte të detyrueshëm në disa kategori ndërtesash publike dhe i përjashtonte sistemet e importuara nga TVSH-ja dhe nga detyrimet doganore [6]. Nuk kemi verifikuar nëse këto rregulla vlejnë edhe sot. Gjithashtu, disa shifra më të reja që qarkullojnë (për vitin 2017) dhe pohimi i vjetër se mbi 70% e ujit të ngrohtë në banesa ngrohet me bojler elektrik nuk u konfirmuan nga asnjë burim zyrtar."
+        }
+      ]
+    },
+    {
+      "id": "mirembajtja-dhe-dimri",
+      "h2": "Mirëmbajtja dhe dimri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sistemet pasive kërkojnë pak mirëmbajtje; për sistemet e thjeshta, mirëmbajtja e rregullt nga specialisti mund të bëhet edhe vetëm një herë në 3–5 vjet [2]. Në dimër, rreziku kryesor është ngrirja e ujit në kolektor dhe në tubat e jashtëm."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kontroll i thjeshtë: në një ditë të kthjellët dhe të ngrohtë, prekni me kujdes tubin që hyn në depozitë. Nëse është i nxehtë, sistemi funksionon [2].",
+            "Pastroni xhamin e kolektorit nëse bie pak shi dhe mbi të mbetet pluhur [2].",
+            "Depozita ka një anodë magnezi [1]; pyesni prodhuesin ose instaluesin sa shpesh duhet kontrolluar.",
+            "Te sistemet me pjesë elektrike, zakonisht një ose dy pjesë duhen zëvendësuar pas rreth 10 vjetësh [2]."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sipas DOE-së, sistemet pasive nuk duhet të përdoren aty ku temperaturat bien shpesh nën zero; në klimat me ngrica janë të përhapura sistemet me pompë, që qarkullojnë një lëng antingrirës përmes kolektorit dhe një shkëmbyesi nxehtësie [2]. Calpak Mark-5 është sistem me termosifon, por qarku i kolektorit të tij mbushet me lëng antingrirës me bazë propilenglikoli [1]; pyesni prodhuesin deri në çfarë temperature e mbron ky lëng. Në dimër dielli është më i dobët, prandaj rezistenca elektrike punon më shumë."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Temperatura mesatare vjetore e ajrit është 11,3 °C në Korçë dhe 17,3 °C në Vlorë [7][8], por nuk kemi të dhëna zyrtare për numrin e ditëve me ngricë në secilin qytet. Nëse jetoni në një zonë malore, si në [Korçë](/energji-diellore/korce) ose në [Kukës](/energji-diellore/kukes), pyesni instaluesin nëse ju duhet një sistem me pompë dhe lëng antingrirës dhe si mbrohet sistemi nga ngrirja."
+        },
+        {
+          "type": "p",
+          "text": "Për një ofertë të përshtatur për familjen dhe çatinë tuaj, mund të [na e kërkoni këtu](/kerko-oferte) ose të gjeni një nga [instaluesit](/instaluesit)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sa litra duhet të ketë ngrohësi diellor për një familje me 4 veta?",
+      "a": "Prodhuesi Calpak jep për 4–5 veta, ndër të tjera, një sistem me depozitë prej 151 litrash dhe kolektor 2,60 m²; për të njëjtin numër personash ka edhe modele me depozitë 192 litra.Nëse familja përdor shumë ujë të ngrohtë, zgjidhni një model më të madh."
+    },
+    {
+      "q": "A funksionon ngrohësi diellor i ujit në dimër?",
+      "a": "Po, por dielli është më i dobët dhe rezistenca elektrike punon më shumë. Sipas DOE-së, në zonat ku temperaturat bien shpesh nën zero nuk këshillohen sistemet pasive; atje përdoren sistemet me pompë dhe lëng antingrirës. Pyesni instaluesin për mbrojtjen nga ngrirja."
+    },
+    {
+      "q": "Cili është më i mirë: kolektori me pllakë apo ai me tuba vakuumi?",
+      "a": "Kolektori me pllakë të sheshtë është lloji më i zakonshëm në shtëpi. Ai me tuba vakuumi humbet më pak nxehtësi falë vakuumit, por zgjedhja varet nga klima, buxheti dhe nevoja juaj për ujë të ngrohtë."
+    },
+    {
+      "q": "Ngrohës diellor apo panele fotovoltaike me bojler elektrik?",
+      "a": "Ngrohësi diellor e ruan energjinë si ujë të ngrohtë dhe shërben vetëm për këtë qëllim. Panelet fotovoltaike prodhojnë energji elektrike për gjithë shtëpinë. Si vetëprodhues, tepricën mund ta jepni në rrjet, por ende nuk kemi gjetur një çmim të publikuar për të; pyesni OSSH-në."
+    },
+    {
+      "q": "Sa ngrohës diellorë ka në Shqipëri?",
+      "a": "Nuk ka një shifër zyrtare të përditësuar. Programi UNDP/GEF raportonte rreth 111 920 m² kolektorë diellorë të instaluar, me shumë gjasë deri në vitin 2012."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Calpak, fleta teknike e Mark-5",
+      "url": "https://calpak.gr/wp-content/uploads/2024/10/Mark5_brochure_2022.05.08_EN_high-res-1.pdf"
+    },
+    {
+      "label": "Departamenti i Energjisë i SHBA-së (DOE), udhëzues për konsumatorin për ngrohjen diellore të ujit",
+      "url": "http://www1.eere.energy.gov/solar/pdfs/34279.pdf"
+    },
+    {
+      "label": "ERE, tarifat dhe çmimet e energjisë elektrike për vitin 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Komisioni Evropian), Tiranë",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json"
+    },
+    {
+      "label": "ERE, raporti vjetor 2025 (f. 226)",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "UNDP/GEF, programi i ngrohjes diellore të ujit (2013)",
+      "url": "https://solarthermalworld.org/wp-content/uploads/2013/04/albania_presentation_kamberi_undp_workshop.pdf"
+    },
+    {
+      "label": "Global Solar Atlas, Banka Botërore, Korçë",
+      "url": "https://api.globalsolaratlas.info/data/lta?loc=40.6186,20.7808"
+    },
+    {
+      "label": "Global Solar Atlas, Banka Botërore, Vlorë",
+      "url": "https://api.globalsolaratlas.info/data/lta?loc=40.4667,19.4897"
+    }
+  ],
+  "related": [
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Udhëzuesi i energjisë së rinovueshme", "href": "/energji-e-rinovueshme" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" },
+    { "label": "Cili sistem më duhet?", "href": "/cili-sistem" }
+  ],
+  "shopCategories": ["solar-water-heaters", "solar-panels"]
+}

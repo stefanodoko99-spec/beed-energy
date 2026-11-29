@@ -1,0 +1,246 @@
+{
+  "slug": "energjia-ne-shqiperi-hidro-dhe-dielli",
+  "title": "Energjia elektrike në Shqipëri: pse ka rëndësi dielli",
+  "description": "Në vitin 2025, 86,8% e energjisë elektrike të prodhuar në Shqipëri erdhi nga hidrocentralet. Si ndikojnë vitet e thata, importi dhe dielli te familjet.",
+  "excerpt": "Shqipëria e merr pothuajse gjithë energjinë elektrike nga uji, prandaj në vitet e thata importon më shumë. Ja si ka ndryshuar kjo që kur u ndërtuan centralet e mëdha diellore dhe çfarë do të thotë për shtëpinë tuaj.",
+  "tag": "Tregu",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "energjia elektrike në Shqipëri",
+    "hidrocentralet në Shqipëri",
+    "importi i energjisë elektrike",
+    "energjia diellore në Shqipëri",
+    "centrali diellor Karavasta",
+    "tarifa e energjisë elektrike 2026",
+    "panele diellore për shtëpi",
+    "bateri për ndërprerjet e energjisë"
+  ],
+  "lede": "Energjia diellore ka rëndësi në Shqipëri, sepse vendi varet pothuajse tërësisht nga shiu: në vitin 2025, 86,8% e energjisë elektrike të prodhuar në vend erdhi nga hidrocentralet [1]. Në vitet e thata hidrocentralet prodhojnë më pak dhe Shqipëria blen më shumë energji jashtë vendit. Centralet diellore, që janë shtuar shumë shpejt që nga viti 2020, e bëjnë sistemin më pak të varur nga reshjet. Për një familje, panelet në çati do të thonë më pak energji të blerë nga rrjeti dhe, me bateri dhe inverter hibrid me funksion rezervë, energji edhe kur ndërpritet rrjeti.",
+  "sections": [
+    {
+      "id": "nga-vjen-energjia-elektrike",
+      "h2": "Nga vjen energjia elektrike në Shqipëri?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pothuajse e gjitha vjen nga uji. Sipas INSTAT-it, në vitin 2025 vendi prodhoi 7 467 589 MWh energji elektrike neto: 86,8% nga hidrocentralet dhe 13,2% nga prodhues të tjerë me burime të rinovueshme, kryesisht diellorë. Centralet termike nuk prodhuan asgjë [1]."
+        },
+        {
+          "type": "p",
+          "text": "Një vit më parë pesha e hidrocentraleve ishte 93,5% [1]. Rënia ka dy shkaqe: prodhimi nga burimet e tjera të rinovueshme pothuajse u dyfishua, nga 506 548 MWh në 984 068 MWh, ndërsa viti 2025 ishte i thatë dhe hidrocentralet prodhuan më pak [1][2]. Përqindjet janë llogaritur nga tabela e INSTAT-it."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Dy burimet zyrtare e ndajnë ndryshe prodhimin diellor. INSTAT-i jep 13,2% për burimet e tjera të rinovueshme, ndërsa ERE-ja numëron 832 347 MWh nga centralet fotovoltaike të licencuara, rreth 11% [1][2]. Diferenca prej rreth 150 GWh ka të ngjarë të vijë nga mënyra si klasifikohen vetëprodhuesit, por kjo nuk është verifikuar. Këto shifra nuk duhen mbledhur bashkë."
+        },
+        {
+          "type": "p",
+          "text": "Në fund të vitit 2025, centralet e vendit kishin gjithsej 3 475 MW kapacitet të instaluar, prej të cilit 631 MW ishte fotovoltaik, rreth 18% [2]. Vetëm kaskada e Drinit (Fierza, Komani dhe Vau i Dejës) ka 1 350 MW. Në fund të vitit 2025 nuk kishte asnjë central me erë në punë; licenca e parë për një central me erë, me 3 MW, u dha në nëntor 2025 [2]."
+        }
+      ]
+    },
+    {
+      "id": "vitet-e-thata-dhe-importi",
+      "h2": "Çfarë ndodh në vitet e thata?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Në vitet e thata Shqipëria prodhon shumë më pak dhe e blen jashtë vendit energjinë që i mungon; në vitet me reshje e eksporton tepricën. Këtë lidhje e përshkruan qartë edhe ERE-ja në raportin e saj vjetor [2]."
+        },
+        {
+          "type": "table",
+          "caption": "Prodhimi vendas dhe shkëmbimet me jashtë, në GWh. Burimi: ERE, raporti vjetor 2025, tabela 10 [2]. Kolona „Importi neto“ është llogaritje jona (import minus eksport); një shifër negative do të thotë eksport neto. Për vitin 2025 ERE-ja jep 877 GWh.",
+          "head": ["Viti", "Prodhimi vendas", "Importi", "Eksporti", "Importi neto"],
+          "rows": [
+            ["2017 (i thatë)", "4 174", "3 403", "488", "+2 915"],
+            ["2018 (me reshje)", "8 076", "1 772", "2 685", "−913"],
+            ["2020", "4 892", "3 238", "963", "+2 275"],
+            ["2021 (me reshje)", "8 432", "2 253", "2 800", "−547"],
+            ["2023", "8 226", "1 922", "2 842", "−920"],
+            ["2024", "7 836", "2 668", "2 334", "+334"],
+            ["2025 (i thatë)", "7 467", "3 375", "2 497", "+878 (ERE: 877)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Në vitin 2017 vendi prodhoi 4 174 GWh, kurse një vit më pas 8 076 GWh, pra pothuajse dyfish (llogaritja jonë, bazuar në tabelën e ERE-s) [2]. I njëjti sistem prodhon shumë më shumë ose shumë më pak, në varësi të reshjeve."
+        },
+        {
+          "type": "p",
+          "text": "Në vitin 2025 prurjet mesatare në rezervuarin e Fierzës ishin rreth 145 m³/s, ndërsa mesatarja 30-vjeçare është 183 m³/s, pra rreth 21% më pak. Rezerva e energjisë në kaskadën e Drinit në fillim të vitit ishte 477 GWh, krahasuar me 913 GWh në fillim të vitit 2024 [2]. Si pasojë, importi bruto u rrit me 26,5% dhe arriti në 3 375 GWh, ndërsa importi neto arriti në 877 GWh [1][2]."
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "Viti 2026 nisi ndryshe. Në tremujorin e dytë prodhimi vendas ishte 2 361 GWh, 34,4% më shumë se në të njëjtin tremujor të vitit 2025, dhe vendi eksportoi më shumë sesa importoi [3]. Një tremujor i vetëm nuk tregon se si do të mbyllet viti."
+        }
+      ]
+    },
+    {
+      "id": "rritja-e-energjise-diellore",
+      "h2": "Sa është rritur energjia diellore që nga viti 2020?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Shumë shpejt. Kapaciteti i centraleve fotovoltaike u rrit nga 21 MW në vitin 2020 në 631 MW në fund të vitit 2025, rreth 30 herë më shumë (llogaritja jonë) [2]."
+        },
+        {
+          "type": "table",
+          "caption": "Centralet fotovoltaike të licencuara, sipas grafikëve të ERE-s. Panelet e vetëprodhuesve në çati nuk përfshihen [2].",
+          "head": ["Viti", "Numri i centraleve", "Kapaciteti (MW)", "Prodhimi (MWh)"],
+          "rows": [
+            ["2020", "10", "21", "32 265"],
+            ["2021", "11", "23", "40 756"],
+            ["2022", "11", "23", "50 092"],
+            ["2023", "21", "188", "80 874"],
+            ["2024", "40", "449", "484 188"],
+            ["2025", "53", "631", "832 347"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Centrali më i madh për nga kapaciteti në fund të vitit 2025 ishte Karavasta Solar në Fier, me 140 MW. Ai prodhoi 259 224 MWh në vitin 2025 dhe ia shet gjithë prodhimin KESH-it [2]. Centrale të tjera të lidhura me rrjetin e transmetimit janë Sunny Side Solar (100 MW, në punë që nga viti 2025), Spv Blue 1 dhe Nova Solar (secili me 50 MW) dhe Erseka Solar Park 1 (20 MW) [2]. ERE-ja kishte licencuar rreth 981 MW kapacitet fotovoltaik, ndërsa në punë ishin 631 MW, pra ka edhe projekte që ende nuk janë ndërtuar [2]."
+        },
+        {
+          "type": "p",
+          "text": "Rritja nuk ndodh vetëm te centralet e mëdha. Në fund të vitit 2025 kishte 3 551 vetëprodhues, prej të cilëve 1 089 familje; vetëm gjatë vitit 2025 OSSH-ja miratoi 1 135 vetëprodhues të rinj [2]. Ligji 24/2023 u lejon familjeve dhe bizneseve të instalojnë deri në 500 kW kapacitet nga burime të rinovueshme për nevojat e veta [4]."
+        }
+      ]
+    },
+    {
+      "id": "objektivat-per-2030",
+      "h2": "Çfarë synon Shqipëria deri në vitin 2030?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ligji 24/2023 përcakton që në vitin 2030 burimet e rinovueshme të mbulojnë 54,4% të konsumit final bruto të energjisë [4]. Sipas Agjencisë Evropiane të Mjedisit, kjo pjesë ishte 46,6% në vitin 2023 [5]."
+        },
+        {
+          "type": "p",
+          "text": "Ky objektiv ka të bëjë me gjithë energjinë që konsumohet, jo vetëm me energjinë elektrike, pra përfshin edhe transportin dhe ngrohjen. Ligji ka gjithashtu si qëllim përmbushjen e detyrimeve të Shqipërisë sipas Traktatit të Komunitetit të Energjisë [4]."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Nuk gjetëm në asnjë burim zyrtar objektiva në MW për energjinë diellore ose për atë të erës deri në vitin 2030. Edhe data e miratimit të Planit Kombëtar për Energjinë dhe Klimën nuk është verifikuar. Prandaj këtu nuk japim shifra të tilla."
+        }
+      ]
+    },
+    {
+      "id": "cfare-do-te-thote-per-familjet",
+      "h2": "Çfarë do të thotë kjo për familjet?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Panelet diellore në çati ulin sasinë e energjisë që blini nga rrjeti dhe ju bëjnë më pak të varur nga ndryshimet e tarifave. Nëse doni energji edhe kur ndërpritet rrjeti, ju duhet një sistem me bateri."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tarifat për vitin 2026: familjet që konsumojnë deri në 700 kWh në muaj paguajnë 8,5 lekë/kWh; mbi këtë kufi, 9,5 lekë/kWh për gjithë konsumin e muajit. Tarifat i miraton ERE-ja me vendim [6].",
+            "Çdo kWh që prodhoni dhe e përdorni në çast është një kWh që nuk e blini nga rrjeti. Për familjet që e kalojnë pak kufirin prej 700 kWh në muaj, prodhimi vetjak mund t'i ndihmojë të qëndrojnë nën këtë kufi, por nuk e kemi verifikuar si e zbaton OSSH-ja kufirin te vetëprodhuesit.",
+            "Teprica: Udhëzimi 3/2019 (pika 17) e kalonte tepricën mujore te furnizuesi pa pagesë, derisa të miratohej një metodologji çmimi [7]. Sipas pv magazine, rregullat e nxjerra në maj 2026 caktojnë procedurën e kompensimit me faturim neto, por nuk kemi gjetur ende një çmim të publikuar në lekë/kWh për energjinë që i jepni rrjetit; këto rregulla nuk i kemi lexuar vetë [8].",
+            "Lidhja me rrjetin: nevojiten një matës dypalësh dhe një matës prodhimi, me shpenzimet e klientit, dhe OSSH-ja përgjigjet brenda 30 ditëve të punës [7]. Nëse rregullat e majit 2026 e kanë ndryshuar këtë procedurë, nuk e kemi verifikuar: pyesni OSSH-në."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Për ndërprerjet e energjisë: si rregull, një inverter i lidhur me rrjetin (on-grid) fiket kur bie rrjeti, për sigurinë e atyre që punojnë në linjë. Që shtëpia të ketë energji gjatë një ndërprerjeje, nevojitet një inverter hibrid me bateri dhe me funksion rezervë (backup). Kontrollojeni këtë në specifikimet teknike të inverterit."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Nuk kemi të dhëna zyrtare për numrin ose kohëzgjatjen e ndërprerjeve të energjisë sipas zonave, prandaj nuk japim shifra. Nëse në zonën tuaj ndërprerjet janë të shpeshta, kjo është një arsye për të marrë në konsideratë një sistem me bateri."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Njoftimi i ERE-s i 8 janarit 2025 i jepte çmimet 8,5 dhe 9,5 lekë/kWh „pa TVSH“; tabela e vitit 2026 i përsërit pa e thënë, prandaj supozojmë të njëjtën bazë (me TVSH 20%: 10,2 dhe 11,4 lekë/kWh, llogaritje jonë). Kontrollojeni në një faturë të OSHEE-së. Gjithashtu nuk është e qartë nëse në praktikë bilanci bëhet çdo muaj apo çdo vit: Udhëzimi 3/2019 flet për bilanc mujor, ndërsa Ligji 24/2023 për bilanc vjetor [4][7]."
+        }
+      ]
+    },
+    {
+      "id": "si-te-llogaritni",
+      "h2": "Si ta llogaritni nëse ia vlen për ju?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nisuni nga konsumi juaj vjetor dhe nga qyteti ku jetoni, pastaj krahasoni disa oferta. Mos llogaritni të ardhura nga teprica derisa të publikohet një çmim për vetëprodhuesit."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Vlerësoni prodhimin dhe kursimin me [kalkulatorin diellor](/kalkulatori-diellor).",
+            "Nëse nuk jeni të sigurt se çfarë sistemi ju duhet, plotësoni [pyetësorin](/cili-sistem).",
+            "Shikoni [paketat diellore](/paketa-diellore) me panele, inverter dhe, sipas nevojës, bateri.",
+            "Për një çmim të saktë për çatinë tuaj, [kërkoni ofertë](/kerko-oferte) në BeeD Energy ose shikoni listën e [instaluesve](/instaluesit)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sa për qind e energjisë elektrike në Shqipëri vjen nga hidrocentralet?",
+      "a": "Sipas INSTAT-it, në vitin 2025, 86,8% e energjisë elektrike të prodhuar në Shqipëri erdhi nga hidrocentralet dhe 13,2% nga burime të tjera të rinovueshme, kryesisht nga dielli. Në vitin 2024 pesha e hidrocentraleve ishte 93,5%."
+    },
+    {
+      "q": "Pse Shqipëria importon energji elektrike?",
+      "a": "Sepse prodhimi varet nga reshjet. Në vitet e thata hidrocentralet prodhojnë më pak dhe vendi blen energji nga jashtë; në vitin 2025, që ishte vit i thatë, importi neto arriti në 877 GWh."
+    },
+    {
+      "q": "Sa centrale diellore ka Shqipëria?",
+      "a": "Sipas ERE-s, në fund të vitit 2025 ishin në punë rreth 53 centrale fotovoltaike me gjithsej 631 MW. Më i madhi ishte Karavasta Solar në Fier, me 140 MW. Përveç tyre, kishte 3 551 vetëprodhues që prodhonin energji për nevojat e veta."
+    },
+    {
+      "q": "A kam energji nga panelet diellore kur ndërpritet rrjeti?",
+      "a": "Me një inverter të thjeshtë të lidhur me rrjetin, zakonisht jo, sepse ai fiket kur bie rrjeti. Për të pasur energji gjatë ndërprerjeve, ju duhet një inverter hibrid me bateri dhe me funksion rezervë (backup)."
+    },
+    {
+      "q": "Cili është objektivi i Shqipërisë për energjinë e rinovueshme në vitin 2030?",
+      "a": "Ligji 24/2023 synon që në vitin 2030 burimet e rinovueshme të mbulojnë 54,4% të konsumit final bruto të energjisë. Në vitin 2023 kjo pjesë ishte 46,6%, sipas Agjencisë Evropiane të Mjedisit."
+    }
+  ],
+  "sources": [
+    {
+      "label": "INSTAT, bilanci i energjisë elektrike 2025",
+      "url": "https://www.instat.gov.al/media/mngpviyc/balance-of-electric-power-2025.pdf"
+    },
+    {
+      "label": "ERE, raporti vjetor 2025",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "INSTAT, bilanci i energjisë elektrike, tremujori II 2026",
+      "url": "https://www.instat.gov.al/media/of2fq1vf/balance-of-electric-power-q2_2026.pdf"
+    },
+    {
+      "label": "Ligji nr. 24/2023 për burimet e rinovueshme (përkthimi i ERE-s)",
+      "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
+    },
+    {
+      "label": "Agjencia Evropiane e Mjedisit, Shqipëria: burimet e rinovueshme (2025)",
+      "url": "https://www.eea.europa.eu/en/europe-environment-2025/countries/albania/renewable-energy-sources"
+    },
+    {
+      "label": "ERE, tarifat dhe çmimet për vitin 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "Udhëzimi nr. 3, datë 20.6.2019, për vetëprodhuesit diellorë",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "pv magazine, tregu diellor i Shqipërisë (27.08.2026)",
+      "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/"
+    }
+  ],
+  "related": [
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Udhëzuesi i energjisë së rinovueshme", "href": "/energji-e-rinovueshme" },
+    { "label": "Cili sistem më duhet?", "href": "/cili-sistem" },
+    { "label": "Energjia diellore në Fier", "href": "/energji-diellore/fier" }
+  ],
+  "shopCategories": ["solar-panels", "inverters", "batteries"]
+}

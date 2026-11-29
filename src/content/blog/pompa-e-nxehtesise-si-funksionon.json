@@ -1,0 +1,270 @@
+{
+  "slug": "pompa-e-nxehtesise-si-funksionon",
+  "title": "Pompa e nxehtësisë: si funksionon dhe çfarë tregon SCOP-i",
+  "description": "Si funksionon pompa e nxehtësisë ajër–ujë dhe ajër–ajër, çfarë tregojnë COP dhe SCOP, si krahasohet me kondicionerin dhe bojlerin, si dhe çfarë të kontrolloni.",
+  "excerpt": "Si e merr pompa e nxehtësisë nxehtësinë nga ajri, çfarë tregojnë COP dhe SCOP dhe si krahasohet me kondicionerin inverter dhe me bojlerin elektrik. Me shembuj nga fletët teknike dhe me tarifat e ERE-s për vitin 2026.",
+  "tag": "Ngrohje",
+  "keywords": [
+    "pompa e nxehtësisë",
+    "si funksionon pompa e nxehtësisë",
+    "pompë nxehtësie ajër ujë",
+    "pompa termike për shtëpi",
+    "COP dhe SCOP pompa nxehtësie",
+    "kondicioner inverter apo pompë nxehtësie",
+    "pompë nxehtësie me panele diellore",
+    "ngrohje me pompë nxehtësie"
+  ],
+  "publishedAt": "2026-11-29",
+  "lede": "Pompa e nxehtësisë nuk e prodhon nxehtësinë duke djegur lëndë djegëse. Ajo e merr nxehtësinë nga ajri i jashtëm dhe e çon brenda në shtëpi: në ujin e radiatorëve, të ngrohjes me dysheme dhe të përdorimit (ajër–ujë), ose drejtpërdrejt në ajrin e dhomës (ajër–ajër). Për këtë punë ajo harxhon energji elektrike, por jep disa herë më shumë nxehtësi: për shembull, një pompë me COP 4,85 jep 4,85 kWh nxehtësi për çdo 1 kWh energji elektrike në kushtet e provës [1]. Prandaj, për të njëjtën sasi nxehtësie, ajo harxhon shumë më pak energji elektrike se një bojler ose një ngrohës me rezistencë.",
+  "sections": [
+    {
+      "id": "si-funksionon",
+      "h2": "Si funksionon pompa e nxehtësisë?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pompa e nxehtësisë funksionon si një frigorifer që punon në drejtim të kundërt: e nxjerr nxehtësinë nga ajri i jashtëm, edhe kur jashtë është ftohtë, dhe e çon brenda në shtëpi."
+        },
+        {
+          "type": "p",
+          "text": "Në një qark të mbyllur qarkullon një gaz ftohës. Në njësinë e jashtme ai avullon dhe thith nxehtësi nga ajri. Kompresori e ngjesh dhe ia rrit temperaturën. Në njësinë e brendshme gazi kondensohet dhe ia jep nxehtësinë ujit ose ajrit të dhomës. Energjinë elektrike e harxhojnë kryesisht kompresori dhe ventilatorët, ndërsa vetë nxehtësia vetëm transportohet."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ajër–ujë: e çon nxehtësinë në ujin e ngrohjes (radiatorë ose ngrohje me dysheme) dhe në ujin e përdorimit. Disa modele ftohin edhe në verë.",
+            "Ajër–ajër: është kondicioneri inverter me funksion ngrohjeje. Ai e çon nxehtësinë drejtpërdrejt në ajrin e dhomës ku ndodhet njësia e brendshme dhe nuk ngroh ujë."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Nëse keni tashmë radiatorë ose ngrohje me dysheme, një sistem ajër–ujë mund të përdorë të njëjtat tubacione. Nëse doni të ngrohni vetëm disa dhoma, kondicionerët inverter janë zakonisht zgjidhja më e thjeshtë. Nëse nuk jeni të sigurt, provoni [pyetësorin: cili sistem më duhet](/cili-sistem)."
+        }
+      ]
+    },
+    {
+      "id": "cop-dhe-scop",
+      "h2": "Çfarë tregojnë COP dhe SCOP?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "COP-i tregon sa kWh nxehtësi jep pompa për 1 kWh energji elektrike në një pikë të vetme prove. SCOP-i tregon efikasitetin e pompës gjatë gjithë sezonit të ngrohjes [5]; prandaj, sipas nesh, është numri më i dobishëm për të krahasuar modelet."
+        },
+        {
+          "type": "p",
+          "text": "Pika e provës shënohet, për shembull, A7/W35: ajri i jashtëm 7 °C dhe uji që del nga pompa 35 °C, një temperaturë e përshtatshme për ngrohjen me dysheme. Sa më i nxehtë të jetë uji që kërkojnë radiatorët, aq më i ulët është efikasiteti. Për këtë arsye, etiketa energjetike e pompave ajër–ujë jep dy klasa: një për 35 °C dhe një për 55 °C [4]. Për kondicionerët, SEER-i është treguesi përkatës për sezonin e ftohjes [5]."
+        },
+        {
+          "type": "table",
+          "caption": "Shembuj nga fletët teknike të prodhuesve dhe nga regjistri EPREL i BE-së",
+          "head": ["Modeli", "Lloji", "Vlerat e deklaruara", "Gazi ftohës"],
+          "rows": [
+            ["Daikin Altherma 3 R, 6 kW", "ajër–ujë", "COP 4,85 (A7/W35); SCOP 4,47 dhe klasa A+++ me ujë 35 °C [1]", "R32 [1]"],
+            ["Vaillant aroTHERM plus VWL 75/6", "ajër–ujë", "COP 4,80 (A7/W35) [2]; gama aroTHERM plus deklarohet A+++ me ujë 35 °C [3]; ky model: klasa A++ dhe efikasitet sezonal 133 % me ujë 55 °C në klimë mesatare [15]", "R290 [3]"],
+            ["Daikin Perfera FTXM35A", "ajër–ajër (kondicioner)", "SEER 9,25, SCOP 5,20, klasa A+++ [6]", "R32 [6]"],
+            ["Gree Pular GWH12AGB-K6DNA1A", "ajër–ajër (kondicioner)", "SEER 6,1 (A++), SCOP 4,0 (A+) [7]", "R32 [7]"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "SCOP-i i Daikin Altherma 3 R ndryshon pak sipas madhësisë: katalogu jep 4,48, 4,47 dhe 4,56 për madhësitë 04, 06 dhe 08 [1]. Etiketa e kondicionerëve jep klasën e ngrohjes për sezonin mesatar dhe për sezonin më të ngrohtë [5]."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Këto janë vlera prove të deklaruara nga prodhuesi, jo matje në një shtëpi në Shqipëri. Në ditët më të ftohta dhe kur uji duhet të jetë më i nxehtë, efikasiteti real është më i ulët se COP-i i provës."
+        }
+      ]
+    },
+    {
+      "id": "pompe-kondicioner-apo-bojler",
+      "h2": "Pompë nxehtësie, kondicioner inverter apo bojler elektrik?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Për të njëjtën sasi nxehtësie, pompa ajër–ujë dhe kondicioneri inverter harxhojnë disa herë më pak energji elektrike se bojleri ose ngrohësi me rezistencë. Rezistenca e kthen 1 kWh energji elektrike në rreth 1 kWh nxehtësi dhe jo më shumë."
+        },
+        {
+          "type": "table",
+          "caption": "Krahasim i përgjithshëm",
+          "head": ["", "Pompë nxehtësie ajër–ujë", "Kondicioner inverter (ajër–ajër)", "Bojler ose ngrohës me rezistencë"],
+          "rows": [
+            ["Çfarë ngroh", "ujin e radiatorëve, të ngrohjes me dysheme dhe ujin e përdorimit", "ajrin e dhomës ku ndodhet njësia", "ujin e depozitës ose ajrin e dhomës"],
+            ["Nxehtësi për 1 kWh energji elektrike", "sipas SCOP-it, p.sh. 4,47 [1]", "sipas SCOP-it, p.sh. 4,0 deri në 5,20 [7][6]", "rreth 1"],
+            ["Ftohje në verë", "vetëm disa modele", "po", "jo"],
+            ["Instalimi", "punë më e madhe; kërkon llogaritjen e humbjes së nxehtësisë", "më i thjeshtë, dhomë pas dhome", "më i thjeshti"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Një shembull me llogaritjen tonë: le të supozojmë se shtëpia ka nevojë për 6 000 kWh nxehtësi në një sezon. Me SCOP 4,47 (vlera për ujë 35 °C, si te ngrohja me dysheme), kjo kërkon rreth 1 342 kWh energji elektrike, ndërsa me rezistencë rreth 6 000 kWh. Me tarifën prej 8,5 lekë/kWh për familjet që konsumojnë deri në 700 kWh në muaj [8], pompa kushton rreth 11 400 lekë. Me rezistencën, 6 000 kWh në një sezon prej 5–6 muajsh japin mesatarisht 1 000–1 200 kWh në muaj, pra mbi 700 kWh edhe pa konsumin tjetër të shtëpisë; nëse supozojmë se çdo muaj i sezonit e kalon pragun, e gjithë sasia llogaritet me 9,5 lekë/kWh [8]: rreth 57 000 lekë (llogaritja jonë)."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Shifra 6 000 kWh është vetëm një shembull, jo mesatarja për Shqipërinë. Nevoja e vërtetë varet nga sipërfaqja, izolimi dhe zona ku ndodhet shtëpia, ndërsa SCOP-i i deklaruar nuk garanton të njëjtin rezultat në shtëpinë tuaj. Sipas njoftimit të ERE-s për vitin 2025, tarifat 8,5 dhe 9,5 lekë/kWh janë pa TVSH; për vitin 2026 nuk e kemi konfirmuar, por nëse vlen e njëjta gjë, me TVSH 20 % shifrat e mësipërme rriten rreth 20 % (llogaritja jonë)."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Kujdes me pragun prej 700 kWh. Nëse në një muaj dimri konsumi i familjes e kalon këtë sasi, e gjithë fatura e atij muaji llogaritet me 9,5 lekë/kWh, jo vetëm kWh-të mbi prag [8]."
+        }
+      ]
+    },
+    {
+      "id": "panele-diellore-dhe-izolimi",
+      "h2": "A ia vlen ta kombinoni me panele diellore dhe me izolim?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Po, por me pritshmëri realiste. Panelet diellore e ulin faturën, por prodhojnë më pak pikërisht në dimër, kur pompa punon më shumë; izolimi e ul vetë nevojën për nxehtësi, prandaj zakonisht ia vlen të vijë i pari."
+        },
+        {
+          "type": "p",
+          "text": "Sipas PVGIS-it, në Tiranë një sistem diellor prej 1 kWp prodhon rreth 1 435 kWh në vit, por vetëm rreth 82 kWh në dhjetor, kundrejt rreth 161 kWh në korrik [9]. Sipas llogaritjes sonë, dhjetori jep afërsisht gjysmën e prodhimit të korrikut. Për qytetin tuaj, përdorni [kalkulatorin diellor](/kalkulatori-diellor)."
+        },
+        {
+          "type": "p",
+          "text": "Sipas Udhëzimit nr. 3/2019, i cili sipas nenit 31 të ligjit nr. 24/2023 mbetet në fuqi derisa të miratohen aktet e reja, balanca mes energjisë së prodhuar dhe asaj të konsumuar bëhet çdo muaj, ndërsa teprica mujore i kalon Furnizuesit të Shërbimit Universal pa pagesë derisa të miratohet metodologjia e çmimit [10]. Ligji nr. 24/2023 parashikon skemën e faturimit neto [11], por sipas raportit vjetor të ERE-s (mars 2026), projektvendimi i Këshillit të Ministrave për metodologjinë e çmimit të vetëprodhuesve ishte ende në proces miratimi; pas miratimit, çmimin do ta caktojë ERE-ja [12]."
+        },
+        {
+          "type": "p",
+          "text": "Nëse zbatohet balanca mujore e udhëzimit, teprica e verës nuk mund të ruhet në faturë për dimrin. Prandaj ia vlen ta përdorni energjinë diellore në të njëjtin muaj kur prodhohet, për shembull për ftohjen në verë me pompën ose me kondicionerin dhe për ujin e ngrohtë."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Nuk e kemi verifikuar nëse metodologjia e çmimit për vetëprodhuesit është miratuar pas marsit 2026. Gjithashtu, përkthimi i ligjit nr. 24/2023 nga ERE-ja e përshkruan balancën si vjetore [11], ndërsa udhëzimi e përcakton si mujore [10]; nuk e kemi verifikuar se cila prej tyre zbatohet në praktikë."
+        },
+        {
+          "type": "p",
+          "text": "Për izolimin, krahasoni përçueshmërinë termike (λ): sa më e ulët të jetë, aq më mirë izolon materiali. Për shembull, fleta teknike në shqip e ROCKWOOL Frontrock MAX Plus jep λ 0,035 W/(m·K) dhe klasën e reagimit ndaj zjarrit A1 [13]. Një shtëpi që humbet më pak nxehtësi ka nevojë për një pompë më të vogël dhe për më pak kWh në dimër."
+        }
+      ]
+    },
+    {
+      "id": "cfare-te-kontrolloni",
+      "h2": "Çfarë të kontrolloni para se të blini",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kërkojini instaluesit llogaritjen e humbjes së nxehtësisë dhe krahasoni modelet vetëm në të njëjtat kushte prove. Këto janë pikat kryesore:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Fuqia e ngrohjes (kW): e përcakton humbja e nxehtësisë së shtëpisë, jo vlerësimi me sy. Në Shqipëri kondicionerët shiten shpesh sipas BTU-ve, prandaj kërkoni edhe vlerën në kW.",
+            "COP-i dhe SCOP-i në temperaturën e ujit që do të përdorni: 35 °C ose 55 °C [4].",
+            "Klasa energjetike: për pompat ajër–ujë shikoni të dyja klasat, për 35 °C dhe për 55 °C [4]; për kondicionerët, klasën e ftohjes dhe atë të ngrohjes [5].",
+            "Gazi ftohës: modelet e reja përdorin, për shembull, R32 ose R290. Vaillant e paraqet R290-n si gaz ftohës natyror me potencial të ulët të ngrohjes globale [3].",
+            "Zhurma: etiketa jep fuqinë akustike të njësisë së brendshme dhe të jashtme në dB(A) [4][5]. Prodhuesit e masin në kushte të ndryshme: Daikin jep 60 dB(A) për njësinë e jashtme të Altherma 3 R në ngrohje nominale [14], ndërsa Vaillant jep 53 dB(A) për aroTHERM plus në A7/W35 [2]. Këta dy numra nuk mund të krahasohen drejtpërdrejt.",
+            "Lidhja elektrike: nëse pompa është njëfazore apo trefazore dhe nëse lidhja juaj e përballon ngarkesën.",
+            "Garancia dhe servisi: pyesni se kush e bën mirëmbajtjen në qytetin tuaj dhe çfarë mbulon garancia."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Nuk kemi gjetur çmime publike të verifikuara në Shqipëri për pompat ajër–ujë, prandaj këtu nuk japim shifra. Çmimi varet nga modeli dhe nga puna e instalimit."
+        },
+        {
+          "type": "p",
+          "text": "Në dyqanin e BeeD Energy, pompat i gjeni te [pompat e nxehtësisë](/dyqani/pompa-nxehtesie), kondicionerët te [kondicionerët](/dyqani/kondicionere) dhe materialet izoluese te [izolimi termik](/dyqani/izolim-termik). Për një çmim të saktë për shtëpinë tuaj, [kërkoni ofertë](/kerko-oferte)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sa energji elektrike harxhon një pompë nxehtësie?",
+      "a": "Varet nga sasia e nxehtësisë që i duhet shtëpisë dhe nga SCOP-i i pompës. Me SCOP 4,47, pompa harxhon rreth 1 kWh energji elektrike për çdo 4,47 kWh nxehtësi, ndërsa një ngrohës me rezistencë harxhon rreth 1 kWh për çdo 1 kWh nxehtësi."
+    },
+    {
+      "q": "A është kondicioneri inverter pompë nxehtësie?",
+      "a": "Po. Kondicioneri inverter që ngroh është pompë nxehtësie ajër–ajër: ngroh ajrin e dhomës. Pompa ajër–ujë ngroh ujin e radiatorëve, të ngrohjes me dysheme dhe ujin e përdorimit."
+    },
+    {
+      "q": "Çfarë është SCOP-i?",
+      "a": "SCOP-i tregon efikasitetin e pompës gjatë gjithë sezonit të ngrohjes, ndërsa COP-i matet në një pikë të vetme prove. Sa më i lartë të jetë SCOP-i, aq më pak energji elektrike harxhon pompa për të njëjtën sasi nxehtësie."
+    },
+    {
+      "q": "Me çfarë temperature uji punon më mirë pompa e nxehtësisë?",
+      "a": "Me ujë më pak të nxehtë, si 35 °C për ngrohjen me dysheme. Me 55 °C, temperaturë që shpesh e kërkojnë radiatorët, efikasiteti është më i ulët, prandaj etiketa energjetike jep një klasë të veçantë për secilën temperaturë."
+    },
+    {
+      "q": "A mund ta ushqej pompën e nxehtësisë me panele diellore?",
+      "a": "Pjesërisht. Sipas PVGIS-it, në Tiranë një sistem diellor prej 1 kWp prodhon rreth 82 kWh në dhjetor dhe rreth 161 kWh në korrik, pra më pak pikërisht kur pompa punon më shumë. Sipas Udhëzimit nr. 3/2019, teprica mujore nuk paguhet derisa të miratohet metodologjia e çmimit për vetëprodhuesit."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Daikin, katalogu i Altherma 3 R (ECPEN22-786)",
+      "url": "https://www.daikin.eu/content/dam/global-assets/internet-denv/catalogues_brochures/commercial/Daikin%20Altherma%203%20R%20Product%20Catalogue%20ECPEN22-786.pdf"
+    },
+    {
+      "label": "Vaillant, manuali i instalimit të aroTHERM plus, të dhënat teknike",
+      "url": "https://www.vaillant.co.uk/product-images/0020330791-03.pdf.pdf"
+    },
+    {
+      "label": "Vaillant, faqja e aroTHERM plus",
+      "url": "https://www.vaillant.co.uk/product-systems/heat-pumps/arotherm-plus/"
+    },
+    {
+      "label": "Komisioni Evropian, etiketa energjetike e ngrohësve të ambienteve",
+      "url": "https://energy-efficient-products.ec.europa.eu/product-list/space-heaters_en"
+    },
+    {
+      "label": "Komisioni Evropian, etiketa energjetike e kondicionerëve",
+      "url": "https://energy-efficient-products.ec.europa.eu/product-list/air-conditioners-and-comfort-fans_en"
+    },
+    {
+      "label": "Daikin, fleta e produktit Perfera FTXM-A (ECPEN24-022)",
+      "url": "https://www.daikin.eu/content/dam/document-library/catalogues/ac/split/ftxm-a/FTXM-A,%20RXM-A_Product%20flyer_ECPEN24-022_English.pdf"
+    },
+    {
+      "label": "EPREL (BE), fleta e produktit Gree GWH12AGB-K6DNA1A",
+      "url": "https://eprel.ec.europa.eu/fiches/airconditioners/Fiche_372450_EN.pdf"
+    },
+    {
+      "label": "ERE, tarifat dhe çmimet e energjisë elektrike për vitin 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "JRC PVGIS 5.3, prodhimi i 1 kWp në Tiranë",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json"
+    },
+    {
+      "label": "Ministria e Infrastrukturës dhe Energjisë, Udhëzimi nr. 3, datë 20.6.2019",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "Ligji nr. 24/2023 për burimet e rinovueshme (përkthimi i ERE-s)",
+      "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
+    },
+    {
+      "label": "ERE, raporti vjetor 2025",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "ROCKWOOL, fleta teknike e Frontrock MAX Plus (shqip)",
+      "url": "https://brandportal.rockwool.com/public-assets/8748580/frontrock-max-plus-alb.pdf"
+    },
+    {
+      "label": "Daikin, tabela teknike e njësive ERGA-EVH",
+      "url": "https://www.daikin.eu/en_us/products/product.table.html/ERGA-EVH.html"
+    },
+    {
+      "label": "Vaillant, fleta e produktit sipas rregullores (BE) nr. 811/2013 për aroTHERM plus",
+      "url": "https://www.vaillant.co.uk/product-images/0020292189-02.pdf.pdf"
+    }
+  ],
+  "related": [
+    { "label": "Udhëzuesi i energjisë së rinovueshme", "href": "/energji-e-rinovueshme" },
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Cili sistem më duhet?", "href": "/cili-sistem" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
+  ],
+  "shopCategories": ["heat-pumps", "air-conditioners", "insulation"]
+}

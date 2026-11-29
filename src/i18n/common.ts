@@ -5,7 +5,7 @@ export const common = {
   sq: {
     skip: 'Kalo te përmbajtja',
     brandTag: 'Treg për energjinë e rinovueshme dhe ndërtimin',
-    nav: { shop: 'Dyqani', compare: 'Krahaso', cart: 'Shporta', menu: 'Menu', close: 'Mbyll', search: 'Kërko', categories: 'Kategoritë', calculator: 'Kalkulatori', sellers: 'Shitësit', quote: 'Kërko ofertë', sell: 'Shit me ne', about: 'Rreth nesh', contact: 'Kontakt', home: 'Kreu' },
+    nav: { shop: 'Dyqani', compare: 'Krahaso', cart: 'Shporta', menu: 'Menu', close: 'Mbyll', search: 'Kërko', categories: 'Kategoritë', calculator: 'Kalkulatori', sellers: 'Shitësit', quote: 'Kërko ofertë', sell: 'Shit me ne', about: 'Rreth nesh', contact: 'Kontakt', home: 'Kreu', blog: 'Blogu' },
     lang: { sq: 'Shqip', en: 'English', switchTo: 'Switch to English' },
     saver: { label: 'Kursim energjie', on: 'Kursimi i energjisë është i ndezur: animacionet janë ndalur.', off: 'Kursimi i energjisë është i fikur.', hint: 'Ndal animacionet dhe efektet e rënda' },
     menu: { heading: 'Kategoritë', products: (n: number) => `${n} produkte`, from: 'nga', empty: 'pa oferta ende', allShop: 'I gjithë dyqani', tools: 'Mjete', hours: 'Tregu është i hapur 24 orë, shitësit përgjigjen në ditët e punës.' },
@@ -32,6 +32,7 @@ export const common = {
       tools: {
         packages: ['Paketa diellore', 'Panele, inverter dhe bateri, të përzgjedhura për çatinë tuaj.'],
         guide: ['Udhëzuesi', 'Si bëheni vetëprodhues: lejet, tarifat dhe pajisjet, hap pas hapi.'],
+        blog: ['Blogu', 'Artikuj për kostot, tarifat, lejet dhe pajisjet, me burimet e tyre.'],
         calc: ['Kalkulatori diellor', 'Sa kWh në vit, sa kursime dhe në sa vite kthehet investimi.'],
       },
       contactTitle: 'Na kontaktoni',
@@ -43,7 +44,7 @@ export const common = {
   en: {
     skip: 'Skip to content',
     brandTag: 'The marketplace for renewable energy and building',
-    nav: { shop: 'Shop', compare: 'Compare', cart: 'Basket', menu: 'Menu', close: 'Close', search: 'Search', categories: 'Categories', calculator: 'Calculator', sellers: 'Sellers', quote: 'Request a quote', sell: 'Sell with us', about: 'About', contact: 'Contact', home: 'Home' },
+    nav: { shop: 'Shop', compare: 'Compare', cart: 'Basket', menu: 'Menu', close: 'Close', search: 'Search', categories: 'Categories', calculator: 'Calculator', sellers: 'Sellers', quote: 'Request a quote', sell: 'Sell with us', about: 'About', contact: 'Contact', home: 'Home', blog: 'Blog' },
     lang: { sq: 'Shqip', en: 'English', switchTo: 'Kalo në shqip' },
     saver: { label: 'Energy saving', on: 'Energy saving is on: animations are stopped.', off: 'Energy saving is off.', hint: 'Stop animations and heavy effects' },
     menu: { heading: 'Categories', products: (n: number) => `${n} products`, from: 'from', empty: 'no offers yet', allShop: 'The whole shop', tools: 'Tools', hours: 'The market is open 24 hours; sellers reply on working days.' },
@@ -69,6 +70,7 @@ export const common = {
       tools: {
         packages: ['Solar packages', 'Panels, inverter and battery, chosen for your roof.'],
         guide: ['The guide', 'How to become a self-producer: permits, tariffs and equipment, step by step.'],
+        blog: ['Blog', 'Articles in Albanian on costs, tariffs, permits and equipment, with their sources.'],
         calc: ['Solar calculator', 'kWh a year, savings, and how many years the investment takes to pay back.'],
       },
       contactTitle: 'Get in touch',

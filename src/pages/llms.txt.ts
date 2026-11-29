@@ -7,6 +7,7 @@ import { all } from '../lib/db';
 import { categories } from '../lib/catalog';
 import { href, type RouteKey } from '../lib/i18n';
 import { FAQ } from '../content/renewables';
+import { POSTS, plain } from '../lib/blog';
 
 const PAGES: [RouteKey, string][] = [
   ['shop', 'Shop: every product by category, with prices in lekë (ALL)'],
@@ -17,6 +18,7 @@ const PAGES: [RouteKey, string][] = [
   ['builder', 'Build your own system: matching panels, inverter and battery'],
   ['quote', 'Request a quote'],
   ['installers', 'Installers'],
+  ['blog', 'Blog: articles in Albanian on costs, tariffs, permits, batteries and heat pumps, each with sources'],
   ['about', 'About BeeD Energy'],
   ['contact', 'Contact'],
   ['terms', 'Terms of sale, returns and withdrawal'],
@@ -61,6 +63,10 @@ export const GET: APIRoute = async ({ url, site }) => {
     `Answers from the renewable-energy guide (${o}${href('en', 'guide')}#faq), each with its sources on that page.`,
     '',
     ...FAQ.flatMap((f) => [`### ${f.q.en}`, '', ...f.a.map((a) => a.en), '', `Sources: ${f.sources.map((s) => s.url).join(', ')}`, '']),
+    '## Blog articles (in Albanian)',
+    '',
+    ...POSTS.map((p) => `- [${p.title}](${o}${href('sq', 'blogPost', { slug: p.slug })}) (${p.publishedAt}): ${plain(p.description)}`),
+    '',
     '## Optional',
     '',
     `- [Sitemap](${o}/sitemap.xml): every public page in both languages`,

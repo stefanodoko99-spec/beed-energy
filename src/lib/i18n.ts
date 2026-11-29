@@ -32,6 +32,9 @@ export const ROUTES = {
   installers: { sq: '/instaluesit', en: '/en/installers' },
   solarCity: { sq: '/energji-diellore/:slug', en: '/en/solar-energy/:slug' },
   projects: { sq: '/projekte', en: '/en/projects' },
+  blog: { sq: '/blog', en: '/en/blog' },
+  // the articles are in Albanian only (lib/blog.ts): both languages link to the same page
+  blogPost: { sq: '/blog/:slug', en: '/blog/:slug' },
 } as const;
 
 export type RouteKey = keyof typeof ROUTES;

@@ -1,0 +1,9 @@
+---
+import BlogPost from '../../views/BlogPost.astro';
+import NotFound from '../../views/NotFound.astro';
+import { postBySlug } from '../../lib/blog';
+
+const post = postBySlug(Astro.params.slug ?? '');
+if (!post) Astro.response.status = 404;
+---
+{post ? <BlogPost post={post} /> : <NotFound lang="sq" />}

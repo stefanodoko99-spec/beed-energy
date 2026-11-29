@@ -1,0 +1,7 @@
+---
+// A blog text with its inline syntax (lib/blog.ts inline()): internal links and [n] source markers.
+import { inline } from '../lib/blog';
+interface Props { text: string; n: number }
+const { text, n } = Astro.props;
+---
+{inline(text, n).map((s) => s.t === 'text' ? s.v : s.t === 'link' ? <a href={s.href}>{s.v}</a> : <sup class="bp-cite"><a href={`#burimi-${s.n}`} aria-label={`Burimi ${s.n}`}>{s.n}</a></sup>)}

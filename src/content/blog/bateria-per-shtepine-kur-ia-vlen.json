@@ -1,0 +1,298 @@
+{
+  "slug": "bateria-per-shtepine-kur-ia-vlen",
+  "title": "Bateria për panelet diellore: kur ia vlen dhe si ta zgjidhni",
+  "description": "Kur ia vlen një bateri për shtëpinë në Shqipëri, si ta llogaritni në kWh, pse LFP dhe si të kontrolloni nëse përputhet me inverterin tuaj.",
+  "excerpt": "Një bateri ia vlen kur panelet ju lënë tepricë gjatë ditës dhe energjinë e përdorni kryesisht në mbrëmje. Ja si ta llogaritni në kWh dhe si të kontrolloni nëse përputhet me inverterin tuaj.",
+  "tag": "Bateri",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "bateri për panele diellore",
+    "bateri litiumi për shtëpi",
+    "sa kWh bateri më duhet",
+    "bateri LiFePO4",
+    "inverter hibrid me bateri",
+    "bateri për sistem fotovoltaik",
+    "a ia vlen bateria për panele diellore"
+  ],
+  "lede": "Një bateri për shtëpinë ia vlen kur panelet prodhojnë gjatë ditës më shumë se sa përdorni dhe energjinë e përdorni kryesisht në mbrëmje e natën. Udhëzimi 3/2019 përcakton se teprica mbi konsumin mujor i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [2]; sipas raportit vjetor të ERE-s, në mars 2026 kjo metodologji ishte ende në miratim [4]. Prandaj çdo kWh që ruani dhe e përdorni më vonë ju kursen sa një kWh e blerë: rreth 10,2 lekë me TVSH për shumicën e familjeve, duke supozuar se çmimi 8,5 lekë/kWh i ERE-s është pa TVSH (llogaritja jonë nga tarifat e ERE-s [1]). Para blerjes, llogaritni sa kWh përdorni pas perëndimit të diellit dhe kontrolloni që bateria të jetë në listën e përputhshmërisë së inverterit tuaj.",
+  "sections": [
+    {
+      "id": "kur-ia-vlen",
+      "h2": "Kur ia vlen një bateri për shtëpinë?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bateria ia vlen më shumë kur keni tepricë gjatë ditës dhe konsum të madh në mbrëmje, sepse, sipas rregullave të fundit që kemi gjetur, teprica që nuk e ruani nuk ju paguhet. Kur në mbrëmje përdorni energjinë e ruajtur, atë kWh nuk e blini nga rrjeti."
+        },
+        {
+          "type": "p",
+          "text": "Udhëzimi 3/2019 përcakton se, derisa të miratohet metodologjia e çmimit të blerjes, teprica që tejkalon konsumin mujor i kalon Furnizuesit të Shërbimit Universal pa kundërshpërblim [2]. Ligji 24/2023 parashikon skemën e faturimit neto (net billing), me një çmim që e përcakton ERE-ja [3]. Sipas raportit vjetor të ERE-s, në mars 2026 projektvendimi për këtë metodologji ishte ende në procesin e miratimit përfundimtar [4]."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Sipas ERE-s, në mars 2026 metodologjia ishte ende në miratim [4]. Një artikull i pv magazine (gusht 2026) shkruan se në maj 2026 u nxorën rregulla për kompensimin e vetëprodhuesve me faturim neto, por këtë nuk e kemi verifikuar në dokumentet zyrtare, as sa lekë/kWh paguhet teprica. Nëse teprica fillon të paguhet, përfitimi nga bateria zvogëlohet. Deri atëherë, kalkulatori e llogarit me 0 lekë energjinë që tepron dhe nuk ruhet."
+        },
+        {
+          "type": "p",
+          "text": "Sa kurseni për çdo kWh varet nga tarifa. Për familjet, ERE-ja përcakton 8,5 lekë/kWh deri në 700 kWh në muaj dhe 9,5 lekë/kWh për gjithë konsumin e muajit kur kalohen 700 kWh [1]. Tabela e vitit 2026 nuk thotë nëse këto çmime përfshijnë TVSH-në; në janar 2025 ERE-ja i dha të njëjtat çmime pa TVSH. Nëse baza është e njëjtë, me TVSH 20% këto bëhen 10,2 dhe 11,4 lekë/kWh (llogaritja jonë). Familjet nuk kanë çmim për orët e pikut, ndërsa bizneset e lidhura në 0,4 kV paguajnë në orët e pikut 16,1 lekë/kWh në vend të 14 lekë/kWh [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bateria ka më shumë kuptim kur jeni larg shtëpisë gjatë ditës dhe pjesën më të madhe të energjisë e përdorni në mbrëmje.",
+            "Ka kuptim kur panelet ju lënë tepricë pothuajse çdo ditë.",
+            "Ka kuptim kur konsumi juaj mujor është afër 700 kWh: me tarifat e ERE-s, 750 kWh kushtojnë 7 125 lekë pa TVSH (8 550 me TVSH), ndërsa 700 kWh kushtojnë 5 950 lekë pa TVSH (7 140 me TVSH), sepse çmimi më i lartë zbatohet për gjithë muajin (llogaritja jonë [1]).",
+            "Ka kuptim kur ju duhet energji gjatë ndërprerjeve, me kusht që sistemi të ketë funksion rezervë (shihni seksionin më poshtë)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ka më pak kuptim kur pjesën më të madhe të energjisë e përdorni gjatë ditës ose kur impianti është i vogël dhe rrallë ju lë tepricë."
+        }
+      ]
+    },
+    {
+      "id": "nderprerjet",
+      "h2": "A ju furnizon bateria kur ndërpritet energjia?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Jo gjithmonë. Bateria ju furnizon gjatë një ndërprerjeje vetëm nëse inverteri dhe instalimi janë projektuar për funksionin rezervë (backup)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Huawei LUNA2000-7-S1, me një modul baterie dhe me inverterin Huawei SUN2000-10KTL-M1, punon vetëm kur është i lidhur me rrjetin. Për funksionin rezervë duhen të paktën dy module [9] dhe kutia BackupBox-B1 e Huawei-t [16].",
+            "Me Fronius Primo GEN24 5.0 Plus, funksioni PV Point jep deri në 3 kW në një fazë gjatë ndërprerjes. Rezerva e plotë kërkon pajisje shtesë komutimi, me rregulla që ndryshojnë nga një vend në tjetrin [10]."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pyesni instaluesin se cilat qarqe të shtëpisë do të mbeten me energji dhe sa kW mund të japë sistemi njëkohësisht. Fuqia e vazhdueshme e shkarkimit (kW) tregon sa pajisje mund të ushqejë bateria në të njëjtën kohë."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Nuk kemi gjetur statistika zyrtare për shpeshtësinë dhe kohëzgjatjen e ndërprerjeve të energjisë në Shqipëri, prandaj këtu nuk japim shifra. Nëse ndërprerjet janë arsyeja kryesore e blerjes, kërkoni që oferta ta përshkruajë qartë funksionin rezervë."
+        }
+      ]
+    },
+    {
+      "id": "sa-kwh",
+      "h2": "Sa kWh bateri ju duhen?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nisuni nga energjia që përdorni nga perëndimi i diellit deri në mëngjes, jo nga konsumi i gjithë ditës, dhe pjesëtojeni me thellësinë e shkarkimit (DoD) të baterisë. Kështu merrni kapacitetin nominal që ju duhet."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Shikoni në fatura sa kWh konsumoni në muaj dhe pjesëtojini me numrin e ditëve.",
+            "Vlerësoni sa prej tyre i përdorni në mbrëmje e natën (ndriçimi, gatimi, televizori, ngrohja ose ftohja).",
+            "Pjesëtoni këtë shifër me DoD-në e baterisë: kWh nominale ≈ kWh në mbrëmje e natën ÷ DoD (llogaritja jonë).",
+            "Kontrolloni që panelet të lënë gjatë ditës aq tepricë sa të mbushin baterinë: një bateri më e madhe se teprica juaj ditore rrallë mbushet plotësisht."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Shembull (llogaritja jonë): nëse në mbrëmje e natën përdorni 6 kWh, me një bateri me DoD 95% ju duhen rreth 6 ÷ 0,95 ≈ 6,3 kWh nominale. Pylontech US5000 ka 4,8 kWh nominale dhe DoD 95%, pra 4,56 kWh të përdorshme [5]. Një modul nuk mjafton, ndërsa dy module japin 9,12 kWh të përdorshme."
+        },
+        {
+          "type": "table",
+          "caption": "Disa bateri për shtëpi sipas të dhënave të prodhuesve",
+          "head": ["Bateria", "Tensioni", "Kapaciteti"],
+          "rows": [
+            ["Pylontech US5000", "i ulët, 48 V nominal", "4,8 kWh, nga të cilat 4,56 kWh të përdorshme [5]"],
+            ["Dyness PowerBox G3", "i ulët, 51,2 V nominal [7]", "10,24 kWh për modul [7]"],
+            ["BYD Battery-Box Premium HVS 10.2", "i lartë, 409,6 V nominal [6]", "10,24 kWh [6]"],
+            ["Huawei LUNA2000-7-S1", "i lartë: 350–560 V në sistemet njëfazore, 600–980 V në sistemet trefazore [8]", "6,9 kWh të përdorshme për modul [8]"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "[Kalkulatori diellor](/kalkulatori-diellor) e vendos paraprakisht baterinë në 1 kWh për çdo kWp panelesh dhe supozon se pa bateri përdorni vetë 45% të prodhimit, ndërsa me bateri 80%. Këto janë supozime inxhinierike, jo matje, dhe rezultati është një vlerësim, jo ofertë."
+        }
+      ]
+    },
+    {
+      "id": "pse-lfp",
+      "h2": "Pse bateritë LFP?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LFP (litium-hekur-fosfat, LiFePO4) është kimia e të gjashta baterive për shtëpi në katalogun tonë, sipas të dhënave të prodhuesve. Për ju, më shumë se emri i kimisë, rëndësi kanë jetëgjatësia në cikle, thellësia e shkarkimit dhe garancia me shkrim."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Pylontech US5000: 6 000 cikle sipas fletës teknike [5], ndërsa faqja e produktit në uebsajtin e Pylontech-it shkruan 8 000. Kur dy dokumente të të njëjtit prodhues nuk përputhen, mbështetuni te shifra më e ulët dhe te garancia.",
+            "Fronius Reserva: mbi 6 000 cikle karikimi të testuara, sipas Fronius-it [11].",
+            "BYD Battery-Box Premium HVS 10.2: fleta teknike nuk e jep numrin e cikleve, por jep 10 vjet garanci [6]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Kur fleta teknike nuk i jep ciklet ose DoD-në, kërkoni garancinë me shkrim: për sa vjet vlen, çfarë mbulon dhe kush i trajton reklamimet në Shqipëri."
+        }
+      ]
+    },
+    {
+      "id": "perputhshmeria",
+      "h2": "Pse duhet të përputhen inverteri dhe bateria?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bateria punon vetëm me një inverter hibrid që pranon tensionin e saj dhe që komunikon me sistemin e saj të menaxhimit (BMS). Tensioni i njëjtë nuk mjafton: vetëm listat e përputhshmërisë së prodhuesve tregojnë cilat çifte punojnë së bashku."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tension i ulët (48 V): Deye SUN-10K-SG04LP3-EU pranon bateri 40–60 V [12], prandaj një bateri me tension të lartë nuk lidhet me të.",
+            "Tension i lartë: Fronius e përjashton kombinimin e BYD HVS 10.2 me Primo GEN24 5.0 Plus [15]. Sipas leximit tonë, arsyeja është se tensioni i baterisë shkon deri në 480 V [6], mbi kufirin prej 455 V që Fronius jep për inverterin. Me këtë inverter lejohen BYD HVM 11.0 [15] ose Fronius Reserva 6.3 [10].",
+            "Lista të mbyllura: Huawei lejon me SUN2000-10KTL-M1 vetëm bateritë e veta LUNA2000-S0 dhe S1 [16], ndërsa Growatt lejon me MOD 10KTL3-XH vetëm baterinë e vet ARK-XH [17].",
+            "Komunikimi: Deye e liston SUN-10K-SG04LP3-EU me US5000, me lidhje CAN dhe me kodin 00 për bateritë me litium [13], ndërsa Pylontech e liston US5000 me serinë SG04LP3, me lidhje CAN [14].",
+            "Fuqia: Deye pranon deri në 210 A nga bateria [12], ndërsa një US5000 jep deri në 100 A rrymë të vazhdueshme [5]; për fuqinë e plotë duhen të paktën tre module (llogaritja jonë)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Më 27 tetor 2026 kontrolluam 36 çifte inverter–bateri në dokumentet e tetë prodhuesve: 10 rezultuan të përputhshme, 24 të papërputhshme dhe për 2 asnjë prodhues nuk thotë as po, as jo. Kalkulatori dhe paketat bashkojnë një bateri me një inverter vetëm kur të paktën një prodhues e përfshin çiftin në listë dhe asnjë nuk e përjashton."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Fronius e lidh disponueshmërinë e baterive me certifikimin në secilin vend dhe dokumentet e tij nuk e përmendin Shqipërinë [10][15], prandaj konfirmojeni me distributorin. Edhe kur çifti është në listë, instaluesi duhet të instalojë firmware-in e duhur, të vendosë lidhjen e komunikimit dhe të bëjë cilësimet."
+        }
+      ]
+    },
+    {
+      "id": "para-blerjes",
+      "h2": "Çfarë të kontrolloni para se të blini?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kërkoni që oferta t’i përmendë qartë pikat e mëposhtme; nëse mungon ndonjëra, pyesni para se të paguani."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Inverteri është hibrid ose „gati për bateri” dhe çifti me baterinë është në listën e të paktën një prodhuesi, për modelin e saktë dhe jo vetëm për serinë.",
+            "Kapaciteti i përdorshëm (kWh) dhe DoD-ja, jo vetëm kapaciteti nominal.",
+            "Fuqia e vazhdueshme e karikimit dhe e shkarkimit (kW) për atë çift.",
+            "Nëse sistemi ka funksion rezervë gjatë ndërprerjeve, për cilat qarqe dhe me çfarë pajisjesh shtesë.",
+            "Matësi në pikën e lidhjes me rrjetin, kur prodhuesi e kërkon, për shembull Fronius Smart Meter te sistemet Fronius [10].",
+            "Modulariteti: sa mund ta zgjeroni më vonë dhe nëse modulet e reja mund të kombinohen me të vjetrat (te Huawei, modulet S0/E0 nuk kombinohen me S1/E1 [9]).",
+            "Garancitë me shkrim për baterinë, për inverterin dhe për punimet e instalimit, si dhe kush i trajton reklamimet."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nëse nuk jeni të sigurt se çfarë sistemi ju duhet, plotësoni [pyetësorin](/cili-sistem) ose [ndërtoni sistemin](/nderto-sistemin) hap pas hapi. Në [kategorinë e baterive](/dyqani/bateri) të BeeD Energy, faqja e çdo baterie tregon me cilët inverterë punon; për një çmim të saktë për shtëpinë tuaj, [kërkoni ofertë](/kerko-oferte)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "A ia vlen bateria nëse teprica e paneleve nuk paguhet?",
+      "a": "Po, pikërisht atëherë ka më shumë kuptim: sipas Udhëzimit 3/2019, teprica mbi konsumin mujor i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit; në mars 2026 kjo metodologji ishte ende në miratim dhe nuk e kemi verifikuar nëse është miratuar më pas. Çdo kWh që ruani dhe e përdorni në mbrëmje ju kursen sa një kWh e blerë, rreth 10,2 lekë me TVSH për familjet që konsumojnë deri në 700 kWh në muaj, duke supozuar se çmimi i ERE-s është pa TVSH (llogaritja jonë)."
+    },
+    {
+      "q": "Sa kWh bateri më duhen për shtëpinë?",
+      "a": "Merrni sasinë e kWh që përdorni nga perëndimi i diellit deri në mëngjes dhe pjesëtojeni me thellësinë e shkarkimit të baterisë. Për shembull, 6 kWh me DoD 95% kërkojnë rreth 6,3 kWh kapacitet nominal (llogaritja jonë)."
+    },
+    {
+      "q": "A punon çdo bateri me çdo inverter?",
+      "a": "Jo. Bateria duhet të ketë tensionin që pranon inverteri hibrid (48 V ose tension të lartë) dhe çifti duhet të jetë në listën e përputhshmërisë së të paktën një prodhuesi. Disa prodhues, si Huawei dhe Growatt, lejojnë vetëm bateritë e tyre."
+    },
+    {
+      "q": "A më furnizon bateria me energji kur ndërpritet furnizimi nga rrjeti?",
+      "a": "Vetëm nëse sistemi është ndërtuar me funksion rezervë. Për shembull, Huawei LUNA2000-7-S1 me një modul punon vetëm kur është i lidhur me rrjetin, ndërsa për funksionin rezervë duhen të paktën dy module dhe kutia BackupBox-B1."
+    },
+    {
+      "q": "Çfarë është bateria LFP?",
+      "a": "LFP do të thotë litium-hekur-fosfat (LiFePO4), kimia e të gjashta baterive për shtëpi në katalogun tonë. Para blerjes, krahasoni ciklet, thellësinë e shkarkimit dhe garancinë me shkrim."
+    }
+  ],
+  "sources": [
+    {
+      "label": "ERE, tarifat dhe çmimet e energjisë elektrike për vitin 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "Udhëzimi nr. 3, datë 20.6.2019, për vetëprodhuesit (ERE)",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "Ligji nr. 24/2023 për burimet e rinovueshme (përkthimi i ERE-s)",
+      "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
+    },
+    {
+      "label": "ERE, raporti vjetor 2025",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "Pylontech US5000, fleta teknike",
+      "url": "https://en.pylontech.com.cn/profile/upload/2026/06/23/US%205000%20Spec_1782186290116.pdf"
+    },
+    {
+      "label": "BYD Battery-Box Premium HVS, fleta teknike",
+      "url": "https://bydbatterybox.com/uploads/downloads/BCU2.0_BBOX_HVS_Datasheet_EN_V1.0_250328-67ee42d4ced21.pdf"
+    },
+    {
+      "label": "Dyness PowerBox G3, manuali i përdoruesit V4.0",
+      "url": "https://www.dyness.com/Public/Uploads/uploadfile/files/20260920/PowerboxG3UserManualEN20260918.pdf"
+    },
+    {
+      "label": "Huawei LUNA2000-S1, fleta teknike",
+      "url": "https://solar.huawei.com/dam/asset/view/36414e3c762a4e508d6fde579866c4c0.pdf"
+    },
+    {
+      "label": "Huawei LUNA2000-S1, manuali i përdoruesit",
+      "url": "https://solar.huawei.com/dam/asset/view/7fa828aede004fb1b1658929a49d6242.pdf"
+    },
+    {
+      "label": "Fronius, ruajtja e energjisë me Fronius Reserva",
+      "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Solution%20Sheets/SE_SOLS_Batterystorage_Fronius_Reserva_EN.pdf"
+    },
+    {
+      "label": "Fronius Reserva, fleta teknike",
+      "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Reserva_EN_web.pdf"
+    },
+    {
+      "label": "Deye SUN-5-12K-SG04LP3, fleta teknike",
+      "url": "https://www.deyeinverter.com/deyeinverter/2024/10/21/datasheet_sun-5-12k-sg04lp3_241021_en.pdf"
+    },
+    {
+      "label": "Deye, lista e baterive të miratuara DY-LV48-0128",
+      "url": "https://www.deyeinverter.com/deyeinverter/2026/09/07/DeyeApprovedBatterylistDY-LV48-0128.pdf"
+    },
+    {
+      "label": "Pylontech, lista e përputhshmërisë me inverterët, versioni 2.46",
+      "url": "https://en.pylontech.com.cn/profile/upload/2026/07/17/Compatibility%20List%20of%20Pylontech%20Low%20Voltage%20ESS%20and%20Inverters%20Ver.2.46_1784254097873.pdf"
+    },
+    {
+      "label": "Fronius, ruajtja e energjisë me BYD Battery-Box HVS/HVM",
+      "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Solution%20Sheets/SE_SOLS_Batterystorage_byd_EN.pdf"
+    },
+    {
+      "label": "Huawei SUN2000-10KTL-M1, specifikimet teknike",
+      "url": "https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/"
+    },
+    {
+      "label": "Growatt MOD 3-10KTL3-XH, manuali i përdoruesit",
+      "url": "https://en.growatt.com/upload/file/MOD_3-10KTL3-XH_User_Manual_EN_202405.pdf"
+    }
+  ],
+  "related": [
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Ndërtoni sistemin", "href": "/nderto-sistemin" },
+    { "label": "Pyetje të shpeshta për energjinë e rinovueshme", "href": "/energji-e-rinovueshme#faq" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
+  ],
+  "shopCategories": ["batteries", "inverters", "energy-monitoring"]
+}

@@ -1,0 +1,283 @@
+{
+  "slug": "sa-kushton-sistemi-diellor-per-shtepi",
+  "title": "Sa kushton sistemi diellor për shtëpi në Shqipëri në vitin 2026",
+  "description": "Kosto ilustruese e një sistemi diellor për shtëpi sipas madhësisë, çfarë përfshin çmimi dhe si llogaritet shlyerja me tarifat e ERE-s për vitin 2026.",
+  "excerpt": "Sa kushton një sistem diellor 3, 5 ose 10 kWp, çfarë duhet të përfshijë çmimi dhe për sa vite shlyhet me tarifat e ERE-s për vitin 2026, me të gjitha supozimet të shpjeguara qartë.",
+  "tag": "Kosto",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "sa kushton sistemi diellor",
+    "panele diellore çmimi",
+    "sa kushton fotovoltaiku",
+    "çmimi i paneleve diellore për shtëpi",
+    "sistem diellor 5 kW çmimi",
+    "impiant fotovoltaik kosto",
+    "shlyerja e paneleve diellore",
+    "panele diellore me bateri çmimi"
+  ],
+  "lede": "Për Shqipërinë nuk kemi gjetur një çmim publik dhe të verifikuar për një sistem diellor të instaluar në shtëpi. Si pikë krahasimi, në Itali një impiant shtëpiak i plotë kushtonte 1 200–1 600 € për kWp në vitin 2024 [4]; me këtë interval, një sistem 3 kWp do të kushtonte rreth 3 600–4 800 € dhe një sistem 5 kWp rreth 6 000–8 000 €, pa bateri (llogaritje jona). Periudha e shlyerjes varet kryesisht nga sasia e energjisë së prodhuar që përdorni vetë: në një ilustrim për Tiranën, me tarifën për familjet prej 10,2 lekë/kWh me TVSH dhe me koston italiane, ajo zgjat rreth 7–10 vjet kur e përdorni gjithë prodhimin, por rreth 16–22 vjet kur përdorni vetëm 45% të tij dhe teprica nuk paguhet (llogaritje jona).",
+  "sections": [
+    {
+      "id": "kosto-sipas-madhesise",
+      "h2": "Sa kushton një sistem diellor sipas madhësisë?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Një çmim të publikuar për impiante shtëpiake në Shqipëri nuk e kemi gjetur, prandaj tabela më poshtë përdor intervalin italian 1 200–1 600 € për kWp [4] dhe kursin zyrtar të Bankës së Shqipërisë, 90,64 lekë për euro, më 22.10.2026 [6]. Shifrat janë ilustruese, jo oferta."
+        },
+        {
+          "type": "table",
+          "caption": "Kosto ilustruese e një sistemi pa bateri dhe prodhimi vjetor në Tiranë (llogaritje jona)",
+          "head": [
+            "Madhësia",
+            "Kostoja me çmimin italian",
+            "Në lekë",
+            "Prodhimi vjetor në Tiranë",
+            "Konsumi vjetor që i përshtatet"
+          ],
+          "rows": [
+            ["3 kWp", "3 600–4 800 €", "326 300–435 100 lekë", "rreth 4 306 kWh", "4 200 kWh"],
+            ["5 kWp", "6 000–8 000 €", "543 800–725 100 lekë", "rreth 7 177 kWh", "7 000 kWh"],
+            ["10 kWp", "12 000–16 000 €", "1 087 700–1 450 200 lekë", "rreth 14 353 kWh", "14 000 kWh"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Prodhimi është marrë nga PVGIS për qendrën e Tiranës: 1 435 kWh për kWp në vit, me pjerrësinë më të mirë [3]. Kolona e fundit zbaton rregullin e Udhëzimit 3/2019, i cili e përmason impiantin sipas konsumit vjetor, me 1 400 kWh për çdo kWp [7]. Për shembull, një familjeje që konsumon 350 kWh në muaj, pra 4 200 kWh në vit, i përshtatet një sistem 3 kWp."
+        },
+        {
+          "type": "p",
+          "text": "Për krahasim me rajonin: në Kosovë, sipas Prishtina Insight, një sistem familjar 5 kW kushtonte rreth 3 000 € në vitin 2025, nga të cilat rreth 1 300 € i paguante qeveria. Një instalues atje përmendte rreth 6 000 € për një sistem 7 kW të lidhur me rrjetin dhe deri në 12 000 € për një sistem hibrid me bateri [5]."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Intervali italian është i vitit 2024 dhe vjen nga një treg tjetër. Nuk e dimë sa afër është me çmimet që ofrojnë sot instaluesit në Shqipëri; çmimin real e jep vetëm një ofertë për çatinë tuaj."
+        }
+      ]
+    },
+    {
+      "id": "cfare-perfshin-cmimi",
+      "h2": "Çfarë përfshin çmimi i një sistemi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Një çmim i plotë duhet të përfshijë pajisjet, montimin, punën dhe dokumentet. Kur krahasoni ofertat, kontrolloni që të gjithë këta zëra të jenë të përfshirë."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Panelet diellore, që përcaktojnë fuqinë e sistemit në kWp.",
+            "Inverterin: të lidhur me rrjetin (on-grid) ose hibrid, nëse doni bateri tani ose më vonë.",
+            "Strukturën e montimit për çatinë e pjerrët ose për tarracën.",
+            "Kabllot diellore, lidhësit MC4, ndërprerësin DC dhe mbrojtjet.",
+            "Projektin, instalimin, matësit, lejet dhe aplikimin te OSSH-ja.",
+            "Baterinë, si zë më vete, nëse e zgjidhni."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Panelet zënë vetëm një pjesë të vogël të çmimit. Në shtator 2026, në platformën europiane të shitjes me shumicë sun.store, panelet bifaciale TOPCon kushtonin mesatarisht 0,114 €/Wp, ndërsa inverterët hibridë 1–20 kW kushtonin 94,66 €/kW [8]. Për një sistem 5 kWp kjo bën rreth 570 € për panelet dhe rreth 473 € për një inverter 5 kW (llogaritje jona). Pjesa tjetër e çmimit shkon për montimin, punën, materialet e tjera dhe kostot e shitjes; për peshën e secilës prej tyre në Shqipëri nuk kemi të dhëna."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Këto janë çmime mesatare me shumicë për bizneset dhe artikulli nuk thotë nëse përfshijnë TVSH-në [8]. Nuk janë çmime për klientin. Krahasimi me intervalin italian të vitit 2024 tregon vetëm rendin e madhësisë."
+        },
+        {
+          "type": "p",
+          "text": "Për baterinë nuk kemi një çmim të instaluar për Shqipërinë. BloombergNEF raportoi për vitin 2025 një çmim mesatar prej 70 $/kWh për paketat e baterive për ruajtje stacionare [9], por ky është çmimi i paketës, jo i një baterie shtëpiake të instaluar bashkë me inverterin dhe punën."
+        },
+        {
+          "type": "p",
+          "text": "Te [paketat diellore](/paketa-diellore) të BeeD Energy shihni çmimin e pajisjeve sipas ofertave të shitësve, pa montimin, kabllot, instalimin dhe lejet. Për çmimin e plotë, [kërkoni ofertë](/kerko-oferte)."
+        }
+      ]
+    },
+    {
+      "id": "si-llogaritet-shlyerja",
+      "h2": "Si llogaritet periudha e shlyerjes me tarifat e ERE-s?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Periudha e shlyerjes është kostoja e sistemit e pjesëtuar me kursimin vjetor. Kursimi vjetor është energjia që përdorni vetë, e shumëzuar me çmimin që do ta paguanit për të te Furnizuesi i Shërbimit Universal (FSHU)."
+        },
+        {
+          "type": "p",
+          "text": "Për vitin 2026, sipas Vendimit nr. 322 të ERE-s, familjet paguajnë 8,5 lekë/kWh kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh për gjithë konsumin e muajit kur e kalojnë këtë prag [1]. ERE-ja i dha këto çmime “pa TVSH” në janar 2025 [2]; tabela e vitit 2026 i përsërit pa thënë nëse përfshijnë TVSH-në, dhe ne supozojmë të njëjtën bazë. Me TVSH 20% ato bëhen 10,2 dhe 11,4 lekë/kWh (llogaritje jona). Kontrollojeni këtë në një faturë të OSHEE-së."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Gjeni prodhimin vjetor: fuqia në kWp × prodhimi për kWp në qytetin tuaj (në Tiranë 1 435 kWh) [3].",
+            "Vlerësoni sa prej tij e përdorni vetë, në orët kur panelet prodhojnë.",
+            "Shumëzoni këtë pjesë me tarifën tuaj me TVSH.",
+            "Pjesëtoni koston e sistemit me kursimin vjetor."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Shembull (llogaritje jona): 1 kWp në Tiranë prodhon 1 435,3 kWh në vit [3]. Nëse e përdorni gjithë prodhimin, me 10,2 lekë/kWh kurseni 14 640 lekë, rreth 161,5 € në vit me kursin 90,64 [6]. Me koston italiane prej 1 200–1 600 € për kWp, sistemi shlyhet për rreth 7,4–9,9 vjet. Nëse përdorni vetë vetëm 45% të prodhimit dhe teprica nuk paguhet, kurseni rreth 6 588 lekë (72,7 €) në vit dhe shlyerja zgjat rreth 16,5–22 vjet."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "45% është supozimi që përdor kalkulatori ynë për një sistem pa bateri, jo një matje. Çmimi i energjisë që i jepni rrjetit nuk dihet ende: pv magazine shkruan se rregullat e majit 2026 e caktojnë kompensimin me faturim neto [11], por një çmim të publikuar në lekë/kWh nuk e kemi gjetur. Prandaj tepricën e llogarisim me 0 lekë."
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Pragu prej 700 kWh në muaj ka rëndësi. Me 750 kWh paguani 7 125 lekë pa TVSH, kurse me 700 kWh paguani 5 950 lekë [1]: 50 kWh më pak kursejnë 1 175 lekë, pra 23,5 lekë për kWh (llogaritje jona). Në muajt kur panelet ju mbajnë nën prag, kursimi është më i madh se tarifa."
+        },
+        {
+          "type": "p",
+          "text": "Panelet humbasin pak fuqi me kalimin e viteve; mediana e normave të matura në literaturën shkencore është 0,5% në vit [10]. Me këtë normë, prodhimi mesatar gjatë 25 viteve është rreth 94% e prodhimit të vitit të parë (llogaritje jona)."
+        }
+      ]
+    },
+    {
+      "id": "cfare-e-ndryshon-koston",
+      "h2": "Çfarë e ndryshon koston dhe kursimin?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kostoja varet kryesisht nga madhësia e sistemit dhe nga bateria. Kursimi varet nga qyteti, çatia dhe sasia e energjisë që përdorni vetë."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Madhësia. Udhëzimi 3/2019 e lidh madhësinë me konsumin vjetor të dy viteve të fundit dhe OSHEE-ja mund ta shkëpusë një impiant të projektuar për të prodhuar më shumë se konsumi vjetor [7]. Për sa kohë teprica nuk paguhet, një sistem më i madh se nevoja juaj nuk sjell kursim shtesë.",
+            "Qyteti. 1 kWp prodhon në vit nga 1 358 kWh në Kukës [13] deri në 1 521 kWh në Fier [12]. Shihni shifrat për [Tiranën](/energji-diellore/tirane), [Durrësin](/energji-diellore/durres) dhe qytetet e tjera.",
+            "Çatia. Në Tiranë, panelet e vendosura ngjitur me një çati me pjerrësi 30° prodhojnë rreth 4% më pak se panelet e ajrosura nga pas [14] [15] (llogaritje jona). Në tarracë, panelet me pjerrësi 10°, të kthyera nga lindja dhe nga perëndimi, prodhojnë rreth 16% më pak për kWp se panelet me pjerrësinë më të mirë [3] [16] [17] (llogaritje jona).",
+            "Bateria. E rrit koston, por ju lejon të përdorni në mbrëmje energjinë që përndryshe do t’i kalonte rrjetit. Kalkulatori supozon 80% vetëkonsum me bateri dhe 45% pa bateri; edhe këto janë supozime, jo matje.",
+            "Kursi i këmbimit. Çmimet e referencës në këtë artikull janë në euro, prandaj kostoja në lekë ndryshon sipas kursit [6].",
+            "Kategoria e klientit. Një biznes i lidhur në tensionin 0,4 kV paguan 14 lekë/kWh pa TVSH [1] dhe zakonisht e zbret TVSH-në; nëse e përdor vetë gjithë prodhimin, me koston italiane 1 kWp në Tiranë shlyhet për rreth 5,4–7,2 vjet (llogaritje jona)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "si-ta-krahasoni-oferten",
+      "h2": "Si ta krahasoni një ofertë?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kërkoni që oferta të shënojë qartë madhësinë në kWp, çdo pajisje me modelin e saj dhe çfarë përfshin çmimi. Pastaj krahasoni çmimin për kWp, jo vetëm çmimin e përgjithshëm."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Si e ka përmasuar instaluesi impiantin: nga konsumi juaj i dy viteve të fundit dhe me sa kWh për kWp për qytetin dhe çatinë tuaj.",
+            "A përfshihen struktura e montimit, kabllot, ndërprerësi DC, mbrojtjet, matësit, projekti, lejet dhe aplikimi te OSSH-ja.",
+            "Cilat garanci jepen me shkrim për panelet, inverterin, baterinë dhe punën e instalimit.",
+            "A punon bateria me inverterin, nëse oferta e përfshin ose nëse doni ta shtoni më vonë.",
+            "Kush e mirëmban impiantin dhe si do ta ndiqni prodhimin."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Me [kalkulatorin diellor](/kalkulatori-diellor) mund ta llogaritni shlyerjen sipas konsumit, qytetit dhe çatisë suaj. Te faqja e [instaluesve](/instaluesit) gjeni kë të pyesni për një ofertë, ndërsa në [udhëzuesin e energjisë së rinovueshme](/energji-e-rinovueshme) gjeni hapat për t’u bërë vetëprodhues."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sa kushton një sistem diellor 5 kWp për shtëpi?",
+      "a": "Për Shqipërinë nuk kemi gjetur një çmim publik të verifikuar. Me intervalin italian të vitit 2024, 1 200–1 600 € për kWp, një sistem 5 kWp pa bateri do të kushtonte rreth 6 000–8 000 €, pra rreth 543 800–725 100 lekë me kursin 90,64 lekë për euro (llogaritje jona). Çmimin real e jep një ofertë për çatinë tuaj."
+    },
+    {
+      "q": "Për sa vite shlyhet një sistem diellor në Shqipëri?",
+      "a": "Në një ilustrim me 1 kWp në Tiranë, me tarifën për familjet prej 10,2 lekë/kWh me TVSH dhe me çmimin italian, shlyerja zgjat rreth 7,4–9,9 vjet kur e përdorni vetë gjithë prodhimin. Nëse përdorni vetë vetëm 45% të prodhimit dhe teprica nuk paguhet, ajo zgjat rreth 16,5–22 vjet."
+    },
+    {
+      "q": "Sa i madh duhet të jetë sistemi për shtëpinë time?",
+      "a": "Udhëzimi 3/2019 e përmason impiantin sipas konsumit vjetor të dy viteve të fundit, me 1 400 kWh për kWp. Për shembull, 350 kWh në muaj, pra 4 200 kWh në vit, i përshtaten një sistemi 3 kWp."
+    },
+    {
+      "q": "A paguhet energjia që i jap rrjetit?",
+      "a": "Ligji 24/2023 parashikon faturimin neto dhe, sipas pv magazine, rregullat e majit 2026 e caktojnë procedurën e kompensimit, por një çmim të publikuar në lekë/kWh nuk e kemi gjetur ende. Prandaj në llogaritjet tona teprica vlen 0 lekë."
+    },
+    {
+      "q": "A përfshihet bateria në këto çmime?",
+      "a": "Jo, çmimet ilustruese në këtë artikull janë pa bateri. Bateria duhet të jetë e përputhshme me inverterin (zakonisht një inverter hibrid) dhe shtohet si zë më vete në ofertë; për çmimin e saj të instaluar në Shqipëri nuk kemi burim."
+    }
+  ],
+  "sources": [
+    {
+      "label": "ERE, tarifat për vitin 2026 (Vendimi 322/2025)",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "ERE, njoftim për mbledhjen e bordit, 08.01.2025",
+      "url": "https://ere.gov.al/media/files/2025/01/09/Njoftim_Mbledhje_Bordi_nr._02_dt._08.01.2025.pdf"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Tiranë, pjerrësia më e mirë)",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json"
+    },
+    {
+      "label": "IEA PVPS, raporti kombëtar i Italisë 2024",
+      "url": "https://iea-pvps.org/national_survey/nsr-italy-2024/"
+    },
+    {
+      "label": "Prishtina Insight, 21.07.2025",
+      "url": "https://prishtinainsight.com/kosovo-households-and-businesses-turn-to-solar-energy-to-reduce-costs-mag/"
+    },
+    {
+      "label": "Banka e Shqipërisë, kursi zyrtar më 22.10.2026",
+      "url": "https://www.bankofalbania.org/Tregjet/Kursi_zyrtar_i_kembimit/"
+    },
+    {
+      "label": "Ministria e Infrastrukturës dhe Energjisë, Udhëzimi 3/2019",
+      "url": "https://web.archive.org/web/20250420015647/https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "PV Tech, çmimet e paneleve dhe të inverterëve në Europë, shtator 2026",
+      "url": "https://www.pv-tech.org/european-pv-module-prices-ease-out-in-september/"
+    },
+    {
+      "label": "BloombergNEF, çmimet e paketave të baterive, 09.12.2025",
+      "url": "https://about.bnef.com/insights/clean-energy/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/"
+    },
+    {
+      "label": "Jordan & Kurtz, NREL, 2013 (degradimi i paneleve)",
+      "url": "https://www.osti.gov/biblio/1045052"
+    },
+    {
+      "label": "pv magazine, 27.08.2026",
+      "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Fier)",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=40.725&lon=19.55722&peakpower=1&loss=14&optimalangles=1&outputformat=json"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Kukës)",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=42.083&lon=20.417&peakpower=1&loss=14&optimalangles=1&outputformat=json"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Tiranë, 30° drejt jugut, panele të ajrosura)",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=30&aspect=0&outputformat=json"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Tiranë, 30° drejt jugut, panele ngjitur me çatinë)",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=30&aspect=0&mountingplace=building&outputformat=json"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Tiranë, 10° drejt lindjes)",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=10&aspect=-90&outputformat=json"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (Tiranë, 10° drejt perëndimit)",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=10&aspect=90&outputformat=json"
+    }
+  ],
+  "related": [
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Paketat diellore", "href": "/paketa-diellore" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" },
+    { "label": "Pyetje të shpeshta për energjinë e rinovueshme", "href": "/energji-e-rinovueshme#faq" }
+  ],
+  "shopCategories": ["solar-panels", "inverters", "batteries"]
+}

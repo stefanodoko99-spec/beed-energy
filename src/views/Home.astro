@@ -12,6 +12,8 @@ import { categories, featuredProducts } from '../lib/catalog';
 import ProductPhoto from '../components/ProductPhoto.astro';
 import VoltMark from '../components/VoltMark.astro';
 import HomeTeasers from '../components/HomeTeasers.astro';
+import '../styles/blog.css';
+import { POSTS, minutes, plain } from '../lib/blog';
 import { energyLines } from '../lib/energy-line';
 import { keepAcronyms } from '../lib/nobreak';
 import { all, get } from '../lib/db';
@@ -108,6 +110,7 @@ const catHref = (c: Cat) => href(lang, 'category', { slug: lang === 'sq' ? c.slu
 const yieldTxt = tirana ? num(tirana.pv_yield, 0, lang) : '';
 const scene = (name: string) => [960, 1440, 2048].map((w) => `/scenes/${name}-${w}.webp ${w}w`).join(', ');
 
+const latestPosts = POSTS.slice(0, 3);
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -470,6 +473,28 @@ const jsonld = [
       </tbody>
     </table>
   </section>
+
+  {latestPosts.length > 0 && (
+    <section class="wrap section bl-list home-blog" aria-labelledby="home-blog-h">
+      <div class="home-blog__head">
+        <h2 class="title home-blog__title" id="home-blog-h">{lang === 'sq' ? 'Nga blogu' : 'From the blog'}</h2>
+        <a class="btn btn--ghost" href={href(lang, 'blog')}>{lang === 'sq' ? 'Të gjithë artikujt' : 'All articles'} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      {lang === 'en' && <p class="bl-note"><span class="bl-pill">SQ</span> The articles are written in Albanian.</p>}
+      <ul class="bl-grid" role="list">
+        {latestPosts.map((p) => (
+          <li>
+            <a class="bl-card" href={href(lang, 'blogPost', { slug: p.slug })} lang="sq">
+              <span class="bl-meta"><span class="bl-pill">{p.tag}</span><span lang={lang}>{minutes(p)} {lang === 'sq' ? 'min lexim' : 'min read'}</span></span>
+              <span class="bl-card__title">{p.title}</span>
+              <span class="bl-card__text">{plain(p.excerpt)}</span>
+              <span class="bl-card__foot"><span lang={lang}>{lang === 'sq' ? 'Lexoni' : 'Read'}</span><span class="bl-card__arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section class="sell-band on-ink" aria-labelledby="sell-title">
     <div class="wrap sell-band__inner">

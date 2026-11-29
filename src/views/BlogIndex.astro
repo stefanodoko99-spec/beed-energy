@@ -1,0 +1,105 @@
+---
+// The blog's list (/blog, /en/blog): the newest article as a large slate card over the stage house, the rest as cards
+// on the mist sheet. The articles are in Albanian (lib/blog.ts); the English list says so and marks each card lang="sq".
+import Site from '../layouts/Site.astro';
+import '../styles/blog.css';
+import { POSTS, minutes, plain } from '../lib/blog';
+import { date, href, other, type Lang } from '../lib/i18n';
+import { tp } from '../i18n/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const sq = lang === 'sq';
+const T = sq
+  ? {
+      title: 'Blogu: energjia diellore, tarifat dhe lejet në Shqipëri',
+      description: 'Artikuj për kostot e sistemeve diellore, tarifat e ERE-s, lejet e vetëprodhuesit, bateritë dhe pompat e nxehtësisë në Shqipëri, me burimet e tyre.',
+      eyebrow: 'Blogu i BeeD Energy',
+      h1: 'Blogu',
+      lede: 'Përgjigje të qarta për pyetjet që bëjnë familjet në Shqipëri para se të vendosin panele, bateri ose pompë nxehtësie. Çdo shifër ka burimin e saj.',
+      read: (n: number) => `${n} min lexim`,
+      latest: 'Më i fundit',
+      all: 'Të gjithë artikujt',
+      note: '',
+      cta: 'Lexoni',
+    }
+  : {
+      title: 'Blog: solar energy, tariffs and permits in Albania',
+      description: 'Articles in Albanian on the cost of home solar systems, ERE tariffs, self-producer permits, batteries and heat pumps in Albania, with their sources.',
+      eyebrow: 'BeeD Energy blog',
+      h1: 'Blog',
+      lede: 'Clear answers to the questions households in Albania ask before choosing solar panels, a battery or a heat pump. Every number has its source.',
+      read: (n: number) => `${n} min read`,
+      latest: 'Latest',
+      all: 'All articles',
+      note: 'The articles are written in Albanian.',
+      cta: 'Read',
+    };
+const site = Astro.site?.origin ?? Astro.url.origin;
+const [first, ...rest] = POSTS;
+const postHref = (slug: string) => href(lang, 'blogPost', { slug });
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${site}${href(lang, 'blog')}#blog`,
+    name: T.h1 + ' · BeeD Energy',
+    description: T.description,
+    url: site + href(lang, 'blog'),
+    inLanguage: 'sq',
+    publisher: { '@id': `${site}/#org` },
+    blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: site + href('sq', 'blogPost', { slug: p.slug }), datePublished: p.publishedAt, inLanguage: 'sq' })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tp(lang).crumbsHome, item: site + href(lang, 'home') },
+      { '@type': 'ListItem', position: 2, name: T.h1, item: site + href(lang, 'blog') },
+    ],
+  },
+];
+---
+<Site lang={lang} title={T.title} description={T.description} alternate={href(other(lang), 'blog')} current="blog" jsonld={jsonld}>
+  <header class="wrap bl-head">
+    <nav aria-label={sq ? 'Gjurma' : 'Breadcrumb'}>
+      <ol class="crumbs"><li><a href={href(lang, 'home')}>{tp(lang).crumbsHome}</a></li><li aria-current="page">{T.h1}</li></ol>
+    </nav>
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1 class="title title--xl bl-title">{T.h1}</h1>
+    <p class="lede bl-lede">{T.lede}</p>
+    {T.note && <p class="bl-note"><span class="bl-pill">SQ</span> {T.note}</p>}
+  </header>
+
+  {first && (
+    <section class="wrap bl-feature" aria-label={T.latest}>
+      <a class="bl-hero on-ink" href={postHref(first.slug)} lang="sq">
+        <img class="bl-hero__img" src="/scenes/stage-house-1440.webp" srcset="/scenes/stage-house-960.webp 960w, /scenes/stage-house-1440.webp 1440w, /scenes/stage-house-2048.webp 2048w" sizes="(max-width: 900px) 100vw, 60vw" width="1440" height="810" alt="" fetchpriority="high" decoding="async" />
+        <span class="bl-hero__body">
+          <span class="bl-meta"><span class="bl-pill bl-pill--sun">{first.tag}</span><span lang={lang}>{T.latest} · {date(`${first.publishedAt}T12:00:00Z`, lang)} · {T.read(minutes(first))}</span></span>
+          <span class="bl-hero__title">{first.title}</span>
+          <span class="bl-hero__text">{plain(first.excerpt)}</span>
+          <span class="bl-hero__cta" lang={lang}>{T.cta} <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="wrap bl-list" aria-labelledby="bl-all">
+      <h2 class="eyebrow" id="bl-all">{T.all}</h2>
+      <ul class="bl-grid" role="list">
+        {rest.map((p) => (
+          <li>
+            <a class="bl-card" href={postHref(p.slug)} lang="sq">
+              <span class="bl-meta"><span class="bl-pill">{p.tag}</span><span lang={lang}>{T.read(minutes(p))}</span></span>
+              <span class="bl-card__title">{p.title}</span>
+              <span class="bl-card__text">{plain(p.excerpt)}</span>
+              <span class="bl-card__foot"><span lang={lang}>{date(`${p.publishedAt}T12:00:00Z`, lang)}</span><span class="bl-card__arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Site>

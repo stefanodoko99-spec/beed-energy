@@ -26,6 +26,8 @@ interface Props {
   tone?: 'paper' | 'ink'; // header colour over the first screen
   chrome?: string; // the phone browser's bar colour (theme-color): the colour at the top of the first screen
   noindex?: boolean;
+  single?: boolean; // the page exists in its own language only (blog articles): no hreflang for the other one
+  ogType?: 'website' | 'article';
   image?: { src: string; alt: string; width?: number | null; height?: number | null }; // the page's share picture (product photo); og.png otherwise
   jsonld?: Record<string, unknown>[];
   loader?: boolean;
@@ -34,7 +36,7 @@ interface Props {
   nativeScroll?: boolean; // form pages (basket, checkout): the browser's own scroll, no smooth-scroll inertia
   categorySlug?: string; // categories.slug_en of the shelf this page belongs to (category and product pages): the header marks its link
 }
-const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, image, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug } = Astro.props;
+const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, single = false, ogType = 'website', image, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug } = Astro.props;
 // lekë or euros on this page (lib/currency.ts): the browser's scripts format in the same currency as the server
 const display = Astro.locals.display ?? { cur: 'all' as const, rate: 0 };
 // One read of the categories for the whole shell: header links, menu and footer.
@@ -83,9 +85,15 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="sq" href={sqUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={sqUrl} />
+    {single ? (
+      <link rel="alternate" hreflang={lang} href={site + path} />
+    ) : (
+      <>
+        <link rel="alternate" hreflang="sq" href={sqUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={sqUrl} />
+      </>
+    )}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     {gVerify && <meta name="google-site-verification" content={gVerify} />}
     {bVerify && <meta name="msvalidate.01" content={bVerify} />}
@@ -99,13 +107,13 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="BeeD" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="BeeD Energy" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={LOCALE[lang].replace('-', '_')} />
-    <meta property="og:locale:alternate" content={LOCALE[lang === 'sq' ? 'en' : 'sq'].replace('-', '_')} />
+    {!single && <meta property="og:locale:alternate" content={LOCALE[lang === 'sq' ? 'en' : 'sq'].replace('-', '_')} />}
     <meta property="og:image" content={shareImg.src} />
     <meta property="og:image:alt" content={shareImg.alt} />
     {shareImg.width && <meta property="og:image:width" content={String(shareImg.width)} />}
