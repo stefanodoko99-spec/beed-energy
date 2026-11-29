@@ -12,6 +12,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 let lenis: Lenis | null = null;
 const listeners = new Set<(on: boolean) => void>();
+const before = new Set<(on: boolean) => void>();
 
 export function motionOn(): boolean {
   return document.documentElement.getAttribute('data-motion') !== 'off';
@@ -64,6 +65,8 @@ export function getLenis() {
 
 /** Switch every moving part on or off: smooth scroll, GSAP tweens, ScrollTriggers (pages listen and rebuild). */
 export function setMotion(on: boolean, persist = true) {
+  // read the page as it is before the switch reflows it (home.ts keeps the reader on the same chapter)
+  before.forEach((fn) => fn(on));
   const d = document.documentElement;
   d.setAttribute('data-motion', on ? 'on' : 'off');
   if (persist) {
@@ -86,6 +89,12 @@ export function setMotion(on: boolean, persist = true) {
 export function onMotionChange(fn: (on: boolean) => void) {
   listeners.add(fn);
   return () => listeners.delete(fn);
+}
+
+/** Runs before the switch changes anything, while the old layout can still be measured. */
+export function onBeforeMotionChange(fn: (on: boolean) => void) {
+  before.add(fn);
+  return () => before.delete(fn);
 }
 
 // Touch-first devices keep native scrolling (nativeScroll above); mouse and trackpad get the smooth wheel.

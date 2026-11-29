@@ -86,6 +86,11 @@ window.addEventListener(
   'scroll',
   () => {
     const y = window.scrollY;
+    // the film's touch snap moves the page by itself (home.ts): that is not the reader scrolling
+    if (root.hasAttribute('data-autoscroll')) {
+      lastY = y;
+      return;
+    }
     if (Math.abs(y - lastY) < 6) return;
     root.setAttribute('data-header', y > lastY && y > 240 && !document.body.hasAttribute('data-keep-header') ? 'hidden' : 'shown');
     lastY = y;
@@ -197,6 +202,8 @@ function runLoader(el: HTMLElement) {
   el.hidden = false;
   el.removeAttribute('aria-hidden');
   root.style.overflow = 'hidden';
+  // overflow:hidden does not stop Lenis: the wheel would scroll the page under the cover
+  getLenis()?.stop();
   // the panels catch the light from the sun's side (it rises on the right) across all three rows
   const panels = [...el.querySelectorAll<SVGGElement>('[data-loader-panels] .loader__panel')].sort((a, b) => Number(b.dataset.x) - Number(a.dataset.x));
   const pct = el.querySelector<HTMLElement>('[data-loader-pct]');
@@ -212,10 +219,15 @@ function runLoader(el: HTMLElement) {
     while (lit < n) panels[lit++].classList.add('is-on');
   };
   const tl = gsap.timeline({ onComplete: finish });
-  // about 1.9 s in all: the sun is up and the farm making energy for 1.3 s, the sun flares, then a 0.35 s curtain
-  // (the hero's entrance waits 1.75 s for it: home.css --pre)
+  // about 1.9 s in all: the sun is up and the farm making energy for 1.3 s, the sun flares, then a 0.35 s curtain.
+  // The hero's entrance is held (html.loader-run, home.css) until the curtain starts, not on a fixed timer.
   tl.to(counter, { v: 100, duration: 1.3, ease: 'power1.inOut', onUpdate: generate }, 0.1);
   tl.add(() => el.classList.add('is-full'), 1.4);
+  // any scrolling that happened before this script ran is undone while the cover is still closed
+  tl.add(() => {
+    if (window.scrollY) window.scrollTo(0, 0);
+  }, 1.59);
+  tl.add(() => root.classList.remove('loader-run'), 1.6);
   tl.to(el, { clipPath: 'inset(0 0 100% 0)', duration: 0.35, ease: 'power3.inOut' }, 1.6);
   const timeout = setTimeout(finish, 2600);
   const skip = el.querySelector<HTMLButtonElement>('[data-loader-skip]');
@@ -227,7 +239,9 @@ function runLoader(el: HTMLElement) {
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
     root.removeAttribute('data-preloader');
+    root.classList.remove('loader-run');
     root.style.overflow = '';
+    getLenis()?.start();
     document.dispatchEvent(new Event('beed:loaded'));
     ScrollTrigger.refresh();
   }

@@ -20,7 +20,7 @@ export const MOTION_SCRIPT =
 export const LOADER_SCRIPT =
   "(function(){var d=document.documentElement,s=false;if(d.getAttribute('data-motion')==='off'||location.hash)return;" +
   "try{s=sessionStorage.getItem('beed-loader')==='1';sessionStorage.setItem('beed-loader','1')}catch(e){}" +
-  "if(!s){d.setAttribute('data-preloader','on');d.classList.add('preloaded')}})();";
+  "if(!s){d.setAttribute('data-preloader','on');d.classList.add('preloaded','loader-run');setTimeout(function(){d.classList.remove('loader-run')},3400)}})();";
 
 const sha = (s: string) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
 const SCRIPT_HASHES = [sha(MOTION_SCRIPT), sha(LOADER_SCRIPT)];

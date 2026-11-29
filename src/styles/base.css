@@ -82,7 +82,11 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--header-h); /* focused/anchored elements never hide under a sticky header */
+  scroll-padding-top: var(--header-h); /* focused/anchored elements never hide under a sticky header (alone: a
+     scroll-margin of the header as well put anchors a whole header too low) */
+  /* the loader, the menu and a stopped Lenis hide the scrollbar: keeping its gutter stops the page shifting sideways
+     (and the film rebuilding) when they open and close */
+  scrollbar-gutter: stable;
 }
 body {
   min-height: 100svh;
@@ -100,7 +104,6 @@ h1, h2, h3 { line-height: 1.1; }
   letter-spacing: -0.03em; word-spacing: 0.1em; /* tighten as size grows: about -0.02em to -0.06em */
 }
 .eyebrow { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em; }
-:target { scroll-margin-top: var(--header-h); }
 /* Lenis (scripts/motion.ts) needs these from its own stylesheet, which was never loaded: the page's real height for
    its measurements, a held page while stopped (menu open), and contained scrolling inside panels it lets through. */
 html.lenis, html.lenis body { height: auto; }

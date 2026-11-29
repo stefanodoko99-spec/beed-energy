@@ -140,16 +140,27 @@ if (table && rows.length && !seen && motionOn() && !location.hash) {
   // On phones the start line sits 140 px above the fixed action bar's top edge, so the first rows are above the bar
   // when it fires (with 'top 80%' they were still under it and the run was skipped). The trigger is spent only
   // after a real run: fan() is false on its early exits and the next pass tries again.
-  ScrollTrigger.create({
+  // Entering only arms it; the run waits for the scroll to stop. The cards launch from the fixed phone action bar but
+  // are placed in page coordinates, so during momentum scrolling they drifted away from where they started.
+  let armed = false;
+  const st = ScrollTrigger.create({
     trigger: table,
     start: () => {
       const b = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : innerHeight;
       return `top ${Math.round(Math.min(innerHeight * 0.8, b - 140))}px`;
     },
     invalidateOnRefresh: true,
-    onEnter: (self) => { if (fan()) self.kill(); },
-    onEnterBack: (self) => { if (fan()) self.kill(); },
+    onEnter: () => (armed = true),
+    onEnterBack: () => (armed = true),
   });
+  const onStop = () => {
+    if (armed && fan()) {
+      armed = false;
+      st.kill();
+      ScrollTrigger.removeEventListener('scrollEnd', onStop);
+    }
+  };
+  ScrollTrigger.addEventListener('scrollEnd', onStop);
 }
 onMotionChange((on) => { if (!on) finish(); });
 

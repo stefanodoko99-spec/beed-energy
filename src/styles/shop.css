@@ -233,7 +233,7 @@
 .section-head__key { color: var(--amber-deep); }
 .section-head__title { font-size: var(--step-4); margin-right: auto; }
 .product__demo { max-width: 70ch; }
-#ofertat, #njoftim { scroll-margin-top: calc(var(--header-h) + 1rem); outline: none; }
+#ofertat, #njoftim { scroll-margin-top: 1rem; outline: none; }
 
 /* offers table */
 .offers { display: grid; gap: 0.75rem; }

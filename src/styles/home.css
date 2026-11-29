@@ -32,6 +32,8 @@
 .cine__shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(20 28 26 / 0.55) 100%), linear-gradient(180deg, rgb(20 28 26 / 0.35) 0%, transparent 18%, transparent 72%, rgb(20 28 26 / 0.7) 100%); }
 .cine__caption { position: absolute; left: max(var(--gutter), calc((100vw - var(--max)) / 2)); bottom: 1.1rem; z-index: 3; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; max-width: 60%; font-size: 0.6875rem; color: rgb(255 255 255 / 0.82); text-shadow: 0 1px 8px rgb(0 0 0 / 0.5); }
 .cine__caption [data-caption-layer] { color: var(--sun); }
+/* the live chapter's name has a line of its own, so a longer title never reflows the caption or the AI stamp */
+html.js[data-motion="on"] .cine__caption [data-caption-layer] { order: 2; flex-basis: 100%; min-height: 1lh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cine__stamp { color: rgb(255 255 255 / 0.6); }
 .stage__keys { position: absolute; right: max(var(--gutter), calc((100vw - var(--max)) / 2)); bottom: 0.9rem; z-index: 3; display: flex; gap: 0.3rem; }
 .stage__key { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 10px; text-decoration: none; font: 500 0.75rem var(--font-mono); color: #fff; background: rgb(36 47 44 / 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px var(--glass-line); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 300ms var(--ease-spring); }
@@ -40,7 +42,6 @@
 
 /* the chapters as cards: two columns of slate glass, each with its close-up on top */
 .chapters { list-style: none; margin: 0 auto; max-width: var(--max); padding: clamp(1.5rem, 3vw, 3rem) var(--gutter) var(--section-gap); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(32rem, 100%), 1fr)); gap: var(--gutter); }
-.chapter { scroll-margin-top: var(--header-h); }
 .chapter__card { display: flex; flex-direction: column; gap: 1rem; height: 100%; padding: clamp(1.25rem, 1rem + 1.2vw, 2.25rem); border-radius: 26px; background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px var(--line-on-teal); }
 .chapter__shot { display: block; width: calc(100% + 2 * clamp(1.25rem, 1rem + 1.2vw, 2.25rem)); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: calc(-1 * clamp(1.25rem, 1rem + 1.2vw, 2.25rem)) calc(-1 * clamp(1.25rem, 1rem + 1.2vw, 2.25rem)) 0.25rem; border-radius: 26px 26px 0 0; }
 .chapter__key { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; font-size: 0.75rem; color: var(--on-teal-2); }
@@ -131,7 +132,7 @@ html.js[data-motion="on"] .cine__spot::after { animation: cine-ping 2.2s var(--e
    on the left. Phones: the same glass across the lower part of the screen, above the dock. */
 html.js[data-motion="on"] .chapters { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; z-index: 2; height: 100svh; display: block; max-width: none; margin: 0; padding: 0; pointer-events: none; }
 html.js[data-motion="on"] .chapter { position: absolute; inset: 0; display: flex; align-items: center; padding: calc(var(--header-h) + 0.75rem) var(--gutter) 1.5rem max(var(--gutter), calc((100vw - var(--max)) / 2)); }
-html.js[data-motion="on"] .chapter__card { height: auto; max-height: calc(100svh - var(--header-h) - 2.5rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; gap: 0.8rem; opacity: 0; visibility: hidden;
+html.js[data-motion="on"] .chapter__card { height: auto; max-height: calc(100svh - var(--header-h) - 2.5rem); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; gap: 0.8rem; opacity: 0; visibility: hidden;
   background: rgb(30 40 37 / 0.66); -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%); box-shadow: inset 0 1px 0 var(--glass-line), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 30px 60px rgb(0 0 0 / 0.28); }
 html.js[data-motion="on"] .chapter.is-active .chapter__card { pointer-events: auto; }
 /* phones and tablets: the frosted blur behind the card was redrawn on every frame of the film (the picture under it
@@ -174,6 +175,11 @@ html.js[data-motion="on"] .chapter__shot { display: none; }
   html.js[data-motion="on"] .cine__caption { top: calc(var(--header-h) + 0.35rem); }
   html.js[data-motion="on"] .cine__caption > :first-child { display: none; }
   html.js[data-motion="on"] .cine__stamp { display: inline; }
+  /* the finale has no close-up behind it, so its card may use the height the others leave to the picture */
+  html.js[data-motion="on"] .chapter--final .chapter__card { max-height: calc(100svh - var(--header-h) - var(--stack-clear, 5rem) - 3rem); }
+  html.js[data-motion="on"] .chapter--final .final { padding: 0.9rem; }
+  html.js[data-motion="on"] .chapter--final .final__num { font-size: 2.75rem; }
+  html.js[data-motion="on"] .chapter--final .chapter__card > p:not(.chapter__key) { font-size: 0.875rem; }
 }
 
 /* ---------- teasers: solar packages + guide (src/components/HomeTeasers.astro), static in every mode ---------- */
@@ -376,20 +382,20 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: var(--o, 1); }
   .vcard--b a { border-radius: 26px; }
 }
 
-/* the entrance and the scroll depth: CSS only, with motion on; html.preloaded waits for the battery loader */
+/* the entrance: CSS only, with motion on; html.loader-run holds it while the loader's cover is up */
 @keyframes vrise { from { transform: translateY(112%); } }
-@keyframes vpop { from { transform: scale(0.2) rotate(-50deg); opacity: 0; } }
+@keyframes vpop { from { transform: translateY(0) scale(0.2) rotate(-50deg); opacity: 0; } to { transform: translateY(-5%) scale(1) rotate(-3deg); } } /* ends on vfloat's first frame */
 @keyframes vfloat { from { transform: translateY(-5%) rotate(-3deg); } to { transform: translateY(5%) rotate(3deg); } }
 @keyframes vfade { from { opacity: 0; transform: translateY(18px); } }
 @keyframes vzoom { from { transform: scale(1.1); } }
 @keyframes vdraw { from { stroke-dashoffset: 1; } }
 @keyframes vtag-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
 @keyframes vping { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
-@keyframes vpar { to { transform: translateY(12%); } }
-@keyframes vlift { to { transform: translateY(-18%); opacity: 0.3; } }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-motion="on"] .vhero { --pre: 0s; }
-  html[data-motion="on"].preloaded .vhero { --pre: 1.75s; }
+  /* the entrance waits for the loader's curtain (html.loader-run, removed by site.ts as the curtain starts, after
+     3.4 s at the latest), not a fixed timer: Skip no longer leaves a blank hero, a slow load no longer half-plays it */
+  html[data-motion="on"] .vhero { --pre: 0.1s; }
+  html.loader-run .vhero, html.loader-run .vhero * { animation-play-state: paused !important; }
   html[data-motion="on"] .vhero__img { animation: vzoom 2.6s var(--ease-out) var(--pre) both; }
   html[data-motion="on"] [data-vhero-word] { animation: vrise 1.15s var(--ease-out) calc(var(--pre) + 0.1s + var(--d, 0s)) both; }
   html[data-motion="on"] .vhero__volt { animation: vpop 0.9s var(--ease-spring) calc(var(--pre) + var(--d, 0s)) both, vfloat 3.2s ease-in-out calc(var(--pre) + 1.6s) infinite alternate; }
@@ -408,9 +414,5 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: var(--o, 1); }
     html[data-motion="on"] .vcard a:hover .vcard__img { transform: scale(1.06); }
     html[data-motion="on"] .vhero__card { transition: transform 360ms var(--ease-spring), background-color 200ms var(--ease-out); }
     html[data-motion="on"] .vhero__card:hover { transform: translateY(-4px); background: rgb(61 78 73 / 0.72); }
-  }
-  @supports (animation-timeline: view()) {
-    html[data-motion="on"] .vhero__frame { animation: vpar linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    html[data-motion="on"] .vhero__top { animation: vlift linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
   }
 }

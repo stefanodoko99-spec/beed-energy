@@ -578,11 +578,14 @@ html[data-preloader="on"] .loader { animation: loader-gone 0.01s 3.4s forwards; 
 
 /* ---------- page transition (cross-document): the new sheet slides in from below ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) { animation: 260ms var(--ease-in-out) both vt-out; }
-  ::view-transition-new(root) { animation: 420ms var(--ease-out) both vt-in; }
+  /* a short crossfade between pages: the bottom-up wipe revealed a product page's hero last and slid the fixed bars */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: var(--ease-out); }
 }
-@keyframes vt-out { to { opacity: 0.4; transform: translateY(-2%); } }
-@keyframes vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* the header, dock and phone action bar stay put across a page change instead of moving with the page */
+.site-header { view-transition-name: site-header; }
+.dock { view-transition-name: dock; }
+.actionbar { view-transition-name: actionbar; }
+::view-transition-group(site-header), ::view-transition-group(dock), ::view-transition-group(actionbar) { animation: none; }
 html[data-motion="off"]::view-transition-old(root), html[data-motion="off"]::view-transition-new(root) { animation: none; }
 
 /* ---------- reveal helpers (GSAP sets the start state only when motion is on) ---------- */
