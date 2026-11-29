@@ -18,12 +18,15 @@ const day = (v: string | null | undefined) => (v && /^\d{4}-\d{2}-\d{2}/.test(v)
 
 export const GET: APIRoute = async ({ url, site }) => {
   const origin = site?.origin ?? url.origin;
-  const entries: Entry[] = STATIC.map((k) => ({ sq: href('sq', k), en: href('en', k) }));
-  const [cats, products, sellers] = await Promise.all([
+  const [cats, products, sellers, projects] = await Promise.all([
     all<{ slug_sq: string; slug_en: string }>('SELECT slug_sq, slug_en FROM categories WHERE active = 1 ORDER BY sort, id'),
     all<{ slug: string; updated_at: string | null }>("SELECT slug, updated_at FROM products WHERE status = 'published' ORDER BY id"),
     all<{ slug: string }>("SELECT slug FROM sellers WHERE status = 'active' ORDER BY id"),
+    all<{ id: number }>("SELECT id FROM projects WHERE status = 'published' AND consent = 1 LIMIT 1"),
   ]);
+  // Same rule as the pages' noindex: the seller directory only with several sellers, /projekte only with a project.
+  const skip = (k: RouteKey) => (k === 'sellers' && sellers.length <= 1) || (k === 'projects' && projects.length === 0);
+  const entries: Entry[] = STATIC.filter((k) => !skip(k)).map((k) => ({ sq: href('sq', k), en: href('en', k) }));
   for (const c of cats) entries.push({ sq: href('sq', 'category', { slug: c.slug_sq }), en: href('en', 'category', { slug: c.slug_en }) });
   for (const p of products) entries.push({ sq: href('sq', 'product', { slug: p.slug }), en: href('en', 'product', { slug: p.slug }), lastmod: day(p.updated_at) });
   for (const s of sellers) entries.push({ sq: href('sq', 'seller', { slug: s.slug }), en: href('en', 'seller', { slug: s.slug }) });

@@ -95,7 +95,7 @@ const lowest = mins.length ? Math.min(...mins) : null;
       <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'} class="crumbs">
         <ol><li><a href={href(lang, 'home')}>{t.home}</a></li><li><a href={href(lang, 'shop')}>{t.shop}</a></li><li aria-current="page">{C.h1}</li></ol>
       </nav>
-      <h1 class="poster poster--s" tabindex="-1">{C.h1}</h1>
+      <h1 class="title title--xl pg-title" tabindex="-1">{C.h1}</h1>
       {items.length > 0 && (
         <>
           <TitleBlock class="shop-head__tb" items={[

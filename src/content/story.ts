@@ -117,7 +117,7 @@ export const LAYERS: Layer[] = [
       },
       {
         value: { sq: '19:00–23:00', en: '19:00–23:00' },
-        text: { sq: 'orët e pikut (prill–tetor) për bizneset në 0,4 kV: 16,1 lekë/kWh; familjet nuk kanë çmim për orët e pikut', en: 'peak hours (Apr–Oct) for businesses at 0.4 kV: 16.1 lekë/kWh; households have no peak price' },
+        text: { sq: 'orët e pikut (prill–tetor) për bizneset në 0,4 kV: 16,1 lekë/kWh; familjet nuk kanë çmim për orët e pikut', en: 'peak hours (Apr–Oct) for businesses at 0.4 kV: 16.1 ALL/kWh; households have no peak price' },
         source: ERE_TAR,
       },
     ],
@@ -135,7 +135,7 @@ export const LAYERS: Layer[] = [
         value: { sq: '700 kWh', en: '700 kWh' },
         text: {
           sq: 'në muaj është kufiri i familjeve në vitin 2026: deri në këtë kufi 8,5 lekë/kWh, mbi të 9,5 lekë për çdo kWh të muajit',
-          en: 'a month is the household threshold in 2026: up to it 8.5 lekë/kWh, above it 9.5 lekë on every kWh of the month',
+          en: 'a month is the household threshold in 2026: up to it 8.5 ALL/kWh, above it 9.5 ALL on every kWh of the month',
         },
         source: ERE_TAR,
       },
@@ -155,7 +155,7 @@ export const LAYERS: Layer[] = [
         source: ereAr({ sq: 'f. 18', en: 'p. 18' }),
       },
       {
-        value: { sq: '22 lekë/kWh', en: '22 lekë/kWh' },
+        value: { sq: '22 lekë/kWh', en: '22 ALL/kWh' },
         text: {
           sq: 'paguajnë stacionet e karikimit mbi 11 kW që nga 1 nëntori 2025 (25,3 në orët e pikut); karikuesi i shtëpisë deri në 11 kW mbetet me çmimin e kategorisë së klientit',
           en: 'is what charging stations above 11 kW pay from 1 November 2025 (25.3 at peak hours); a home charger up to 11 kW stays on the customer’s normal tariff',

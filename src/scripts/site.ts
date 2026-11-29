@@ -1,6 +1,7 @@
 // Shell behaviour on every public page: energy-saving switch, menu dialog, header hide on scroll,
-// basket and compare forms without reloads, toasts, the once-per-session loader and simple reveals.
-import { gsap, motionOn, setMotion, onMotionChange, ScrollTrigger, getLenis } from './motion';
+// basket and compare forms without reloads and toasts. No GSAP here (motion-state.ts): the few movements are WAAPI,
+// transform/opacity/clip only. The loader is home.ts; the [data-reveal] reveals are motion.ts (home, guide).
+import { motionOn, setMotion, getLenis, token, ms } from './motion-state';
 import { setCount } from './counts';
 import { confirmButton } from './micro';
 
@@ -33,7 +34,27 @@ export function toast(text: string, link?: { href: string; label: string }) {
     el.append(a);
   }
   toasts.append(el);
-  setTimeout(() => el.remove(), 4200);
+  // fades out after 4.2 s; a pointer on it or keyboard focus in it holds it (its countdown line pauses in CSS)
+  let t = 0;
+  const out = () => {
+    el.classList.add('is-out');
+    setTimeout(() => el.remove(), motionOn() ? 200 : 0);
+  };
+  const wait = (n: number) => {
+    clearTimeout(t);
+    t = window.setTimeout(out, n);
+  };
+  const hold = () => clearTimeout(t);
+  const go = () => {
+    if (!el.matches(':hover') && !el.contains(document.activeElement)) wait(1500);
+  };
+  el.addEventListener('pointerenter', hold);
+  el.addEventListener('focusin', hold);
+  el.addEventListener('pointerleave', go);
+  el.addEventListener('focusout', () => setTimeout(go));
+  // a toast with a link stays longer, so a keyboard or screen-reader user can reach it (its line runs 8 s in CSS)
+  if (link) el.classList.add('toast--long');
+  wait(link ? 8000 : 4200);
 }
 
 // ---------- menu (a modal dialog: focus trapped, Esc closes, focus returns) ----------
@@ -47,9 +68,16 @@ function openMenu(from: HTMLElement) {
   openers.forEach((b) => b.setAttribute('aria-expanded', 'true'));
   root.style.overflow = 'hidden';
   getLenis()?.stop(); // the page behind holds still; the wheel scrolls the menu itself
+  menu.getAnimations().forEach((x) => x.cancel()); // a close still running
   if (motionOn()) {
-    gsap.fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.42, ease: 'power3.out' });
-    gsap.fromTo(menu.querySelectorAll('.menu__cat, .menu__big a, .menu__links a'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.018, ease: 'power2.out', delay: 0.08 });
+    const ease = token('--ease-out', 'ease-out');
+    menu.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], { duration: 340, easing: ease });
+    // the whole stagger spreads over 180 ms however many rows there are, so the last row settles about 0.5 s after the tap
+    const rows = [...menu.querySelectorAll('.menu__cat, .menu__big a, .menu__links a')];
+    const step = rows.length > 1 ? 180 / (rows.length - 1) : 0;
+    rows.forEach((el, i) =>
+      el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: 60 + i * step, easing: ease, fill: 'backwards' }),
+    );
   }
   menu.querySelector<HTMLElement>('[data-menu-close]')?.focus();
 }
@@ -62,8 +90,19 @@ function closeMenu() {
     openers.forEach((b) => b.setAttribute('aria-expanded', 'false'));
     lastOpener?.focus();
   };
-  if (motionOn()) gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.28, ease: 'power2.in', onComplete: done });
-  else done();
+  if (motionOn()) {
+    const dur = 240;
+    const a = menu.animate([{ clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: dur, easing: token('--ease-in-out', 'ease-in'), fill: 'forwards' });
+    let over = false;
+    const end = () => {
+      if (over) return;
+      over = true;
+      done();
+      a.cancel();
+    };
+    a.onfinish = end;
+    setTimeout(end, dur + 100); // a page that renders no frames (a background tab) never fires onfinish
+  } else done();
 }
 openers.forEach((b) => b.addEventListener('click', () => openMenu(b)));
 menu?.querySelector('[data-menu-close]')?.addEventListener('click', closeMenu);
@@ -82,6 +121,13 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- header hides while reading down, returns on the way up ----------
 let lastY = window.scrollY;
+let headerState = root.getAttribute('data-header') ?? '';
+// written only when it changes: every write to <html> restyles the document mid-scroll
+const setHeader = (v: string) => {
+  if (v === headerState) return;
+  headerState = v;
+  root.setAttribute('data-header', v);
+};
 window.addEventListener(
   'scroll',
   () => {
@@ -92,11 +138,41 @@ window.addEventListener(
       return;
     }
     if (Math.abs(y - lastY) < 6) return;
-    root.setAttribute('data-header', y > lastY && y > 240 && !document.body.hasAttribute('data-keep-header') ? 'hidden' : 'shown');
+    setHeader(y > lastY && y > 240 && !document.body.hasAttribute('data-keep-header') ? 'hidden' : 'shown');
     lastY = y;
   },
   { passive: true },
 );
+
+// ---------- lazy photos fade in once loaded (global.css img.is-loading; cached and no-JS ones never hide) ----------
+function fadeLazy(scope: ParentNode = document) {
+  scope.querySelectorAll<HTMLImageElement>('img.ph[loading="lazy"], img.vcard__img').forEach((img) => {
+    if (img.complete) return;
+    img.classList.add('is-loading');
+    const done = () => img.classList.remove('is-loading');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+}
+fadeLazy();
+
+// ---------- the product card's photo becomes the product page's photo (cross-document view transition) ----------
+// Only the clicked card's photo carries the name, and the product page's own main photo gives its name up first, so
+// a product-to-product step never has two elements named prod-photo (that would skip the transition altogether).
+const clearPhotoNames = () =>
+  document.querySelectorAll<HTMLElement>('.pcard .ph[style*="view-transition-name"], .gallery__main > .ph').forEach((x) => (x.style.viewTransitionName = 'none'));
+document.addEventListener('click', (e) => {
+  if (!motionOn() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as Element).closest?.<HTMLAnchorElement>('.pcard a[href]');
+  const ph = a?.closest('.pcard')?.querySelector<HTMLElement>('.ph');
+  if (!ph) return;
+  clearPhotoNames();
+  ph.style.viewTransitionName = 'prod-photo';
+});
+// back from the product page (bfcache): the card would still hold the name
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) document.querySelectorAll<HTMLElement>('.pcard .ph, .gallery__main > .ph').forEach((x) => (x.style.viewTransitionName = ''));
+});
 
 // ---------- counts: number, screen-reader sentence and stamp for both counters (src/scripts/counts.ts) ----------
 
@@ -172,77 +248,5 @@ function renderTray(data: { ids: number[]; items: { id: number; brand: string; m
   if (go) go.href = `${msg.compareHref}?p=${data.ids.join(',')}`;
   const hiddenByPage = document.body.hasAttribute('data-no-tray');
   tray.hidden = hiddenByPage || data.items.length === 0;
-  if (!tray.hidden && motionOn()) gsap.fromTo(tray, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' });
-}
-
-// ---------- reveals: [data-reveal] fade-rise once; never on tap targets inside the first screen ----------
-function reveals() {
-  if (!motionOn()) return;
-  gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
-    gsap.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-  });
-  // Dimension lines draw themselves: [data-draw] svg paths/lines with pathLength.
-  gsap.utils.toArray<SVGElement>('[data-draw] line, [data-draw] path, [data-draw] rect, [data-draw] circle').forEach((p) => p.setAttribute('pathLength', '1'));
-}
-reveals();
-onMotionChange((on) => {
-  if (!on) {
-    ScrollTrigger.getAll().forEach((st) => st.vars.once && st.kill());
-    gsap.set('[data-reveal]', { clearProps: 'opacity,transform' });
-  }
-});
-
-// ---------- loader: home only, once per session, about 1.9 s, hard time-out 2.6 s ----------
-// Whether it plays was decided in <head> before the first paint (LOADER_SCRIPT, src/lib/csp.ts), which
-// already shows the cover; this only animates it and takes it away.
-const loader = document.querySelector<HTMLElement>('[data-loader]');
-if (loader && root.getAttribute('data-preloader') === 'on') runLoader(loader);
-function runLoader(el: HTMLElement) {
-  el.hidden = false;
-  el.removeAttribute('aria-hidden');
-  root.style.overflow = 'hidden';
-  // overflow:hidden does not stop Lenis: the wheel would scroll the page under the cover
-  getLenis()?.stop();
-  // the panels catch the light from the sun's side (it rises on the right) across all three rows
-  const panels = [...el.querySelectorAll<SVGGElement>('[data-loader-panels] .loader__panel')].sort((a, b) => Number(b.dataset.x) - Number(a.dataset.x));
-  const pct = el.querySelector<HTMLElement>('[data-loader-pct]');
-  const kwh = el.querySelector<HTMLElement>('[data-loader-kwh]');
-  const kwhFmt = new Intl.NumberFormat(root.lang === 'en' ? 'en-GB' : 'sq-AL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const counter = { v: 0 };
-  let lit = 0;
-  const generate = () => {
-    if (pct) pct.textContent = String(Math.round(counter.v));
-    // a day of a 10 kWp roof near Tirana, about 42 kWh, made while the bar fills
-    if (kwh) kwh.textContent = kwhFmt.format((counter.v / 100) * 42);
-    const n = Math.min(panels.length, Math.ceil((counter.v / 100) * panels.length - 1e-6));
-    while (lit < n) panels[lit++].classList.add('is-on');
-  };
-  const tl = gsap.timeline({ onComplete: finish });
-  // about 1.9 s in all: the sun is up and the farm making energy for 1.3 s, the sun flares, then a 0.35 s curtain.
-  // The hero's entrance is held (html.loader-run, home.css) until the curtain starts, not on a fixed timer.
-  tl.to(counter, { v: 100, duration: 1.3, ease: 'power1.inOut', onUpdate: generate }, 0.1);
-  tl.add(() => el.classList.add('is-full'), 1.4);
-  // any scrolling that happened before this script ran is undone while the cover is still closed
-  tl.add(() => {
-    if (window.scrollY) window.scrollTo(0, 0);
-  }, 1.59);
-  tl.add(() => root.classList.remove('loader-run'), 1.6);
-  tl.to(el, { clipPath: 'inset(0 0 100% 0)', duration: 0.35, ease: 'power3.inOut' }, 1.6);
-  const timeout = setTimeout(finish, 2600);
-  const skip = el.querySelector<HTMLButtonElement>('[data-loader-skip]');
-  skip?.addEventListener('click', finish);
-  skip?.focus(); // the first Tab must reach Skip, not the page behind the cover
-  function finish() {
-    clearTimeout(timeout);
-    tl.kill();
-    el.hidden = true;
-    el.setAttribute('aria-hidden', 'true');
-    root.removeAttribute('data-preloader');
-    root.classList.remove('loader-run');
-    root.style.overflow = '';
-    getLenis()?.start();
-    document.dispatchEvent(new Event('beed:loaded'));
-    ScrollTrigger.refresh();
-  }
+  if (!tray.hidden && motionOn()) tray.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: ms('--dur-slow', 300), easing: token('--ease-out', 'ease-out') });
 }

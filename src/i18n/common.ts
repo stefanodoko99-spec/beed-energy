@@ -4,11 +4,11 @@ import type { Lang } from '../lib/i18n';
 export const common = {
   sq: {
     skip: 'Kalo te përmbajtja',
-    brandTag: 'Treg për energjinë e rinovueshme dhe ndërtimin',
+    brandTag: 'Dyqani online për energjinë e rinovueshme dhe ndërtimin',
     nav: { shop: 'Dyqani', compare: 'Krahaso', cart: 'Shporta', menu: 'Menu', close: 'Mbyll', search: 'Kërko', categories: 'Kategoritë', calculator: 'Kalkulatori', sellers: 'Shitësit', quote: 'Kërko ofertë', sell: 'Shit me ne', about: 'Rreth nesh', contact: 'Kontakt', home: 'Kreu', blog: 'Blogu' },
     lang: { sq: 'Shqip', en: 'English', switchTo: 'Switch to English' },
     saver: { label: 'Kursim energjie', on: 'Kursimi i energjisë është i ndezur: animacionet janë ndalur.', off: 'Kursimi i energjisë është i fikur.', hint: 'Ndal animacionet dhe efektet e rënda' },
-    menu: { heading: 'Kategoritë', products: (n: number) => `${n} produkte`, from: 'nga', empty: 'pa oferta ende', allShop: 'I gjithë dyqani', tools: 'Mjete', hours: 'Tregu është i hapur 24 orë, shitësit përgjigjen në ditët e punës.' },
+    menu: { heading: 'Kategoritë', products: (n: number) => `${n} produkte`, from: 'nga', empty: 'pa oferta ende', allShop: 'I gjithë dyqani', tools: 'Mjete', hours: 'Dyqani është i hapur 24 orë; ju përgjigjemi në ditët e punës.' },
     groups: { energy: 'Energji e rinovueshme', efficiency: 'Efikasitet energjetik', build: 'Ndërtim' },
     cartCount: (n: number) => (n === 1 ? '1 artikull në shportë' : `${n} artikuj në shportë`),
     compareCount: (n: number) => (n === 1 ? '1 produkt për krahasim' : `${n} produkte për krahasim`),
@@ -17,9 +17,9 @@ export const common = {
     loader: { skip: 'Kalo', loading: 'Duke prodhuar energji' },
     footer: {
       shop: 'Dyqani', company: 'Kompania', help: 'Ndihmë', legal: 'Ligjore',
-      about: 'BeeD Energy është treg online për energjinë e rinovueshme në Shqipëri: furnitorët dhe instaluesit shesin panele diellore, bateri, pompa nxehtësie dhe karikues për makina elektrike, krah për krah me kompanitë e ndërtimit që shesin izolim dhe materiale ndërtimi.',
-      operator: 'Tregu drejtohet nga BeeD Consulting sh.p.k. · NIPT M41722050A · Tiranë',
-      prices: 'Çmimet janë në lekë dhe përfshijnë TVSH-në 20% (për shitësit e regjistruar për TVSH).',
+      about: 'BeeD Energy është dyqani online i BeeD Consulting për energjinë e rinovueshme në Shqipëri: panele diellore, bateri, pompa nxehtësie, karikues për makina elektrike, izolim dhe materiale ndërtimi.',
+      operator: 'BeeD Energy drejtohet nga BeeD Consulting sh.p.k. · NIPT M41722050A · Tiranë',
+      prices: 'Çmimet janë në lekë dhe përfshijnë TVSH-në 20%.',
       terms: 'Kushtet e përdorimit', privacy: 'Privatësia', returns: 'Kthimet dhe e drejta e heqjes dorë nga kontrata', delivery: 'Dërgesa', payments: 'Pagesat',
       top: 'Kthehu lart',
       // the footer as a mini website (2026-11-01): a closing hero, the shop, the tools, the map of the site
@@ -43,11 +43,11 @@ export const common = {
   },
   en: {
     skip: 'Skip to content',
-    brandTag: 'The marketplace for renewable energy and building',
+    brandTag: 'The online shop for renewable energy and building',
     nav: { shop: 'Shop', compare: 'Compare', cart: 'Basket', menu: 'Menu', close: 'Close', search: 'Search', categories: 'Categories', calculator: 'Calculator', sellers: 'Sellers', quote: 'Request a quote', sell: 'Sell with us', about: 'About', contact: 'Contact', home: 'Home', blog: 'Blog' },
     lang: { sq: 'Shqip', en: 'English', switchTo: 'Kalo në shqip' },
     saver: { label: 'Energy saving', on: 'Energy saving is on: animations are stopped.', off: 'Energy saving is off.', hint: 'Stop animations and heavy effects' },
-    menu: { heading: 'Categories', products: (n: number) => `${n} products`, from: 'from', empty: 'no offers yet', allShop: 'The whole shop', tools: 'Tools', hours: 'The market is open 24 hours; sellers reply on working days.' },
+    menu: { heading: 'Categories', products: (n: number) => `${n} products`, from: 'from', empty: 'no offers yet', allShop: 'The whole shop', tools: 'Tools', hours: 'The shop is open 24 hours; we reply on working days.' },
     groups: { energy: 'Renewable energy', efficiency: 'Energy efficiency', build: 'Building' },
     cartCount: (n: number) => (n === 1 ? '1 item in the basket' : `${n} items in the basket`),
     compareCount: (n: number) => (n === 1 ? '1 product to compare' : `${n} products to compare`),
@@ -56,9 +56,9 @@ export const common = {
     loader: { skip: 'Skip', loading: 'Generating energy' },
     footer: {
       shop: 'Shop', company: 'Company', help: 'Help', legal: 'Legal',
-      about: 'BeeD Energy is an online marketplace for renewable energy in Albania: suppliers and installers sell solar panels, batteries, heat pumps and EV chargers, side by side with construction companies selling insulation and building materials.',
-      operator: 'The marketplace is run by BeeD Consulting sh.p.k. · NIPT M41722050A · Tirana',
-      prices: 'Prices are in lekë (ALL) and include 20% VAT (for VAT-registered sellers).',
+      about: 'BeeD Energy is BeeD Consulting’s online shop for renewable energy in Albania: solar panels, batteries, heat pumps, EV chargers, insulation and building materials.',
+      operator: 'BeeD Energy is run by BeeD Consulting sh.p.k. · NIPT M41722050A · Tirana',
+      prices: 'Prices are in lekë (ALL) and include 20% VAT.',
       terms: 'Terms of use', privacy: 'Privacy', returns: 'Returns and withdrawal', delivery: 'Delivery', payments: 'Payments',
       top: 'Back to top',
       heroEyebrow: 'Ready for the sun?',

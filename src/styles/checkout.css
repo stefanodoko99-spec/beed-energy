@@ -33,7 +33,9 @@
 }
 
 /* ---------- summary card ---------- */
-.sumcard { border: 1px solid var(--line-strong); border-top: 3px solid var(--teal); background: var(--paper); padding: 1.1rem 1.15rem 1.25rem; display: grid; gap: 1rem; }
+.sumcard { border: 0; background: var(--card); box-shadow: var(--card-ring); padding: 1.1rem 1.15rem 1.25rem; display: grid; gap: 1rem; }
+/* the accent: a short lemon pill above the card's label instead of a heavy top rule */
+.sumcard > .eyebrow::before { content: ''; display: block; width: 2.5rem; height: 4px; border-radius: var(--pill); background: var(--sun); margin-bottom: 0.6rem; }
 .sumcard > .eyebrow { color: var(--ink); }
 .sumcard__city { display: grid; gap: 0.6rem; }
 .totals { display: grid; border-top: 1px solid var(--line); }
@@ -60,15 +62,15 @@ html.js .co-nojs-hint { display: none; }
 }
 
 /* ---------- parcels ---------- */
-.parcel { border: 1px solid var(--line-strong); background: var(--paper); margin-bottom: 1.5rem; }
-.parcel__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line-strong); background: var(--teal-tint); }
+.parcel { border: 0; background: var(--card); box-shadow: var(--card-ring); overflow: hidden; margin-bottom: 1.5rem; }
+.parcel__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); background: var(--teal-tint); }
 .parcel__key { color: var(--amber-deep); grid-row: span 2; }
-.parcel__seller { font-weight: 700; font-size: var(--step-1); font-stretch: 85%; line-height: 1.15; overflow-wrap: anywhere; }
+.parcel__seller { font-weight: 600; letter-spacing: -0.015em; font-size: var(--step-1); line-height: 1.15; overflow-wrap: anywhere; }
 .parcel__seller a { text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .parcel__seller a:hover { text-decoration: underline; } }
 .parcel__tags { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; }
 .parcel__lines { list-style: none; padding: 0; margin: 0; }
-.parcel__foot { padding: 0.75rem 1.1rem 0.9rem; border-top: 1px dashed var(--line-strong); }
+.parcel__foot { padding: 0.75rem 1.1rem 0.9rem; border-top: 1px solid var(--line); }
 .parcel__sum { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 2rem; }
 .parcel__sum > div { display: flex; gap: 0.75rem; align-items: baseline; }
 .parcel__sum dt { font-size: 0.8125rem; color: var(--ink-2); }
@@ -91,7 +93,7 @@ html.js .co-nojs-hint { display: none; }
 .bline__qty { grid-area: qty; }
 .bline__total { grid-area: total; text-align: right; align-self: end; font-size: 1.0625rem; }
 .bline__remove { grid-area: remove; justify-self: end; align-self: start; }
-.bline__problem { margin-top: 0.4rem; padding: 0.6rem 0.75rem; border-left: 4px solid var(--sun); background: var(--teal-tint); font-size: 0.875rem; display: grid; gap: 0.5rem; }
+.bline__problem { margin-top: 0.4rem; padding: 0.6rem 0.75rem 0.6rem 0.95rem; border-radius: var(--radius-m); box-shadow: inset 4px 0 0 var(--sun); background: var(--teal-tint); font-size: 0.875rem; display: grid; gap: 0.5rem; }
 .bline__problem p { color: var(--ink); font-weight: 600; }
 .bline[data-problem="gone"] .bline__fig, .bline[data-problem="gone"] .bline__unit { opacity: 0.55; }
 .bline--order { grid-template-columns: 4rem minmax(0, 1fr) auto; grid-template-areas: 'fig info total'; }
@@ -105,11 +107,11 @@ html.js .co-nojs-hint { display: none; }
 }
 
 /* quantity stepper: three small forms that read as one control */
-.stepper { display: inline-flex; align-items: stretch; height: 48px; border: 1px solid var(--line-ui); background: var(--paper); }
+.stepper { display: inline-flex; align-items: stretch; height: 48px; border: 1px solid var(--line-ui); background: var(--card); }
 .stepper form { display: contents; }
 .stepper button { min-width: 44px; padding: 0 0.6rem; background: none; border: 0; color: inherit; font: 500 1.25rem/1 var(--font-mono); cursor: pointer; transition: background-color 120ms var(--ease-out); }
 .stepper button:active { background: var(--paper-2); }
-@media (hover: hover) and (pointer: fine) { .stepper button:hover { background: var(--paper-2); } }
+@media (hover: hover) and (pointer: fine) { .stepper button:hover { background: var(--teal-tint); } }
 .stepper__input { width: 3.75rem; border: 0; border-inline: 1px solid var(--line); text-align: center; font: 500 1rem var(--font-mono); background: transparent; color: inherit; -moz-appearance: textfield; appearance: textfield; }
 .stepper__input::-webkit-inner-spin-button, .stepper__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .stepper__input[aria-invalid="true"] { box-shadow: inset 0 -3px 0 var(--amber-deep); }
@@ -124,14 +126,14 @@ html.js .stepper__save { display: none; }
 /* ---------- checkout form: numbered sheet sections ---------- */
 .co-form { display: grid; gap: 0; }
 .co-sec { border-top: 1px solid var(--line-strong); padding: 1.5rem 0 2.25rem; display: grid; gap: 1.25rem; }
-.co-sec:first-of-type { border-top: 3px solid var(--teal); }
-.co-sec__h { display: flex; align-items: baseline; gap: 0.9rem; font-stretch: 75%; font-weight: 750; font-size: var(--step-3); line-height: 1; letter-spacing: -0.01em; word-spacing: 0.06em; }
-.co-sec__h .key { font-size: 0.875rem; color: var(--text); background: var(--sun); font-stretch: 100%; padding: 0.25rem 0.4rem; border: 1px solid var(--sun); }
+.co-sec:first-of-type { border-top: 0; padding-top: 0.5rem; }
+.co-sec__h { display: flex; align-items: baseline; gap: 0.9rem; font-weight: 300; font-size: var(--step-3); line-height: 1; letter-spacing: -0.035em; word-spacing: 0.06em; }
+.co-sec__h .key { align-self: center; font-size: 0.8125rem; color: var(--text); background: var(--sun); padding: 0.3rem 0.55rem; border: 0; border-radius: var(--pill); letter-spacing: 0.02em; }
 .co-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .co-legend { display: block; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem; padding: 0; }
 .choice-row--2 { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
 .choice > span { display: grid; gap: 0.2rem; }
-.choice:has(input:disabled) { cursor: not-allowed; border-style: dashed; }
+.choice:has(input:disabled) { cursor: not-allowed; background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 .choice:has(input:disabled) strong { color: var(--ink-2); }
 .co-codoff { color: var(--ink); font-weight: 600; }
 .co-testtag { white-space: normal; text-transform: none; letter-spacing: 0; line-height: 1.3; margin-top: 0.3rem; justify-self: start; }
@@ -142,10 +144,10 @@ html.js .stepper__save { display: none; }
 .co-err-block { margin-bottom: 0.6rem; }
 .co-biz { display: grid; gap: 0.5rem; padding: 1rem; border-left: 4px solid var(--sun); background: var(--teal-tint); }
 .co-form:has(input[name="customerType"][value="individual"]:checked) .co-biz { display: none; }
-.co-pickup { padding: 0.9rem 1rem; border: 1px dashed var(--line-strong); }
+.co-pickup { padding: 0.9rem 1rem; border-radius: var(--radius-m); background: var(--card); box-shadow: var(--card-ring); }
 .co-form:has(input[name="delivery"][value="courier"]:checked) .co-pickup { display: none; }
 .co-form:has(input[name="delivery"][value="pickup"]:checked) .co-address { display: none; }
-.co-final { display: grid; gap: 1rem; padding: 1.25rem; border: 1px solid var(--line-strong); border-top: 3px solid var(--teal); background: var(--teal-tint); }
+.co-final { display: grid; gap: 1rem; padding: 1.25rem; border: 0; box-shadow: inset 0 0 0 1px var(--line); background: var(--teal-tint); }
 .totals--final { border-top: 0; }
 .co-legal { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
 .co-legal li { padding-left: 1.1rem; position: relative; }
@@ -199,7 +201,7 @@ html.js .stepper__save { display: none; }
 
 /* ---------- verified reviews on a delivered order (lib/reviews.ts) ---------- */
 .rv-forms { display: grid; gap: 1rem; margin-top: 1rem; }
-.rv-form { display: grid; gap: 0.75rem; padding: 1.1rem 1.25rem; border-radius: var(--radius-l); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.rv-form { display: grid; gap: 0.75rem; padding: 1.1rem 1.25rem; border-radius: var(--radius-l); background: var(--card); box-shadow: var(--card-ring); }
 .rv-form__name { margin: 0; }
 .rv-done { margin: 0; padding: 0.85rem 1.1rem; border-radius: var(--radius-m); background: var(--teal-tint); }
 /* five stars, highest first in the markup, drawn right to left so a hover lights the stars up to the pointer */

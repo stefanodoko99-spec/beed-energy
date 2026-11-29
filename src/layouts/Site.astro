@@ -12,10 +12,11 @@ import Tray from '../components/Tray.astro';
 import Loader from '../components/Loader.astro';
 import { cartCount, readCart, readCompare } from '../lib/basket';
 import { categories } from '../lib/catalog';
+import { get } from '../lib/db';
 import { LOCALE, type Lang, type RouteKey } from '../lib/i18n';
 import { tc } from '../i18n/common';
 import { jsonForScript } from '../lib/html';
-import { MOTION_SCRIPT, LOADER_SCRIPT } from '../lib/csp';
+import { MOTION_SCRIPT, LOADER_SCRIPT, SPECULATION } from '../lib/csp';
 
 interface Props {
   lang: Lang;
@@ -26,7 +27,8 @@ interface Props {
   tone?: 'paper' | 'ink'; // header colour over the first screen
   chrome?: string; // the phone browser's bar colour (theme-color): the colour at the top of the first screen
   noindex?: boolean;
-  single?: boolean; // the page exists in its own language only (blog articles): no hreflang for the other one
+  single?: boolean;
+  bareTitle?: boolean; // use the title as given, without " · BeeD Energy" (long article titles) // the page exists in its own language only (blog articles): no hreflang for the other one
   ogType?: 'website' | 'article';
   image?: { src: string; alt: string; width?: number | null; height?: number | null }; // the page's share picture (product photo); og.png otherwise
   jsonld?: Record<string, unknown>[];
@@ -36,11 +38,13 @@ interface Props {
   nativeScroll?: boolean; // form pages (basket, checkout): the browser's own scroll, no smooth-scroll inertia
   categorySlug?: string; // categories.slug_en of the shelf this page belongs to (category and product pages): the header marks its link
 }
-const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, single = false, ogType = 'website', image, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug } = Astro.props;
+const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, single = false, bareTitle = false, ogType = 'website', image, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug } = Astro.props;
 // lekë or euros on this page (lib/currency.ts): the browser's scripts format in the same currency as the server
 const display = Astro.locals.display ?? { cur: 'all' as const, rate: 0 };
 // One read of the categories for the whole shell: header links, menu and footer.
 const cats = await categories();
+// /projekte stays out of the menu and footer until a published project exists (it is an empty placeholder until then)
+const hasProjects = !!(await get(`SELECT 1 FROM projects WHERE status = 'published' AND consent = 1 LIMIT 1`));
 const t = tc(lang);
 const site = Astro.site?.origin ?? Astro.url.origin;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -50,7 +54,7 @@ const sqUrl = lang === 'sq' ? site + path : altUrl;
 const enUrl = lang === 'en' ? site + path : altUrl;
 const cart = readCart(Astro.cookies);
 const cmp = readCompare(Astro.cookies);
-const fullTitle = title.includes('BeeD') ? title : `${title} · BeeD Energy`;
+const fullTitle = bareTitle || title.includes('BeeD') ? title : `${title} · BeeD Energy`;
 // Who stands behind the site, on every page: Google's knowledge panel, AI answers ("who runs beedenergy.com?").
 // The same details as the terms and privacy pages (i18n/legal.ts). One @id, so page-level data can point at it.
 const org = {
@@ -128,6 +132,10 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <link rel="preload" href="/fonts/plus-jakarta-latin.v1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono-latin.v1.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline>@view-transition { navigation: auto; }</style>
+    {/* Internal links are fetched on hover or press (Chromium): the response time overlaps the hand's movement. Prefetch
+        only, never prerender (that would spend the home loader's once-per-session flag and run basket scripts); never
+        the API, admin, forms with state or media. CSP: its hash is in script-src (SPECULATION, lib/csp.ts). */}
+    <script type="speculationrules" is:inline set:html={SPECULATION} />
     <script is:inline set:html={MOTION_SCRIPT} />
     {loader && <script is:inline set:html={LOADER_SCRIPT} />}
     <script type="application/ld+json" set:html={jsonForScript(org)} />
@@ -138,11 +146,11 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     {loader && <Loader lang={lang} />}
     <a class="skip-link" href="#main">{t.skip}</a>
     <Header lang={lang} alternate={alternate} current={current} categorySlug={categorySlug} cats={cats} cartCount={cartCount(cart)} compareCount={cmp.length} tone={tone} />
-    <Menu lang={lang} cats={cats} />
+    <Menu lang={lang} cats={cats} hasProjects={hasProjects} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} cats={cats} />
+    <Footer lang={lang} cats={cats} hasProjects={hasProjects} />
     <Tray lang={lang} ids={cmp} hide={hideTray} />
     <Dock lang={lang} current={current} cartCount={cartCount(cart)} compareCount={cmp.length} />
     <div class="toasts" aria-live="polite" data-toasts data-msg={JSON.stringify({ added: t.toast.added, view: t.toast.view, error: t.toast.error, compared: t.toast.compared, full: t.tray.full, reset: t.tray.reset, saverOn: t.saver.on, saverOff: t.saver.off, cartHref: lang === 'sq' ? '/shporta' : '/en/cart', compareHref: lang === 'sq' ? '/krahaso' : '/en/compare', srCart1: t.cartCount(1), srCartN: t.cartCount(9999).replace('9999', '{n}'), srCompare1: t.compareCount(1), srCompareN: t.compareCount(9999).replace('9999', '{n}') })}></div>

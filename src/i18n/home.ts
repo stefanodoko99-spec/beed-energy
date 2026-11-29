@@ -4,8 +4,8 @@ import type { Lang } from '../lib/i18n';
 // Hero buttons: `calcCta` (primary, → calculator) then `shop` (secondary, → shop). `quote` stays for the quote link.
 export const home = {
   sq: {
-    title: 'BeeD Energy · Treg për energjinë e rinovueshme',
-    description: 'Panele diellore, inverterë, bateri, pompa nxehtësie dhe karikues për makina elektrike në Shqipëri, me çmime në lekë. Llogaritni prodhimin e çatisë suaj dhe kërkoni ofertë.',
+    title: 'BeeD Energy · Dyqani online për energjinë e rinovueshme',
+    description: 'Panele diellore, inverterë, bateri, pompa nxehtësie dhe karikues për makina elektrike, me çmime në lekë. Llogaritni sa prodhon çatia juaj dhe porositni.',
     eyebrow: 'Energji e rinovueshme për shtëpinë dhe biznesin · Shqipëri',
     poster: ['Prodho.', 'Ruaj.', 'Kurse.'],
     // The hero (2026-11-01, after the glowing-house reference): three words with volt marks between them.
@@ -90,18 +90,18 @@ export const home = {
     calc: {
       eyebrow: 'Kalkulatori diellor',
       title: 'Sa prodhon çatia juaj?',
-      text: 'Prodhimi vjetor i 1 kWp panele sipas qytetit, nga PVGIS. Kalkulatori përdor tarifën e ERE-s për 2026 dhe ofertat aktuale në treg.',
+      text: 'Prodhimi vjetor i 1 kWp panele sipas qytetit, nga PVGIS. Kalkulatori përdor tarifën e ERE-s për 2026 dhe çmimet aktuale në dyqan.',
       open: 'Hapni kalkulatorin',
       per: 'kWh/kWp në vit',
     },
-    sellBand: {
-      title: 'Shitni në të gjithë Shqipërinë.',
-      text: 'Abonim për bizneset, komision mbi shitjet dhe shërbime marketingu dixhital: modeli i BeeD është i thjeshtë dhe i hapur për furnitorët dhe instaluesit e energjisë së rinovueshme, prodhuesit dhe kompanitë e ndërtimit.',
-      cta: 'Shikoni planet',
+    systemBand: {
+      title: 'Një impiant i plotë, me instalim.',
+      text: 'Panele, inverter, bateri dhe montim, të gjitha nga BeeD. Na tregoni çatinë dhe konsumin tuaj dhe ju dërgojmë një ofertë me çmim të plotë me TVSH.',
+      cta: 'Kërkoni ofertë',
     },
   },
   en: {
-    title: 'BeeD Energy · The marketplace for renewable energy',
+    title: 'BeeD Energy · Online shop for renewable energy',
     description: 'Solar panels, inverters, batteries, heat pumps and EV chargers in Albania, priced in lekë. Work out what your roof produces and request a quote.',
     eyebrow: 'Renewable energy for homes and businesses · Albania',
     poster: ['Produce.', 'Store.', 'Save.'],
@@ -186,14 +186,14 @@ export const home = {
     calc: {
       eyebrow: 'Solar calculator',
       title: 'What would your roof make?',
-      text: 'Yearly production of 1 kWp of panels by city, from PVGIS. The calculator uses ERE’s 2026 tariff and the offers on the market today.',
+      text: 'Yearly production of 1 kWp of panels by city, from PVGIS. The calculator uses ERE’s 2026 tariff and today’s shop prices.',
       open: 'Open the calculator',
       per: 'kWh/kWp a year',
     },
-    sellBand: {
-      title: 'Sell across Albania.',
-      text: 'Business subscriptions, a commission on sales and digital-marketing services: BeeD’s model is simple and open to local renewable-energy suppliers and installers, manufacturers and construction companies.',
-      cta: 'See the plans',
+    systemBand: {
+      title: 'A complete system, installed.',
+      text: 'Panels, inverter, battery and mounting, all from BeeD. Tell us about your roof and your consumption, and we send you a quote with the full price including VAT.',
+      cta: 'Request a quote',
     },
   },
 } as const;

@@ -7,7 +7,7 @@ export type ShotId = 'pv' | 'inverter' | 'battery' | 'heatpump' | 'ev' | 'meter'
 
 /** The house is drawn in a 1600 × 900 frame (16:9, the image's own ratio). */
 export const FRAME = { w: 1600, h: 900 };
-export const HOUSE_WIDTHS = [960, 1440, 2048];
+export const HOUSE_WIDTHS = [960, 1152, 1440, 2048];
 
 /** Each piece of equipment's centre on the house, in frame units, measured on the picture (2026-11-29). The inverter is
  *  the small white box lit above and below, the meter the grey box with the black cable, the wallbox the glowing ring
@@ -15,7 +15,7 @@ export const HOUSE_WIDTHS = [960, 1440, 2048];
 export const SPOTS: Record<ShotId, [number, number]> = {
   pv: [803, 290],
   inverter: [654, 529],
-  battery: [811, 599],
+  battery: [811, 629], // lower on the cabinet: keeps a 24px gap to ev and meter on a 360px phone (target size)
   heatpump: [1398, 615],
   ev: [870, 557],
   meter: [740, 619],

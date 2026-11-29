@@ -1,7 +1,6 @@
 // Solar calculator enhancement: re-renders the result block from /api/solar as the inputs change
 // (debounced, no motion over the form), keeps the state in the URL, hides the unused kWh/bill field,
 // moves the map highlight, and adds the whole kit to the basket one POST per line.
-import { calcResultsHtml } from '../lib/pages-calc-html';
 import type { CalcOutput } from '../lib/pages-solar';
 import type { Lang } from '../lib/i18n';
 import { rememberCity } from './city';
@@ -17,6 +16,11 @@ function init(root: HTMLElement) {
   const status = root.querySelector<HTMLElement>('[data-calc-status]');
   let timer = 0;
   let ctrl: AbortController | null = null;
+  // The renderer carries every page's strings (i18n/pages): it loads on the first focus in the form, not with the page,
+  // since the first result is already rendered by the server.
+  let render: typeof import('../lib/pages-calc-html').calcResultsHtml | undefined;
+  const getRender = async () => (render ??= (await import('../lib/pages-calc-html')).calcResultsHtml);
+  form.addEventListener('focusin', () => void getRender().catch(() => {}), { once: true });
 
   const mode = () => (new FormData(form).get('mode') === 'bill' ? 'bill' : 'kwh');
   const syncMode = () => {
@@ -72,10 +76,12 @@ function init(root: HTMLElement) {
     highlight(p.get('qyteti') ?? '');
     ctrl?.abort();
     ctrl = new AbortController();
+    const mine = ctrl;
     if (status) status.textContent = words.updating;
+    results.setAttribute('aria-busy', 'true'); // dims the old figures while the new ones load (global.css)
     try {
       const res = await fetch(`/api/solar?${p}`, { signal: ctrl.signal, headers: { accept: 'application/json' } });
-      const out = (await res.json()) as CalcOutput;
+      const [out, draw] = await Promise.all([res.json() as Promise<CalcOutput>, getRender()]);
       clearErrors();
       if (!out.ok) {
         const msgs = JSON.parse(form.dataset.errs ?? '{}') as Record<string, string>;
@@ -83,11 +89,13 @@ function init(root: HTMLElement) {
         if (status) status.textContent = '';
         return;
       }
-      results.innerHTML = calcResultsHtml(out, lang);
+      results.innerHTML = draw(out, lang);
       wireKit();
       if (status) status.textContent = words.updated;
     } catch (err) {
       if ((err as Error).name !== 'AbortError' && status) status.textContent = '';
+    } finally {
+      if (ctrl === mine) results.removeAttribute('aria-busy');
     }
   };
 

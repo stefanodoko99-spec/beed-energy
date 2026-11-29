@@ -22,7 +22,10 @@ export default defineConfig({
     ],
   },
   vite: {
-    build: { assetsInlineLimit: 0 },
+    // Small stylesheets (under 6 KB) go into the page instead of costing a render-blocking request (inlineStylesheets
+    // 'auto' asks this function); scripts and every other asset stay external, so the CSP's script-src needs no
+    // hashes for bundled code (style-src already allows inline styles).
+    build: { assetsInlineLimit: (file, content) => (file.endsWith('.css') ? content.length < 6 * 1024 : false) },
     server: { watch: { ignored: ['**/research/**', '**/data/**', '**/tools/**', '**/.probes/**'] } },
   },
 });

@@ -12,8 +12,8 @@ import { contactSettings } from '../lib/pages-db';
 import { all } from '../lib/db';
 import { tx } from '../i18n/extras';
 import CurrencySwitch from './CurrencySwitch.astro';
-interface Props { lang: Lang; cats: Category[]; }
-const { lang, cats } = Astro.props;
+interface Props { lang: Lang; cats: Category[]; hasProjects?: boolean; }
+const { lang, cats, hasProjects = false } = Astro.props;
 const t = tc(lang);
 const f = t.footer;
 const r = tr(lang).nav;
@@ -103,11 +103,10 @@ const solarCities = await all<{ slug: string; name_sq: string; name_en: string }
       <h2>{f.company}</h2>
       <ul>
         <li><a href={href(lang, 'about')}>{t.nav.about}</a></li>
-        <li><a href={href(lang, 'sellers')}>{t.nav.sellers}</a></li>
         <li><a href={href(lang, 'sell')}>{t.nav.sell}</a></li>
         <li><a href={href(lang, 'quote')}>{t.nav.quote}</a></li>
         <li><a href={href(lang, 'installers')}>{x.installers.eyebrow}</a></li>
-        <li><a href={href(lang, 'projects')}>{x.projects.eyebrow}</a></li>
+        {hasProjects && <li><a href={href(lang, 'projects')}>{x.projects.eyebrow}</a></li>}
         <li><a href={href(lang, 'track')}>{x.track.h1}</a></li>
         <li><a href={href(lang, 'contact')}>{t.nav.contact}</a></li>
       </ul>

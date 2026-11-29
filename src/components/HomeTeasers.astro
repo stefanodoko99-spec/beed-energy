@@ -68,16 +68,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <p class="teaser__text">{nb(h.packagesText)}</p>
     {arrays.length > 0 && (
       <figure class="teaser__plan">
-        {[{ p: wide, cls: 'teaser__svg teaser__svg--wide' }, { p: narrow, cls: 'teaser__svg teaser__svg--narrow' }].map(({ p, cls }) => (
+        {/* each array is one or two rects filled with a one-module pattern (not a rect per module: about 300 fewer
+            nodes on the home page); the tile starts 1 unit up and left so the module's stroke is never cut */}
+        {[{ p: wide, cls: 'teaser__svg teaser__svg--wide', id: 'pv-w' }, { p: narrow, cls: 'teaser__svg teaser__svg--narrow', id: 'pv-n' }].map(({ p, cls, id }) => (
           <svg class={cls} viewBox={`-1 -1 ${p.w + 2} ${p.h + 2}`} role="img" aria-label={R.packages.planTitle}>
-            {p.items.map((a) => (
-              <g transform={`translate(${a.x} ${a.y})`}>
-                {Array.from({ length: a.n }, (_, k) => (
-                  <rect x={(k % a.cols) * (PW + G)} y={Math.floor(k / a.cols) * (PH + G)} width={PW} height={PH} />
-                ))}
-                <text x={0} y={a.h + LABEL - 4}>{num(a.kwp, 0, lang)} kWp</text>
-              </g>
-            ))}
+            <defs>
+              <pattern id={id} x={-1} y={-1} width={PW + G} height={PH + G} patternUnits="userSpaceOnUse">
+                <rect class="teaser__cell" x={1} y={1} width={PW} height={PH} />
+              </pattern>
+            </defs>
+            {p.items.map((a) => {
+              const full = Math.floor(a.n / a.cols);
+              const rest = a.n % a.cols;
+              return (
+                <g transform={`translate(${a.x} ${a.y})`}>
+                  {full > 0 && <rect class="teaser__pv" x={-1} y={-1} width={a.cols * (PW + G)} height={full * (PH + G)} fill={`url(#${id})`} />}
+                  {rest > 0 && <rect class="teaser__pv" x={-1} y={full * (PH + G) - 1} width={rest * (PW + G)} height={PH + G} fill={`url(#${id})`} />}
+                  <text x={0} y={a.h + LABEL - 4}>{num(a.kwp, 0, lang)} kWp</text>
+                </g>
+              );
+            })}
           </svg>
         ))}
         <figcaption class="teaser__cap mono">{R.packages.planTitle}</figcaption>

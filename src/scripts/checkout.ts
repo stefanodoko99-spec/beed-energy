@@ -3,6 +3,7 @@
 // against the limit, and zone warnings follow. The order itself is always priced again on the server.
 // On phones the order summary starts folded at the top. No motion on this page.
 import { lekLong, vatOf } from '../lib/money';
+import { toast } from './site';
 
 type Line = { offerId: number; problem: null | 'gone' | 'stock' | 'min' | 'zone' };
 type Parcel = { sellerId: number; fee: number; free: boolean };
@@ -77,9 +78,14 @@ function init(form: HTMLFormElement, w: { free: string; zone: string; noCity: st
       const allowed = total <= w.limit;
       cod.disabled = !allowed;
       if (codOff) codOff.hidden = allowed;
+      // the "over the limit" note describes the radio only while it applies (a hidden describedby is still read)
+      if (allowed) cod.removeAttribute('aria-describedby');
+      else cod.setAttribute('aria-describedby', 'cod-off');
       if (!allowed && cod.checked) {
         cod.checked = false;
         form.querySelector<HTMLInputElement>('input[name="payment"][value="bank"]')!.checked = true;
+        // say so: the payment method changed without the buyer touching it (WCAG 3.2.2)
+        toast(codOff?.textContent ?? '');
       }
     }
   }

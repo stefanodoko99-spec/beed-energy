@@ -2,6 +2,7 @@
 // The blog's list (/blog, /en/blog): the newest article as a large slate card over the stage house, the rest as cards
 // on the mist sheet. The articles are in Albanian (lib/blog.ts); the English list says so and marks each card lang="sq".
 import Site from '../layouts/Site.astro';
+import '../styles/blog-cards.css';
 import '../styles/blog.css';
 import { POSTS, minutes, plain } from '../lib/blog';
 import { date, href, other, type Lang } from '../lib/i18n';
@@ -12,7 +13,7 @@ const { lang } = Astro.props;
 const sq = lang === 'sq';
 const T = sq
   ? {
-      title: 'Blogu: energjia diellore, tarifat dhe lejet në Shqipëri',
+      title: 'Blogu: dielli, tarifat dhe lejet në Shqipëri',
       description: 'Artikuj për kostot e sistemeve diellore, tarifat e ERE-s, lejet e vetëprodhuesit, bateritë dhe pompat e nxehtësisë në Shqipëri, me burimet e tyre.',
       eyebrow: 'Blogu i BeeD Energy',
       h1: 'Blogu',
@@ -79,7 +80,7 @@ const jsonld = [
           <span class="bl-meta"><span class="bl-pill bl-pill--sun">{first.tag}</span><span lang={lang}>{T.latest} · {date(`${first.publishedAt}T12:00:00Z`, lang)} · {T.read(minutes(first))}</span></span>
           <span class="bl-hero__title">{first.title}</span>
           <span class="bl-hero__text">{plain(first.excerpt)}</span>
-          <span class="bl-hero__cta" lang={lang}>{T.cta} <span aria-hidden="true">→</span></span>
+          <span class="btn bl-hero__cta" lang={lang}>{T.cta} <span class="arrow" aria-hidden="true">→</span></span>
         </span>
       </a>
     </section>

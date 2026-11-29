@@ -1,9 +1,10 @@
 ---
+// The 404 view is not imported here: Astro bundles CSS per route, and NotFound would make every article load
+// pages.css. An unknown slug is rewritten to the 404 page, which sets the status itself.
 import BlogPost from '../../views/BlogPost.astro';
-import NotFound from '../../views/NotFound.astro';
 import { postBySlug } from '../../lib/blog';
 
 const post = postBySlug(Astro.params.slug ?? '');
-if (!post) Astro.response.status = 404;
+if (!post) return Astro.rewrite('/404');
 ---
-{post ? <BlogPost post={post} /> : <NotFound lang="sq" />}
+<BlogPost post={post} />

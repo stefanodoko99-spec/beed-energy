@@ -32,7 +32,7 @@ const jsonld = {
   itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(href(lang, 'seller', { slug: s.slug }), Astro.url).href, name: s.name })),
 };
 ---
-<Site lang={lang} title={t.title} description={t.description} alternate={alternate} current="sellers" jsonld={[jsonld]}>
+<Site lang={lang} title={t.title} description={t.description} alternate={alternate} current="sellers" jsonld={[jsonld]} noindex={all.length <= 1}>
   <header class="wrap sheet-head pg-head">
     <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
       <ol class="crumbs"><li><a href={href(lang, 'home')}>{w.crumbsHome}</a></li><li aria-current="page">{t.h1}</li></ol>

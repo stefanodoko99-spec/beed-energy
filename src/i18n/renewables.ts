@@ -230,16 +230,16 @@ export const renewables: Record<Lang, RenewablesCopy> = {
     },
     packages: {
       title: 'Paketa diellore për shtëpi dhe biznes',
-      description: 'Gjashtë paketa diellore, nga 3 kWp për shtëpi te 20 kWp për biznes, me çmimet e pajisjeve nga ofertat e sotme të shitësve që dërgojnë në qytetin tuaj.',
+      description: 'Gjashtë paketa diellore, nga 3 kWp për shtëpi te 20 kWp për biznes, me çmimet e sotme të pajisjeve në dyqan, me dërgesë në qytetin tuaj.',
       eyebrow: 'Paketa · Panele, inverter, bateri',
       h1: 'Gjashtë paketa diellore',
-      lede: 'Çdo paketë llogaritet për qytetin tuaj me prodhimin e PVGIS dhe me ofertën më të lirë në gjendje për çdo pajisje, nga shitës që dërgojnë aty; me bateri, inverteri dhe bateria janë çifti më i lirë në gjendje që të paktën një prodhues e liston si të përputhshëm. Çmimi është për pajisjet; instalimi kërkohet me ofertë.',
+      lede: 'Çdo paketë llogaritet për qytetin tuaj me prodhimin e PVGIS dhe me ofertën më të lirë në gjendje për çdo pajisje, me dërgesë aty; me bateri, inverteri dhe bateria janë çifti më i lirë në gjendje që të paktën një prodhues e liston si të përputhshëm. Çmimi është për pajisjet; instalimi kërkohet me ofertë.',
       city: 'Qyteti',
       cityApply: 'Llogarit',
       size: (kwp, panels, wp) => `${kwp} kWp · ${panels} panele × ${wp} Wp`,
       year: (kwh, city) => `≈ ${kwh} kWh në vit në ${city}`,
       priceLabel: 'Pajisjet, me TVSH',
-      priceNote: 'Ofertat më të lira në gjendje sot, nga shitës që dërgojnë në qytetin tuaj.',
+      priceNote: 'Ofertat më të lira në gjendje sot, me dërgesë në qytetin tuaj.',
       incomplete: 'Për këtë qytet sot mungon një ofertë në gjendje për një nga pajisjet, prandaj nuk japim çmim të plotë.',
       suits: 'Për kë është',
       notIncluded: 'Nuk përfshihet në çmim',
@@ -356,16 +356,16 @@ export const renewables: Record<Lang, RenewablesCopy> = {
     },
     packages: {
       title: 'Solar packages for homes and businesses',
-      description: 'Six solar packages, from 3 kWp for a home to 20 kWp for a business, with equipment priced from today’s offers by sellers who deliver to your city.',
+      description: 'Six solar packages, from 3 kWp for a home to 20 kWp for a business, with equipment priced from today’s shop offers, delivered to your city.',
       eyebrow: 'Packages · Panels, inverter, battery',
       h1: 'Six solar packages',
-      lede: 'Each package is worked out for your city with PVGIS yields and the cheapest in-stock offer for each part, from sellers who deliver there; with a battery, the inverter and the battery are the cheapest in-stock pair that at least one maker lists as compatible. The price covers the equipment; installation is by quote.',
+      lede: 'Each package is worked out for your city with PVGIS yields and the cheapest in-stock offer for each part, delivered there; with a battery, the inverter and the battery are the cheapest in-stock pair that at least one maker lists as compatible. The price covers the equipment; installation is by quote.',
       city: 'City',
       cityApply: 'Work it out',
       size: (kwp, panels, wp) => `${kwp} kWp · ${panels} panels × ${wp} Wp`,
       year: (kwh, city) => `≈ ${kwh} kWh a year in ${city}`,
       priceLabel: 'Equipment, incl. VAT',
-      priceNote: 'The cheapest in-stock offers today, from sellers who deliver to your city.',
+      priceNote: 'The cheapest in-stock offers today, delivered to your city.',
       incomplete: 'Today one of the parts has no in-stock offer for this city, so we show no full price.',
       suits: 'Who it suits',
       notIncluded: 'Not included in the price',
@@ -405,7 +405,7 @@ export const renewables: Record<Lang, RenewablesCopy> = {
       'solar-water-heaters':
         'Thermosiphon solar water heaters: the collector on the roof warms the water, which rises into the tank by itself, with no pump. Compare the tank volume, the collector area and the electric element for sunless days.',
       'ev-chargers':
-        'Wall chargers for electric cars. The 22 kW chargers in the catalogue are three-phase, so they need a three-phase connection. ERE has a separate tariff, 22 lekë/kWh (25.3 at peak hours), for charging points above 11 kW; a home charger up to 11 kW stays on your normal tariff.',
+        'Wall chargers for electric cars. The 22 kW chargers in the catalogue are three-phase, so they need a three-phase connection. ERE has a separate tariff, 22 ALL/kWh (25.3 at peak hours), for charging points above 11 kW; a home charger up to 11 kW stays on your normal tariff.',
       'energy-monitoring':
         'Smart meters to see the panels’ production and your consumption in real time. Instruction 3/2019 requires self-producers to fit two meters at their own cost: a two-way meter at the grid connection and a production meter after the inverter. Before you buy, ask the grid operator whether the May 2026 rules changed this and which models it accepts.',
       'mounting-systems':

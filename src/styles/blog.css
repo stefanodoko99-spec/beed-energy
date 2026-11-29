@@ -7,11 +7,7 @@
 .bl-head .crumbs { margin-bottom: 0.5rem; }
 .bl-title { margin: 0; }
 .bl-lede { max-width: 54ch; }
-.bl-note { display: flex; align-items: center; gap: 0.6rem; color: var(--text-2); margin: 0; }
 
-.bl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em; color: var(--text-2); margin: 0; }
-.bl-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--teal-tint); color: var(--text); font-family: var(--font-text); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.01em; }
-.bl-pill--sun { background: var(--sun); color: var(--teal-deep); }
 
 .bl-feature { padding-bottom: 1.5rem; }
 .bl-hero { position: relative; display: grid; align-items: end; min-height: clamp(24rem, 52vw, 34rem); border-radius: var(--radius-l); overflow: hidden; isolation: isolate; text-decoration: none; color: var(--on-teal); }
@@ -21,27 +17,18 @@
 .bl-hero .bl-meta { color: var(--on-teal-2); }
 .bl-hero__title { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
 .bl-hero__text { font-size: 1.0625rem; line-height: 1.5; color: var(--on-teal-2); max-width: 52ch; }
-.bl-hero__cta { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; background: var(--sun); color: var(--teal-deep); font-weight: 600; }
+/* the shared button (sun on the slate card); the whole card is the link, so its hover lights the button */
+.bl-hero__cta { justify-self: start; }
 
-.bl-list { padding-bottom: var(--section-gap); display: grid; gap: 1rem; }
-.bl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0.75rem; }
-.bl-grid > li { display: grid; }
-.bl-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.75rem; padding: 1.4rem; border-radius: var(--radius-l); background: var(--sheet); color: var(--text); text-decoration: none; border: 1px solid var(--line); }
-.bl-card__title { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
-.bl-card__text { color: var(--text-2); line-height: 1.5; }
-.bl-card__foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); padding-top: 0.75rem; border-top: 1px solid var(--line); }
-.bl-card__arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: var(--sun); font-family: var(--font-text); font-size: 1rem; }
 @media (hover: hover) and (pointer: fine) {
-  .bl-card:hover { background: var(--teal-tint); }
-  .bl-card:hover .bl-card__arrow { background: var(--sun); color: var(--teal-deep); }
-  .bl-hero:hover .bl-hero__cta { background: var(--glow); }
+  .bl-hero:hover .bl-hero__cta { --b-bg: var(--glow); --b-fg: var(--text); }
+  .bl-hero:hover .bl-hero__cta .arrow { transform: translateX(4px); }
 }
-html[data-motion="on"] .bl-card, html[data-motion="on"] .bl-card__arrow { transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
 
 /* ---------- an article ---------- */
 .bp-head { padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4rem)); padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: 1.1rem; }
 .bp-head .crumbs li:last-child { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
-.bp-title { margin: 0; font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 600; max-width: 22ch; text-wrap: balance; }
+.bp-title { margin: 0; font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.035em; word-spacing: 0.11em; font-weight: 300; max-width: 22ch; text-wrap: balance; }
 .bp-lede { margin: 0; max-width: 62ch; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem); line-height: 1.5; padding: 1.1rem 1.25rem; border-radius: var(--radius-m); background: var(--sheet); border-left: 4px solid var(--sun); }
 
 .bp-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-bottom: var(--section-gap); }
@@ -91,8 +78,8 @@ html[data-motion="on"] .bl-card, html[data-motion="on"] .bl-card__arrow { transi
 .bp-faq details:last-of-type { border-bottom: 1px solid var(--line-strong); }
 .bp-faq summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 52px; padding: 0.6rem 0; cursor: pointer; font-weight: 600; list-style: none; }
 .bp-faq summary::-webkit-details-marker { display: none; }
-.bp-faq summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-tint); font-family: var(--font-mono); }
-.bp-faq details[open] summary::after { content: '−'; background: var(--sun); }
+.bp-faq summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-tint); font-family: var(--font-mono); transition: transform var(--dur-ui) var(--ease-settle), background-color var(--dur-fast) var(--ease-out); }
+.bp-faq details[open] summary::after { transform: rotate(45deg); background: var(--sun); } /* the + turns into a ×, like the guide's FAQ */
 .bp-faq details p { padding-bottom: 1rem; color: var(--text-2); }
 
 .bp-sources ol { font-size: 0.9375rem; line-height: 1.45; }
@@ -105,7 +92,6 @@ html[data-motion="on"] .bl-card, html[data-motion="on"] .bl-card__arrow { transi
 .bp-next__in { display: grid; gap: 1.5rem; }
 .bp-next__title { margin: 0; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); letter-spacing: -0.03em; font-weight: 600; }
 .bp-next__tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.bp-next__tools .btn { background: var(--sun); color: var(--teal-deep); border-color: var(--sun); }
 .bp-next__shelves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 0.6rem; }
 .bp-next__shelves a { display: grid; gap: 0.25rem; padding: 1rem 1.15rem; border-radius: var(--radius-m); border: 1px solid var(--line-on-teal-strong); text-decoration: none; color: var(--on-teal); }
 .bp-shelf__name { font-weight: 600; }
@@ -119,8 +105,3 @@ html[data-motion="on"] .bl-card, html[data-motion="on"] .bl-card__arrow { transi
   .bp-body { font-size: 1rem; }
   .bp-table th, .bp-table td { padding: 0.55rem 0.75rem; }
 }
-
-/* ---------- the home page's three latest articles (views/Home.astro) ---------- */
-.home-blog { padding-bottom: var(--section-gap); }
-.home-blog__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
-.home-blog__title { margin: 0; }

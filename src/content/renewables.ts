@@ -339,7 +339,7 @@ export const GUIDE: GuideSection[] = [
           },
           {
             sq: 'Rregullat e majit 2026 caktojnë procedurën e kompensimit me faturim neto (pv magazine). Për këto rregulla nuk kemi gjetur ende një çmim të publikuar në lekë/kWh për energjinë që i jepni rrjetit.',
-            en: 'The May 2026 rules set the compensation procedure under net billing (pv magazine). For those rules we have not yet found a published price in lekë/kWh for the energy you feed into the grid.',
+            en: 'The May 2026 rules set the compensation procedure under net billing (pv magazine). For those rules we have not yet found a published price in ALL/kWh for the energy you feed into the grid.',
           },
         ],
         source: instr('pikat 3 dhe 17', 'points 3 and 17'),
@@ -436,7 +436,7 @@ export const GUIDE: GuideSection[] = [
       },
       {
         sq: 'Për familjet, 700 kWh në muaj nuk është një shkallë, por një prag: kur konsumi i muajit kalon 700 kWh, e gjithë sasia e muajit faturohet me 9,5 lekë/kWh, që nga kilovat-ora e parë. Prandaj çdo kWh që e mban muajin nën 700 vlen shumë më tepër se tarifa.',
-        en: 'For households, 700 kWh a month is not a band but a cliff: once the month passes 700 kWh, the whole month is billed at 9.5 lekë/kWh, from the first kilowatt-hour. So every kWh that keeps the month under 700 is worth far more than the tariff.',
+        en: 'For households, 700 kWh a month is not a band but a cliff: once the month passes 700 kWh, the whole month is billed at 9.5 ALL/kWh, from the first kilowatt-hour. So every kWh that keeps the month under 700 is worth far more than the tariff.',
       },
       {
         sq: 'Orët e pikut vlejnë vetëm aty ku tabela e ERE-s jep një çmim piku: për bizneset në 0,4 kV dhe për pikat e karikimit të makinave. Familjet nuk kanë çmim piku.',
@@ -445,12 +445,12 @@ export const GUIDE: GuideSection[] = [
     ],
     facts: [
       {
-        value: { sq: '8,5 lekë/kWh', en: '8.5 lekë/kWh' },
+        value: { sq: '8,5 lekë/kWh', en: '8.5 ALL/kWh' },
         text: { sq: 'paguajnë familjet që konsumojnë deri në 700 kWh në muaj.', en: 'is what households using up to 700 kWh a month pay.' },
         source: ERE_TAR,
       },
       {
-        value: { sq: '9,5 lekë/kWh', en: '9.5 lekë/kWh' },
+        value: { sq: '9,5 lekë/kWh', en: '9.5 ALL/kWh' },
         text: {
           sq: 'mbi 700 kWh në muaj, “për të gjithë sasinë e konsumuar gjatë një muaji”, sipas shënimit të ERE-s.',
           en: 'above 700 kWh a month, on the whole month’s consumption (“për të gjithë sasinë e konsumuar gjatë një muaji”, ERE’s footnote).',
@@ -463,12 +463,12 @@ export const GUIDE: GuideSection[] = [
         source: ereAr('f. 136', 'p. 136'),
       },
       {
-        value: { sq: '14 lekë/kWh', en: '14 lekë/kWh' },
-        text: { sq: 'paguajnë bizneset e lidhura në 0,4 kV; 16,1 lekë/kWh në orët e pikut.', en: 'is what businesses connected at 0.4 kV pay; 16.1 lekë/kWh at peak hours.' },
+        value: { sq: '14 lekë/kWh', en: '14 ALL/kWh' },
+        text: { sq: 'paguajnë bizneset e lidhura në 0,4 kV; 16,1 lekë/kWh në orët e pikut.', en: 'is what businesses connected at 0.4 kV pay; 16.1 ALL/kWh at peak hours.' },
         source: ERE_TAR,
       },
       {
-        value: { sq: '22 lekë/kWh', en: '22 lekë/kWh' },
+        value: { sq: '22 lekë/kWh', en: '22 ALL/kWh' },
         text: {
           sq: 'paguajnë pikat dhe stacionet e karikimit mbi 11 kW në 0,4 kV që nga 1 nëntori 2025 (25,3 në orët e pikut); karikuesi i shtëpisë deri në 11 kW mbetet me çmimin e kategorisë së klientit.',
           en: 'is what charging points and stations above 11 kW at 0.4 kV pay from 1 November 2025 (25.3 at peak hours); a home charger up to 11 kW stays on the customer’s normal price.',
@@ -499,7 +499,7 @@ export const GUIDE: GuideSection[] = [
         kind: 'assumption',
         text: {
           sq: 'Njoftimi i ERE-s i 8 janarit 2025 i jep çmimet e familjeve, 8,5 dhe 9,5 lekë/kWh, “pa TVSH”. Tabela e 2026 përsërit të njëjtat vlera pa e thënë, dhe ne supozojmë të njëjtën bazë. Me TVSH 20% ato bëhen 10,2 dhe 11,4 lekë/kWh (llogaritje). Kontrollojeni në një faturë të OSHEE-së.',
-          en: 'ERE’s notice of 8 January 2025 gives the household prices, 8.5 and 9.5 lekë/kWh, as “pa TVSH” (excluding VAT). The 2026 table repeats the same values without saying, and we assume the same basis. With 20% VAT they become 10.2 and 11.4 lekë/kWh (our arithmetic). Check it on an OSHEE bill.',
+          en: 'ERE’s notice of 8 January 2025 gives the household prices, 8.5 and 9.5 ALL/kWh, as “pa TVSH” (excluding VAT). The 2026 table repeats the same values without saying, and we assume the same basis. With 20% VAT they become 10.2 and 11.4 ALL/kWh (our arithmetic). Check it on an OSHEE bill.',
         },
         source: ERE_VAT,
         also: ERE_TAR,
@@ -808,7 +808,7 @@ export const GUIDE: GuideSection[] = [
               { sq: 'Fuqia e ngrohjes (kW): e cakton humbja e nxehtësisë së shtëpisë. Kërkojini instaluesit llogaritjen, mos e zgjidhni sipas syrit.', en: 'Heating capacity (kW): the house’s heat loss sets it. Ask the installer for the calculation rather than guessing.' },
               { sq: 'COP dhe SCOP në temperaturën e ujit që do të përdorni (35 °C ose 55 °C).', en: 'COP and SCOP at the water temperature you will use (35 °C or 55 °C).' },
               { sq: 'Gazi ftohës (p.sh. R32 ose R290), numri i fazave dhe fuqia akustike e njësisë së jashtme, në dB(A).', en: 'The refrigerant (e.g. R32 or R290), the number of phases and the outdoor unit’s sound power, in dB(A).' },
-              { sq: 'Konsumi i dimrit: pompa shton kWh në faturë. Nëse muaji kalon 700 kWh, e gjithë fatura e familjes llogaritet me 9,5 lekë/kWh.', en: 'Winter use: the pump adds kWh to the bill. If a month passes 700 kWh, the household’s whole bill is charged at 9.5 lekë/kWh.' },
+              { sq: 'Konsumi i dimrit: pompa shton kWh në faturë. Nëse muaji kalon 700 kWh, e gjithë fatura e familjes llogaritet me 9,5 lekë/kWh.', en: 'Winter use: the pump adds kWh to the bill. If a month passes 700 kWh, the household’s whole bill is charged at 9.5 ALL/kWh.' },
             ],
           },
         ],
@@ -880,7 +880,7 @@ export const GUIDE: GuideSection[] = [
         paragraphs: [
           {
             sq: 'ERE ka një tarifë të veçantë për pikat dhe stacionet e karikimit mbi 11 kW: 22 lekë/kWh, 25,3 në orët e pikut. Karikuesi i shtëpisë deri në 11 kW mbetet me çmimin e kategorisë suaj, p.sh. 8,5 ose 9,5 lekë/kWh për një familje.',
-            en: 'ERE has a separate tariff for charging points and stations above 11 kW: 22 lekë/kWh, 25.3 at peak hours. A home charger up to 11 kW stays on your customer category’s price, e.g. 8.5 or 9.5 lekë/kWh for a household.',
+            en: 'ERE has a separate tariff for charging points and stations above 11 kW: 22 ALL/kWh, 25.3 at peak hours. A home charger up to 11 kW stays on your customer category’s price, e.g. 8.5 or 9.5 ALL/kWh for a household.',
           },
           {
             sq: 'Karikuesit në katalog janë 22 kW, trefazorë dhe 32 A; lidhësi është Type 2 te ata që e shkruajnë në fletën teknike. Disa ndërrojnë vetë nga një fazë në tri për të karikuar me tepricën e paneleve.',
@@ -901,7 +901,7 @@ export const GUIDE: GuideSection[] = [
         ],
         facts: [
           {
-            value: { sq: '22 lekë/kWh', en: '22 lekë/kWh' },
+            value: { sq: '22 lekë/kWh', en: '22 ALL/kWh' },
             text: { sq: 'për karikimin mbi 11 kW nga 1 nëntori 2025, 25,3 në orët e pikut.', en: 'for charging above 11 kW from 1 November 2025, 25.3 at peak hours.' },
             source: ERE_TAR,
             also: ereAr('f. 19 dhe 137', 'pp. 19 and 137'),
@@ -922,7 +922,7 @@ export const GUIDE: GuideSection[] = [
             kind: 'unknown',
             text: {
               sq: 'Nëse një karikues 22 kW në një shtëpi private hyn në tarifën 22 lekë/kWh, dokumentet që lexuam nuk e thonë. Pyesni OSHEE-në para se të zgjidhni 22 kW.',
-              en: 'Whether a 22 kW charger in a private home falls under the 22 lekë/kWh tariff, the documents we read do not say. Ask OSHEE before choosing 22 kW.',
+              en: 'Whether a 22 kW charger in a private home falls under the 22 ALL/kWh tariff, the documents we read do not say. Ask OSHEE before choosing 22 kW.',
             },
             source: ereAr('f. 19 dhe 137', 'pp. 19 and 137'),
           },
@@ -1014,7 +1014,7 @@ export const FAQ: Faq[] = [
     a: [
       {
         sq: 'Varet nga sa energji përdorni vetë dhe nga çmimi i impiantit. Një ilustrim me supozime të qarta: 1 kWp në Tiranë, i gjithë prodhimi i përdorur vetë, tarifa e familjes 10,2 lekë/kWh me TVSH, kursi 90,64 lekë për euro dhe çmimi italian 1 200–1 600 € për kWp, shlyhet për rreth 7,4–9,9 vjet. Për një biznes me 14 lekë/kWh, rreth 5,4–7,2 vjet.',
-        en: 'It depends on how much energy you use yourself and on the plant’s price. An illustration with its assumptions in the open: 1 kWp in Tirana, all of its output used on site, the household tariff of 10.2 lekë/kWh with VAT, 90.64 lekë to the euro and the Italian price of €1,200–1,600 per kWp pays back in about 7.4–9.9 years. For a business at 14 lekë/kWh, about 5.4–7.2 years.',
+        en: 'It depends on how much energy you use yourself and on the plant’s price. An illustration with its assumptions in the open: 1 kWp in Tirana, all of its output used on site, the household tariff of 10.2 ALL/kWh with VAT, 90.64 lekë to the euro and the Italian price of €1,200–1,600 per kWp pays back in about 7.4–9.9 years. For a business at 14 ALL/kWh, about 5.4–7.2 years.',
       },
       {
         sq: 'Nëse përdorni vetë vetëm një pjesë dhe teprica llogaritet 0, periudha zgjatet. Kalkulatori e llogarit me konsumin tuaj, qytetin tuaj dhe ofertat e sotme.',
@@ -1034,7 +1034,7 @@ export const FAQ: Faq[] = [
       },
       {
         sq: 'Kalkulatori supozon se pa bateri përdorni vetë 45% të prodhimit dhe me bateri 80%: janë supozime inxhinierike, jo matje. Për bizneset në 0,4 kV, ora e pikut kushton 16,1 lekë/kWh në vend të 14; familjet nuk kanë çmim piku.',
-        en: 'The calculator assumes you use 45% of the output yourself without a battery and 80% with one: engineering assumptions, not measurements. For businesses at 0.4 kV a peak hour costs 16.1 lekë/kWh instead of 14; households have no peak price.',
+        en: 'The calculator assumes you use 45% of the output yourself without a battery and 80% with one: engineering assumptions, not measurements. For businesses at 0.4 kV a peak hour costs 16.1 ALL/kWh instead of 14; households have no peak price.',
       },
     ],
     sources: [instr('pika 17', 'point 17'), ERE_TAR],
@@ -1045,7 +1045,7 @@ export const FAQ: Faq[] = [
     a: [
       {
         sq: 'Supozojmë që jo. Njoftimi i ERE-s i 8 janarit 2025 i jep çmimet e familjeve, 8,5 dhe 9,5 lekë/kWh, “pa TVSH”; tabela e 2026 nuk e thotë. Me TVSH 20% bëhen 10,2 dhe 11,4 lekë/kWh. Bizneset zakonisht e zbresin TVSH-në, prandaj për to llogarisim 14 lekë/kWh pa TVSH.',
-        en: 'We assume not. ERE’s notice of 8 January 2025 gives the household prices, 8.5 and 9.5 lekë/kWh, as “pa TVSH” (excluding VAT); the 2026 table does not say. With 20% VAT they become 10.2 and 11.4 lekë/kWh. Businesses usually recover VAT, so for them we count 14 lekë/kWh without VAT.',
+        en: 'We assume not. ERE’s notice of 8 January 2025 gives the household prices, 8.5 and 9.5 ALL/kWh, as “pa TVSH” (excluding VAT); the 2026 table does not say. With 20% VAT they become 10.2 and 11.4 ALL/kWh. Businesses usually recover VAT, so for them we count 14 ALL/kWh without VAT.',
       },
     ],
     sources: [ERE_VAT, ERE_TAR],
@@ -1063,7 +1063,7 @@ export const FAQ: Faq[] = [
   },
   {
     id: 'ev-tariff',
-    q: { sq: 'A paguaj 22 lekë/kWh nëse karikoj makinën në shtëpi?', en: 'Do I pay 22 lekë/kWh to charge my car at home?' },
+    q: { sq: 'A paguaj 22 lekë/kWh nëse karikoj makinën në shtëpi?', en: 'Do I pay 22 ALL/kWh to charge my car at home?' },
     a: [
       {
         sq: 'ERE e ka caktuar këtë tarifë për pikat dhe stacionet e karikimit mbi 11 kW në 0,4 kV; karikuesi i shtëpisë deri në 11 kW mbetet me çmimin e kategorisë suaj. Nëse një karikues 22 kW në shtëpi hyn në tarifën e veçantë, dokumentet që lexuam nuk e thonë: pyesni OSHEE-në para se të zgjidhni 22 kW.',

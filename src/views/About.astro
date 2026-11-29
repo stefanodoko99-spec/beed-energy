@@ -32,7 +32,7 @@ const jsonld = {
     <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
       <ol class="crumbs"><li><a href={href(lang, 'home')}>{w.crumbsHome}</a></li><li aria-current="page">{t.h1}</li></ol>
     </nav>
-    <h1 class="poster poster--s pg-poster">{t.h1}</h1>
+    <h1 class="title title--xl pg-title">{t.h1}</h1>
     <TitleBlock class="pg-tb ab-tb" items={t.facts.map((x) => ({ label: x.k, value: x.v }))} />
     <p class="small muted pg-tb-src">{t.registry}</p>
     <p class="lede pg-lede">{t.lede}</p>

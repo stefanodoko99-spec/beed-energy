@@ -65,11 +65,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   --shadow-2: 0 2px 4px oklch(20% 0.02 var(--brand-hue) / 0.06), 0 8px 24px oklch(20% 0.02 var(--brand-hue) / 0.12);
   --border-soft: 1px solid oklch(20% 0.02 var(--brand-hue) / 0.1);
 
-  /* motion: UI under 300ms; ease-out for enter/exit, ease-in-out for on-screen moves */
-  --dur-press: 100ms;
-  --dur-fast: 150ms;
-  --dur-ui: 220ms;
-  --dur-slow: 300ms;
+  /* motion: durations (--dur-*) live in tokens.css; ease-out for enter/exit, ease-in-out for on-screen moves */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -132,23 +128,14 @@ select { background-color: var(--c-surface); color: var(--c-ink); } /* native se
   border-radius: var(--radius-s); transform: translateY(-200%);
 }
 .skip-link:focus-visible { transform: none; }
+main[tabindex="-1"]:focus { outline: none; box-shadow: none; } /* the skip target: no ring around the whole page */
 .hit-area { position: relative; }
 .hit-area::after { content: ""; position: absolute; inset: -8px; } /* grows a small control's target toward 24/44px */
 
 /* 5. Motion policy */
-.press { transition: transform var(--dur-press) var(--ease-out); }
-.press:active { transform: scale(0.97); }
-@media (hover: hover) and (pointer: fine) {
-  .lift { transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out); }
-  .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
-}
-.pop-in { /* menus, popovers: never from scale(0); set transform-origin at the trigger */
-  transform-origin: var(--origin, top left);
-  animation: pop-in var(--dur-ui) var(--ease-out) both;
-}
-@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } }
 /* transitions 0s, not 0.01ms: transition-property defaults to all, so 0.01ms makes every style change a transition and a size read right after a write (fit text) gets the old value */
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
     transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important;

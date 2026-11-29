@@ -8,8 +8,8 @@ import { lek } from '../lib/money';
 import { categoryHref, categoryName, groupCategories } from '../lib/energy-nav';
 import { tc } from '../i18n/common';
 import { tr } from '../i18n/renewables';
-interface Props { lang: Lang; cats: Category[]; }
-const { lang, cats } = Astro.props;
+interface Props { lang: Lang; cats: Category[]; hasProjects?: boolean; }
+const { lang, cats, hasProjects = false } = Astro.props;
 const t = tc(lang);
 const r = tr(lang).nav;
 const groups = groupCategories(cats);
@@ -19,11 +19,13 @@ import CurrencySwitch from './CurrencySwitch.astro';
 import { tx } from '../i18n/extras';
 const x = tx(lang);
 // the four main destinations stay large; everything else sits in a compact two-column list under them
-const links = [
+// BeeD Consulting is the only seller: no seller directory or "sell with us" here (the footer keeps one small link to
+// it); projects only once one is published.
+const links = ([
   ['quiz', x.quiz.h1], ['builder', x.builder.h1], ['installers', x.installers.eyebrow], ['quote', t.nav.quote],
-  ['sellers', t.nav.sellers], ['sell', t.nav.sell], ['projects', x.projects.eyebrow], ['track', x.track.h1],
+  ['projects', x.projects.eyebrow], ['track', x.track.h1],
   ['about', t.nav.about], ['contact', t.nav.contact],
-] as const;
+] as const).filter(([k]) => k !== 'projects' || hasProjects);
 ---
 <div class="menu on-ink" id="site-menu" hidden data-menu role="dialog" aria-modal="true" aria-label={t.nav.menu}>
   <div class="menu__top">

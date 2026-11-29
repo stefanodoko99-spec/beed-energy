@@ -39,7 +39,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h
       <ol class="crumbs"><li><a href={href(lang, 'home')}>{w.crumbsHome}</a></li><li><a href={href(lang, 'calculator')}>{lang === 'sq' ? 'Kalkulatori' : 'Calculator'}</a></li><li aria-current="page">{name}</li></ol>
     </nav>
     <p class="eyebrow">{t.eyebrow} · {t.zone(city.zone)}</p>
-    <h1 class="poster poster--s pg-poster">{t.h1(name)}</h1>
+    <h1 class="title title--xl pg-title">{t.h1(name)}</h1>
     <div class="pg-head__row rule-double">
       <p class="lede">{t.lede(name, y)}</p>
       <p class="row"><a class="btn" href={href(lang, 'quiz', {}, { [cParam]: city.slug })}>{t.quiz} <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--ghost" href={href(lang, 'calculator', {}, { qyteti: city.slug })}>{t.cta}</a></p>

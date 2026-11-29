@@ -54,6 +54,9 @@
   --teal-2: #43534e;       /* lifted slate: hover rows on slate grounds */
   --sun: #ece44c;          /* volt lemon: live parts, CTAs, active states, figures on slate (7.9:1 on teal) */
   --glow: #f7f08c;         /* volt glow: hover on lemon, highlights */
+  --slate-3: #52635d;      /* colour-blocked cards: mid slate (white 6.4:1, sun 4.8:1) */
+  --slate-4: #5e7069;      /* colour-blocked cards: light slate (white 5.3:1) */
+  --mist-hi: #f3f5f2;      /* colour-blocked cards: the lightest mist */
   --ember: #ff9a3c;        /* the glowing edge lines of the house: leaders and outlines only, never text */
   --leaf: #ece44c;         /* the logo's label: lemon with dark letters on every ground */
   --leaf-bright: #ece44c;
@@ -70,10 +73,11 @@
   --line-on-teal-strong: rgb(238 242 239 / 0.32);
   --line-on-teal-ui: rgb(238 242 239 / 0.5);
   --glass: rgb(51 66 62 / 0.62);   /* the floating header and hero cards over photographs */
+  --glass-bar: rgb(51 66 62 / 0.85); /* the header bar: denser than --glass so its links pass 4.5:1 over light pages (6.2:1) */
   --glass-line: rgb(255 255 255 / 0.16);
   --ok: var(--teal);
   --warn: var(--amber-deep);
-  --bad: var(--amber-deep);
+  --bad: #a8321f;          /* errors: a real error red (5.6:1 on paper), not the brand olive */
 
   /* old names (ink + copper), kept as aliases so nothing breaks */
   --ink: var(--text);
@@ -114,17 +118,33 @@
   --radius-s: 8px;
   --radius-m: 14px;
   --radius-l: 24px;
+  --radius-xl: 28px;      /* big feature cards and photo frames */
+  --radius-field: 12px;   /* inputs, selects, steppers, toggles */
   --pill: 999px;
+
+  /* the one card surface (2026-11-29): soft white with a hairline ring, like the quiz, builder and city cards */
+  --card: #fff;
+  --card-ring: inset 0 0 0 1px var(--line);
 
   /* shadows in the brand hue (teal-deep #242f2c), never base.css's generic 265: ambient + direct, like the dock and tray */
   --shadow-1: 0 1px 0 var(--line);
   --shadow-2: 0 2px 6px rgb(36 47 44 / 0.08), 0 18px 44px rgb(36 47 44 / 0.18);
   --border-soft: 1px solid rgb(36 47 44 / 0.12);
+  --shadow-btn: 0 10px 20px -10px rgb(36 47 44 / 0.55);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* a small overshoot: micro-interactions only */
   --ease-settle: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  /* motion durations: presses under 100 ms, UI 150-300 ms, larger moves (image zoom, sweep) 380 ms */
+  --dur-press: 100ms;
+  --dur-fast: 150ms;
+  --dur-ui: 220ms;
+  --dur-slow: 300ms;
+  --dur-move: 380ms;
+  /* the one hover lift for every card that is a whole link */
+  --lift: -4px;
 
   color-scheme: light;
 }

@@ -1,4 +1,5 @@
 ---
+import '../styles/loader.css';
 // Brand loader (2026-11-01, "make it like a solar panel farm with a sun and energy is being generated"): a solar
 // farm at dusk. The sun rises over the hills, the three rows of panels light up one by one as its light reaches
 // them, energy runs along the cables to the counter, which climbs to 100 %; the sun flares and the curtain lifts.
@@ -95,6 +96,7 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
           <g class="loader__panel" data-x={p.x.toFixed(0)}>
             <line class="loader__post" x1={p.post.x} y1={p.post.y1} x2={p.post.x} y2={p.post.y2} />
             <polygon class="loader__glass" points={p.outline} />
+            <polygon class="loader__lit" points={p.outline} />
             <path class="loader__cells" d={p.cells} />
           </g>
         )))}

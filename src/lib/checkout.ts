@@ -36,7 +36,7 @@ const MSG = {
     terms: 'Pranoni kushtet e blerjes për të vazhduar.',
     payment: 'Zgjidhni mënyrën e pagesës.',
     cardOff: 'Pagesa me kartë nuk është e disponueshme tani. Zgjidhni pagesën në dorëzim ose transfertën bankare.',
-    pickupOff: 'Tërheqja te shitësi nuk është e disponueshme tani. Zgjidhni dorëzimin në adresë.',
+    pickupOff: 'Tërheqja në magazinë nuk është e disponueshme tani. Zgjidhni dorëzimin në adresë.',
   },
   en: {
     name: 'Enter your full name.',
@@ -50,7 +50,7 @@ const MSG = {
     terms: 'Accept the terms of sale to continue.',
     payment: 'Choose a payment method.',
     cardOff: 'Card payment is not available right now. Choose cash on delivery or bank transfer.',
-    pickupOff: 'Pickup from the seller is not available right now. Choose home delivery.',
+    pickupOff: 'Collection from our warehouse is not available right now. Choose home delivery.',
   },
 } as const;
 
@@ -108,7 +108,7 @@ export async function validateCheckout(v: CheckoutValues, lines: CartLineInput[]
       company: v.customerType === 'business' ? v.company : null,
       nipt: v.customerType === 'business' ? v.nipt : null,
       cityId: city.id,
-      address: v.delivery === 'pickup' ? (lang === 'sq' ? 'Tërheqje te shitësi' : 'Collect from seller') : v.address,
+      address: v.delivery === 'pickup' ? (lang === 'sq' ? 'Tërheqje në magazinë' : 'Collect from our warehouse') : v.address,
       notes: v.notes || null,
       delivery: v.delivery,
       payment: v.payment,

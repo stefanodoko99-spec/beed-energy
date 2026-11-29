@@ -89,7 +89,7 @@ const jsonld = [
         <ol class="crumbs"><li><a href={href(lang, 'home')}>{tp(lang).crumbsHome}</a></li><li aria-current="page">{g.h1}</li></ol>
       </nav>
       <p class="eyebrow">{g.eyebrow}</p>
-      <h1 class="poster rn-poster" id="gd-h1" data-rn-poster style={`--rn-chars:${Math.max(6, ...posterLines(g.h1).map((l) => l.length))}`}>
+      <h1 class="title title--xl rn-poster" id="gd-h1" data-rn-poster style={`--rn-chars:${Math.max(6, ...posterLines(g.h1).map((l) => l.length))}`}>
         {posterLines(g.h1).map((w) => <span class="rn-poster__line">{w} </span>)}
       </h1>
       <p class="lede rn-lede">{nb(g.lede)}</p>

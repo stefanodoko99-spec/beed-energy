@@ -1,7 +1,11 @@
 // Product page: city select applies at once, the price-alert form focuses its first error (or the success note),
 // and the signature moment (DESIGN.md technique #4): one product becomes many sellers — small offer cards leave
 // the best-offer box and land on their rows in the offers table.
-import { gsap, motionOn, onMotionChange, ScrollTrigger } from './motion';
+import { motionOn, onMotionChange } from './motion-state';
+
+// GSAP comes in only for the fan-out below, once the offers table is near the screen (motion.ts, on demand).
+type Motion = typeof import('./motion');
+let gsap: Motion['gsap'] | null = null;
 import { syncCompareToggles } from './compare';
 import { rememberCity } from './city';
 
@@ -55,7 +59,7 @@ const STOP = ['pointerdown', 'keydown'] as const;
 let seen = false;
 try { seen = sessionStorage.getItem(KEY) === '1'; } catch { /* ignore */ }
 
-let tl: gsap.core.Timeline | null = null;
+let tl: ReturnType<Motion['gsap']['timeline']> | null = null;
 let layer: HTMLElement | null = null;
 let lit: HTMLElement[] = [];
 
@@ -74,7 +78,7 @@ function finish() {
   tl = null;
   layer?.remove();
   layer = null;
-  if (lit.length) gsap.set(lit, { clearProps: 'opacity' });
+  if (lit.length) gsap?.set(lit, { clearProps: 'opacity' });
   lit = [];
 }
 
@@ -93,7 +97,8 @@ function card(row: HTMLElement, w: number, left: number, top: number) {
 /** Plays the fan-out; false when it could not run now, so the trigger stays armed for the next pass. */
 function fan(): boolean {
   if (tl) return true; // already playing
-  if (!host || !table || !rows.length || !motionOn()) return false;
+  if (!gsap || !host || !table || !rows.length || !motionOn()) return false;
+  const g$ = gsap;
   const src =
     onScreen(document.querySelector('.buybox')) ??
     onScreen(document.querySelector('[data-fan-source] .sheet__paper')) ??
@@ -116,14 +121,14 @@ function fan(): boolean {
     const g = card(row, w, r.left - h.left, r.top - h.top);
     layer!.append(g);
     // Start stacked on the source box, each a few pixels lower, like a short deck.
-    gsap.set(g, { x: src.left - r.left, y: src.top + src.height / 2 - CARD_H / 2 + i * 6 - r.top, opacity: 0 });
+    g$.set(g, { x: src.left - r.left, y: src.top + src.height / 2 - CARD_H / 2 + i * 6 - r.top, opacity: 0 });
     return g;
   });
   host.append(layer);
   lit = targets.map((x) => x.row);
-  gsap.set(lit, { opacity: 0.6 });
+  g$.set(lit, { opacity: 0.6 });
 
-  tl = gsap.timeline({ onComplete: finish });
+  tl = g$.timeline({ onComplete: finish });
   cards.forEach((g, i) => {
     const t0 = i * stagger;
     tl!.to(g, { opacity: 1, duration: 0.08, ease: 'none' }, t0);
@@ -135,7 +140,8 @@ function fan(): boolean {
   return true;
 }
 
-if (table && rows.length && !seen && motionOn() && !location.hash) {
+function armFan(ScrollTrigger: Motion['ScrollTrigger']) {
+  if (!table) return;
   // When the table is well into view; the cards leave from wherever the best offer is shown at that moment.
   // On phones the start line sits 140 px above the fixed action bar's top edge, so the first rows are above the bar
   // when it fires (with 'top 80%' they were still under it and the run was skipped). The trigger is spent only
@@ -161,6 +167,24 @@ if (table && rows.length && !seen && motionOn() && !location.hash) {
     }
   };
   ScrollTrigger.addEventListener('scrollEnd', onStop);
+}
+
+if (table && rows.length && !seen && motionOn() && !location.hash) {
+  const io = new IntersectionObserver(
+    async ([e]) => {
+      if (!e?.isIntersecting) return;
+      io.disconnect();
+      try {
+        const m = await import('./motion');
+        gsap = m.gsap;
+        if (motionOn()) armFan(m.ScrollTrigger);
+      } catch {
+        /* offline: the rows are simply there */
+      }
+    },
+    { rootMargin: '400px 0px' },
+  );
+  io.observe(table);
 }
 onMotionChange((on) => { if (!on) finish(); });
 

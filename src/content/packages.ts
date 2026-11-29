@@ -148,7 +148,7 @@ export const PACKAGES: SolarPackage[] = [
     name: { sq: 'Shtëpi 7 kWp + bateri, trefazor', en: 'Home 7 kWp + battery, three-phase' },
     summary: {
       sq: 'Panele, një inverter hibrid trefazor dhe një bateri për një familje me rreth 900 kWh në muaj, mbi kufirin ku e gjithë fatura e muajit llogaritet me 9,5 lekë/kWh.',
-      en: 'Panels, a three-phase hybrid inverter and a battery for a household using about 900 kWh a month, above the cliff where the whole month is billed at 9.5 lekë/kWh.',
+      en: 'Panels, a three-phase hybrid inverter and a battery for a household using about 900 kWh a month, above the cliff where the whole month is billed at 9.5 ALL/kWh.',
     },
     input: { citySlug: DEFAULT_PACKAGE_CITY, kwhMonth: 900, kind: 'household', battery: true, phases: 3 },
     suits: [
@@ -166,7 +166,7 @@ export const PACKAGES: SolarPackage[] = [
     name: { sq: 'Biznes i vogël 10 kWp', en: 'Small business 10 kWp' },
     summary: {
       sq: 'Panele dhe një inverter trefazor për një biznes të lidhur në 0,4 kV, me rreth 1 500 kWh në muaj, që paguan 14 lekë/kWh dhe 16,1 në orët e pikut.',
-      en: 'Panels and a three-phase inverter for a business connected at 0.4 kV, using about 1,500 kWh a month and paying 14 lekë/kWh, 16.1 at peak hours.',
+      en: 'Panels and a three-phase inverter for a business connected at 0.4 kV, using about 1,500 kWh a month and paying 14 ALL/kWh, 16.1 at peak hours.',
     },
     input: { citySlug: DEFAULT_PACKAGE_CITY, kwhMonth: 1500, kind: 'business', battery: false, phases: 3, coverage: BUSINESS_COVERAGE },
     suits: [

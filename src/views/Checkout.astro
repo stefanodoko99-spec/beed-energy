@@ -168,7 +168,7 @@ const clientWords = {
               {errors.phone && <p class="error" id="phone-err">{errors.phone}</p>}
             </div>
             <div class="field">
-              <label for="f-email">{t.co.email}</label>
+              <label for="f-email">{t.co.email} <span class="muted small">({t.co.optional})</span></label>
               <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" value={v.email} {...a('email')} />
               <p class="hint" id="email-hint">{t.co.emailHint}</p>
               {errors.email && <p class="error" id="email-err">{errors.email}</p>}
@@ -245,7 +245,7 @@ const clientWords = {
             {errors.payment && <p class="error co-err-block" id="payment-err">{errors.payment}</p>}
             <div class="choice-row">
               <label class="choice" data-cod-choice>
-                <input type="radio" name="payment" value="cod" checked={v.payment === 'cod' && q.codAllowed} disabled={!q.codAllowed} aria-describedby="cod-off" data-cod autofocus={first === 'payment' && q.codAllowed ? true : undefined} />
+                <input type="radio" name="payment" value="cod" checked={v.payment === 'cod' && q.codAllowed} disabled={!q.codAllowed} aria-describedby={q.codAllowed ? undefined : 'cod-off'} data-cod autofocus={first === 'payment' && q.codAllowed ? true : undefined} />
                 <span>
                   <strong>{t.method.cod}</strong>
                   <span class="hint small muted">{t.co.codHint}</span>
@@ -280,7 +280,7 @@ const clientWords = {
 
           <div class="co-final">
             <dl class="totals totals--final">
-              <div class="totals__grand"><dt>{t.sum.total}</dt><dd class="price" data-co="total">{lekLong(q.total, lang)}</dd></div>
+              <div class="totals__grand" aria-live="polite" aria-atomic="true"><dt>{t.sum.total}</dt><dd class="price" data-co="total">{lekLong(q.total, lang)}</dd></div>
               <div class="totals__vat"><dt>{t.sum.vat}</dt><dd class="price" data-co="vat">{lekLong(q.vat, lang)}</dd></div>
             </dl>
             <p class="small muted">{t.sum.allIn} <span>{t.sum.delivery}: <span data-co="delivery">{fee(q.delivery)}</span>.</span></p>
@@ -289,9 +289,9 @@ const clientWords = {
               <li>{t.co.legal.delivery}</li>
               <li>{t.co.legal.guarantee}</li>
             </ul>
-            <div class="field" id="f-terms">
+            <div class="field">
               <label class="check">
-                <input type="checkbox" name="terms" value="on" checked={v.terms} aria-required="true" {...a('terms')} />
+                <input type="checkbox" id="f-terms" name="terms" value="on" checked={v.terms} aria-required="true" {...a('terms')} />
                 <span>{t.co.termsBefore}<a href={href(lang, 'terms')}>{t.co.termsLink}</a>{t.co.termsAfter}</span>
               </label>
               {errors.terms && <p class="error" id="terms-err">{errors.terms}</p>}

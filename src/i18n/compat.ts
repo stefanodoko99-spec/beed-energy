@@ -40,8 +40,8 @@ const words = {
     /** After the package card's price note, on a battery package. */
     priceNoteBattery: 'Inverteri dhe bateria janë çifti më i lirë në gjendje që të paktën një prodhues e liston si të përputhshëm.',
     calcIssue: {
-      'no-inverter': (city: string) => `Asnjë inverter që pranon bateri, me madhësinë dhe fazat që i duhen këtij impianti, nuk ka sot ofertë në gjendje nga shitës që dërgojnë në ${city}, ndaj kiti nuk ka inverter, as bateri, as total.`,
-      'no-battery-offer': (city: string) => `Asnjë bateri e madhësisë që i duhet këtij impianti nuk ka sot ofertë në gjendje nga shitës që dërgojnë në ${city}, ndaj kiti nuk ka bateri dhe as total.`,
+      'no-inverter': (city: string) => `Asnjë inverter që pranon bateri, me madhësinë dhe fazat që i duhen këtij impianti, nuk është sot në gjendje për dërgesë në ${city}, ndaj kiti nuk ka inverter, as bateri, as total.`,
+      'no-battery-offer': (city: string) => `Asnjë bateri e madhësisë që i duhet këtij impianti nuk është sot në gjendje për dërgesë në ${city}, ndaj kiti nuk ka bateri dhe as total.`,
       'no-compatible-pair': (city: string) => `Asnjë bateri e madhësisë së duhur në gjendje për ${city} nuk është e konfirmuar nga prodhuesit se punon me inverterët në gjendje këtu, ndaj kiti nuk ka bateri dhe as total.`,
     },
     noPayback: 'Pa total, periudha e shlyerjes nuk llogaritet.',
@@ -87,8 +87,8 @@ const words = {
     calcInstall: 'The installer still sets the firmware, the communication link and the settings, and confirms the equipment list.',
     priceNoteBattery: 'The inverter and the battery are the cheapest in-stock pair that at least one maker lists as compatible.',
     calcIssue: {
-      'no-inverter': (city: string) => `No inverter that takes a battery, with the size and phases this system needs, has an in-stock offer today from sellers who deliver to ${city}, so the kit has no inverter, no battery and no total.`,
-      'no-battery-offer': (city: string) => `No battery of the size this system needs has an in-stock offer today from sellers who deliver to ${city}, so the kit has no battery and no total.`,
+      'no-inverter': (city: string) => `No inverter that takes a battery, with the size and phases this system needs, is in stock for delivery to ${city} today, so the kit has no inverter, no battery and no total.`,
+      'no-battery-offer': (city: string) => `No battery of the size this system needs is in stock for delivery to ${city} today, so the kit has no battery and no total.`,
       'no-compatible-pair': (city: string) => `No battery of the right size in stock for ${city} is confirmed by the makers to work with the inverters in stock here, so the kit has no battery and no total.`,
     },
     noPayback: 'Without a total, the payback period is not worked out.',

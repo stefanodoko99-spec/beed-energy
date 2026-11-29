@@ -14,7 +14,7 @@ export const MOTION_SCRIPT =
 /**
  * On the page with the intro (home): decides before the first paint whether it plays, so the page is never
  * seen first and covered a moment later. Once per session, never with motion off or when the address
- * points into the page. Runs after MOTION_SCRIPT; src/scripts/site.ts plays it when <html data-preloader="on">.
+ * points into the page. Runs after MOTION_SCRIPT; src/scripts/home.ts plays it when <html data-preloader="on">.
  * html.preloaded stays for the whole page view, so the hero's entrance can wait for the loader without jumping.
  */
 export const LOADER_SCRIPT =
@@ -23,7 +23,23 @@ export const LOADER_SCRIPT =
   "if(!s){d.setAttribute('data-preloader','on');d.classList.add('preloaded','loader-run');setTimeout(function(){d.classList.remove('loader-run')},3400)}})();";
 
 const sha = (s: string) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
-const SCRIPT_HASHES = [sha(MOTION_SCRIPT), sha(LOADER_SCRIPT)];
+/** Speculation rules for every public page (Site.astro): prefetch internal links on hover or press, never prerender. */
+export const SPECULATION = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: ['/api/*', '/admin*', '/dev/*', '/media/*', '/arka', '/en/checkout', '/shporta', '/en/cart', '/porosia/*', '/en/order/*', '/oferta/*', '/en/quote/*'] } },
+          { not: { selector_matches: '[rel~=nofollow], [download], [target=_blank]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+});
+
+const SCRIPT_HASHES = [sha(MOTION_SCRIPT), sha(LOADER_SCRIPT), sha(SPECULATION)];
 
 /** The POK card form is on pokpay.io; the checkout's 303 to it is a form submission redirect. */
 export function contentSecurityPolicy(opts: { pok: boolean }): string {

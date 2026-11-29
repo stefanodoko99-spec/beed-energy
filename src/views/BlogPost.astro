@@ -5,6 +5,7 @@
 // other articles. Structured data: BlogPosting, FAQPage, BreadcrumbList.
 import Site from '../layouts/Site.astro';
 import T from '../components/BlogText.astro';
+import '../styles/blog-cards.css';
 import '../styles/blog.css';
 import { POSTS, minutes, plain, type Post } from '../lib/blog';
 import { categories } from '../lib/catalog';
@@ -67,7 +68,7 @@ const jsonld = [
   },
 ];
 ---
-<Site lang={lang} title={post.title} description={post.description} alternate={href('en', 'blog')} current="blog" single ogType="article" jsonld={jsonld}>
+<Site lang={lang} title={post.title} bareTitle={post.title.length + 14 > 65} description={post.description} alternate={href('en', 'blog')} current="blog" single ogType="article" jsonld={jsonld}>
   <meta slot="head" property="article:published_time" content={post.publishedAt} />
   <meta slot="head" property="article:section" content={post.tag} />
   <article class="bp" aria-labelledby="bp-h1">

@@ -27,7 +27,8 @@ const v: Record<string, string> = {
 const product = v.produkt ? await productForQuote(v.produkt) : undefined;
 const err = state?.errors ?? {};
 const order = ['project', 'city', 'name', 'phone', 'email', 'company', 'nipt', 'details', 'budget'];
-const first = order.find((k) => err[k]);
+const errList = order.filter((k) => err[k]); // count what the summary lists
+const first = errList[0];
 const labels: Record<string, string> = { project: t.project, city: f.city, name: f.name, phone: f.phone, email: f.email, company: f.company, nipt: f.nipt, details: t.details, budget: t.budget };
 const a = (k: string, hint = false) => ({
   'aria-invalid': err[k] ? ('true' as const) : undefined,
@@ -54,8 +55,8 @@ const alternate = href(other(lang), 'quote', {}, { produkt: product?.slug, proje
       {state?.tooMany && <p class="form-errors" role="alert">{f.tooMany}</p>}
       {first && (
         <div class="form-errors" role="alert">
-          <p>{f.errorsTitle(Object.keys(err).length)}</p>
-          <ul>{order.filter((k) => err[k]).map((k) => <li><a href={`#q-${k}`}>{labels[k]}: {err[k]}</a></li>)}</ul>
+          <p>{f.errorsTitle(errList.length)}</p>
+          <ul>{errList.map((k) => <li><a href={`#q-${k}`}>{labels[k]}: {err[k]}</a></li>)}</ul>
         </div>
       )}
       <div class="hp" aria-hidden="true"><label for="q-website">{f.hp}</label><input id="q-website" name="website" tabindex="-1" autocomplete="off" /></div>
@@ -118,7 +119,7 @@ const alternate = href(other(lang), 'quote', {}, { produkt: product?.slug, proje
         <details class="pg-form__wide qt-biz" open={!!(v.business || v.company || v.nipt || err.company || err.nipt) || undefined}>
           <summary>{t.business}</summary>
           <p class="hint">{t.businessHint}</p>
-          <label class="check"><input type="checkbox" name="business" value="1" checked={!!v.business} /> <span>{t.business}</span></label>
+          <label class="check"><input type="checkbox" name="business" value="1" checked={!!v.business} /> <span>{t.businessConfirm}</span></label>
           <div class="pg-form__grid">
             <div class="field">
               <label for="q-company">{f.company}</label>

@@ -1,5 +1,7 @@
 ---
 // The offers table: one row per seller offer, sorted by total delivered to the chosen city.
+// BeeD Consulting is the only seller today: the seller column (name, rating, city) appears only when the offers come from
+// more than one seller; with one seller its badges move to the price cell and the update date and chat to the stock cell.
 // A real <table> on wide screens; on phones each row becomes a card (roles kept explicit so Safari keeps table semantics).
 import { href, date, type Lang } from '../lib/i18n';
 import ChatButtons from './ChatButtons.astro';
@@ -24,6 +26,7 @@ const C = t.cols;
 const cityName = (c: City) => (lang === 'sq' ? c.name_sq : c.name_en);
 const hasTiers = rows.some((r) => r.tiers.length);
 const hasUnit = !!unitLabel && rows.some((r) => r.perUnit !== null);
+const multi = new Set(rows.map((r) => r.seller_id)).size > 1;
 ---
 <div class="offers" data-offers>
   <form class="offers__city" method="get" action={`${action}#ofertat`} data-city-form>
@@ -38,10 +41,10 @@ const hasUnit = !!unitLabel && rows.some((r) => r.perUnit !== null);
 
   <div class="table-scroll offers__scroll">
   <table class="table offers__table" role="table" data-offers-table>
-    <caption class="visually-hidden">{t.offersTitle}: {productName}</caption>
+    <caption class="visually-hidden">{multi ? t.offersTitle : t.offersTitleSolo}: {productName}</caption>
     <thead role="rowgroup">
       <tr role="row">
-        <th scope="col" role="columnheader">{C.seller}</th>
+        {multi && <th scope="col" role="columnheader">{C.seller}</th>}
         <th scope="col" role="columnheader" class="num">{C.price}</th>
         {hasUnit && <th scope="col" role="columnheader" class="num">{C.unit}</th>}
         {hasTiers && <th scope="col" role="columnheader">{C.tiers}</th>}
@@ -58,7 +61,7 @@ const hasUnit = !!unitLabel && rows.some((r) => r.perUnit !== null);
         const sellerCity = lang === 'sq' ? r.seller_city_sq : r.seller_city_en;
         return (
           <tr role="row" class:list={['offer', { 'offer--best': r.best, 'offer--out': out, 'offer--promoted': !!r.promoted }]} data-offer-row data-seller={r.seller_name} data-price={price(r.price_all, lang)}>
-            <th scope="row" role="rowheader" class="offer__seller">
+            {multi && <th scope="row" role="rowheader" class="offer__seller">
               <div class="offer__badges">
                 {r.best && <span class="tag tag--ink"><span aria-hidden="true">◆</span> {t.best}</span>}
                 {r.fastest && <span class="tag tag--copper"><span aria-hidden="true">↯</span> {t.fastest}</span>}
@@ -72,8 +75,16 @@ const hasUnit = !!unitLabel && rows.some((r) => r.perUnit !== null);
               <p class="offer__meta">{rating}{sellerCity && <> · {sellerCity}</>}</p>
               <p class="offer__meta">{t.updated(date(r.updated_at, lang))}</p>
               <ChatButtons lang={lang} phone={r.seller_phone} seller={r.seller_name} what={productName} compact />
-            </th>
+            </th>}
             <td role="cell" class="num offer__price" data-label={C.price}>
+              {!multi && (r.best || r.fastest || !!r.promoted || r.isDemo) && (
+                <div class="offer__badges">
+                  {r.best && <span class="tag tag--ink"><span aria-hidden="true">◆</span> {t.best}</span>}
+                  {r.fastest && <span class="tag tag--copper"><span aria-hidden="true">↯</span> {t.fastest}</span>}
+                  {!!r.promoted && <span class="tag">{t.sponsored}</span>}
+                  {r.isDemo && <span class="tag tag--demo">{tt.sample}</span>}
+                </div>
+              )}
               <span class="price">{price(r.price_all, lang)}</span>
               {r.compare_at_all && r.compare_at_all > r.price_all && <s class="was"><span class="visually-hidden">{t.wasPrice}: </span>{price(r.compare_at_all, lang)}</s>}
             </td>
@@ -88,6 +99,8 @@ const hasUnit = !!unitLabel && rows.some((r) => r.perUnit !== null);
               <p class="offer__meta">{tt.lead(r.lead_days)}</p>
               {r.min_qty > 1 && <p class="offer__meta">{t.minQty(r.min_qty)}</p>}
               {!!r.installation_available && <p class="offer__meta">{t.installation}</p>}
+              {!multi && <p class="offer__meta">{t.updated(date(r.updated_at, lang))}</p>}
+              {!multi && <ChatButtons lang={lang} phone={r.seller_phone} seller={r.seller_name} what={productName} compact />}
             </td>
             <td role="cell" class="num" data-label={C.delivery}>
               {r.fee === null ? <span class="offer__nozone">{city ? t.noZone : t.noZoneDefault}</span> : r.fee === 0 ? <strong>{t.free}</strong> : <span class="mono">{city ? price(r.fee, lang) : t.deliveryFrom(price(r.fee, lang))}</span>}
@@ -102,9 +115,9 @@ const hasUnit = !!unitLabel && rows.some((r) => r.perUnit !== null);
               ) : (
                 <form class="offer__form" method="post" action="/api/cart" data-cart-form>
                   <input type="hidden" name="offerId" value={r.id} />
-                  <label class="visually-hidden" for={`qty-${r.id}`}>{t.qty} ({r.seller_name})</label>
+                  <label class="visually-hidden" for={`qty-${r.id}`}>{t.qty}{multi && ` (${r.seller_name})`}</label>
                   <input class="input offer__qty" id={`qty-${r.id}`} name="qty" type="number" inputmode="numeric" min={r.min_qty} max={r.stock_qty} step="1" value={r.qty} />
-                  <button class:list={['btn btn--s', { 'btn--ghost': !r.best }]} type="submit">{t.add}<span class="visually-hidden">: {r.seller_name}</span></button>
+                  <button class:list={['btn btn--s', { 'btn--ghost': !r.best }]} type="submit">{t.add}{multi && <span class="visually-hidden">: {r.seller_name}</span>}</button>
                 </form>
               )}
             </td>

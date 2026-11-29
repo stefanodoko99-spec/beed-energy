@@ -1,5 +1,5 @@
 ---
-// Completed projects: real installations by the platform's sellers (admin/projects), shown only when published and
+// Completed projects: real installations by BeeD and its partners (admin/projects), shown only when published and
 // the owner agreed to the photo and the figures. Until the first one exists, an honest empty page.
 import Site from '../layouts/Site.astro';
 import '../styles/pages.css';
@@ -19,20 +19,20 @@ const rows = await all<any>(
     WHERE j.status = 'published' AND j.consent = 1 ORDER BY j.year DESC, j.created_at DESC`,
 );
 ---
-<Site lang={lang} title={t.title} description={t.description} alternate={href(other(lang), 'projects')}>
+<Site lang={lang} title={t.title} description={t.description} alternate={href(other(lang), 'projects')} noindex={rows.length === 0}>
   <header class="wrap sheet-head pg-head">
     <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
       <ol class="crumbs"><li><a href={href(lang, 'home')}>{w.crumbsHome}</a></li><li aria-current="page">{t.h1}</li></ol>
     </nav>
     <p class="eyebrow">{t.eyebrow}</p>
-    <h1 class="poster poster--s pg-poster">{t.h1}</h1>
+    <h1 class="title title--xl pg-title">{t.h1}</h1>
     <div class="pg-head__row rule-double"><p class="lede">{t.lede}</p></div>
   </header>
   <div class="wrap pj">
     {rows.length === 0 ? (
-      <div class="pj__empty">
+      <div class="empty pj__empty">
         <p>{t.empty}</p>
-        <a class="btn" href={href(lang, 'contact', {}, { tema: 'selling' })}>{t.emptyCta} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href={href(lang, 'contact')}>{t.emptyCta} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     ) : (
       <ul class="pj__list">

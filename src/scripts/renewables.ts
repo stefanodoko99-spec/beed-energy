@@ -4,7 +4,9 @@
 //  - the leader lines on the guide's sheet draw from the module to their labels, on the same condition;
 //  - each package's panel array is assembled panel by panel the first time it scrolls into view (the drawing only);
 //  - the guide's section index marks the section being read (aria-current="location"), via ScrollTrigger.
-import { gsap, motionOn, onMotionChange, ScrollTrigger } from './motion';
+import { gsap, motionOn, onMotionChange, ScrollTrigger, reveals } from './motion';
+
+reveals();
 
 const reduced = () => !motionOn();
 // The first screen is never taken away once the browser has shown it: when this module arrives after the first paint

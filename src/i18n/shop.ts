@@ -15,7 +15,7 @@ export const shop = {
     vatIncl: 'Përfshirë TVSH-në',
     products: sqProducts,
     offers: sqOffers,
-    offersFromSellers: (o: number, s: number) => `${sqOffers(o)} nga ${s} ${s === 1 ? 'shitës' : 'shitës'}`,
+    offersFromSellers: (o: number, s: number) => (s > 1 ? `${sqOffers(o)} nga ${s} shitës` : sqOffers(o)),
     noOffers: 'Pa ofertë ende',
     requestQuote: 'Kërko ofertë',
     inStock: 'Ka stok',
@@ -24,7 +24,7 @@ export const shop = {
     yes: 'Po',
     no: 'Jo',
     sample: 'shembull',
-    sampleNote: 'Shitësit, çmimet dhe stoku me shenjën “shembull” janë të sajuar për prototipin, jo oferta të vërteta.',
+    sampleNote: 'Ofertat me shenjën “shembull” janë prova dhe nuk mund të porositen.',
     compare: { add: 'Krahaso', on: 'Në krahasim', label: (name: string) => `Krahaso ${name}` },
     // a card chip is read without its label, so a figure with no unit gets a word (ProductCard.astro)
     chip: {
@@ -38,7 +38,7 @@ export const shop = {
       metaDesc: 'Panele diellore, inverterë, bateri, pompa nxehtësie dhe karikues në Shqipëri, bashkë me izolim dhe materiale ndërtimi. Çmime me TVSH dhe dërgesë.',
       eyebrow: 'Fleta 01 · Katalogu',
       h1: 'Dyqani',
-      lede: 'Çdo produkt ka fletën e vet teknike dhe ofertat e shitësve krah për krah. Krahasoni çmimin, afatin dhe dërgesën deri në qytetin tuaj.',
+      lede: 'Çdo produkt ka fletën e vet teknike, çmimin me TVSH, stokun dhe dërgesën deri në qytetin tuaj.',
       groups: {
         energy: { title: 'Energji e rinovueshme', text: 'Prodhoni energjinë nga dielli, ruajeni dhe përdoreni për ngrohjen, ujin e ngrohtë dhe makinën.' },
         efficiency: { title: 'Efikasitet energjetik', text: 'Energjia që nuk humbet: kondicionerë inverter, izolim, dritare dhe ndriçim LED.' },
@@ -86,7 +86,7 @@ export const shop = {
       emptyFiltered: 'Asnjë produkt nuk përputhet me këto filtra.',
       emptyFilteredHint: 'Hiqni një filtër ose pastroni të gjithë.',
       emptyCategory: 'Kjo kategori nuk ka ende produkte në katalog.',
-      emptyCategoryHint: 'Na tregoni çfarë ju duhet dhe shitësit ju dërgojnë oferta.',
+      emptyCategoryHint: 'Na tregoni çfarë ju duhet dhe ju dërgojmë një ofertë.',
       page: (p: number, n: number) => `Faqja ${p} nga ${n}`,
       prev: 'E mëparshme',
       next: 'Tjetra',
@@ -95,17 +95,19 @@ export const shop = {
 
     card: {
       unit: (v: string, label: string) => `${v} ${label}`,
-      sellers: (n: number) => (n === 1 ? 'nga 1 shitës' : `nga ${n} shitës`),
+      sellers: (n: number) => (n > 1 ? `nga ${n} shitës` : ''),
       view: 'Shiko produktin',
     },
 
     product: {
-      metaTitle: (brand: string, model: string) => `${brand} ${model}: çmime dhe oferta`,
-      metaTitleShort: (brand: string, model: string) => `${brand} ${model}`,
-      metaDesc: (name: string, offers: number, price: string | null) =>
+      // brand is '' when the model already starts with it (AIKO-A475…), so the name is not doubled
+      metaTitle: (brand: string, model: string) => `${[brand, model].filter(Boolean).join(' ')}: çmimi dhe fleta teknike`,
+      metaTitleShort: (brand: string, model: string) => [brand, model].filter(Boolean).join(' '),
+      metaTitlePrice: (brand: string, model: string) => `${[brand, model].filter(Boolean).join(' ')}: çmimi`,
+      metaDesc: (name: string, _offers: number, price: string | null) =>
         price
-          ? `${name}: ${sqOffers(offers)} nga shitës në Shqipëri, nga ${price} me TVSH. Fleta teknike, përmasat dhe dërgesa në qytetin tuaj.`
-          : `${name}: fleta teknike, përmasat dhe specifikimet. Kërkoni ofertë nga shitësit në Shqipëri dhe krahasoni çmimet.`,
+          ? `${name}: nga ${price} me TVSH te BeeD Energy. Fleta teknike, përmasat dhe dërgesa në qytetin tuaj.`
+          : `${name}: fleta teknike, përmasat dhe specifikimet. Kërkoni ofertë dhe ju dërgojmë çmimin.`,
       sheet: 'Fleta teknike',
       drawingNo: 'Vizatimi nr.',
       brand: 'Marka',
@@ -125,11 +127,14 @@ export const shop = {
       lowest: 'Çmimi më i ulët',
       priceRange: (lo: string, hi: string) => `Ofertat: ${lo} – ${hi}`,
       addBest: 'Shto ofertën më të mirë',
+      addSolo: 'Shto në shportë',
       seeOffers: 'Shiko të gjitha ofertat',
+      seeSolo: 'Çmimi, stoku dhe dërgesa',
       summary: 'Përshkrimi',
       specs: 'Specifikimet teknike',
       specGroups: { key: 'Të dhënat kryesore', other: 'Të tjera', body: 'Përmasat, pesha dhe garancia' },
       offersTitle: 'Ofertat e shitësve',
+      offersTitleSolo: 'Çmimi, stoku dhe dërgesa',
       offersIntro: 'Renditur sipas totalit me dërgesë në qytetin tuaj: çmimi për sasinë minimale plus dërgesa.',
       city: 'Dërgesa në',
       chooseCity: 'Zgjidhni qytetin',
@@ -152,6 +157,7 @@ export const shop = {
       noZone: 'Nuk dërgon në këtë qytet',
       noZoneDefault: 'Nuk dërgon në zonën Tiranë–Durrës',
       bestOffer: 'Oferta më e mirë',
+      priceSolo: 'Çmimi',
       forQty: (n: number) => (n === 1 ? 'për 1 copë' : `për ${n} copë`),
       pickCityTotal: 'zona Tiranë–Durrës',
       qty: 'Sasia',
@@ -159,9 +165,9 @@ export const shop = {
       installation: 'Ofron instalim',
       wasPrice: 'Çmimi i mëparshëm',
       noOffersTitle: 'Ky produkt nuk ka ende oferta.',
-      noOffersText: 'Dërgoni një kërkesë për ofertë: shitësit që e kanë ose e porosisin ju përgjigjen këtu në platformë.',
+      noOffersText: 'Dërgoni një kërkesë për ofertë dhe ju përgjigjemi këtu në platformë.',
       history: 'Ecuria e çmimit',
-      historyIntro: 'Çmimi më i ulët i ditës te të gjithë shitësit, 90 ditët e fundit.',
+      historyIntro: 'Çmimi më i ulët i ditës, 90 ditët e fundit.',
       historyTable: 'Shiko si tabelë',
       historyCols: { day: 'Data', low: 'Më i ulëti', high: 'Më i larti' },
       historyRange: (lo: string, hi: string) => `Më i ulëti: ${lo} · Më i larti: ${hi}`,
@@ -241,7 +247,7 @@ export const shop = {
     vatIncl: 'VAT included',
     products: enProducts,
     offers: enOffers,
-    offersFromSellers: (o: number, s: number) => `${enOffers(o)} from ${s} ${s === 1 ? 'seller' : 'sellers'}`,
+    offersFromSellers: (o: number, s: number) => (s > 1 ? `${enOffers(o)} from ${s} sellers` : enOffers(o)),
     noOffers: 'No offers yet',
     requestQuote: 'Request a quote',
     inStock: 'In stock',
@@ -250,7 +256,7 @@ export const shop = {
     yes: 'Yes',
     no: 'No',
     sample: 'sample',
-    sampleNote: 'Sellers, prices and stock tagged “sample” are invented for the prototype, not real offers.',
+    sampleNote: 'Offers tagged “sample” are tests and cannot be ordered.',
     compare: { add: 'Compare', on: 'Comparing', label: (name: string) => `Compare ${name}` },
     chip: {
       cycles: (n: string) => `${n} cycles`,
@@ -263,7 +269,7 @@ export const shop = {
       metaDesc: 'Solar panels, inverters, batteries, heat pumps and EV chargers in Albania, plus insulation and building materials. VAT-inclusive prices and delivery.',
       eyebrow: 'Sheet 01 · Catalogue',
       h1: 'Shop',
-      lede: 'Every product has its own technical sheet and the sellers’ offers side by side. Compare the price, the lead time and delivery to your city.',
+      lede: 'Every product has its own technical sheet, its price incl. VAT, its stock and delivery to your city.',
       groups: {
         energy: { title: 'Renewable energy', text: 'Make energy from the sun, store it, and use it for heating, hot water and your car.' },
         efficiency: { title: 'Energy efficiency', text: 'The energy you don’t lose: inverter air conditioners, insulation, windows and LED lighting.' },
@@ -310,7 +316,7 @@ export const shop = {
       emptyFiltered: 'No product matches these filters.',
       emptyFilteredHint: 'Remove a filter or clear them all.',
       emptyCategory: 'This category has no products in the catalogue yet.',
-      emptyCategoryHint: 'Tell us what you need and sellers will send you offers.',
+      emptyCategoryHint: 'Tell us what you need and we will send you a quote.',
       page: (p: number, n: number) => `Page ${p} of ${n}`,
       prev: 'Previous',
       next: 'Next',
@@ -319,17 +325,18 @@ export const shop = {
 
     card: {
       unit: (v: string, label: string) => `${v} ${label}`,
-      sellers: (n: number) => (n === 1 ? 'from 1 seller' : `from ${n} sellers`),
+      sellers: (n: number) => (n > 1 ? `from ${n} sellers` : ''),
       view: 'View product',
     },
 
     product: {
-      metaTitle: (brand: string, model: string) => `${brand} ${model}: prices and offers`,
-      metaTitleShort: (brand: string, model: string) => `${brand} ${model}`,
-      metaDesc: (name: string, offers: number, price: string | null) =>
+      metaTitle: (brand: string, model: string) => `${[brand, model].filter(Boolean).join(' ')}: price and datasheet`,
+      metaTitleShort: (brand: string, model: string) => [brand, model].filter(Boolean).join(' '),
+      metaTitlePrice: (brand: string, model: string) => `${[brand, model].filter(Boolean).join(' ')}: price`,
+      metaDesc: (name: string, _offers: number, price: string | null) =>
         price
-          ? `${name}: ${enOffers(offers)} from sellers in Albania, from ${price} incl. VAT. Technical sheet, dimensions and delivery to your city.`
-          : `${name}: technical sheet, dimensions and specifications. Request a quote from sellers in Albania and compare prices.`,
+          ? `${name}: from ${price} incl. VAT at BeeD Energy. Technical sheet, dimensions and delivery to your city.`
+          : `${name}: technical sheet, dimensions and specifications. Request a quote and we will send you the price.`,
       sheet: 'Technical sheet',
       drawingNo: 'Drawing no.',
       brand: 'Brand',
@@ -349,11 +356,14 @@ export const shop = {
       lowest: 'Lowest price',
       priceRange: (lo: string, hi: string) => `Offers: ${lo} – ${hi}`,
       addBest: 'Add the best offer',
+      addSolo: 'Add to basket',
       seeOffers: 'See all offers',
+      seeSolo: 'Price, stock and delivery',
       summary: 'Description',
       specs: 'Technical specifications',
       specGroups: { key: 'Key figures', other: 'Other', body: 'Dimensions, weight and warranty' },
       offersTitle: 'Seller offers',
+      offersTitleSolo: 'Price, stock and delivery',
       offersIntro: 'Sorted by the total with delivery to your city: the price for the minimum quantity plus delivery.',
       city: 'Deliver to',
       chooseCity: 'Choose a city',
@@ -376,6 +386,7 @@ export const shop = {
       noZone: 'Does not deliver to this city',
       noZoneDefault: 'Does not deliver to the Tirana–Durrës zone',
       bestOffer: 'Best offer',
+      priceSolo: 'Price',
       forQty: (n: number) => (n === 1 ? 'for 1 pc' : `for ${n} pcs`),
       pickCityTotal: 'Tirana–Durrës zone',
       qty: 'Quantity',
@@ -383,9 +394,9 @@ export const shop = {
       installation: 'Offers installation',
       wasPrice: 'Previous price',
       noOffersTitle: 'This product has no offers yet.',
-      noOffersText: 'Send a request for a quote: sellers who stock or can order it reply to you here on the platform.',
+      noOffersText: 'Send a request for a quote and we will reply to you here on the platform.',
       history: 'Price history',
-      historyIntro: 'The day’s lowest price across all sellers, last 90 days.',
+      historyIntro: 'The day’s lowest price, last 90 days.',
       historyTable: 'Show as a table',
       historyCols: { day: 'Date', low: 'Lowest', high: 'Highest' },
       historyRange: (lo: string, hi: string) => `Lowest: ${lo} · Highest: ${hi}`,

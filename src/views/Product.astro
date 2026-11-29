@@ -71,7 +71,11 @@ const dims = [p.width_mm, p.height_mm, p.depth_mm];
 const path = href(lang, 'product', { slug: p.slug });
 const altPath = href(other, 'product', { slug: p.slug }) + (city ? `?${CITY[other]}=${city.slug}` : '');
 
-const title = fitTitle([P.metaTitle(p.brand, p.model), P.metaTitleShort(p.brand, p.model), name]);
+// Do not repeat the brand when the model already starts with it ("AIKO AIKO-A475…"); the ": çmimi" / ": price"
+// candidate keeps sq and en titles different when the long form does not fit.
+const squash = (v: string) => v.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+const tBrand = squash(p.brand) && squash(p.model).startsWith(squash(p.brand)) ? '' : p.brand;
+const title = fitTitle([P.metaTitle(tBrand, p.model), P.metaTitlePrice(tBrand, p.model), P.metaTitleShort(tBrand, p.model), name]);
 const description = fitDesc(P.metaDesc(name, rows.length, lowPrice !== null ? priceLong(lowPrice, lang) : null));
 
 const origin = Astro.url.origin;
@@ -167,11 +171,11 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
         <div class="buybox" aria-labelledby="buybox-label">
           {lowPrice !== null ? (
             <>
-              <p id="buybox-label" class="eyebrow">{bestOffer ? P.bestOffer : P.lowest}</p>
+              <p id="buybox-label" class="eyebrow">{bestOffer ? (sellerCount > 1 ? P.bestOffer : P.priceSolo) : P.lowest}</p>
               <p class="price price--big buybox__price">{price(bestOffer?.price_all ?? lowPrice, lang)}</p>
               <p class="buybox__meta small">
                 <span>{t.vatIncl}</span>
-                <span>{t.offersFromSellers(rows.length, sellerCount)}</span>
+                {sellerCount > 1 && <span>{t.offersFromSellers(rows.length, sellerCount)}</span>}
                 {bestOffer && card?.unit_price && unitLabel && typeof basis === 'number' && <span class="mono">{unitPrice(bestOffer.price_all / basis, unitLabel, lang)}</span>}
               </p>
               {lowPrice !== highPrice && highPrice !== null && <p class="small muted mono">{P.priceRange(priceLong(lowPrice, lang), priceLong(highPrice, lang))}</p>}
@@ -185,12 +189,12 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
                   <form method="post" action="/api/cart" data-cart-form>
                     <input type="hidden" name="offerId" value={bestOffer.id} />
                     <input type="hidden" name="qty" value={bestOffer.qty} />
-                    <button class="btn" type="submit">{P.addBest} <span class="visually-hidden">({bestOffer.seller_name})</span></button>
+                    <button class="btn" type="submit">{sellerCount > 1 ? P.addBest : P.addSolo}{sellerCount > 1 && <span class="visually-hidden"> ({bestOffer.seller_name})</span>}</button>
                   </form>
                 ) : (
                   <a class="btn" href={quoteHref}>{t.requestQuote}</a>
                 )}
-                <a class="link-arrow" href="#ofertat"><span>{P.seeOffers}</span><span class="arrow" aria-hidden="true">↓</span></a>
+                <a class="link-arrow" href="#ofertat"><span>{sellerCount > 1 ? P.seeOffers : P.seeSolo}</span><span class="arrow" aria-hidden="true">↓</span></a>
               </div>
             </>
           ) : (
@@ -230,8 +234,8 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
     <section id="ofertat" class="wrap product__section" aria-labelledby="offers-title" tabindex="-1">
       <div class="section-head">
         <p class="key section-head__key" aria-hidden="true">01</p>
-        <h2 id="offers-title" class="title section-head__title">{P.offersTitle}</h2>
-        {rows.length > 0 && <p class="mono small muted">{t.offersFromSellers(rows.length, sellerCount)}</p>}
+        <h2 id="offers-title" class="title section-head__title">{sellerCount > 1 ? P.offersTitle : P.offersTitleSolo}</h2>
+        {rows.length > 0 && sellerCount > 1 && <p class="mono small muted">{t.offersFromSellers(rows.length, sellerCount)}</p>}
       </div>
       {rows.length ? (
         <>
@@ -387,7 +391,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
         <form class="actionbar__form" method="post" action="/api/cart" data-cart-form>
           <input type="hidden" name="offerId" value={bestOffer.id} />
           <input type="hidden" name="qty" value={bestOffer.qty} />
-          <button class="btn btn--s actionbar__btn" type="submit" aria-label={P.addBest}><span class="actionbar__t">{P.barAdd}</span></button>
+          <button class="btn btn--s actionbar__btn" type="submit" aria-label={sellerCount > 1 ? P.addBest : P.addSolo}><span class="actionbar__t">{P.barAdd}</span></button>
         </form>
       )}
     </div>

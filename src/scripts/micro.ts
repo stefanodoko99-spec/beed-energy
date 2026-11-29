@@ -1,12 +1,15 @@
 // Micro-interactions that need a script (the CSS ones are in global.css "micro-interactions"): a small burst of
-// green and amber sparks from a pressed filled button, and the basket button's green tick once the server said yes.
-import { motionOn } from './motion';
+// lemon and ember sparks from a clicked filled button, and the basket button's tick once the server said yes.
+import { motionOn } from './motion-state';
 
-const COLOURS = ['var(--leaf-bright)', 'var(--sun)', 'var(--glow)'];
+const COLOURS = ['var(--sun)', 'var(--glow)', 'var(--ember)'];
+const SPARKABLE = '.btn:not(.btn--ghost):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]), [data-spark]';
 
-document.addEventListener('pointerdown', (e) => {
+// pointerup, not pointerdown: a swipe that starts on a button turns into a scroll (pointercancel) and never gets here,
+// so a scroll through a product grid or along the dock throws no sparks.
+document.addEventListener('pointerup', (e) => {
   if (e.button !== 0 || !motionOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!(e.target as Element).closest('.btn:not(.btn--ghost), [data-spark]')) return;
+  if (!(e.target as Element).closest?.(SPARKABLE)) return;
   burst(e.clientX, e.clientY);
 });
 
@@ -26,14 +29,24 @@ function burst(x: number, y: number, n = 9) {
     box.append(s);
   }
   document.body.append(box);
-  setTimeout(() => box.remove(), 650);
+  setTimeout(() => box.remove(), 480);
 }
 
-/** The basket button turns green with a tick for a moment once the item is in (the colour shows with motion off too). */
+/** The basket button turns lemon with a tick beside its label for a moment once the item is in (with motion off too). */
+const timers = new WeakMap<HTMLElement, number>();
 export function confirmButton(btn: HTMLElement | null) {
   if (!btn) return;
+  clearTimeout(timers.get(btn));
   btn.classList.remove('is-done');
+  btn.querySelector('.btn__tick')?.remove();
   void btn.offsetWidth; // restart the pop when added twice in a row
   btn.classList.add('is-done');
-  setTimeout(() => btn.classList.remove('is-done'), 1400);
+  btn.insertAdjacentHTML('afterbegin', '<span class="btn__tick" aria-hidden="true">✓</span>');
+  timers.set(
+    btn,
+    window.setTimeout(() => {
+      btn.classList.remove('is-done');
+      btn.querySelector('.btn__tick')?.remove();
+    }, 1400),
+  );
 }

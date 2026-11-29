@@ -36,6 +36,9 @@ const firstErr = ['city', 'kwh', 'bill'].find((k) => errMsg(k));
 const labels = Object.fromEntries(cities.map((c) => [c.slug, num(c.pv_yield, 0, lang)]));
 const cityName = (c: { name_sq: string; name_en: string }) => (lang === 'sq' ? c.name_sq : c.name_en);
 const words = { updating: t.updating, updated: t.updated, adding: t.adding, addFail: t.addFail, cart: href(lang, 'cart') };
+// A city chosen in the URL names itself in the tab and share title ("… në Fier"); the canonical stays the base URL.
+const urlCity = (Astro.url.searchParams.has('qyteti') || Astro.url.searchParams.has('city')) && out.city ? cityName(out.city) : null;
+const pageTitle = urlCity ? `${t.title} ${lang === 'sq' ? 'në' : 'in'} ${urlCity}` : t.title;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -46,7 +49,7 @@ const jsonld = {
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'ALL' },
 };
 ---
-<Site lang={lang} title={t.title} description={t.description} alternate={alternate} current="calculator" jsonld={[jsonld]}>
+<Site lang={lang} title={pageTitle} description={t.description} alternate={alternate} current="calculator" jsonld={[jsonld]}>
   <header class="wrap sheet-head pg-head">
     <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
       <ol class="crumbs"><li><a href={href(lang, 'home')}>{w.crumbsHome}</a></li><li aria-current="page">{w.calc.h1}</li></ol>
