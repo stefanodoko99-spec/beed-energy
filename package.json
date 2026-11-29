@@ -13,6 +13,7 @@
     "seed": "node scripts/seed.mjs",
     "admin:password": "node scripts/admin-password.mjs",
     "check": "astro check",
+    "indexnow": "node scripts/indexnow.mjs",
     "start": "node ./dist/server/entry.mjs"
   },
   "dependencies": {

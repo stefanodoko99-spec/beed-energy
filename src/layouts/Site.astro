@@ -26,6 +26,7 @@ interface Props {
   tone?: 'paper' | 'ink'; // header colour over the first screen
   chrome?: string; // the phone browser's bar colour (theme-color): the colour at the top of the first screen
   noindex?: boolean;
+  image?: { src: string; alt: string; width?: number | null; height?: number | null }; // the page's share picture (product photo); og.png otherwise
   jsonld?: Record<string, unknown>[];
   loader?: boolean;
   hideTray?: boolean;
@@ -33,7 +34,7 @@ interface Props {
   nativeScroll?: boolean; // form pages (basket, checkout): the browser's own scroll, no smooth-scroll inertia
   categorySlug?: string; // categories.slug_en of the shelf this page belongs to (category and product pages): the header marks its link
 }
-const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug } = Astro.props;
+const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, image, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug } = Astro.props;
 // lekë or euros on this page (lib/currency.ts): the browser's scripts format in the same currency as the server
 const display = Astro.locals.display ?? { cur: 'all' as const, rate: 0 };
 // One read of the categories for the whole shell: header links, menu and footer.
@@ -48,15 +49,31 @@ const enUrl = lang === 'en' ? site + path : altUrl;
 const cart = readCart(Astro.cookies);
 const cmp = readCompare(Astro.cookies);
 const fullTitle = title.includes('BeeD') ? title : `${title} · BeeD Energy`;
+// Who stands behind the site, on every page: Google's knowledge panel, AI answers ("who runs beedenergy.com?").
+// The same details as the terms and privacy pages (i18n/legal.ts). One @id, so page-level data can point at it.
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'OnlineStore',
+  '@id': `${site}/#org`,
   name: 'BeeD Energy',
   legalName: 'BeeD Consulting sh.p.k.',
   taxID: 'M41722050A',
-  address: { '@type': 'PostalAddress', addressLocality: 'Tiranë', addressCountry: 'AL' },
-  url: site,
+  vatID: 'M41722050A',
+  foundingDate: '2024-05-22',
+  url: site + '/',
+  logo: { '@type': 'ImageObject', url: `${site}/icon-512.png`, width: 512, height: 512 },
+  image: `${site}/og.png`,
+  email: 'info@beedenergy.com',
+  telephone: '+355 68 514 4144',
+  address: { '@type': 'PostalAddress', streetAddress: 'Rruga Kongresi i Manastirit', addressLocality: 'Tiranë', addressCountry: 'AL' },
+  areaServed: { '@type': 'Country', name: 'Albania' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+355 68 514 4144', email: 'info@beedenergy.com', availableLanguage: ['sq', 'en'], areaServed: 'AL' },
+  knowsAbout: ['solar panels', 'solar inverters', 'home batteries', 'heat pumps', 'EV chargers', 'net metering in Albania', 'thermal insulation'],
 };
+const shareImg = image ? { src: new URL(image.src, site).href, alt: image.alt, width: image.width, height: image.height } : { src: `${site}/og.png`, alt: 'BeeD Energy', width: 1200, height: 630 };
+// Search Console's HTML-tag check (hPanel env GOOGLE_SITE_VERIFICATION), and Bing Webmaster's (BING_SITE_VERIFICATION)
+const gVerify = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
 ---
 <!doctype html>
 <html lang={lang} data-motion="on" id="top" data-native-scroll={nativeScroll ? '' : undefined} data-cur={display.cur === 'eur' ? 'eur' : undefined} data-eur-rate={display.cur === 'eur' ? display.rate : undefined}>
@@ -69,7 +86,9 @@ const org = {
     <link rel="alternate" hreflang="sq" href={sqUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={sqUrl} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    {gVerify && <meta name="google-site-verification" content={gVerify} />}
+    {bVerify && <meta name="msvalidate.01" content={bVerify} />}
     {/* phones: the header is solid slate edge to edge (global.css), so the browser's bar takes the same slate */}
     <meta name="theme-color" media="(max-width: 760px)" content="#33423e" />
     <meta name="theme-color" content={chrome} />
@@ -86,8 +105,16 @@ const org = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={LOCALE[lang].replace('-', '_')} />
-    <meta property="og:image" content={`${site}/og.png`} />
+    <meta property="og:locale:alternate" content={LOCALE[lang === 'sq' ? 'en' : 'sq'].replace('-', '_')} />
+    <meta property="og:image" content={shareImg.src} />
+    <meta property="og:image:alt" content={shareImg.alt} />
+    {shareImg.width && <meta property="og:image:width" content={String(shareImg.width)} />}
+    {shareImg.height && <meta property="og:image:height" content={String(shareImg.height)} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImg.src} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/plus-jakarta-latin.v1.woff2" as="font" type="font/woff2" crossorigin />

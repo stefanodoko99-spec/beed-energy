@@ -100,6 +100,7 @@ const jsonld: Record<string, unknown>[] = [
             highPrice,
             offerCount: rows.length,
             availability: live.length ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            seller: { '@id': `${Astro.site?.origin ?? origin}/#org` },
           },
         }
       : {}),
@@ -128,7 +129,7 @@ const works = await worksWith(p.slug);
 const cw = tc(lang);
 const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0');
 ---
-<Site lang={lang} title={title} description={description} alternate={altPath} current="category" categorySlug={cat.slug_en} jsonld={jsonld} bodyClass="has-actionbar">
+<Site lang={lang} title={title} description={description} alternate={altPath} current="category" categorySlug={cat.slug_en} image={photos[0] ? { src: photos[0].path, alt: altOf(photos[0]), width: photos[0].width, height: photos[0].height } : undefined} jsonld={jsonld} bodyClass="has-actionbar">
   <article class="product" data-product data-slug={p.slug}>
     <header class="wrap product__crumbs">
       <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'} class="crumbs">

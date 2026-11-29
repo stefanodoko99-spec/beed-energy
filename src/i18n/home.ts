@@ -5,7 +5,7 @@ import type { Lang } from '../lib/i18n';
 export const home = {
   sq: {
     title: 'BeeD Energy · Treg për energjinë e rinovueshme',
-    description: 'Krahasoni oferta nga shitës shqiptarë për panele diellore, inverterë, bateri, pompa nxehtësie dhe karikues për makina elektrike, si dhe për izolim dhe ndërtim.',
+    description: 'Panele diellore, inverterë, bateri, pompa nxehtësie dhe karikues për makina elektrike në Shqipëri, me çmime në lekë. Llogaritni prodhimin e çatisë suaj dhe kërkoni ofertë.',
     eyebrow: 'Energji e rinovueshme për shtëpinë dhe biznesin · Shqipëri',
     poster: ['Prodho.', 'Ruaj.', 'Kurse.'],
     // The hero (2026-11-01, after the glowing-house reference): three words with volt marks between them.
@@ -100,7 +100,7 @@ export const home = {
   },
   en: {
     title: 'BeeD Energy · The marketplace for renewable energy',
-    description: 'Compare offers from Albanian sellers for solar panels, inverters, batteries, heat pumps and EV chargers, plus insulation and building materials. Prices in lekë.',
+    description: 'Solar panels, inverters, batteries, heat pumps and EV chargers in Albania, priced in lekë. Work out what your roof produces and request a quote.',
     eyebrow: 'Renewable energy for homes and businesses · Albania',
     poster: ['Produce.', 'Store.', 'Save.'],
     hero: {

@@ -112,8 +112,13 @@ const jsonld = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${Astro.site?.origin ?? Astro.url.origin}/#website`,
     name: 'BeeD Energy',
+    alternateName: ['BeeD', 'beedenergy.com'],
+    url: `${Astro.site?.origin ?? Astro.url.origin}/`,
+    description: t.description,
     inLanguage: lang,
+    publisher: { '@id': `${Astro.site?.origin ?? Astro.url.origin}/#org` },
     potentialAction: { '@type': 'SearchAction', target: `${Astro.url.origin}${href(lang, 'search')}?q={q}`, 'query-input': 'required name=q' },
   },
 ];
@@ -150,6 +155,7 @@ const jsonld = [
       <h1 class="vhero__title" id="vhero-title">
         {t.hero.words.map((w, i) => (
           <>
+            {i > 0 && ' '}
             {i > 0 && <span class="vhero__volt-wrap" style={`--d:${(i * 0.18 + 0.32).toFixed(2)}s`}><VoltMark class="vhero__volt" /></span>}
             <span class="vhero__word"><span data-vhero-word style={`--d:${(i * 0.18).toFixed(2)}s`}>{w}</span></span>
           </>
