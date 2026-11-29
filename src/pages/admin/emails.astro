@@ -9,6 +9,7 @@ import { all, audit } from '../../lib/db';
 import { date } from '../../lib/i18n';
 import { fromAddress, mailConfigured, shopAddress, validAddress } from '../../lib/mail';
 import { sendDueAlerts, sendTest } from '../../lib/mail-events';
+import { EMAIL_CATALOGUE } from '../../lib/mail-templates';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
@@ -131,6 +132,12 @@ const KIND: Record<string, [string, string]> = {
   test: ['Email prove', 'Test'],
 };
 const kindLabel = (k: string) => KIND[k]?.[sq ? 0 : 1] ?? k;
+// The previews: every template with example data, in the language picked here (?pv=en), customers' e-mails first.
+const pv = url.searchParams.get('pv') === 'en' ? 'en' : url.searchParams.get('pv') === 'sq' ? 'sq' : lang;
+const previews = (await Promise.all(EMAIL_CATALOGUE.map(async (e) => ({ e, m: await e.build(e.to === 'shop' ? 'sq' : pv) })))).filter((x) => x.m);
+const P = sq
+  ? { title: 'Si duken emailet', lede: 'Çdo email që dërgon dyqani, me të dhëna fiktive (asnjë klient i vërtetë). Hapeni një për ta parë ashtu si e sheh marrësi.', lang: 'Gjuha e emaileve të klientëve', customer: 'Emailet për klientët', shop: 'Emailet për ju', full: 'Hapeni të plotë në skedë të re' }
+  : { title: 'What the e-mails look like', lede: 'Every e-mail the shop sends, with example data (no real customer). Open one to see it as the recipient does.', lang: 'Language of the customer e-mails', customer: 'E-mails to customers', shop: 'E-mails to you', full: 'Open it full size in a new tab' };
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={W.title} section="emails" flash={flash} help={false}>
   <p class="adm-lede">{W.lede}</p>
@@ -180,6 +187,24 @@ const kindLabel = (k: string) => KIND[k]?.[sq ? 0 : 1] ?? k;
       <div><h3 class="adm-h3">{W.whatCustomer}</h3><ul>{W.customer.map((s) => <li>{s}</li>)}</ul></div>
       <div><h3 class="adm-h3">{W.whatShop}</h3><ul>{W.shopList.map((s) => <li>{s}</li>)}</ul></div>
     </div>
+  </section>
+
+  <section class="adm-sec" aria-labelledby="em-pv" id="shembuj">
+    <h2 class="adm-h2" id="em-pv">{P.title}</h2>
+    <p class="adm-lede">{P.lede}</p>
+    <p class="em-pv__langs"><span>{P.lang}:</span> <a href="?pv=sq#shembuj" aria-current={pv === 'sq' ? 'true' : undefined} lang="sq">Shqip</a> <a href="?pv=en#shembuj" aria-current={pv === 'en' ? 'true' : undefined} lang="en">English</a></p>
+    {(['customer', 'shop'] as const).map((to) => (
+      <div class="em-pv__group">
+        <h3 class="adm-h3">{to === 'customer' ? P.customer : P.shop}</h3>
+        {previews.filter((x) => x.e.to === to).map(({ e, m }) => (
+          <details class="em-pv">
+            <summary><span class="em-pv__when">{e.when[sq ? 0 : 1]}</span><span class="em-pv__subject">{m!.subject}</span></summary>
+            <iframe class="em-pv__frame" title={m!.subject} srcdoc={m!.html} sandbox="" loading="lazy"></iframe>
+            <p><a href={`/admin/emails/preview?k=${e.key}&lang=${e.to === 'shop' ? 'sq' : pv}`} target="_blank" rel="noopener">{P.full}</a></p>
+          </details>
+        ))}
+      </div>
+    ))}
   </section>
 
   <section class="adm-sec" aria-labelledby="em-log">
