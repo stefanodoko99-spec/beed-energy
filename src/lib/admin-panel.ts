@@ -12,7 +12,7 @@ import { ta, type AdminWords } from '../i18n/admin';
 
 export const ADMIN_LANG_COOKIE = 'beed_admin_lang';
 
-export type NavKey = 'dashboard' | 'orders' | 'products' | 'categories' | 'sellers' | 'offers' | 'monitor' | 'quotes' | 'applications' | 'messages' | 'reviews' | 'alerts' | 'projects' | 'settings';
+export type NavKey = 'dashboard' | 'orders' | 'products' | 'categories' | 'sellers' | 'offers' | 'monitor' | 'quotes' | 'applications' | 'messages' | 'reviews' | 'alerts' | 'projects' | 'settings' | 'emails';
 /** The rail's groups (2026-11-29, "make the admin more accessible and more easy to understand"): what the owner
  *  does day to day comes first. Admin-only sections are hidden from sellers and refused by their pages. */
 export type NavGroup = 'start' | 'sales' | 'catalogue' | 'customers' | 'partners' | 'system';
@@ -31,6 +31,7 @@ export const NAV: { key: NavKey; href: string; adminOnly: boolean; group: NavGro
   { key: 'sellers', href: '/admin/sellers', adminOnly: true, group: 'partners' },
   { key: 'applications', href: '/admin/applications', adminOnly: true, group: 'partners' },
   { key: 'settings', href: '/admin/settings', adminOnly: true, group: 'system' },
+  { key: 'emails', href: '/admin/emails', adminOnly: true, group: 'system' },
 ];
 export const NAV_GROUPS: NavGroup[] = ['start', 'sales', 'catalogue', 'customers', 'partners', 'system'];
 export const PAGE_SIZE = 50;

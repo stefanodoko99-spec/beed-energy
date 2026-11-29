@@ -1,6 +1,7 @@
 // Verified reviews: only from a delivered order's own page (its token proves the buyer), once per product per
 // order, shown after the shop team approves them (admin/reviews). Product pages show the published ones.
 import { all, get, run } from './db';
+import { reviewSubmitted } from './mail-events';
 
 export type Review = { id: number; rating: number; body: string; name: string; created_at: string };
 
@@ -25,10 +26,14 @@ export async function saveReview(r: { code: string; token: string; productId: nu
   if (!o || o.status !== 'delivered') return 'denied';
   const item = await get<{ seller_id: number | null }>('SELECT seller_id FROM order_items WHERE order_id = ? AND product_id = ? LIMIT 1', o.id, r.productId);
   if (!item) return 'denied';
-  await run(
+  const res = await run(
     `INSERT INTO reviews (order_id, product_id, seller_id, rating, body, name, lang) VALUES (?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (order_id, product_id) DO NOTHING`,
     o.id, r.productId, item.seller_id, Math.round(r.rating), r.body.trim().slice(0, 1200), r.name.trim().slice(0, 60), r.lang,
   );
+  if (res.changes === 1) {
+    const p = await get<{ name_sq: string }>('SELECT name_sq FROM products WHERE id = ?', r.productId);
+    reviewSubmitted(p?.name_sq ?? `#${r.productId}`, Math.round(r.rating));
+  }
   return 'ok';
 }

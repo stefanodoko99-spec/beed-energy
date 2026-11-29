@@ -3,6 +3,7 @@
 import { all, batch, get, run, setting, stmt } from './db';
 import { randomToken } from './auth';
 import type { Lang } from './i18n';
+import { applicationReceived, contactReceived, quoteBuyerReplied, quoteReceived } from './mail-events';
 
 export type City = { id: number; slug: string; name_sq: string; name_en: string; lat: number | null; lon: number | null; zone: number; pv_yield: number | null; pv_monthly_json: string | null };
 
@@ -185,6 +186,7 @@ export async function createQuote(q: {
     ),
     stmt(`UPDATE quote_requests SET code = 'RFQ-' || ? || '-' || printf('%05d', id) WHERE id = last_insert_rowid()`, yymm),
   ]);
+  quoteReceived(results[0].id);
   return { code: `RFQ-${yymm}-${String(results[0].id).padStart(5, '0')}`, token };
 }
 
@@ -216,7 +218,9 @@ export async function quoteMessages(quoteId: number): Promise<ThreadMessage[]> {
 }
 
 export async function addBuyerMessage(quoteId: number, body: string): Promise<number> {
-  return (await run("INSERT INTO messages (thread_type, thread_id, author_role, body) VALUES ('rfq', ?, 'buyer', ?)", quoteId, body)).id;
+  const id = (await run("INSERT INTO messages (thread_type, thread_id, author_role, body) VALUES ('rfq', ?, 'buyer', ?)", quoteId, body)).id;
+  quoteBuyerReplied(quoteId, body);
+  return id;
 }
 
 export async function quoteItems(q: Pick<QuoteRow, 'items_json'>) {
@@ -255,16 +259,20 @@ export async function createApplication(a: {
   plan: string | null;
   message: string | null;
 }): Promise<number> {
-  return (await run(
+  const id = (await run(
     `INSERT INTO seller_applications (company, nipt, kind, contact_name, phone, email, city, categories, plan, message)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     a.company, a.nipt, a.kind, a.contact_name, a.phone, a.email, a.city, a.categories, a.plan, a.message,
   )).id;
+  applicationReceived(a);
+  return id;
 }
 
 export async function createContactMessage(m: { name: string; email: string | null; phone: string | null; topic: string; body: string; lang: Lang }): Promise<number> {
-  return (await run(
+  const id = (await run(
     'INSERT INTO contact_messages (name, email, phone, topic, body, lang) VALUES (?, ?, ?, ?, ?, ?)',
     m.name, m.email, m.phone, m.topic, m.body, m.lang,
   )).id;
+  contactReceived(m);
+  return id;
 }

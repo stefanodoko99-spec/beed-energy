@@ -1,0 +1,208 @@
+---
+// E-mails (2026-11-29): whether the shop can send e-mail, what it sends and when, a test button, a button that
+// sends the price alerts that are due, and the last 100 messages with their result (lib/mail.ts, lib/mail-events.ts).
+import Admin from '../../layouts/Admin.astro';
+import { adminCtx, withQuery, forbiddenPage } from '../../lib/admin-panel';
+import { isAdmin } from '../../lib/admin';
+import { csrfOk } from '../../lib/auth';
+import { all, audit } from '../../lib/db';
+import { date } from '../../lib/i18n';
+import { fromAddress, mailConfigured, shopAddress, validAddress } from '../../lib/mail';
+import { sendDueAlerts, sendTest } from '../../lib/mail-events';
+
+const c = adminCtx(Astro);
+if ('redirect' in c) return Astro.redirect(c.redirect, 303);
+const { lang, t, user, url, flash } = c;
+if (!isAdmin(user)) return forbiddenPage(Astro);
+const sq = lang === 'sq';
+
+let testError: string | null = null;
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  if (csrfOk(user, f)) {
+    const op = String(f.get('op') ?? '');
+    if (op === 'test') {
+      const to = String(f.get('to') ?? '').trim();
+      if (!validAddress(to)) testError = sq ? 'Shkruani një adresë emaili të vlefshme.' : 'Enter a valid e-mail address.';
+      else {
+        const r = await sendTest(to);
+        await audit(user.id, 'mail.test', 'email', undefined, r);
+        return Astro.redirect(withQuery('/admin/emails', { ok: r === 'sent' ? 'testSent' : r === 'skipped' ? 'testSkipped' : 'testFailed' }), 303);
+      }
+    } else if (op === 'alerts') {
+      sendDueAlerts();
+      await audit(user.id, 'mail.alerts', 'email');
+      return Astro.redirect(withQuery('/admin/emails', { ok: 'alertsQueued' }), 303);
+    }
+  }
+}
+
+const configured = mailConfigured();
+const shop = await shopAddress();
+const rows = await all<{ id: number; kind: string; to_addr: string; subject: string; status: string; error: string | null; created_at: string }>(
+  'SELECT id, kind, to_addr, subject, status, error, created_at FROM email_log ORDER BY id DESC LIMIT 100',
+);
+const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM email_log WHERE created_at >= datetime('now', '-30 days') GROUP BY status");
+const n = (s: string) => counts.find((x) => x.status === s)?.n ?? 0;
+
+const W = sq
+  ? {
+      title: 'Emailet',
+      lede: 'Klientët marrin email kur bëjnë një porosi dhe sa herë që ndryshon gjendja e saj, kur u përgjigjeni kërkesave për ofertë dhe kur bie çmimi që prisnin. Ju merrni një email për çdo porosi, kërkesë, mesazh, aplikim dhe vlerësim të ri.',
+      on: 'Emaili është i lidhur',
+      onText: (from: string) => `Emailet dërgohen nga ${from}.`,
+      off: 'Emaili nuk është lidhur ende',
+      offText: 'Deri atëherë asgjë nuk dërgohet: çdo email shënohet më poshtë si “Nuk u dërgua: serveri nuk është lidhur”, që të shihni çfarë do të ishte dërguar.',
+      howTitle: 'Si ta lidhni (një herë)',
+      how: [
+        'Në Hostinger krijoni kutinë postare info@beedenergy.com (Emails → Create email account) dhe zgjidhni fjalëkalimin e saj.',
+        'Në hPanel hapni faqen e uebit beedenergy.com → Environment variables dhe shtoni: SMTP_HOST = smtp.hostinger.com, SMTP_PORT = 465, SMTP_USER = info@beedenergy.com dhe SMTP_PASS = fjalëkalimi i kutisë postare.',
+        'Ruani dhe rinisni aplikacionin (Redeploy). Pastaj kthehuni këtu dhe dërgoni një email prove.',
+      ],
+      shopTo: (a: string) => `Njoftimet e dyqanit shkojnë te ${a}. Adresën e ndryshoni te Cilësimet → Kontakti.`,
+      shopNone: 'Nuk ka adresë për njoftimet e dyqanit. Vendoseni te Cilësimet → Kontakti.',
+      what: 'Çfarë dërgohet',
+      whatCustomer: 'Klientit',
+      whatShop: 'Dyqanit (juve)',
+      customer: ['Porosia u mor, me të dhënat e bankës kur paguan me transfertë', 'Porosia u konfirmua, po përgatitet, u nis, u dorëzua (me ftesë për vlerësim) ose u anulua, me shënimin tuaj për klientin', 'Pagesa u mor', 'Kërkesa për ofertë u mor, dhe përgjigjja juaj', 'Njoftimi për çmimin u ruajt, dhe kur çmimi bie (automatikisht)', 'Konfirmim kur dërgon një mesazh ose aplikim'],
+      shopList: ['Porosi e re (porositë me kartë, pasi paguhen)', 'Kërkesë e re për ofertë, dhe çdo përgjigje e klientit', 'Mesazh i ri nga faqja e kontaktit', 'Aplikim i ri nga një shitës', 'Vlerësim i ri për miratim', 'Një pagesë që mbërriti për një porosi të anuluar dhe duhet kthyer'],
+      test: 'Dërgoni një email prove',
+      testTo: 'Adresa',
+      testGo: 'Dërgo emailin prove',
+      alerts: 'Njoftimet për çmimin',
+      alertsText: 'Kur ndryshoni një çmim, njoftimet që janë gati dërgohen vetë. Ky buton i dërgon tani të gjitha ato që presin.',
+      alertsGo: 'Dërgo njoftimet që janë gati',
+      log: 'Emailet e fundit',
+      last30: (s: number, f: number, k: number) => `30 ditët e fundit: ${s} të dërguara, ${f} të dështuara, ${k} të padërguara (pa server).`,
+      empty: 'Ende asnjë email.',
+      when: 'Kur', kind: 'Lloji', to: 'Marrësi', subject: 'Tema', status: 'Gjendja',
+      st: { sent: 'U dërgua', failed: 'Dështoi', skipped: 'Nuk u dërgua: serveri nuk është lidhur' } as Record<string, string>,
+    }
+  : {
+      title: 'E-mails',
+      lede: 'Customers get an e-mail when they order and whenever the order’s status changes, when you answer their quote requests and when the price they were waiting for drops. You get an e-mail for every new order, request, message, application and review.',
+      on: 'E-mail is connected',
+      onText: (from: string) => `E-mails are sent from ${from}.`,
+      off: 'E-mail is not connected yet',
+      offText: 'Until then nothing is sent: every e-mail is listed below as “Not sent: no mail server”, so you can see what would have gone out.',
+      howTitle: 'How to connect it (once)',
+      how: [
+        'In Hostinger, create the mailbox info@beedenergy.com (Emails → Create email account) and choose its password.',
+        'In hPanel, open the beedenergy.com website → Environment variables and add: SMTP_HOST = smtp.hostinger.com, SMTP_PORT = 465, SMTP_USER = info@beedenergy.com and SMTP_PASS = the mailbox password.',
+        'Save and redeploy the app. Then come back here and send a test e-mail.',
+      ],
+      shopTo: (a: string) => `The shop’s notices go to ${a}. Change it in Settings → Contact.`,
+      shopNone: 'There is no address for the shop’s notices. Set one in Settings → Contact.',
+      what: 'What is sent',
+      whatCustomer: 'To the customer',
+      whatShop: 'To the shop (you)',
+      customer: ['Order received, with the bank details for a transfer', 'Order confirmed, being prepared, shipped, delivered (with a review invite) or cancelled, with your note for the customer', 'Payment received', 'Quote request received, and your answer', 'Price alert saved, and when the price drops (automatic)', 'A receipt for a message or an application'],
+      shopList: ['New order (card orders once paid)', 'New quote request, and every reply from the customer', 'New message from the contact page', 'New seller application', 'New review to approve', 'A payment that arrived for a cancelled order and must be refunded'],
+      test: 'Send a test e-mail',
+      testTo: 'Address',
+      testGo: 'Send the test e-mail',
+      alerts: 'Price alerts',
+      alertsText: 'When you change a price, the alerts it reaches are sent automatically. This button sends every alert that is due now.',
+      alertsGo: 'Send the alerts that are due',
+      log: 'Latest e-mails',
+      last30: (s: number, f: number, k: number) => `Last 30 days: ${s} sent, ${f} failed, ${k} not sent (no server).`,
+      empty: 'No e-mails yet.',
+      when: 'When', kind: 'Type', to: 'To', subject: 'Subject', status: 'Status',
+      st: { sent: 'Sent', failed: 'Failed', skipped: 'Not sent: no mail server' } as Record<string, string>,
+    };
+const KIND: Record<string, [string, string]> = {
+  'order-placed': ['Porosia u mor', 'Order received'],
+  'order-status': ['Gjendja e porosisë', 'Order status'],
+  'order-paid': ['Pagesa u mor', 'Payment received'],
+  'quote-received': ['Kërkesa u mor', 'Request received'],
+  'quote-answer': ['Përgjigje për ofertën', 'Quote answer'],
+  'alert-saved': ['Njoftim çmimi u ruajt', 'Price alert saved'],
+  'alert-due': ['Çmimi ra', 'Price drop'],
+  'contact-receipt': ['Konfirmim mesazhi', 'Message receipt'],
+  'application-receipt': ['Konfirmim aplikimi', 'Application receipt'],
+  'shop-order': ['Dyqani: porosi e re', 'Shop: new order'],
+  'shop-quote': ['Dyqani: kërkesë e re', 'Shop: new request'],
+  'shop-contact': ['Dyqani: mesazh i ri', 'Shop: new message'],
+  'shop-application': ['Dyqani: aplikim i ri', 'Shop: new application'],
+  'shop-review': ['Dyqani: vlerësim i ri', 'Shop: new review'],
+  'order-refund': ['Pagesa do t’i kthehet', 'Refund notice'],
+  'shop-refund': ['Dyqani: duhet rimbursim', 'Shop: refund needed'],
+  'shop-quote-reply': ['Dyqani: klienti u përgjigj', 'Shop: customer replied'],
+  test: ['Email prove', 'Test'],
+};
+const kindLabel = (k: string) => KIND[k]?.[sq ? 0 : 1] ?? k;
+---
+<Admin lang={lang} t={t} user={user} url={url} title={W.title} section="emails" flash={flash} help={false}>
+  <p class="adm-lede">{W.lede}</p>
+
+  <section class="adm-sec" aria-labelledby="em-state">
+    <div class:list={['notice', configured ? 'notice--ok' : 'notice--warn']}>
+      <h2 class="adm-h2" id="em-state">{configured ? W.on : W.off}</h2>
+      <p>{configured ? W.onText(fromAddress()) : W.offText}</p>
+      <p class="small">{shop ? W.shopTo(shop) : W.shopNone}</p>
+    </div>
+    {!configured && (
+      <div class="box" style="margin-top:1rem">
+        <h3 class="adm-h3">{W.howTitle}</h3>
+        <ol>{W.how.map((s) => <li>{s}</li>)}</ol>
+      </div>
+    )}
+  </section>
+
+  <div class="adm-cols adm-sec">
+    <section aria-labelledby="em-test" class="box">
+      <h2 class="adm-h2" id="em-test">{W.test}</h2>
+      <form method="post" class="stack-s" novalidate>
+        <input type="hidden" name="_csrf" value={user.csrf} />
+        <input type="hidden" name="op" value="test" />
+        <label class="field">
+          <span class="label">{W.testTo}</span>
+          <input class="input" type="email" name="to" required autocomplete="email" value={user.email} aria-invalid={testError ? 'true' : undefined} aria-describedby={testError ? 'em-test-err' : undefined} />
+          {testError && <span class="error" id="em-test-err" role="alert">{testError}</span>}
+        </label>
+        <p><button class="btn" type="submit">{W.testGo}</button></p>
+      </form>
+    </section>
+    <section aria-labelledby="em-alerts" class="box">
+      <h2 class="adm-h2" id="em-alerts">{W.alerts}</h2>
+      <p>{W.alertsText}</p>
+      <form method="post">
+        <input type="hidden" name="_csrf" value={user.csrf} />
+        <input type="hidden" name="op" value="alerts" />
+        <p><button class="btn btn--ghost" type="submit">{W.alertsGo}</button></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="adm-sec" aria-labelledby="em-what">
+    <h2 class="adm-h2" id="em-what">{W.what}</h2>
+    <div class="adm-cols">
+      <div><h3 class="adm-h3">{W.whatCustomer}</h3><ul>{W.customer.map((s) => <li>{s}</li>)}</ul></div>
+      <div><h3 class="adm-h3">{W.whatShop}</h3><ul>{W.shopList.map((s) => <li>{s}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <section class="adm-sec" aria-labelledby="em-log">
+    <h2 class="adm-h2" id="em-log">{W.log}</h2>
+    <p class="small muted">{W.last30(n('sent'), n('failed'), n('skipped'))}</p>
+    {rows.length === 0 ? <p class="adm-empty">{W.empty}</p> : (
+      <div class="table-scroll">
+        <table class="table adm-table">
+          <caption class="visually-hidden">{W.log}</caption>
+          <thead><tr><th scope="col">{W.when}</th><th scope="col">{W.kind}</th><th scope="col">{W.to}</th><th scope="col">{W.subject}</th><th scope="col">{W.status}</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td class="mono">{date(r.created_at, lang, true)}</td>
+                <td>{kindLabel(r.kind)}</td>
+                <td>{r.to_addr}</td>
+                <td>{r.subject}</td>
+                <td><span class:list={['tag', { 'tag--copper': r.status !== 'sent' }]}>{W.st[r.status] ?? r.status}</span>{r.error && r.status === 'failed' && <span class="small muted" style="display:block">{r.error}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+</Admin>

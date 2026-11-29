@@ -3,6 +3,7 @@
 import type { AstroCookies } from 'astro';
 import { get, run } from './db';
 import { EMAIL_RE } from './forms';
+import { priceAlertSaved } from './mail-events';
 
 export const ALERT_FLASH = 'beed_alert';
 export type AlertFlash = { pid?: number; ok?: boolean; email?: string; target?: string; errors?: string[] } | null;
@@ -48,5 +49,8 @@ export async function validateAlert(email: string, targetRaw: string, productId:
 export async function saveAlert(productId: number, email: string, target: number, lang: string) {
   const open = await get<{ id: number }>('SELECT id FROM price_alerts WHERE product_id = ? AND email = ? AND notified_at IS NULL', productId, email);
   if (open) await run('UPDATE price_alerts SET target_all = ?, lang = ?, created_at = datetime(\'now\') WHERE id = ?', target, lang, open.id);
-  else await run('INSERT INTO price_alerts (product_id, email, target_all, lang) VALUES (?, ?, ?, ?)', productId, email, target, lang);
+  else {
+    await run('INSERT INTO price_alerts (product_id, email, target_all, lang) VALUES (?, ?, ?, ?)', productId, email, target, lang);
+    priceAlertSaved(productId, email, target, lang); // only for a new alert: moving the target sends nothing
+  }
 }

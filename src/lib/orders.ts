@@ -13,6 +13,7 @@ import { all, batch, get, isConstraintError, run, stmt, type Stmt } from './db';
 import { quote, type CartLineInput, type Quote } from './cart';
 import { randomToken } from './auth';
 import { isPaidAtProvider } from './payments';
+import { orderPaid, orderPlaced, orderStatusChanged, paidAfterCancel } from './mail-events';
 
 export type OrderInput = {
   lines: CartLineInput[];
@@ -128,6 +129,8 @@ export async function createOrder(input: OrderInput): Promise<{ id: number; code
 
     try {
       const results = await batch(writes);
+      // a card order is announced once it is paid (markPaid): an abandoned card checkout sends nothing
+      if (input.payment !== 'card') orderPlaced(results[orderIdx].id);
       return { id: results[orderIdx].id, code, token, quote: q };
     } catch (err) {
       if (!isConstraintError(err)) throw err;
@@ -207,6 +210,7 @@ export async function setOrderStatus(orderId: number, status: OrderStatus, actor
     if (now.status === status) return 'same';
     return now.status === 'cancelled' ? 'cancelled' : 'same';
   }
+  orderStatusChanged(orderId, status, note ?? null);
   return 'ok';
 }
 
@@ -232,6 +236,7 @@ export async function markPaid(orderId: number, ref: string, actor = 'gateway'):
         orderId, 'note', note, actor, orderId, 'note', note,
       ),
     ]);
+    paidAfterCancel(orderId, ref); // once per payment reference (deduplicated in the e-mail log)
     return 'cancelled';
   }
 
@@ -246,7 +251,12 @@ export async function markPaid(orderId: number, ref: string, actor = 'gateway'):
     ),
   ];
   const results = await batch(writes);
-  return results[1].changes === 1 ? 'paid' : 'already';
+  if (results[1].changes === 1) {
+    orderPlaced(orderId); // sent once: a card order gets its receipt now, other orders already have it
+    orderPaid(orderId);
+    return 'paid';
+  }
+  return 'already';
 }
 
 // ---------- card payment attempts ----------

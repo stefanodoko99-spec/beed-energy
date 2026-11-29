@@ -3,6 +3,7 @@
 import { all, audit, auditStmt, batch, get, run, setting, stmt, type Stmt } from './db';
 import type { User } from './auth';
 import type { Attr } from './catalog';
+import { quoteAnswered, sendDueAlerts } from './mail-events';
 
 export class Forbidden extends Error {}
 
@@ -475,6 +476,8 @@ export async function saveOffer(u: User, id: number | null, o: OfferInput, lang:
   const results = await batch(writes);
   const oid = id ?? results[insertIdx].id;
   await audit(u.id, id ? 'offer.update' : 'offer.create', 'offer', oid);
+  const pid = await get<{ product_id: number }>('SELECT product_id FROM offers WHERE id = ?', oid);
+  if (pid) sendDueAlerts(pid.product_id); // a lower price may reach someone's alert
   return { id: oid, errors };
 }
 
@@ -488,6 +491,8 @@ export async function quickOffer(u: User, id: number, price: number, stock: numb
   if (row.price_all !== price) writes.push(stmt('INSERT INTO price_history (offer_id, price_all) VALUES (?, ?)', id, price));
   writes.push(auditStmt(u.id, 'offer.quick', 'offer', id, `${price}/${stock}`));
   await batch(writes);
+  const pid = await get<{ product_id: number }>('SELECT product_id FROM offers WHERE id = ?', id);
+  if (pid) sendDueAlerts(pid.product_id);
   return true;
 }
 
@@ -571,6 +576,9 @@ export async function postMessage(u: User, threadType: 'rfq' | 'order', threadId
     'INSERT INTO messages (thread_type, thread_id, author_role, seller_id, body, price_all) VALUES (?, ?, ?, ?, ?, ?)',
     threadType, threadId, role, u.seller_id ?? null, body.slice(0, 4000), priceAll,
   );
-  if (threadType === 'rfq' && (role === 'seller' || role === 'admin')) await run("UPDATE quote_requests SET status = 'answered' WHERE id = ? AND status = 'open'", threadId);
+  if (threadType === 'rfq' && (role === 'seller' || role === 'admin')) {
+    await run("UPDATE quote_requests SET status = 'answered' WHERE id = ? AND status = 'open'", threadId);
+    quoteAnswered(threadId, body.slice(0, 4000), priceAll);
+  }
   await audit(u.id, 'message.post', threadType, threadId);
 }
