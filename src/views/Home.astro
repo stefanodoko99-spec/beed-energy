@@ -244,7 +244,7 @@ const jsonld = [
             const id = shotFor.get(l.n);
             if (!id) return null;
             const [fx, fy] = SHOTS[id].focus;
-            const ty = SHOTS[id].tallY;
+            const ty = SHOTS[id].tall[1];
             // upright screens get the upright close-up (stage-<id>-tall, 1152 × 2048), wide ones the 16:9; both
             // sized for a picture that covers the screen, not for its width alone
             return (
@@ -304,6 +304,7 @@ const jsonld = [
               data-spot={shot ? `${shot.spot[0]} ${shot.spot[1]}` : undefined}
               data-zoom={shot?.zoom}
               data-focus={shot ? `${shot.focus[0]} ${shot.focus[1]}` : undefined}
+              data-tall={shot ? `${shot.tall[0]} ${shot.tall[1]}` : undefined}
             >
               <div class="chapter__card">
                 {id && <img class="chapter__shot" src={`/scenes/stage-${id}-1024.webp`} srcset={sceneSrcset(`stage-${id}`, SHOT_WIDTHS)} sizes="(max-width: 900px) 100vw, 40vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />}

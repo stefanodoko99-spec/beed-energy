@@ -10,7 +10,7 @@
 // fly-in, the stop at the cut and the pull-back each changing the zoom by up to 0.29 per 10 px, and phones snapping a
 // whole chapter after every swipe. The schedule below keeps every visible camera move under 0.08 per 10 px.
 import { gsap, ScrollTrigger, motionOn, onMotionChange, onBeforeMotionChange, getLenis } from './motion';
-import { TALL_SHOTS } from '../lib/stage-scenes';
+import { TALL_BOX, TALL_SHOTS } from '../lib/stage-scenes';
 
 const stage = document.querySelector<HTMLElement>('[data-stage]');
 const cine = document.querySelector<HTMLElement>('[data-cine]');
@@ -46,6 +46,8 @@ let filmST: ScrollTrigger | null = null;
 type Place = { n: number; part: 'in' | 'hold' | 'out'; k: number };
 type Snap = { where: 'above' | 'in' | 'below'; place: Place | null; anchor: { el: Element; top: number } | null };
 let place: Place | null = null;
+/** Where the energy-saving switch last put the reader in the static list (restore). */
+let parked: { n: number; y: number } | null = null;
 let lastP = 0;
 let rebuildTimer = 0;
 let refreshing = false;
@@ -71,20 +73,151 @@ function geo(): Geo | null {
 /** The whole house, a touch closer than the frame. */
 const wide = (s = 1.06): Pose => ({ x: 0, y: 0, scale: s });
 
-/** The camera on a spot of the wide shot (frame units): that spot moved to the screen's point of interest at
- *  `s` times, the frame always covering the view. 2D only: a 3D turn on a layer zoomed three times over is more
- *  than a compositor will draw (the page went blank in Chromium), so the 3D lives on the screen-sized close-ups. */
-function pose(g: Geo, [sx, sy]: number[], s: number): Pose {
+/** The camera on a spot of the wide shot (frame units): that spot moved to `aim` (fractions of the view) at `s`
+ *  times, the frame always covering the view. 2D only: a 3D turn on a layer zoomed three times over is more than a
+ *  compositor will draw (the page went blank in Chromium), so the 3D lives on the screen-sized close-ups. */
+function pose(g: Geo, [sx, sy]: number[], s: number, aim: number[] = g.side ? [0.66, 0.46] : [0.5, 0.3]): Pose {
   const px = (sx / FRAME_W - 0.5) * g.fw;
   const py = (sy / FRAME_H - 0.5) * g.fh;
-  const tx = (g.side ? 0.66 : 0.5) * g.vw - g.vw / 2;
-  const ty = (g.side ? 0.46 : 0.3) * g.vh - g.vh / 2;
+  const tx = (aim[0] - 0.5) * g.vw;
+  const ty = (aim[1] - 0.5) * g.vh;
   return {
     x: clamp(tx - px * s, Math.max(0, (g.fw * s - g.vw) / 2)),
     y: clamp(ty - py * s, Math.max(0, (g.fh * s - g.vh) / 2)),
     scale: s,
   };
 }
+
+const easeInOut = (t: number) => 0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, t))) / 2; // GSAP's sine.inOut
+
+// A flight draws the camera from its own progress through this one-line plugin: { beedFlight: { draw(t) } }. Not an
+// onUpdate callback: ScrollTrigger re-renders the film with callbacks switched off (a refresh, the energy-saving
+// switch), which left the camera on a flight's first frame; GSAP always draws plugins.
+type FlightData = { draw: (t: number) => void };
+gsap.registerPlugin({
+  name: 'beedFlight',
+  rawVars: 1, // hand over { draw } as it is: GSAP would otherwise call draw once as a function-based value
+  init(this: FlightData, _target: unknown, value: FlightData) {
+    this.draw = value.draw;
+  },
+  render(ratio: number, data: FlightData) {
+    data.draw(ratio);
+  },
+});
+
+/** A flight's length in screen heights of scroll; the close-up cuts in 0.4 in, and the spot settles on its match point
+ *  a third of the way into the cross-fade (sooner made the far heat pump's slide too quick). */
+const FLIGHT = 0.62;
+const ARRIVE = 0.44 / FLIGHT;
+/** The camera's speed limit: at most 0.08 of zoom per 10 px of scroll, so the most one flight's sine ease may add. */
+const zoomBudget = (vh: number) => (0.08 * (FLIGHT * vh)) / 10 / (Math.PI / 2);
+
+/** A flight between two poses as a function of its progress t (0–1), before the frame's limits: the scale eases over
+ *  the whole flight; the spot's place on screen eases separately and arrives at ARRIVE, after which the camera only
+ *  pushes in about it. */
+function path(g: Geo, [sx, sy]: number[], a: Pose, b: Pose) {
+  const px = (sx / FRAME_W - 0.5) * g.fw;
+  const py = (sy / FRAME_H - 0.5) * g.fh;
+  // where each pose puts the spot, in px from the view's centre
+  const ax = a.x + px * a.scale, ay = a.y + py * a.scale;
+  const bx = b.x + px * b.scale, by = b.y + py * b.scale;
+  return (t: number): Pose => {
+    const s = a.scale + (b.scale - a.scale) * easeInOut(t);
+    const e = easeInOut(t / ARRIVE);
+    return { x: ax + (bx - ax) * e - px * s, y: ay + (by - ay) * e - py * s, scale: s };
+  };
+}
+const room = (g: Geo, s: number) => [Math.max(0, (g.fw * s - g.vw) / 2), Math.max(0, (g.fh * s - g.vh) / 2)];
+
+/** The flight as drawn: its path, clamped like pose() so the frame always covers the view. */
+function fly(g: Geo, spot: number[], a: Pose, b: Pose) {
+  const p = path(g, spot, a, b);
+  return (t: number): Pose => {
+    const q = p(t);
+    const [rx, ry] = room(g, q.scale);
+    return { x: clamp(q.x, rx), y: clamp(q.y, ry), scale: q.scale };
+  };
+}
+
+/** Whether a flight from `a` ending at zoom `s` lands the spot on its aim and never needs the clamp on the way: where
+ *  the frame's edge held the camera back and then let go, the house's slide slowed by 40 % in one frame. */
+function smooth(g: Geo, spot: number[], aim: number[], a: Pose, s: number) {
+  if (s < reach(g, spot, aim) - 1e-6) return false;
+  const p = path(g, spot, a, pose(g, spot, s, aim));
+  for (let k = 1; k <= 48; k++) {
+    const q = p(k / 48);
+    const [rx, ry] = room(g, q.scale);
+    if (Math.abs(q.x) > rx + 0.5 || Math.abs(q.y) > ry + 0.5) return false;
+  }
+  return true;
+}
+
+/** The least zoom from `lo` up to `hi` (the speed limit) that gives a smooth flight from `a`; `hi` when none does, and
+ *  the frame then keeps the spot as near its aim as it can. More zoom only widens the frame's room, so a halving
+ *  search finds it. */
+function flightZoom(g: Geo, spot: number[], aim: number[], a: Pose, lo: number, hi: number) {
+  if (lo >= hi || smooth(g, spot, aim, a, lo)) return lo;
+  if (!smooth(g, spot, aim, a, hi)) return hi;
+  let l = lo;
+  let h = hi;
+  for (let k = 0; k < 20; k++) {
+    const m = (l + h) / 2;
+    if (smooth(g, spot, aim, a, m)) h = m;
+    else l = m;
+  }
+  return h;
+}
+
+/** The camera's rest before a chapter: its spot as near its match point as the frame allows at `base` zoom, or closer
+ *  in when the next flight could not otherwise end smooth within the speed limit (the far heat pump, short screens).
+ *  The camera gets there while the previous close-up hides the house. */
+function restFor(g: Geo, spot: number[], aim: number[], base: number, budget: number, lo: number) {
+  const ok = (r: number) => smooth(g, spot, aim, pose(g, spot, r, aim), Math.max(lo, r + budget));
+  if (ok(base)) return pose(g, spot, base, aim);
+  let l = base;
+  let h = Math.max(base, reach(g, spot, aim));
+  if (!ok(h)) return pose(g, spot, h, aim);
+  for (let k = 0; k < 20; k++) {
+    const m = (l + h) / 2;
+    if (ok(m)) h = m;
+    else l = m;
+  }
+  return pose(g, spot, h, aim);
+}
+
+/** The least zoom at which the frame, still covering the view, lets a spot sit at `aim`: |t − p·s| ≤ (f·s − v)/2 on
+ *  both axes, solved for s. */
+function reach(g: Geo, [sx, sy]: number[], aim: number[]) {
+  // a spot is always inside the frame (|p| < f/2); the cap only guards against bad data
+  const axis = (p: number, t: number, f: number, v: number) => Math.max((t + v / 2) / Math.max(1, f / 2 + p), (v / 2 - t) / Math.max(1, f / 2 - p));
+  return Math.min(9, Math.max(
+    axis((sx / FRAME_W - 0.5) * g.fw, (aim[0] - 0.5) * g.vw, g.fw, g.vw),
+    axis((sy / FRAME_H - 0.5) * g.fh, (aim[1] - 0.5) * g.vh, g.fh, g.vh),
+  ));
+}
+
+/** How big a close-up starts when it cuts in: the 16:9 one (push) and the upright one. */
+const PUSH_IN = 1.12;
+const TALL_IN = 1.02;
+
+type Move = { scale: number; x?: number; y?: number; rotationY?: number; rotationX?: number; transformPerspective: number };
+/** Where a point of a close-up (fractions of the view, before it moves) shows on screen once the close-up is moved
+ *  by `m`, as GSAP draws it about the centre: perspective · translate · rotateY · rotateX · scale. The 3D turn moves
+ *  a point off the middle by up to ~30 px on a wide screen, so the camera aims at this, not at the flat position. */
+function seen(g: Geo, [px, py]: number[], m: Move) {
+  const X = (px - 0.5) * g.vw * m.scale;
+  const Y = (py - 0.5) * g.vh * m.scale;
+  const ax = ((m.rotationX ?? 0) * Math.PI) / 180;
+  const ay = ((m.rotationY ?? 0) * Math.PI) / 180;
+  const y1 = Y * Math.cos(ax);
+  const z1 = Y * Math.sin(ax);
+  const x2 = X * Math.cos(ay) + z1 * Math.sin(ay);
+  const z2 = -X * Math.sin(ay) + z1 * Math.cos(ay);
+  const w = 1 - z2 / m.transformPerspective;
+  return [0.5 + (x2 + (m.x ?? 0)) / w / g.vw, 0.5 + (y1 + (m.y ?? 0)) / w / g.vh];
+}
+/** The upright close-up's first frame (buildFilm pushes it on from here). */
+const tallIn = (turn: number): Move => ({ scale: TALL_IN, rotationY: turn / 2, transformPerspective: 1400 });
 
 /** A close-up's push: scaled about its centre, slid so the equipment sits right of the cards (above them on
  *  phones) where it can, and turned `turn` degrees in perspective (the orbit). The slide keeps 8 % back, so the
@@ -142,11 +275,37 @@ function buildFilm() {
   // between chapters the camera rests on the next equipment, a little closer than the whole house, so the next
   // fly-in is mostly a push in rather than a whip-pan across the frame
   const restZoom = g.side ? 1.15 : 1.2;
-  const spotOf = (n?: number) => {
+  // the flights set the camera from their own progress (fly); every other camera move is a plain tween
+  const qx = gsap.quickSetter(cam, 'x', 'px');
+  const qy = gsap.quickSetter(cam, 'y', 'px');
+  const qsx = gsap.quickSetter(cam, 'scaleX'); // a quick setter takes no shorthand: 'scale' set nothing
+  const qsy = gsap.quickSetter(cam, 'scaleY');
+  const setCam = (p: Pose) => (qx(p.x), qy(p.y), qsx(p.scale), qsy(p.scale));
+  const nums = (v: string | undefined, d: string) => (v ?? d).split(' ').map(Number);
+  // the orbit turns the other way on every other chapter
+  const turnOf = (n: number) => (ordered.indexOf(n) % 2 ? -4 : 4);
+  /** A chapter's equipment: its spot on the house, and the point of the view (fractions) where its close-up shows it
+   *  as it cuts in. The camera aims the spot at that point, so the cut is a match cut (lib/stage-scenes.ts). */
+  const targetOf = (n?: number) => {
     if (n === undefined || n >= FINALE) return null;
     const c = chapters.find((x) => Number(x.dataset.chapter) === n);
-    return c?.dataset.spot && shots.has(n) ? c.dataset.spot.split(' ').map(Number) : null;
+    if (!c?.dataset.spot || !shots.has(n)) return null;
+    let aim: number[];
+    if (tall) {
+      // the upright picture is as wide as the view and placed so the equipment's centre is tall[1] down the box
+      const [x, y] = nums(c.dataset.tall, '0.5 0.5');
+      aim = seen(g, [x, TALL_BOX * y], tallIn(turnOf(n)));
+    } else {
+      // the 16:9 picture covers the view with the equipment at focus (object-position), then the push moves it
+      const f = nums(c.dataset.focus, '0.5 0.5');
+      aim = seen(g, f, push(g, f, PUSH_IN, turnOf(n)));
+    }
+    return { spot: c.dataset.spot.split(' ').map(Number), aim };
   };
+  // the zoom a chapter's flight is designed to end at. Phones: the house already fills an upright screen at about
+  // twice its pixels, so the flight stops short of the wide-screen zoom and lets the sharp close-up do the rest
+  const zoomOf = (n: number) => 1.22 * Math.min(Number(chapters.find((x) => Number(x.dataset.chapter) === n)?.dataset.zoom || 2.6), g.side ? 9 : 1.8);
+  const budget = zoomBudget(vh);
 
   // the establishing shot: a slow dolly in on the whole house, every spot lit, no card yet
   tl.fromTo(cam, { ...wide(1.16), x: -0.03 * g.vw }, { ...wide(), duration: intro, ease: 'power1.out', immediateRender: true }, 0);
@@ -190,30 +349,32 @@ function buildFilm() {
       from = wide(1.02);
       return;
     }
-    const spot = ch.dataset.spot!.split(' ').map(Number);
-    // phones: the house already fills an upright screen at about twice its pixels, so the flight stops short of
-    // the wide-screen zoom and lets the sharp close-up do the rest
-    const zoom = Math.min(Number(ch.dataset.zoom || 2.6), g.side ? 9 : 1.8);
-    const focus = (ch.dataset.focus ?? '0.5 0.5').split(' ').map(Number);
-    const past = pose(g, spot, zoom * 1.22);
-    // one eased flight onto the equipment, still moving gently as the close-up cuts in over it (72 % there at the
-    // cut, at rest under the opaque close-up); the spots fade as the camera leaves the whole house
-    tl.fromTo(cam, from, { ...past, duration: 0.62 * vh, ease: 'sine.inOut' }, a);
+    const { spot, aim } = targetOf(n)!;
+    const focus = nums(ch.dataset.focus, '0.5 0.5');
+    // one eased flight onto the equipment: the zoom eases over the whole flight, still pushing in gently as the
+    // close-up cuts in over it, but the equipment settles on the point where the close-up shows it a third of the way
+    // into the dissolve, so the dissolve shows one object, not two copies sliding apart (2026-11-29). It goes in at
+    // least as far as the frame needs for that path to stay clear of its edges, within the speed limit. The spots fade
+    // as the camera leaves the whole house.
+    const past = pose(g, spot, flightZoom(g, spot, aim, from, zoomOf(n), from.scale + budget), aim);
+    const flight = fly(g, spot, from, past);
+    tl.to(cam, { beedFlight: { draw: (t: number) => setCam(flight(t)) }, duration: FLIGHT * vh, lazy: false }, a);
     tl.to(spots, { autoAlpha: 0, duration: 0.12 * vh }, a + 0.12 * vh);
     tl.fromTo(shot, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 * vh }, cut);
-    // the orbit turns the other way on every other chapter
-    const turn = i % 2 ? -4 : 4;
+    const turn = turnOf(n);
     // upright screens: the close-up is already framed on its equipment (home.css), so it only pushes in, gently
-    if (tall) tl.fromTo(shot, { scale: 1.02, rotationY: turn / 2, transformPerspective: 1400 }, { scale: 1.1, rotationY: turn * -0.3, transformPerspective: 1400, duration: out + 0.22 * vh - cut }, cut);
-    else tl.fromTo(shot, push(g, focus, 1.12, turn), { ...push(g, focus, 1.24, turn * -0.6), duration: out + 0.22 * vh - cut }, cut);
+    if (tall) tl.fromTo(shot, tallIn(turn), { scale: 1.1, rotationY: turn * -0.3, transformPerspective: 1400, duration: out + 0.22 * vh - cut }, cut);
+    else tl.fromTo(shot, push(g, focus, PUSH_IN, turn), { ...push(g, focus, 1.24, turn * -0.6), duration: out + 0.22 * vh - cut }, cut);
     // behind the opaque close-up the camera eases back to the next equipment and comes to rest exactly as the
-    // close-up starts to dissolve, so the house it reveals is still; the spots come on for the next chapter
-    const nextSpot = spotOf(ordered[i + 1]);
-    const rest = nextSpot ? pose(g, nextSpot, restZoom) : wide(1.06);
+    // close-up starts to dissolve, so the house it reveals is still; the spots come on for the next chapter. It
+    // rests with that equipment as near its own match point as the frame allows, so the next flight is a push in.
+    const after = ordered[i + 1];
+    const next = targetOf(after);
+    const rest = next ? restFor(g, next.spot, next.aim, restZoom, budget, zoomOf(after)) : wide(1.06);
     const back = Math.max(a + 0.64 * vh, out - 0.6 * vh);
     tl.fromTo(cam, past, { ...rest, duration: out - back, ease: 'sine.inOut' }, back);
     tl.fromTo(shot, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.22 * vh }, out);
-    if (nextSpot) tl.to(spots, { autoAlpha: 1, duration: 0.12 * vh }, end - 0.25 * vh);
+    if (next) tl.to(spots, { autoAlpha: 1, duration: 0.12 * vh }, end - 0.25 * vh);
     from = rest;
   });
   tl.set({}, {}, total);
@@ -330,16 +491,34 @@ function snapshot(): Snap {
 
 /** With motion off the chapters are a list: the one in the middle of the screen is the place. */
 function staticSnapshot(): Snap {
-  const n = Number(document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest<HTMLElement>('[data-chapter]')?.dataset.chapter);
-  if (n) return { where: 'in', place: { n, part: 'hold', k: 0 }, anchor: null };
-  if (stage && stage.getBoundingClientRect().bottom < 0) return { where: 'below', place: null, anchor: anchorBelow() };
-  return { where: 'above', place: null, anchor: null };
+  // switched straight back without scrolling: the chapter the switch left the reader on (it may share a row)
+  if (parked && Math.abs(window.scrollY - parked.y) < 4) return { where: 'in', place: { n: parked.n, part: parked.n ? 'hold' : 'in', k: 0 }, anchor: null };
+  const mid = innerHeight / 2;
+  const box = stage?.getBoundingClientRect();
+  if (!box || box.top > mid) return { where: 'above', place: null, anchor: null };
+  if (box.bottom < mid) return { where: 'below', place: null, anchor: anchorBelow() };
+  // the chapter being read: the first of the last row whose top has passed the middle of the screen (the list can be
+  // two cards wide). Asking which chapter is under the middle lost the place whenever it fell in the gap between two
+  // cards, and the film came back a chapter early.
+  let n = 0;
+  let row = -Infinity;
+  for (const c of chapters) {
+    const top = c.getBoundingClientRect().top;
+    const k = Number(c.dataset.chapter);
+    if (top > mid) continue;
+    if (top > row + 1) [row, n] = [top, k];
+    else if (top >= row - 1) n = Math.min(n, k);
+  }
+  return { where: 'in', place: { n, part: n ? 'hold' : 'in', k: 0 }, anchor: null };
 }
 
 function restore(s: Snap, on: boolean) {
   if (s.where === 'in' && s.place) {
     if (on && filmST) jump(filmST.start + timeOf(s.place));
-    else (s.place.n ? document.querySelector(`[data-chapter="${s.place.n}"]`) : cine)?.scrollIntoView({ block: 'start' });
+    else {
+      (s.place.n ? document.querySelector(`[data-chapter="${s.place.n}"]`) : cine)?.scrollIntoView({ block: 'start' });
+      parked = { n: s.place.n, y: window.scrollY };
+    }
   } else if (s.anchor) jump(window.scrollY + s.anchor.el.getBoundingClientRect().top - s.anchor.top);
   ScrollTrigger.update();
 }

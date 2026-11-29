@@ -33,7 +33,8 @@
 - **Prompts:** `tools/art/stage-prompts.mjs` (runner `tools/art/flux2.mjs`).
 - **Post-processing** (sharp): marks painted out with a local blur of their surroundings; the house graded with `linear([0.80, 0.84, 0.84], [-4, -2, -2])` to the hero's levels, the close-ups with a slight cool tint; WebP q 70–74 (the meter median-filtered first, its grain cost 280 KB). The 2048 files are 41–169 KB.
 - **Re-encoded 2026-11-01** for sharpness: the 16:9 close-ups from the cleaned originals (marks already painted out) with the same cool tint, `linear([0.956, 0.996, 1.025], [-0.3, 1.5, 2.8])`, WebP q 88: the 2048 files are now 200–660 KB (they were 41–169 KB, and the grain showed as smears). The upright ones are WebP q 86, 18–150 KB. The house was left as it was: its source was graded by hand and none of the kept renders match it.
-- Spots, zooms and focus points (and each upright close-up's `tallY`): `src/lib/stage-scenes.ts`.
+- **Re-framed 2026-11-29** so each cut from the house lands on the same equipment ("the product heros jump"): `stage-ev-{1024,2048}` mirrored left to right, so the wallbox sits right of the desktop card instead of behind it, with the little logo and pseudo-lettering on its face blurred out first (WebP q 88); `stage-battery-tall-{720,1152}` lost its top 401 px of 2048 (sky and roof peak) and got 401 px of ground continued at the bottom (the last rows mirrored, blurred and darkened; that strip lies in the fade under the card), so the cabinet sits in the middle of the frame, above the card (WebP q 86). The untouched files are in git history (commit before 2026-11-29's "match cut").
+- Spots, zooms and focus points, and each upright close-up's `tall` centre, all measured on the pictures on 2026-11-29: `src/lib/stage-scenes.ts`.
 
 ## Earlier house renders (`public/house/`)
 
