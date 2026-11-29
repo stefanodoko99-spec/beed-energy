@@ -459,3 +459,4 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: var(--o, 1); }
   .shelf__name { font-size: 0.9375rem; }
   .shelf__meta { margin-top: 0; }
 }
+.shelf__from { white-space: nowrap; }

@@ -235,7 +235,7 @@ const jsonld = [
               <a class="shelf" href={catHref(c)}>
                 <span class="shelf__img">{c.cover ? <img src={c.cover} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span class="shelf__ph" aria-hidden="true">{(lang === 'sq' ? c.name_sq : c.name_en).slice(0, 1)}</span>}</span>
                 <span class="shelf__name">{lang === 'sq' ? c.name_sq : c.name_en}</span>
-                <span class="shelf__meta mono">{t.shelves.products(Number(c.product_count) || 0)}{c.min_price ? ` · ${t.shelves.from} ${lek(c.min_price, lang)}` : ''}</span>
+                <span class="shelf__meta mono">{t.shelves.products(Number(c.product_count) || 0)}{c.min_price ? <> · <span class="shelf__from">{t.shelves.from} {lek(c.min_price, lang)}</span></> : ''}</span>
               </a>
             </li>
           ))}
