@@ -43,8 +43,9 @@ if (Astro.request.method === 'POST') {
 const q = (url.searchParams.get('q') ?? '').trim().slice(0, 60);
 const seller = admin ? Number(url.searchParams.get('seller')) || null : null;
 const cat = Number(url.searchParams.get('category')) || null;
+const low = url.searchParams.get('stock') === 'low';
 const page = pageParam(url);
-const { rows, total } = await offersList(user, { q, seller, cat, page });
+const { rows, total } = await offersList(user, { q, seller, cat, page, low });
 const sellers = admin ? await sellersList() : [];
 const cats = await allCategories();
 const back = (() => {
@@ -53,8 +54,8 @@ const back = (() => {
   return u.pathname + u.search;
 })();
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.offers.title} section="offers" flash={flash} sheet={[[t.sheet.records, total]]}>
-  <div slot="head" class="adm-head-tools"><a class="btn" href="/admin/offers/new">{t.common.addNew}</a></div>
+<Admin lang={lang} t={t} user={user} url={url} title={t.offers.title} section="offers" flash={flash} sheet={[[t.offers.totalLabel, total]]}>
+  <div slot="head" class="adm-head-tools"><a class="btn" href="/admin/offers/new">{t.common.addPrice}</a></div>
   <form class="adm-filters" method="get" action="/admin/offers" role="search">
     {admin && (
       <div class="field">
@@ -72,16 +73,23 @@ const back = (() => {
         {cats.map((x: any) => <option value={x.id} selected={x.id === cat}>{lang === 'sq' ? x.name_sq : x.name_en}</option>)}
       </select>
     </div>
+    <div class="field">
+      <label for="f-stock">{t.offers.stockFilter}</label>
+      <select class="select" id="f-stock" name="stock">
+        <option value="">{t.offers.stockAll}</option>
+        <option value="low" selected={low}>{t.offers.stockLow}</option>
+      </select>
+    </div>
     <div class="field field--grow">
       <label for="f-q">{t.offers.search}</label>
       <input class="input" id="f-q" name="q" type="search" value={q} placeholder={t.offers.searchPh} autocomplete="off" />
     </div>
     <button class="btn" type="submit">{t.common.filter}</button>
-    {(q || seller || cat) && <a class="btn btn--ghost" href="/admin/offers">{t.common.reset}</a>}
+    {(q || seller || cat || low) && <a class="btn btn--ghost" href="/admin/offers">{t.common.reset}</a>}
   </form>
 
   {rows.length === 0 ? (
-    <p class="adm-empty">{q || seller || cat ? t.offers.empty : t.offers.emptyAll}</p>
+    <p class="adm-empty">{q || seller || cat || low ? t.offers.empty : t.offers.emptyAll}</p>
   ) : (
     <div class="table-scroll">
       <table class="table adm-table">
@@ -102,8 +110,7 @@ const back = (() => {
             return (
               <tr id={`o${o.id}`}>
                 <th scope="row" style="font-weight: 400">
-                  <a class="rowlink" href={`/admin/offers/${o.id}`} translate="no">{name}</a>
-                  <span class="sub">{t.offers.full} →</span>
+                  <a class="rowlink" href={`/admin/offers/${o.id}`}><span translate="no">{name}</span><span class="sub">{t.offers.full} →</span></a>
                 </th>
                 {admin && <td class="small">{o.seller_name}{o.is_demo ? <span class="tag tag--demo" style="margin-left: 0.35rem">{t.common.demo}</span> : null}</td>}
                 <td>
@@ -114,9 +121,9 @@ const back = (() => {
                 <td class="num">
                   <div class="quick">
                     <label class="visually-hidden" for={`${fid}-p`}>{t.offers.priceOf(name)}</label>
-                    <div class="suffix"><input class="input input--num" id={`${fid}-p`} name="price" form={fid} value={o.price_all} inputmode="numeric" aria-invalid={err ? 'true' : undefined} aria-describedby={err ? `${fid}-s` : undefined} /><span aria-hidden="true">{t.common.lek}</span></div>
+                    <div class="suffix"><input class="input input--num" id={`${fid}-p`} name="price" form={fid} value={o.price_all} inputmode="numeric" aria-invalid={err ? 'true' : undefined} aria-describedby={`${fid}-s`} /><span aria-hidden="true">{t.common.lek}</span></div>
                     <label class="visually-hidden" for={`${fid}-s-in`}>{t.offers.stockOf(name)}</label>
-                    <div class="suffix"><input class="input input--num input--stock" id={`${fid}-s-in`} name="stock" form={fid} value={o.stock_qty} inputmode="numeric" aria-invalid={err ? 'true' : undefined} /><span aria-hidden="true">{t.offers.pcs}</span></div>
+                    <div class="suffix"><input class="input input--num input--stock" id={`${fid}-s-in`} name="stock" form={fid} value={o.stock_qty} inputmode="numeric" aria-invalid={err ? 'true' : undefined} aria-describedby={`${fid}-s`} /><span aria-hidden="true">{t.offers.pcs}</span></div>
                     <form id={fid} method="post" action="/admin/offers" data-quick={o.id} data-ok={t.offers.quickSaved} data-bad={t.offers.quickErr} class="row" style="gap: 0.4rem; flex-wrap: nowrap">
                       <input type="hidden" name="_csrf" value={user.csrf} />
                       <input type="hidden" name="id" value={o.id} />

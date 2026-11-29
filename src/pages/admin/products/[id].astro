@@ -128,29 +128,31 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
   {!existing && !catId && (
     <form class="adm-filters" method="get" action="/admin/products/new">
       <div class="field field--grow">
-        <label for="f-pick">{t.product.category}</label>
-        <select class="select" id="f-pick" name="category" required>
+        <label for="f-pick">{t.product.category}<span class="req">{t.product.req}</span></label>
+        <select class="select" id="f-pick" name="category" required aria-describedby="f-pick-h">
           <option value="">{t.product.chooseCategory}</option>
           {cats.map((x: any) => <option value={x.id}>{lang === 'sq' ? x.name_sq : x.name_en}</option>)}
         </select>
+        <p class="hint" id="f-pick-h">{t.product.step1}</p>
       </div>
-      <button class="btn" type="submit">{t.common.open}</button>
+      <button class="btn" type="submit">{t.product.next}</button>
     </form>
   )}
 
+  {(existing || catId || Astro.request.method === 'POST') && (
   <div class="adm-split">
-    <form class="adm-form" method="post" action={action} novalidate>
+    <form class="adm-form" method="post" action={action} novalidate data-dirty-guard>
       <button type="submit" name="op" value="save" class="visually-hidden" tabindex="-1" aria-hidden="true">{t.common.save}</button>
       <input type="hidden" name="_csrf" value={user.csrf} />
       <Errors errors={errors} title={t.err.check} labels={labels} />
       {unsaved && <p class="notice" role="status">{t.product.unsaved}</p>}
 
       <fieldset class="adm-fs">
-        <legend><span class="k">01</span>{t.product.identity}</legend>
+        <legend><span class="k" aria-hidden="true">01</span>{t.product.identity}</legend>
         <div class="field span-all">
-          <label for="f-category_id">{t.product.category}</label>
+          <label for="f-category_id">{t.product.category}<span class="req">{t.product.req}</span></label>
           <div class="row" style="flex-wrap: nowrap; align-items: stretch">
-            <select class="select" id="f-category_id" name="category_id" data-autosubmit="recat-btn" aria-invalid={errors.category_id ? 'true' : undefined} aria-describedby={`f-category_id-h${errors.category_id ? ' f-category_id-e' : ''}`}>
+            <select class="select" id="f-category_id" name="category_id" data-autosubmit="recat-btn" aria-invalid={errors.category_id ? 'true' : undefined} aria-required="true" aria-describedby={`f-category_id-h${errors.category_id ? ' f-category_id-e' : ''}`}>
               <option value="">{t.product.chooseCategory}</option>
               {cats.map((x: any) => <option value={x.id} selected={x.id === catId}>{lang === 'sq' ? x.name_sq : x.name_en}</option>)}
             </select>
@@ -165,7 +167,7 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
       </fieldset>
 
       <fieldset class="adm-fs">
-        <legend><span class="k">02</span>{t.product.names}</legend>
+        <legend><span class="k" aria-hidden="true">02</span>{t.product.names}</legend>
         <Field name="name_sq" label={t.product.name_sq} value={v.name_sq} error={errors.name_sq} required reqLabel={t.product.req} maxlength={200} />
         <Field name="name_en" label={t.product.name_en} value={v.name_en} error={errors.name_en} required reqLabel={t.product.req} maxlength={200} />
         <Field name="summary_sq" label={t.product.summary_sq} value={v.summary_sq} textarea maxlength={2000} />
@@ -175,7 +177,7 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
       </fieldset>
 
       <fieldset class="adm-fs">
-        <legend><span class="k">03</span>{t.product.dims}</legend>
+        <legend><span class="k" aria-hidden="true">03</span>{t.product.dims}</legend>
         <Field name="width_mm" label={t.product.width} value={v.width_mm} error={errors.width_mm} suffix="mm" inputmode="decimal" num data={{ dim: 'w' }} />
         <Field name="height_mm" label={t.product.height} value={v.height_mm} error={errors.height_mm} suffix="mm" inputmode="decimal" num data={{ dim: 'h' }} />
         <Field name="depth_mm" label={t.product.depth} value={v.depth_mm} error={errors.depth_mm} suffix="mm" inputmode="decimal" num data={{ dim: 'd' }} />
@@ -185,7 +187,7 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
       </fieldset>
 
       <fieldset class="adm-fs" id="specs">
-        <legend><span class="k">04</span>{t.product.specs}</legend>
+        <legend><span class="k" aria-hidden="true">04</span>{t.product.specs}</legend>
         {!cat ? <p class="span-all muted">{t.product.pickFirst}</p> : (
           <>
             <p class="span-all muted small">{t.product.specsOf(lang === 'sq' ? cat.name_sq : cat.name_en)} <a href={`/admin/categories/${cat.id}#template`}>{t.product.editTemplate}</a></p>
@@ -196,11 +198,11 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
               const label = lang === 'sq' ? a.label_sq : a.label_en;
               const val = specs[a.key] ?? '';
               const err = errors[name];
-              const desc = [`${fid}-k`, err ? `${fid}-e` : ''].filter(Boolean).join(' ');
+              const desc = err ? `${fid}-e` : undefined;
               if (a.type === 'number') {
-                return <Field name={name} label={label} value={val === '' ? '' : val.replace('.', lang === 'sq' ? ',' : '.')} error={err} suffix={a.unit || undefined} inputmode="decimal" num required={a.required} reqLabel={t.product.req} hint={a.key} />;
+                return <Field name={name} label={label} value={val === '' ? '' : val.replace('.', lang === 'sq' ? ',' : '.')} error={err} suffix={a.unit || undefined} inputmode="decimal" num required={a.required} reqLabel={t.product.req} />;
               }
-              if (a.type === 'text') return <Field name={name} label={label} value={val} error={err} required={a.required} reqLabel={t.product.req} hint={a.key} maxlength={300} />;
+              if (a.type === 'text') return <Field name={name} label={label} value={val} error={err} required={a.required} reqLabel={t.product.req} maxlength={300} />;
               if (a.type === 'enum') {
                 return (
                   <div class="field">
@@ -210,7 +212,6 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
                       {a.options.map((o) => <option value={o.value} selected={o.value === val}>{o[lang]}{a.unit ? ` ${a.unit}` : ''}</option>)}
                       {val && !a.options.some((o) => o.value === val) && <option value={val} selected>{val}</option>}
                     </select>
-                    <p class="hint spec-key" id={`${fid}-k`}>{a.key}</p>
                     {err && <p class="error" id={`${fid}-e`}>{err}</p>}
                   </div>
                 );
@@ -222,7 +223,6 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
                     <input type="checkbox" id={fid} name={name} value="1" checked={val === '1' || val === 'true'} aria-describedby={desc} />
                     <span>{label}</span>
                   </label>
-                  <p class="hint spec-key" id={`${fid}-k`}>{a.key}</p>
                   {err && <p class="error" id={`${fid}-e`}>{err}</p>}
                 </div>
               );
@@ -232,12 +232,13 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
       </fieldset>
 
       <fieldset class="adm-fs">
-        <legend><span class="k">05</span>{t.product.publish}</legend>
+        <legend><span class="k" aria-hidden="true">05</span>{t.product.publish}</legend>
         <div class="field">
           <label for="f-status">{t.product.status}</label>
-          <select class="select" id="f-status" name="status">
+          <select class="select" id="f-status" name="status" aria-describedby="f-status-h">
             {['draft', 'published', 'archived'].map((s) => <option value={s} selected={s === v.status}>{t.pstatus[s]}</option>)}
           </select>
+          <p class="hint" id="f-status-h">{t.product.statusHint}</p>
         </div>
         <div class="field">
           <span class="label" aria-hidden="true">&nbsp;</span>
@@ -273,26 +274,28 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
                         <form method="post" action={action}>
                           <input type="hidden" name="_csrf" value={user.csrf} />
                           <input type="hidden" name="image" value={ph.id} />
-                          <button class="btn btn--s btn--ghost" type="submit" name="op" value="photo-main" aria-label={`${t.product.makeMain}: ${t.product.photoN(i + 1)}`}>{t.product.makeMain}</button>
+                          <button class="btn btn--s btn--ghost" type="submit" name="op" value="photo-main" data-confirm-dirty={t.product.dirtyWarn} aria-label={`${t.product.makeMain}: ${t.product.photoN(i + 1)}`}>{t.product.makeMain}</button>
                         </form>
                       )}
                       <form method="post" action={action}>
                         <input type="hidden" name="_csrf" value={user.csrf} />
                         <input type="hidden" name="image" value={ph.id} />
-                        <button class="btn btn--s btn--ghost" type="submit" name="op" value="photo-del" data-confirm={`${t.product.removePhoto}: ${t.product.photoN(i + 1)}?`} aria-label={`${t.product.removePhoto}: ${t.product.photoN(i + 1)}`}>{t.product.removePhoto}</button>
+                        <button class="btn btn--s btn--ghost" type="submit" name="op" value="photo-del" data-confirm={t.product.removePhotoConfirm(i + 1)} data-confirm-dirty={t.product.dirtyWarn} aria-label={`${t.product.removePhoto}: ${t.product.photoN(i + 1)}`}>{t.product.removePhoto}</button>
                       </form>
                     </div>
                   </li>
                 ))}
               </ol>
             )}
-            <form class="photos__up" method="post" action={action} enctype="multipart/form-data" data-photo-upload data-busy={t.product.uploading}>
+            <form class="photos__up" method="post" action={action} enctype="multipart/form-data" data-photo-upload data-busy={t.product.uploading} data-resizing={t.product.resizing} data-ready={t.product.ready}>
               <input type="hidden" name="_csrf" value={user.csrf} />
               <input type="hidden" name="op" value="photo-add" />
               <label class="label" for="f-photos">{t.product.uploadLabel}</label>
-              <input class="input" id="f-photos" type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required aria-describedby="f-photos-h" />
+              <input class="input" id="f-photos" type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required aria-describedby="f-photos-h f-photos-w" />
               <p class="hint" id="f-photos-h">{t.product.photosHint}</p>
-              <button class="btn" type="submit">{t.product.upload}</button>
+              <p class="hint" id="f-photos-w">{t.product.photosSaveFirst}</p>
+              <p class="hint" role="status" data-photo-status></p>
+              <button class="btn" type="submit" data-confirm-dirty={t.product.dirtyWarn}>{t.product.upload}</button>
             </form>
           </>
         )}
@@ -307,7 +310,7 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
       {existing && (
         <div class="box">
           <h2>{t.product.offers}</h2>
-          {offers.length === 0 ? <p class="muted">{t.product.offersEmpty}</p> : (
+          {offers.length === 0 ? <p class="notice">{t.product.offersEmpty}</p> : (
             <ul style="list-style: none; padding: 0; display: grid; gap: 0.25rem">
               {offers.map((o: any) => (
                 <li class="row between" style="min-height: 44px; border-bottom: 1px solid var(--line)">
@@ -322,4 +325,5 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
       )}
     </aside>
   </div>
+  )}
 </Admin>

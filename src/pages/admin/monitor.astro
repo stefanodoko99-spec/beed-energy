@@ -1,8 +1,10 @@
 ---
 // A-07 Price monitor: biggest spreads between sellers, single-offer products, products with no offer
-// (with the research reference price in EUR when one exists).
+// (with the research reference price in EUR when one exists). With at most one active seller (BeeD alone) the
+// seller comparisons say nothing, so the page shows only the products without a price, first and full width.
 import Admin from '../../layouts/Admin.astro';
 import { adminCtx, forbiddenPage } from '../../lib/admin-panel';
+import { get } from '../../lib/db';
 import { isAdmin, priceMonitor } from '../../lib/admin';
 import { eur, lek, num } from '../../lib/money';
 
@@ -12,13 +14,34 @@ const { lang, t, user, url, flash } = c;
 if (!isAdmin(user)) return forbiddenPage(Astro);
 const m = await priceMonitor();
 const maxPct = Math.max(1, ...m.spread.map((r: any) => r.spread_pct ?? 0));
+const solo = (await get<{ n: number }>("SELECT COUNT(*) AS n FROM sellers WHERE status = 'active'"))!.n <= 1;
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.monitor.title} section="monitor" flash={flash}
-  sheet={[[t.monitor.short.spread, m.spread.length], [t.monitor.short.single, m.single.length], [t.monitor.short.none, m.none.length]]}>
+<Admin lang={lang} t={t} user={user} url={url} title={solo ? t.monitor.titleSolo : t.monitor.title} section="monitor" flash={flash}>
+  {solo ? (
+    <section class="adm-sec" id="none">
+      <p class="adm-lede">{t.monitor.noneHintSolo}</p>
+      {m.none.length === 0 ? <p class="adm-empty">{t.monitor.emptyNone}</p> : (
+        <div class="table-scroll">
+          <table class="table adm-table">
+            <thead><tr><th scope="col">{t.monitor.product}</th><th scope="col" class="num">{t.monitor.ref}</th><th scope="col"><span class="visually-hidden">{t.common.actions}</span></th></tr></thead>
+            <tbody>
+              {m.none.map((r: any) => (
+                <tr>
+                  <th scope="row" style="font-weight: 400"><a class="rowlink" href={`/admin/products/${r.id}`} translate="no">{r.brand} {r.model}</a></th>
+                  <td class="num">{r.reference_price_eur ? <span class="price">{eur(r.reference_price_eur)}</span> : <span class="muted small">{t.monitor.refNone}</span>}</td>
+                  <td><a class="btn btn--s btn--ghost" href={`/admin/offers/new?product=${r.id}`}>{t.product.addOffer}<span class="visually-hidden"> – {r.brand} {r.model}</span></a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  ) : (<>
   <section class="adm-sec" aria-labelledby="h-spread">
-    <h2 class="adm-h2" id="h-spread"><span class="k">01</span>{t.monitor.spread}<span class="meta">{m.spread.length}</span></h2>
+    <h2 class="adm-h2" id="h-spread">{t.monitor.spread}<span class="meta">{m.spread.length}</span></h2>
     <p class="adm-lede">{t.monitor.spreadHint}</p>
-    {m.spread.length === 0 ? <p class="adm-empty">{t.monitor.empty}</p> : (
+    {m.spread.length === 0 ? <p class="adm-empty">{t.monitor.emptySpread}</p> : (
       <div class="table-scroll">
         <table class="table adm-table">
           <thead><tr><th scope="col">{t.monitor.product}</th><th scope="col" class="num">{t.monitor.offers}</th><th scope="col" class="num">{t.monitor.low}</th><th scope="col" class="num">{t.monitor.high}</th><th scope="col" class="num">{t.monitor.pct}</th></tr></thead>
@@ -26,7 +49,7 @@ const maxPct = Math.max(1, ...m.spread.map((r: any) => r.spread_pct ?? 0));
             {m.spread.map((r: any) => (
               <tr>
                 <th scope="row" style="font-weight: 400"><a class="rowlink" href={`/admin/products/${r.id}`} translate="no">{r.brand} {r.model}</a></th>
-                <td class="num mono"><a href={`/admin/offers?q=${encodeURIComponent(r.slug)}`}>{r.offers}</a></td>
+                <td class="num mono"><a href={`/admin/offers?q=${encodeURIComponent(r.slug)}`}>{r.offers}<span class="visually-hidden"> {t.monitor.offers} – {r.brand} {r.model}</span></a></td>
                 <td class="num price">{lek(r.low, lang)}</td>
                 <td class="num price">{lek(r.high, lang)}</td>
                 <td class="num">
@@ -45,9 +68,9 @@ const maxPct = Math.max(1, ...m.spread.map((r: any) => r.spread_pct ?? 0));
 
   <div class="adm-cols adm-sec">
     <section aria-labelledby="h-single">
-      <h2 class="adm-h2" id="h-single"><span class="k">02</span>{t.monitor.single}<span class="meta">{m.single.length}</span></h2>
+      <h2 class="adm-h2" id="h-single">{t.monitor.single}<span class="meta">{m.single.length}</span></h2>
       <p class="adm-lede">{t.monitor.singleHint}</p>
-      {m.single.length === 0 ? <p class="adm-empty">{t.monitor.empty}</p> : (
+      {m.single.length === 0 ? <p class="adm-empty">{t.monitor.emptySingle}</p> : (
         <div class="table-scroll">
           <table class="table adm-table">
             <thead><tr><th scope="col">{t.monitor.product}</th><th scope="col" class="num">{t.offers.price}</th></tr></thead>
@@ -57,9 +80,9 @@ const maxPct = Math.max(1, ...m.spread.map((r: any) => r.spread_pct ?? 0));
       )}
     </section>
     <section aria-labelledby="h-none" id="none">
-      <h2 class="adm-h2" id="h-none"><span class="k">03</span>{t.monitor.none}<span class="meta">{m.none.length}</span></h2>
+      <h2 class="adm-h2" id="h-none">{t.monitor.none}<span class="meta">{m.none.length}</span></h2>
       <p class="adm-lede">{t.monitor.noneHint}</p>
-      {m.none.length === 0 ? <p class="adm-empty">{t.monitor.empty}</p> : (
+      {m.none.length === 0 ? <p class="adm-empty">{t.monitor.emptyNone}</p> : (
         <div class="table-scroll">
           <table class="table adm-table">
             <thead><tr><th scope="col">{t.monitor.product}</th><th scope="col" class="num">{t.monitor.ref}</th><th scope="col"><span class="visually-hidden">{t.common.actions}</span></th></tr></thead>
@@ -68,7 +91,7 @@ const maxPct = Math.max(1, ...m.spread.map((r: any) => r.spread_pct ?? 0));
                 <tr>
                   <th scope="row" style="font-weight: 400"><a class="rowlink" href={`/admin/products/${r.id}`} translate="no">{r.brand} {r.model}</a></th>
                   <td class="num">{r.reference_price_eur ? <span class="price">{eur(r.reference_price_eur)}</span> : <span class="muted small">{t.monitor.refNone}</span>}</td>
-                  <td><a class="btn btn--s btn--ghost" href={`/admin/offers/new?product=${r.id}`}>{t.product.addOffer}</a></td>
+                  <td><a class="btn btn--s btn--ghost" href={`/admin/offers/new?product=${r.id}`}>{t.product.addOffer}<span class="visually-hidden"> – {r.brand} {r.model}</span></a></td>
                 </tr>
               ))}
             </tbody>
@@ -77,4 +100,5 @@ const maxPct = Math.max(1, ...m.spread.map((r: any) => r.spread_pct ?? 0));
       )}
     </section>
   </div>
+  </>)}
 </Admin>

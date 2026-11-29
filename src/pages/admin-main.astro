@@ -35,6 +35,8 @@ if (Astro.request.method === 'GET' && user) return Astro.redirect(next, 303);
 const hasAdmin = async () => !!(await get("SELECT 1 FROM users WHERE role = 'admin' AND password_hash IS NOT NULL LIMIT 1"));
 let setup = !(await hasAdmin());
 let name = '';
+// which field an error belongs to, so that field is marked invalid and points at the message (WCAG 3.3.1)
+let bad: 'email' | 'password' | 'password2' | 'login' | '' = '';
 
 if (Astro.request.method === 'POST') {
   const f = await Astro.request.formData();
@@ -59,10 +61,13 @@ if (Astro.request.method === 'POST') {
       error = t.login.setupClosed;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       error = t.login.setupEmail;
+      bad = 'email';
     } else if (password.length < 12) {
       error = t.login.setupShort;
+      bad = 'password';
     } else if (password !== String(f.get('password2') ?? '')) {
       error = t.login.setupMismatch;
+      bad = 'password2';
     } else {
       await run(
         "INSERT INTO users (email, name, role, password_hash) VALUES (?, ?, 'admin', ?) ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash, name = excluded.name, role = 'admin'",
@@ -122,6 +127,7 @@ if (Astro.request.method === 'POST') {
       }
       Astro.response.status = 401;
       error = t.login.bad;
+      bad = 'login';
     }
   }
 }
@@ -131,29 +137,31 @@ const other = lang === 'sq' ? 'en' : 'sq';
   <div class="login">
     <section class="login__poster" aria-hidden="true">
       <p class="rail__brand"><span><Logo height={24} /><small>{t.brandSub}</small></span></p>
-      <p class="login__word">{lang === 'sq' ? 'Paneli' : 'Admin'}<span>A-00</span></p>
-      <p class="login__meta"><span>{t.sheet.no} A-00</span><span>{t.panel}</span><span>127.0.0.1 · noindex</span></p>
+      <p class="login__word">{lang === 'sq' ? 'Paneli' : 'Admin'}</p>
+      <p class="login__meta"><span>BeeD Energy</span><span>{t.panel}</span></p>
     </section>
     <section class="login__panel">
-      <p class="adm-eyebrow"><span class="sheetno">A-00</span><span>{t.login.eyebrow}</span><a href={langHref(url, other)} hreflang={other} lang={other} title={t.langOtherLabel} class="rail__lang" style="box-shadow: inset 0 0 0 1px var(--line-strong); margin-left: auto"><span class="visually-hidden">{t.langOtherLabel}: </span>{t.langOther}</a></p>
+      <p class="adm-eyebrow"><span>{t.login.eyebrow}</span><a href={langHref(url, other)} hreflang={other} lang={other} title={t.langOtherLabel} class="rail__lang" style="box-shadow: inset 0 0 0 1px var(--line-strong); margin-left: auto"><span class="visually-hidden">{t.langOtherLabel}: </span>{t.langOther}</a></p>
       <h1 class="login__title">{setup ? t.login.setupTitle : t.login.title}</h1>
       <p class="adm-lede" style="margin-top: 0.75rem">{setup ? t.login.setupLede : t.login.lede}</p>
       {signedOut && <p class="notice notice--ok" role="status" style="margin-bottom: 1rem; max-width: 26rem">{t.login.signedOut}</p>}
-      {error && <div class="form-errors" role="alert" tabindex="-1" data-errors style="max-width: 26rem; margin-bottom: 1rem"><p><strong>{error}</strong></p></div>}
+      {error && (bad === '' || bad === 'login') && <div id="login-err" class="form-errors" role="alert" tabindex="-1" data-errors style="max-width: 26rem; margin-bottom: 1rem"><p><strong>{error}</strong></p></div>}
       {setup ? (
         <form class="login__form" method="post" action="/admin-main">
           <input type="hidden" name="op" value="setup" />
-          <Field name="email" label={t.login.email} type="email" value={email || 'info@beedenergy.com'} autocomplete="username" inputmode="email" spellcheck={false} required />
+          <p class="hint small">{t.login.allRequired}</p>
+          <Field name="email" label={t.login.email} type="email" value={email || 'info@beedenergy.com'} autocomplete="username" inputmode="email" spellcheck={false} required error={bad === 'email' ? error : undefined} />
           <Field name="name" label={t.login.name} value={name || 'BeeD Energy'} autocomplete="name" required />
-          <Field name="password" label={t.login.password} type="password" autocomplete="new-password" hint={t.login.setupShort} required />
-          <Field name="password2" label={t.login.password2} type="password" autocomplete="new-password" required />
+          <Field name="password" label={t.login.password} type="password" autocomplete="new-password" hint={t.login.setupShort} required error={bad === 'password' ? error : undefined} />
+          <Field name="password2" label={t.login.password2} type="password" autocomplete="new-password" required error={bad === 'password2' ? error : undefined} />
           <button class="btn btn--block" type="submit">{t.login.setupSubmit}</button>
         </form>
       ) : (
       <form class="login__form" method="post" action={`/admin-main${next !== '/admin' ? `?next=${encodeURIComponent(next)}` : ''}`}>
         <input type="hidden" name="op" value="password" />
-        <Field name="email" label={t.login.email} type="email" value={email} autocomplete="username" inputmode="email" spellcheck={false} required />
-        <Field name="password" label={t.login.password} type="password" autocomplete="current-password" required />
+        <p class="hint small">{t.login.allRequired}</p>
+        <Field name="email" label={t.login.email} type="email" value={email} autocomplete="username" inputmode="email" spellcheck={false} required errorRef={bad === 'login' ? 'login-err' : undefined} />
+        <Field name="password" label={t.login.password} type="password" autocomplete="current-password" required errorRef={bad === 'login' ? 'login-err' : undefined} />
         <button class="btn btn--block" type="submit">{t.login.submit}</button>
       </form>
       )}

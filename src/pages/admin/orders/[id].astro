@@ -1,5 +1,5 @@
 ---
-// Order detail: customer, parcels per seller, totals, timeline, status change and "mark paid" (admin),
+// Order detail: customer, ordered products (one parcel per seller), totals, timeline, status change and "mark paid" (admin),
 // internal notes (admin + this order's sellers), packing slips. Sellers see only their own lines.
 import Admin from '../../../layouts/Admin.astro';
 import Field from '../_parts/Field.astro';
@@ -96,6 +96,8 @@ const cancelled = o.status === 'cancelled';
 const city = lang === 'sq' ? o.city_sq : o.city_en;
 const customerLink = href(o.lang === 'en' ? 'en' : 'sq', 'order', { code: o.code }, { k: o.token });
 const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_method !== 'card';
+// Commission only means something when another seller (with a commission rate) sold on this order.
+const showCommission = admin && o.commission_all > 0;
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={t.order.titleOf(o.code)} docTitle={o.code} section="orders" help="order" flash={flash}
   sheet={[[t.sheet.status, t.status[o.status] ?? o.status], [t.order.payment, t.payStatus[o.payment_status] ?? o.payment_status], [t.order.created, date(o.created_at, lang, true)]]}>
@@ -111,7 +113,7 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
   <div class="adm-split">
     <div>
       <section class="adm-sec" aria-labelledby="h-cust">
-        <h2 class="adm-h2" id="h-cust"><span class="k">01</span>{t.order.customer}</h2>
+        <h2 class="adm-h2" id="h-cust"><span class="k" aria-hidden="true">01</span>{t.order.customer}</h2>
         <dl class="kv box">
           <dt>{t.order.customer}</dt><dd>{o.name} <span class="muted">· {o.customer_type === 'business' ? t.order.business : t.order.individual}</span></dd>
           {o.company && <><dt>{t.order.company}</dt><dd>{o.company}</dd></>}
@@ -120,13 +122,13 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
           {o.email && <><dt>{t.order.email}</dt><dd><a href={`mailto:${o.email}`}>{o.email}</a></dd></>}
           <dt>{t.order.delivery}</dt><dd>{t.deliveryMethod[o.delivery_method]}</dd>
           <dt>{t.order.address}</dt><dd>{o.address}{city ? `, ${city}` : ''}</dd>
-          {o.notes && <><dt>{t.order.notes}</dt><dd>{o.notes}</dd></>}
+          {o.notes && <><dt>{t.order.notes}</dt><dd lang={o.lang === 'en' ? 'en' : 'sq'}>{o.notes}</dd></>}
           {admin && o.source && <><dt>{t.order.source}</dt><dd class="mono">{o.source}</dd></>}
         </dl>
       </section>
 
       <section class="adm-sec" aria-labelledby="h-parcels">
-        <h2 class="adm-h2" id="h-parcels"><span class="k">02</span>{t.order.parcels}</h2>
+        <h2 class="adm-h2" id="h-parcels"><span class="k" aria-hidden="true">02</span>{t.order.parcels}</h2>
         {!admin && <p class="adm-lede">{t.order.sellerOnly}</p>}
         {[...parcels.values()].map((p, i) => {
           const sub = p.items.reduce((s, it) => s + it.line_total_all, 0);
@@ -136,13 +138,14 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
             <div class="parcel__head"><b>{t.order.parcel(i + 1)} · {p.name}</b><span class="mono small">{lek(sub, lang)}{pf.fee !== null && <> + {t.order.parcelFee} {lek(pf.fee, lang)} = {lek(sub + pf.fee, lang)}</>}</span></div>
             <div class="table-scroll" style="border-top: 0">
               <table class="table adm-table">
+                <caption class="visually-hidden">{t.order.parcel(i + 1)} · {p.name}</caption>
                 <thead>
                   <tr>
                     <th scope="col">{t.order.product}</th>
                     <th scope="col" class="num">{t.order.unit}</th>
                     <th scope="col" class="num">{t.order.qty}</th>
                     <th scope="col" class="num">{t.order.line}</th>
-                    {admin && <th scope="col" class="num">{t.order.commission}</th>}
+                    {showCommission && <th scope="col" class="num">{t.order.commission}</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -152,7 +155,7 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
                       <td class="num price">{lek(it.unit_price_all, lang)}</td>
                       <td class="num mono">{it.qty}</td>
                       <td class="num price">{lek(it.line_total_all, lang)}</td>
-                      {admin && <td class="num mono small">{lek(it.commission_all, lang)} · {String(it.commission_pct).replace('.', lang === 'sq' ? ',' : '.')}%</td>}
+                      {showCommission && <td class="num mono small">{lek(it.commission_all, lang)} · {String(it.commission_pct).replace('.', lang === 'sq' ? ',' : '.')}%</td>}
                     </tr>
                   ))}
                 </tbody>
@@ -168,7 +171,7 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
               <div><span>{t.order.deliveryFee}</span><span class="price">{lek(o.delivery_all, lang)}</span></div>
               <div class="grand"><span>{t.order.total}</span><span class="price">{lek(o.total_all, lang)}</span></div>
               <div class="muted small"><span>{t.order.vat}</span><span class="price">{lek(o.vat_all, lang)}</span></div>
-              <div class="muted small"><span>{t.order.commission}</span><span class="price">{lek(o.commission_all, lang)}</span></div>
+              {showCommission && <div class="muted small"><span>{t.order.commission}</span><span class="price">{lek(o.commission_all, lang)}</span></div>}
             </>
           ) : (
             <div class="grand"><span>{t.order.sellerTotal}</span><span class="price">{lek(mineTotal, lang)}</span></div>
@@ -177,7 +180,7 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
       </section>
 
       <section class="adm-sec" aria-labelledby="h-notes" id="notes">
-        <h2 class="adm-h2" id="h-notes"><span class="k">03</span>{t.order.internal}</h2>
+        <h2 class="adm-h2" id="h-notes"><span class="k" aria-hidden="true">03</span>{t.order.internal}</h2>
         <p class="adm-lede">{t.order.internalHint}</p>
         <div class="thread">
           {o.internal.length === 0 ? <p class="muted">{t.order.notesEmpty}</p> : o.internal.map((m: any) => {
@@ -193,7 +196,7 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
         <form class="adm-form" method="post" style="max-width: 44rem">
           <input type="hidden" name="_csrf" value={user.csrf} />
           <input type="hidden" name="op" value="note" />
-          <Field name="body" label={t.order.noteBody} value={noteBody} error={errors.body} textarea maxlength={4000} />
+          <Field name="body" label={t.order.noteBody} value={noteBody} error={errors.body} textarea maxlength={4000} required reqLabel={t.product.req} />
           <p><button class="btn" type="submit">{t.order.addNote}</button></p>
         </form>
       </section>
@@ -208,7 +211,7 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
         </div>
       )}
       {admin && !cancelled && (
-        <form class="box box--ink" method="post">
+        <form class="box box--ink" method="post" data-confirm-cancel={t.order.confirmCancel(o.code)}>
           <h2>{t.order.changeStatus}</h2>
           <input type="hidden" name="_csrf" value={user.csrf} />
           <input type="hidden" name="op" value="status" />
@@ -220,7 +223,7 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
             <p class="hint" id="f-status-h">{t.order.cancelWarn}</p>
             {errors.status && <p class="error" id="f-status-e">{errors.status}</p>}
           </div>
-          <Field name="note" label={t.order.note} value={statusNote} hint={t.common.optional} maxlength={500} />
+          <Field name="note" label={t.order.note} value={statusNote} hint={t.order.noteHint} maxlength={500} />
           <button class="btn btn--block" type="submit">{t.order.apply}</button>
         </form>
       )}
@@ -236,8 +239,8 @@ const canPay = admin && !cancelled && o.payment_status !== 'paid' && o.payment_m
           <form method="post" class="adm-form" style="gap: 0.75rem">
             <input type="hidden" name="_csrf" value={user.csrf} />
             <input type="hidden" name="op" value="paid" />
-            <Field name="ref" label={t.order.refLabel} value={ref} error={errors.ref} hint={t.order.refHint} maxlength={120} spellcheck={false} />
-            <button class="btn btn--ghost btn--block" type="submit">{t.order.markPaid}</button>
+            <Field name="ref" label={t.order.refLabel} value={ref} error={errors.ref} hint={t.order.refHint} maxlength={120} spellcheck={false} required reqLabel={t.product.req} />
+            <button class="btn btn--ghost btn--block" type="submit" data-confirm={t.order.confirmPaid}>{t.order.markPaid}</button>
           </form>
         )}
       </div>

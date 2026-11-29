@@ -11,19 +11,7 @@ const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
 const { lang, t, user, url, flash } = c;
 if (!isAdmin(user)) return forbiddenPage(Astro);
-const sq = lang === 'sq';
-const w = {
-  title: sq ? 'Vlerësimet' : 'Reviews',
-  pending: sq ? 'Në pritje' : 'Waiting',
-  published: sq ? 'Publikuar' : 'Published',
-  rejected: sq ? 'Refuzuar' : 'Rejected',
-  approve: sq ? 'Publiko' : 'Publish',
-  reject: sq ? 'Refuzo' : 'Reject',
-  empty: sq ? 'Asnjë vlerësim këtu.' : 'No reviews here.',
-  product: sq ? 'Produkti' : 'Product',
-  review: sq ? 'Vlerësimi' : 'Review',
-  order: sq ? 'Porosia' : 'Order',
-};
+const w = t.reviews;
 const stateQ = url.searchParams.get('state') ?? 'pending';
 const state = ['pending', 'published', 'rejected'].includes(stateQ) ? stateQ : 'pending';
 let formError = '';
@@ -35,11 +23,13 @@ if (Astro.request.method === 'POST') {
   } else {
     const op = fstr(f, 'op', 10);
     const id = Number(f.get('id'));
+    let ok: string | undefined;
     if (['published', 'rejected', 'pending'].includes(op) && id > 0) {
       await run('UPDATE reviews SET status = ? WHERE id = ?', op, id);
       await audit(user.id, `review.${op}`, 'review', id);
+      ok = op === 'published' ? 'reviewPublished' : op === 'rejected' ? 'reviewRejected' : undefined;
     }
-    return Astro.redirect(withQuery('/admin/reviews', { state }), 303);
+    return Astro.redirect(withQuery('/admin/reviews', { state, ok }), 303);
   }
 }
 const rows = await all<any>(
@@ -49,25 +39,26 @@ const rows = await all<any>(
 );
 const counts = Object.fromEntries((await all<{ status: string; n: number }>('SELECT status, COUNT(*) AS n FROM reviews GROUP BY status')).map((r) => [r.status, r.n]));
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={w.title} section="reviews" flash={flash} help={false} sheet={[[w.pending, counts.pending ?? 0], [w.published, counts.published ?? 0]]}>
-  {formError && <div class="form-errors" role="alert"><p><strong>{formError}</strong></p></div>}
-  <nav class="chips" aria-label={w.title}>
+<Admin lang={lang} t={t} user={user} url={url} title={w.title} section="reviews" flash={flash} sheet={[[w.pending, counts.pending ?? 0], [w.published, counts.published ?? 0]]}>
+  <p class="adm-lede">{w.lede}</p>
+  {formError && <div class="form-errors" role="alert" tabindex="-1" data-errors><p><strong>{formError}</strong></p></div>}
+  <nav class="chips" aria-label={t.common.filterByStatus}>
     {(['pending', 'published', 'rejected'] as const).map((s) => <a href={`/admin/reviews?state=${s}`} aria-current={state === s ? 'true' : undefined}>{w[s]}<span class="n">{counts[s] ?? 0}</span></a>)}
   </nav>
-  {rows.length === 0 ? <p class="adm-empty">{w.empty}</p> : (
+  {rows.length === 0 ? <p class="adm-empty">{state === 'pending' ? w.emptyPending : w.empty}</p> : (
     <div class="table-scroll">
       <table class="table adm-table">
         <thead><tr><th scope="col">{w.product}</th><th scope="col">{w.review}</th><th scope="col">{w.order}</th><th scope="col"><span class="visually-hidden">{t.common.actions}</span></th></tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr>
-              <th scope="row"><a class="rowlink" href={href('sq', 'product', { slug: r.slug })} target="_blank" rel="noopener">{r.brand} {r.model}</a></th>
+              <th scope="row"><a class="rowlink" href={href(lang, 'product', { slug: r.slug })} target="_blank" rel="noopener">{r.brand} {r.model}<span class="visually-hidden"> {t.common.newTab}</span></a></th>
               <td style="max-width: 32rem">
-                <span class="strong" aria-label={`${r.rating}/5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span> · {r.name}
+                <span class="strong"><span aria-hidden="true">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span><span class="visually-hidden">{w.stars(r.rating)}</span></span> · {r.name}
                 {r.body && <p class="msg__body small">{r.body}</p>}
                 <span class="sub">{date(r.created_at, lang, true)} · {String(r.lang).toUpperCase()}</span>
               </td>
-              <td class="mono">{r.code}</td>
+              <td class="mono"><a href={`/admin/orders/${r.order_id}`}>{r.code}</a></td>
               <td>
                 <div class="row">
                   {(state === 'published' ? ['rejected'] : state === 'rejected' ? ['published'] : ['published', 'rejected']).map((op) => (

@@ -38,9 +38,11 @@ export async function dashboard(u: User) {
     ))!;
 
   // Every query is its own round trip to D1, so they all go at once rather than one after another.
-  const [week, month, byDay, open, lowStock, topProducts, byStatus, byCategory, photos, counts] = await Promise.all([
+  const [week, month, two, sixty, byDay, open, lowStock, topProducts, byStatus, byCategory, photos, counts] = await Promise.all([
     period(7),
     period(30),
+    period(14),
+    period(60),
     all<{ day: string; revenue: number; orders: number }>(
       `SELECT date(o.created_at) AS day, COALESCE(SUM(oi.line_total_all), 0) AS revenue, COUNT(DISTINCT o.id) AS orders
          FROM orders o JOIN order_items oi ON oi.order_id = o.id
@@ -96,7 +98,10 @@ export async function dashboard(u: User) {
           n('SELECT COUNT(*) AS n FROM offers WHERE active = 1 AND seller_id = ?', u.seller_id!),
         ]).then(([quotes, offers]) => ({ quotes, offers })),
   ]);
-  return { week, month, byDay, open, lowStock, topProducts, byStatus, byCategory, photos, counts };
+  // The period before each window, for the "compared with" line: the last 14 (60) days minus the last 7 (30).
+  const prevWeek = { orders: two.orders - week.orders, revenue: two.revenue - week.revenue };
+  const prevMonth = { orders: sixty.orders - month.orders, revenue: sixty.revenue - month.revenue };
+  return { week, month, prevWeek, prevMonth, byDay, open, lowStock, topProducts, byStatus, byCategory, photos, counts };
 }
 
 // ---------- categories and spec templates ----------
@@ -566,6 +571,6 @@ export async function postMessage(u: User, threadType: 'rfq' | 'order', threadId
     'INSERT INTO messages (thread_type, thread_id, author_role, seller_id, body, price_all) VALUES (?, ?, ?, ?, ?, ?)',
     threadType, threadId, role, u.seller_id ?? null, body.slice(0, 4000), priceAll,
   );
-  if (threadType === 'rfq' && role === 'seller') await run("UPDATE quote_requests SET status = 'answered' WHERE id = ? AND status = 'open'", threadId);
+  if (threadType === 'rfq' && (role === 'seller' || role === 'admin')) await run("UPDATE quote_requests SET status = 'answered' WHERE id = ? AND status = 'open'", threadId);
   await audit(u.id, 'message.post', threadType, threadId);
 }

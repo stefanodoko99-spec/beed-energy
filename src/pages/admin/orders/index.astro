@@ -21,7 +21,7 @@ const page = pageParam(url);
 const { rows, total, byStatus } = await ordersList(user, { status, q, page });
 const all = Object.values(byStatus).reduce((a, b) => a + b, 0);
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.orders.title} section="orders" flash={flash} sheet={[[t.sheet.records, all]]}>
+<Admin lang={lang} t={t} user={user} url={url} title={t.orders.title} section="orders" flash={flash} sheet={[[t.orders.totalCount, all], [t.status.new, byStatus.new ?? 0]]}>
   <nav class="chips" aria-label={t.orders.status}>
     <a href={withQuery('/admin/orders', { q })} aria-current={status === '' ? 'true' : undefined}>{t.common.all}<span class="n">{all}</span></a>
     {ORDER_STATUSES.map((s) => (
@@ -43,6 +43,7 @@ const all = Object.values(byStatus).reduce((a, b) => a + b, 0);
   ) : (
     <div class="table-scroll">
       <table class="table adm-table">
+        <caption class="visually-hidden">{t.orders.title}</caption>
         <thead>
           <tr>
             <th scope="col">{t.orders.code}</th>

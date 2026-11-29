@@ -24,9 +24,9 @@ const page = pageParam(url);
 const { rows, total } = await productsList({ cat, status, q, page, photo }, admin ? null : user.seller_id);
 const totalAll = cats.reduce((s: number, x: any) => s + x.products, 0);
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.products.title} section="products" flash={flash} sheet={[[t.sheet.records, totalAll]]}>
+<Admin lang={lang} t={t} user={user} url={url} title={t.products.title} section="products" flash={flash} sheet={[[t.products.totalLabel, totalAll]]}>
   <div slot="head" class="adm-head-tools">
-    {admin ? <a class="btn" href="/admin/products/new">{t.common.addNew}</a> : <p class="muted">{t.products.sellerNote}</p>}
+    {admin ? <a class="btn" href="/admin/products/new">{t.common.addProduct}</a> : <p class="muted">{t.products.sellerNote}</p>}
   </div>
   <form class="adm-filters" method="get" action="/admin/products" role="search">
     <div class="field">
@@ -89,7 +89,7 @@ const totalAll = cats.reduce((s: number, x: any) => s + x.products, 0);
               <td class="small">{lang === 'sq' ? p.cat_sq : p.cat_en}</td>
               <td><St s={p.status} label={t.pstatus[p.status]} />{p.featured ? <span class="sub">{t.products.featured}</span> : null}</td>
               <td class="num mono">{p.offers}</td>
-              <td class="num price">{p.low ? lek(p.low, lang) : '—'}</td>
+              <td class="num price">{p.low ? lek(p.low, lang) : <span class="tag tag--warn">{t.products.noPrice}</span>}</td>
               <td class="small">
                 {admin ? <span class="mono">{date(p.updated_at, lang)}</span> : p.my_offer ? <a href={`/admin/offers/${p.my_offer}`}>{t.products.myOffer}</a> : <a class="btn btn--s btn--ghost" href={`/admin/offers/new?product=${p.id}`}>{t.products.addMyOffer}</a>}
               </td>

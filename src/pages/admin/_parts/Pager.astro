@@ -12,12 +12,12 @@ const at = (p: number) => {
   return u.pathname + u.search;
 };
 ---
-<nav class="pager" aria-label={t.common.page(page, pages)}>
-  <span>{t.common.results(total)} · {t.common.page(page, pages)}</span>
+<div class="pager">
+  <span>{t.common.results(total)}{pages > 1 && ` · ${t.common.page(page, pages)}`}</span>
   {pages > 1 && (
-    <div>
+    <nav aria-label={t.common.pages}>
       {page > 1 && <a class="btn btn--s btn--ghost" href={at(page - 1)} rel="prev">{t.common.prev}</a>}
       {page < pages && <a class="btn btn--s btn--ghost" href={at(page + 1)} rel="next">{t.common.next}</a>}
-    </div>
+    </nav>
   )}
-</nav>
+</div>

@@ -40,13 +40,15 @@ document.querySelectorAll<HTMLFormElement>('form[data-photo-upload]').forEach((f
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (!input || !button) return;
   const label = button.textContent ?? '';
+  const status = form.querySelector<HTMLElement>('[data-photo-status]');
   let pending: Promise<void> | null = null;
 
   input.addEventListener('change', () => {
     const files = [...(input.files ?? [])];
     if (!files.length || typeof createImageBitmap !== 'function' || typeof DataTransfer !== 'function') return;
     button.disabled = true;
-    button.textContent = form.dataset.busy ?? label;
+    button.textContent = form.dataset.resizing ?? label;
+    if (status) status.textContent = form.dataset.resizing ?? '';
     pending = Promise.all(files.map((f) => shrink(f).catch(() => f)))
       .then((out) => {
         const dt = new DataTransfer();
@@ -56,6 +58,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-photo-upload]').forEach((f
       .finally(() => {
         button.disabled = false;
         button.textContent = label;
+        if (status) status.textContent = form.dataset.ready ?? '';
         pending = null;
       });
   });
@@ -69,5 +72,6 @@ document.querySelectorAll<HTMLFormElement>('form[data-photo-upload]').forEach((f
     }
     button.setAttribute('aria-busy', 'true');
     button.textContent = form.dataset.busy ?? label;
+    if (status) status.textContent = form.dataset.busy ?? '';
   });
 });

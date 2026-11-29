@@ -76,8 +76,10 @@ if (Astro.request.method === 'POST') {
       if (!row.min_qty && !row.price_all) continue;
       const mq = Number(row.min_qty.replace(/\s/g, ''));
       const pr = Number(row.price_all.replace(/\s/g, '').replace(',', '.'));
-      if (!Number.isInteger(mq) || !Number.isFinite(pr)) errors[`t${i}_min`] = t.err.whole;
-      else tierVals.push({ min_qty: mq, price_all: Math.round(pr) });
+      let bad = false;
+      if (!Number.isInteger(mq) || mq < 1) { errors[`t${i}_min`] = t.err.whole; bad = true; }
+      if (!Number.isFinite(pr) || pr <= 0) { errors[`t${i}_price`] = t.err.positive; bad = true; }
+      if (!bad) tierVals.push({ min_qty: mq, price_all: Math.round(pr) });
     }
     if (!Object.keys(errors).length) {
       const input: OfferInput = {
@@ -101,7 +103,12 @@ if (Astro.request.method === 'POST') {
 }
 
 const products = existing ? [] : await productOptions();
-const sellers = admin && !existing ? await sellersList() : [];
+const allSellers = admin ? await sellersList() : [];
+const sellers = existing ? [] : allSellers;
+// Only one active seller (BeeD today): no seller to pick, and "promoted" (first among several offers) has no effect.
+const activeSellers = allSellers.filter((x: any) => x.status === 'active');
+const onlySeller = activeSellers.length === 1 ? activeSellers[0] : null;
+const multiSeller = activeSellers.length > 1;
 const tierTarget = Math.max(3, tiers.filter((r) => r.min_qty || r.price_all).length + 1);
 while (tiers.length < tierTarget) tiers.push({ min_qty: '', price_all: '' });
 const name = existing ? `${existing.brand} ${existing.model}` : t.offers.newTitle;
@@ -114,7 +121,8 @@ const spark = hist.length > 1
   : '';
 const labels: Record<string, string> = {
   product_id: t.offers.product, seller_id: t.offers.seller, price_all: t.offers.priceLabel, compare_at_all: t.offers.compareAt, stock_qty: t.offers.stockLabel,
-  lead_days: t.offers.lead, min_qty: t.offers.minQty, delivery_fee_all: t.offers.deliveryFee, free_delivery_over_all: t.offers.freeOver, t0_min: t.offers.tiers,
+  lead_days: t.offers.lead, min_qty: t.offers.minQty, delivery_fee_all: t.offers.deliveryFee, free_delivery_over_all: t.offers.freeOver,
+  ...Object.fromEntries(tiers.flatMap((_r, i) => [[`t${i}_min`, `${t.offers.tierFrom} (${i + 1})`], [`t${i}_price`, `${t.offers.tierPrice} (${i + 1})`]])),
 };
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={title} docTitle={name} section="offers" help="offer" flash={flash}
@@ -133,7 +141,7 @@ const labels: Record<string, string> = {
       <input type="hidden" name="_csrf" value={user.csrf} />
       <Errors errors={errors} title={t.err.check} labels={labels} />
       <fieldset class="adm-fs">
-        <legend><span class="k">01</span>{t.offers.terms}</legend>
+        <legend><span class="k" aria-hidden="true">01</span>{t.offers.terms}</legend>
         {existing ? (
           <>
             <input type="hidden" name="product_id" value={v.product_id} />
@@ -144,8 +152,8 @@ const labels: Record<string, string> = {
         ) : (
           <>
             <div class="field span-2">
-              <label for="f-product_id">{t.offers.product}</label>
-              <select class="select" id="f-product_id" name="product_id" aria-invalid={errors.product_id ? 'true' : undefined} aria-describedby={errors.product_id ? 'f-product_id-e' : undefined}>
+              <label for="f-product_id">{t.offers.product}<span class="req">{t.product.req}</span></label>
+              <select class="select" id="f-product_id" name="product_id" aria-required="true" aria-invalid={errors.product_id ? 'true' : undefined} aria-describedby={errors.product_id ? 'f-product_id-e' : undefined}>
                 <option value="">{t.offers.chooseProduct}</option>
                 {[...new Set(products.map((p) => p.category_id))].map((cid) => {
                   const group = products.filter((p) => p.category_id === cid);
@@ -154,10 +162,15 @@ const labels: Record<string, string> = {
               </select>
               {errors.product_id && <p class="error" id="f-product_id-e">{errors.product_id}</p>}
             </div>
-            {admin && (
+            {admin && onlySeller && (!v.seller_id || v.seller_id === String(onlySeller.id)) ? (
               <div class="field">
-                <label for="f-seller_id">{t.offers.seller}</label>
-                <select class="select" id="f-seller_id" name="seller_id" aria-invalid={errors.seller_id ? 'true' : undefined} aria-describedby={errors.seller_id ? 'f-seller_id-e' : undefined}>
+                <input type="hidden" name="seller_id" value={onlySeller.id} />
+                <span class="label">{t.offers.seller}</span><p>{onlySeller.name}</p>
+              </div>
+            ) : admin && (
+              <div class="field">
+                <label for="f-seller_id">{t.offers.seller}<span class="req">{t.product.req}</span></label>
+                <select class="select" id="f-seller_id" name="seller_id" aria-required="true" aria-invalid={errors.seller_id ? 'true' : undefined} aria-describedby={errors.seller_id ? 'f-seller_id-e' : undefined}>
                   <option value="">{t.offers.chooseSeller}</option>
                   {sellers.map((x: any) => <option value={x.id} selected={String(x.id) === v.seller_id}>{x.name}{x.status !== 'active' ? ` (${t.sstatus[x.status]})` : ''}</option>)}
                 </select>
@@ -168,25 +181,25 @@ const labels: Record<string, string> = {
         )}
         <Field name="price_all" label={t.offers.priceLabel} value={v.price_all} error={errors.price_all} suffix={t.common.lek} inputmode="numeric" num required reqLabel={t.product.req} />
         <Field name="compare_at_all" label={t.offers.compareAt} value={v.compare_at_all} error={errors.compare_at_all} hint={t.offers.compareAtHint} suffix={t.common.lek} inputmode="numeric" num />
-        <Field name="stock_qty" label={t.offers.stockLabel} value={v.stock_qty} error={errors.stock_qty} suffix={t.offers.pcs} inputmode="numeric" num />
-        <Field name="min_qty" label={t.offers.minQty} value={v.min_qty} error={errors.min_qty} suffix={t.offers.pcs} inputmode="numeric" num />
-        <div class="tiers" role="group" aria-labelledby="tiers-h">
+        <Field name="stock_qty" label={t.offers.stockLabel} value={v.stock_qty} error={errors.stock_qty} required reqLabel={t.product.req} suffix={t.offers.pcs} inputmode="numeric" num />
+        <Field name="min_qty" label={t.offers.minQty} value={v.min_qty} error={errors.min_qty} required reqLabel={t.product.req} suffix={t.offers.pcs} inputmode="numeric" num />
+        <div class="tiers" role="group" aria-labelledby="tiers-h" aria-describedby="tiers-hint">
           <p class="label" id="tiers-h" style="font-weight: 600; font-size: 0.875rem">{t.offers.tiers}</p>
-          <p class="hint small muted">{t.offers.tiersHint}</p>
+          <p class="hint small muted" id="tiers-hint">{t.offers.tiersHint}</p>
           <input type="hidden" name="tiers" value={tiers.length} />
           {tiers.map((row, i) => (
             <div class="tiers__row">
               <Field id={`f-t${i}_min`} name={`t${i}_min`} label={`${t.offers.tierFrom} (${i + 1})`} value={row.min_qty} error={errors[`t${i}_min`]} suffix={t.offers.pcs} inputmode="numeric" num />
-              <Field id={`f-t${i}_price`} name={`t${i}_price`} label={`${t.offers.tierPrice} (${i + 1})`} value={row.price_all} suffix={t.common.lek} inputmode="numeric" num />
+              <Field id={`f-t${i}_price`} name={`t${i}_price`} label={`${t.offers.tierPrice} (${i + 1})`} value={row.price_all} error={errors[`t${i}_price`]} suffix={t.common.lek} inputmode="numeric" num />
             </div>
           ))}
         </div>
       </fieldset>
 
       <fieldset class="adm-fs">
-        <legend><span class="k">02</span>{t.offers.logistics}</legend>
-        <Field name="lead_days" label={t.offers.lead} value={v.lead_days} error={errors.lead_days} suffix={t.offers.days} inputmode="numeric" num />
-        <Field name="delivery_fee_all" label={t.offers.deliveryFee} value={v.delivery_fee_all} error={errors.delivery_fee_all} hint={t.offers.deliveryHint} suffix={t.common.lek} inputmode="numeric" num />
+        <legend><span class="k" aria-hidden="true">02</span>{t.offers.logistics}</legend>
+        <Field name="lead_days" label={t.offers.lead} value={v.lead_days} error={errors.lead_days} required reqLabel={t.product.req} suffix={t.offers.days} inputmode="numeric" num />
+        <Field name="delivery_fee_all" label={t.offers.deliveryFee} value={v.delivery_fee_all} error={errors.delivery_fee_all} required reqLabel={t.product.req} hint={t.offers.deliveryHint} suffix={t.common.lek} inputmode="numeric" num />
         <Field name="free_delivery_over_all" label={t.offers.freeOver} value={v.free_delivery_over_all} error={errors.free_delivery_over_all} hint={t.offers.freeOverHint} suffix={t.common.lek} inputmode="numeric" num />
         <div class="field">
           <span class="label" aria-hidden="true">&nbsp;</span>
@@ -195,13 +208,15 @@ const labels: Record<string, string> = {
       </fieldset>
 
       <fieldset class="adm-fs">
-        <legend><span class="k">03</span>{t.offers.notes}</legend>
+        <legend><span class="k" aria-hidden="true">03</span>{t.offers.notes}</legend>
         <Field name="note_sq" label={t.offers.note_sq} value={v.note_sq} textarea maxlength={1000} />
         <Field name="note_en" label={t.offers.note_en} value={v.note_en} textarea maxlength={1000} />
         <div class="field">
           <label class="check check--box"><input type="hidden" name="active" value="0" /><input type="checkbox" name="active" value="1" checked={flags.active} /><span>{t.offers.activeLabel}</span></label>
         </div>
-        {admin ? (
+        {admin && !multiSeller ? (
+          flags.promoted ? <input type="hidden" name="promoted" value="1" /> : null
+        ) : admin ? (
           <div class="field">
             <label class="check check--box"><input type="checkbox" name="promoted" value="1" checked={flags.promoted} aria-describedby="f-promoted-h" /><span>{t.offers.promotedLabel}</span></label>
             <p class="hint" id="f-promoted-h">{t.offers.promotedHint}</p>

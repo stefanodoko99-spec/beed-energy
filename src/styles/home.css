@@ -419,3 +419,43 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: var(--o, 1); }
     html[data-motion="on"] .vhero__card:hover { transform: translateY(-4px); background: rgb(61 78 73 / 0.72); }
   }
 }
+
+/* ---------- the shop's shelves after the hero (2026-11-29) ---------- */
+.shelves__head { align-items: end; margin-bottom: 1.75rem; }
+.shelves__group + .shelves__group { margin-top: 1.75rem; }
+.shelves__gh { margin-bottom: 0.75rem; }
+.shelves__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0.6rem; }
+.shelves__grid > li { display: grid; }
+.shelf { display: grid; grid-template-columns: 4rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 0.9rem; align-items: center; padding: 0.6rem 1rem 0.6rem 0.6rem; min-height: 5.2rem; border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.shelf__img { grid-row: span 2; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: var(--radius-m); background: #fff; overflow: hidden; }
+.shelf__img img { width: 100%; height: 100%; object-fit: contain; padding: 0.3rem; }
+.shelf__ph { font-size: 1.5rem; font-weight: 600; color: var(--teal); }
+.shelf__name { align-self: end; font-weight: 600; line-height: 1.2; }
+.shelf__meta { align-self: start; font-size: 0.75rem; color: var(--text-2); margin-top: 0.2rem; }
+@media (hover: hover) and (pointer: fine) {
+  .shelf:hover { background: var(--teal-tint); }
+  .shelf:hover .shelf__img { box-shadow: 0 0 0 2px var(--sun); }
+}
+
+/* how to buy: four steps in a row on wide screens */
+.how__steps--four { margin-top: 2.5rem; }
+@media (min-width: 900px) {
+  .how__steps--four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gutter); border-top: 0; }
+  .how__steps--four li { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line-strong); border-bottom: 0; align-content: start; }
+  .how__steps--four .how__n { grid-row: auto; padding-top: 0; }
+  .how__steps--four p { grid-column: 1; }
+}
+
+/* "Pse tani" on wide screens: the figures two by two, so the band is about half as tall (2026-11-29) */
+@media (min-width: 1100px) {
+  .numbers__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(2.5rem, 1.5rem + 2vw, 4rem); }
+  .numbers__value { font-size: clamp(2.5rem, 1.2rem + 2.6vw, 4.4rem); }
+  .numbers__text { font-size: 1.0625rem; }
+}
+@media (max-width: 600px) {
+  .shelves__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .shelf { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 0.35rem; padding: 0.6rem; min-height: 0; align-items: start; }
+  .shelf__img { grid-row: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+  .shelf__name { font-size: 0.9375rem; }
+  .shelf__meta { margin-top: 0; }
+}

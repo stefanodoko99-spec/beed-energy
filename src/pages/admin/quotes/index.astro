@@ -5,18 +5,20 @@ import St from '../_parts/St.astro';
 import { adminCtx, quotesList, withQuery } from '../../../lib/admin-panel';
 import { lek } from '../../../lib/money';
 import { date } from '../../../lib/i18n';
+import { tp } from '../../../i18n/pages';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
 const { lang, t, user, url, flash } = c;
 const sq = url.searchParams.get('status') ?? '';
 const status = ['open', 'answered', 'won', 'closed'].includes(sq) ? sq : '';
+const projects: Record<string, string> = tp(lang).projects;
 const rows = await quotesList(status);
 const allRows = status ? await quotesList('') : rows;
 const by: Record<string, number> = {};
 for (const r of allRows) by[r.status] = (by[r.status] ?? 0) + 1;
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.quotes.title} section="quotes" flash={flash} sheet={[[t.sheet.records, allRows.length], [t.qstatus.open, by.open ?? 0]]}>
+<Admin lang={lang} t={t} user={user} url={url} title={t.quotes.title} section="quotes" flash={flash} sheet={[[t.quotes.totalCount, allRows.length], [t.qstatus.open, by.open ?? 0]]}>
   <nav class="chips" aria-label={t.quotes.status}>
     <a href="/admin/quotes" aria-current={status === '' ? 'true' : undefined}>{t.common.all}<span class="n">{allRows.length}</span></a>
     {['open', 'answered', 'won', 'closed'].map((s) => <a href={withQuery('/admin/quotes', { status: s })} aria-current={status === s ? 'true' : undefined}>{t.qstatus[s]}<span class="n">{by[s] ?? 0}</span></a>)}
@@ -24,6 +26,7 @@ for (const r of allRows) by[r.status] = (by[r.status] ?? 0) + 1;
   {rows.length === 0 ? <p class="adm-empty">{t.quotes.empty}</p> : (
     <div class="table-scroll">
       <table class="table adm-table">
+        <caption class="visually-hidden">{t.quotes.title}</caption>
         <thead>
           <tr>
             <th scope="col">{t.quotes.code}</th>
@@ -41,7 +44,7 @@ for (const r of allRows) by[r.status] = (by[r.status] ?? 0) + 1;
             <tr>
               <th scope="row"><a class="rowlink mono" href={`/admin/quotes/${q.id}`}>{q.code}</a></th>
               <td class="mono small">{date(q.created_at, lang)}</td>
-              <td>{q.project_type}</td>
+              <td>{projects[q.project_type] ?? q.project_type}</td>
               <td class="small">{(lang === 'sq' ? q.city_sq : q.city_en) ?? '—'}</td>
               <td>{q.name}</td>
               <td class="num price">{q.budget_all ? lek(q.budget_all, lang) : '—'}</td>

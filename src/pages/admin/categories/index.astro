@@ -13,8 +13,8 @@ if (!isAdmin(user)) return forbiddenPage(Astro);
 const cats = await allCategories();
 const attrs = cats.reduce((s: number, x: any) => s + x.attrs, 0);
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.cat.title} section="categories" flash={flash} sheet={[[t.sheet.records, cats.length], [t.cat.attrs, attrs]]}>
-  <div slot="head" class="adm-head-tools"><a class="btn" href="/admin/categories/new">{t.common.addNew}</a></div>
+<Admin lang={lang} t={t} user={user} url={url} title={t.cat.title} section="categories" flash={flash} sheet={[[t.cat.count, cats.length], [t.cat.attrs, attrs]]}>
+  <div slot="head" class="adm-head-tools"><a class="btn" href="/admin/categories/new">{t.common.addCategory}</a></div>
   {cats.length === 0 ? <p class="adm-empty">{t.cat.empty}</p> : (
     <div class="table-scroll">
       <table class="table adm-table">
@@ -42,8 +42,8 @@ const attrs = cats.reduce((s: number, x: any) => s + x.attrs, 0);
                 <a href={href('sq', 'category', { slug: x.slug_sq })}>/{x.slug_sq}</a>
                 <span class="sub"><a href={href('en', 'category', { slug: x.slug_en })}>/en/…/{x.slug_en}</a></span>
               </td>
-              <td class="num mono"><a href={`/admin/categories/${x.id}#template`}>{x.attrs}</a></td>
-              <td class="num mono"><a href={`/admin/products?category=${x.id}`}>{x.products}</a></td>
+              <td class="num mono"><a href={`/admin/categories/${x.id}#template`} aria-label={t.cat.attrsOf(lang === 'sq' ? x.name_sq : x.name_en, x.attrs)}>{x.attrs}</a></td>
+              <td class="num mono"><a href={`/admin/products?category=${x.id}`} aria-label={t.cat.productsOf(lang === 'sq' ? x.name_sq : x.name_en, x.products)}>{x.products}</a></td>
               <td>{x.active ? <St s="active" label={t.cat.active} /> : <St s="archived" label={t.cat.inactive} />}</td>
             </tr>
           ))}

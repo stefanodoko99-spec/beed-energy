@@ -4,10 +4,10 @@
 import Admin from '../../layouts/Admin.astro';
 import Field from './_parts/Field.astro';
 import Errors from './_parts/Errors.astro';
-import { adminCtx, fbool, fnum, fstr, saveSettingAs, type Errors as Errs, forbiddenPage } from '../../lib/admin-panel';
+import { adminCtx, cities, fbool, fnum, fstr, saveSettingAs, type Errors as Errs, forbiddenPage } from '../../lib/admin-panel';
 import { Forbidden, isAdmin } from '../../lib/admin';
 import { csrfOk } from '../../lib/auth';
-import { setting } from '../../lib/db';
+import { get, setting } from '../../lib/db';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
@@ -59,7 +59,7 @@ if (Astro.request.method === 'POST') {
         return 0;
       }
       if (Number.isNaN(n) || n < min || (int && !Number.isInteger(n))) {
-        errors[k] = int ? t.err.whole : t.err.number;
+        errors[k] = !Number.isNaN(n) && n < min && min > 0 ? t.err.positive : int ? t.err.whole : t.err.number;
         return 0;
       }
       return n;
@@ -92,7 +92,7 @@ if (Astro.request.method === 'POST') {
       const u = text('cur_url');
       if (u && !/^https?:\/\//.test(u)) errors.cur_url = t.err.url;
       const d = text('cur_date');
-      if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) errors.cur_date = 'YYYY-MM-DD';
+      if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) errors.cur_date = t.err.date;
       key = 'currency';
       value = { ...currency, eurAll: need('eurAll', 0.0001), source: text('cur_source'), url: u, date: d };
     } else if (section === 'tariffs') {
@@ -127,7 +127,21 @@ if (Astro.request.method === 'POST') {
     if (Object.keys(errors).length) Astro.response.status = 422;
   }
 }
-const errs = (s: string) => (section === s ? errors : {});
+// The expired-form message is page-wide (shown at the top), so the per-section summaries leave it out.
+const errs = (s: string) => {
+  if (section !== s) return {};
+  const { _form, ...rest } = errors;
+  return rest;
+};
+// Which cities fall in each delivery zone, so the surcharges can be set with the map in mind.
+const cityRows = await cities();
+const zoneList = (z: number) => {
+  const names = cityRows.filter((c) => c.zone === z).map((c) => (lang === 'sq' ? c.name_sq : c.name_en));
+  return names.length > 6 ? `${names.slice(0, 6).join(', ')} …` : names.join(', ') || '—';
+};
+// Subscription plans only matter once other sellers join; with BeeD alone they fold away.
+const multiSeller = (await get<{ n: number }>("SELECT COUNT(*) AS n FROM sellers WHERE status = 'active'"))!.n > 1;
+const req = { required: true, reqLabel: t.product.req };
 const lbl: Record<string, string> = {
   zone1: t.settings.zone('1'), zone2: t.settings.zone('2'), zone3: t.settings.zone('3'), codLimit: t.settings.codLimit, c_email: t.settings.email, eurAll: t.settings.rate,
   cur_url: t.settings.sourceUrl, cur_date: t.settings.date, threshold: t.settings.threshold, low: t.settings.low, high: t.settings.high, business: t.settings.business,
@@ -141,64 +155,70 @@ const sections = [
   ['delivery', t.settings.delivery], ['bank', t.settings.bank], ['contact', t.settings.contact], ['currency', t.settings.currency], ['tariffs', t.settings.tariffs], ['plans', t.settings.plans],
 ] as const;
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.settings.title} section="settings" flash={flash} sheet={[[t.sheet.records, sections.length]]}>
+<Admin lang={lang} t={t} user={user} url={url} title={t.settings.title} section="settings" flash={flash}>
   <p class="adm-lede">{t.settings.lede}</p>
-  <nav class="chips" aria-label={t.settings.title}>
-    {sections.map(([k, label], i) => <a href={`#s-${k}`}><span class="n">{String(i + 1).padStart(2, '0')}</span>{label}</a>)}
+  <p class="small muted">{t.settings.reqNote}</p>
+  <nav class="chips" aria-label={t.settings.jump}>
+    {sections.map(([k, label]) => <a href={`#s-${k}`}>{k === 'plans' && !multiSeller ? t.settings.plansSolo : label}</a>)}
   </nav>
-  {errors._form && section === '' && <div class="form-errors" role="alert" tabindex="-1" data-errors><p><strong>{errors._form}</strong></p></div>}
+  {errors._form && <div class="form-errors" role="alert" tabindex="-1" data-errors><p><strong>{errors._form}</strong></p></div>}
 
   <div class="adm-cols adm-sec">
     <form class="adm-form" method="post" action="/admin/settings#s-delivery" id="s-delivery" novalidate>
       <input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="section" value="delivery" />
       <Errors errors={errs('delivery')} title={t.err.check} labels={lbl} />
       <fieldset class="adm-fs">
-        <legend><span class="k">01</span>{t.settings.delivery}</legend>
-        {(['1', '2', '3'] as const).map((z) => <Field name={`zone${z}`} label={t.settings.zone(z)} value={shown[`zone${z}`]} error={errs('delivery')[`zone${z}`]} suffix={t.common.lek} inputmode="numeric" num hint={z === '1' ? t.settings.zoneHint : undefined} />)}
-        <Field name="codLimit" label={t.settings.codLimit} value={shown.codLimit} error={errs('delivery').codLimit} hint={t.settings.codHint} suffix={t.common.lek} inputmode="numeric" num />
+        <legend><h2>{t.settings.delivery}</h2></legend>
+        <div class="span-all hint">
+          <p>{t.settings.zoneHint}</p>
+          <ul class="adm-zones">{[1, 2, 3].map((z) => <li>{t.settings.zoneCities(String(z), zoneList(z))}</li>)}</ul>
+        </div>
+        {(['1', '2', '3'] as const).map((z) => <Field name={`zone${z}`} label={t.settings.zone(z)} value={shown[`zone${z}`]} error={errs('delivery')[`zone${z}`]} suffix={t.common.lek} inputmode="numeric" num {...req} />)}
+        <Field name="codLimit" label={t.settings.codLimit} value={shown.codLimit} error={errs('delivery').codLimit} hint={t.settings.codHint} suffix={t.common.lek} inputmode="numeric" num {...req} />
         <div class="field span-all"><label class="check check--box"><input type="checkbox" name="pickup" value="1" checked={pickup} /><span>{t.settings.pickup}</span></label></div>
       </fieldset>
-      <div><button class="btn" type="submit">{t.settings.saveSection}</button></div>
+      <div><button class="btn" type="submit">{t.settings.saveSection}<span class="visually-hidden">: {t.settings.delivery}</span></button></div>
     </form>
 
     <form class="adm-form" method="post" action="/admin/settings#s-bank" id="s-bank" novalidate>
       <input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="section" value="bank" />
+      <Errors errors={errs('bank')} title={t.err.check} labels={lbl} />
       <fieldset class="adm-fs">
-        <legend><span class="k">02</span>{t.settings.bank}</legend>
+        <legend><h2>{t.settings.bank}</h2></legend>
         <p class="span-all hint">{t.settings.bankHint}</p>
         <Field name="beneficiary" label={t.settings.beneficiary} value={shown.beneficiary} maxlength={160} />
         <Field name="bankName" label={t.settings.bankName} value={shown.bankName} placeholder={t.settings.notSet} maxlength={160} />
         <Field name="iban" label={t.settings.iban} value={shown.iban} placeholder={t.settings.notSet} spellcheck={false} num maxlength={40} />
         <Field name="swift" label={t.settings.swift} value={shown.swift} placeholder={t.settings.notSet} spellcheck={false} num maxlength={12} />
       </fieldset>
-      <div><button class="btn" type="submit">{t.settings.saveSection}</button></div>
+      <div><button class="btn" type="submit">{t.settings.saveSection}<span class="visually-hidden">: {t.settings.bank}</span></button></div>
     </form>
 
     <form class="adm-form" method="post" action="/admin/settings#s-contact" id="s-contact" novalidate>
       <input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="section" value="contact" />
       <Errors errors={errs('contact')} title={t.err.check} labels={lbl} />
       <fieldset class="adm-fs">
-        <legend><span class="k">03</span>{t.settings.contact}</legend>
+        <legend><h2>{t.settings.contact}</h2></legend>
         <Field name="c_email" label={t.settings.email} value={shown.c_email} error={errs('contact').c_email} type="email" inputmode="email" spellcheck={false} placeholder={t.settings.notSet} maxlength={160} />
         <Field name="c_phone" label={t.settings.phone} value={shown.c_phone} type="tel" inputmode="tel" placeholder={t.settings.notSet} maxlength={40} />
         <Field name="c_address" label={t.settings.address} value={shown.c_address} placeholder={t.settings.notSet} maxlength={300} class="span-all" />
         <Field name="hours_sq" label={t.settings.hours_sq} value={shown.hours_sq} placeholder={t.settings.notSet} maxlength={200} />
         <Field name="hours_en" label={t.settings.hours_en} value={shown.hours_en} placeholder={t.settings.notSet} maxlength={200} />
       </fieldset>
-      <div><button class="btn" type="submit">{t.settings.saveSection}</button></div>
+      <div><button class="btn" type="submit">{t.settings.saveSection}<span class="visually-hidden">: {t.settings.contact}</span></button></div>
     </form>
 
     <form class="adm-form" method="post" action="/admin/settings#s-currency" id="s-currency" novalidate>
       <input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="section" value="currency" />
       <Errors errors={errs('currency')} title={t.err.check} labels={lbl} />
       <fieldset class="adm-fs">
-        <legend><span class="k">04</span>{t.settings.currency}</legend>
-        <Field name="eurAll" label={t.settings.rate} value={shown.eurAll} error={errs('currency').eurAll} suffix="L / €" inputmode="decimal" num />
-        <Field name="cur_date" label={t.settings.date} value={shown.cur_date} error={errs('currency').cur_date} placeholder="2026-10-22" num maxlength={10} />
+        <legend><h2>{t.settings.currency}</h2></legend>
+        <Field name="eurAll" label={t.settings.rate} value={shown.eurAll} error={errs('currency').eurAll} suffix="L / €" inputmode="decimal" num {...req} />
+        <Field name="cur_date" label={t.settings.date} value={shown.cur_date} error={errs('currency').cur_date} type="date" num maxlength={10} />
         <Field name="cur_source" label={t.settings.source} value={shown.cur_source} maxlength={200} class="span-all" />
         <Field name="cur_url" label={t.settings.sourceUrl} value={shown.cur_url} error={errs('currency').cur_url} type="url" inputmode="url" spellcheck={false} maxlength={300} class="span-all" />
       </fieldset>
-      <div><button class="btn" type="submit">{t.settings.saveSection}</button></div>
+      <div><button class="btn" type="submit">{t.settings.saveSection}<span class="visually-hidden">: {t.settings.currency}</span></button></div>
     </form>
   </div>
 
@@ -206,39 +226,54 @@ const sections = [
     <input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="section" value="tariffs" />
     <Errors errors={errs('tariffs')} title={t.err.check} labels={lbl} />
     <fieldset class="adm-fs">
-      <legend><span class="k">05</span>{t.settings.tariffs}</legend>
-      <p class="span-all hint">{t.settings.tariffsHint} {tariffs.url ? <a href={tariffs.url} rel="noopener" target="_blank">{tariffs.source ?? tariffs.url}</a> : (tariffs.source ?? '—')}</p>
-      <p class="span-all eyebrow">{t.settings.household}</p>
-      <Field name="threshold" label={t.settings.threshold} value={shown.threshold} error={errs('tariffs').threshold} suffix={t.settings.kwh} inputmode="decimal" num />
-      <Field name="low" label={t.settings.low} value={shown.low} error={errs('tariffs').low} suffix={t.settings.perKwh} inputmode="decimal" num />
-      <Field name="high" label={t.settings.high} value={shown.high} error={errs('tariffs').high} suffix={t.settings.perKwh} inputmode="decimal" num />
-      <p class="span-all eyebrow">{t.settings.business}</p>
-      <Field name="business" label={t.settings.business} value={shown.business} error={errs('tariffs').business} suffix={t.settings.perKwh} inputmode="decimal" num />
-      <Field name="businessPeak" label={t.settings.businessPeak} value={shown.businessPeak} error={errs('tariffs').businessPeak} suffix={t.settings.perKwh} inputmode="decimal" num />
+      <legend><h2>{t.settings.tariffs}</h2></legend>
+      <p class="span-all hint">{t.settings.tariffsHint} {tariffs.url ? <a href={tariffs.url} rel="noopener" target="_blank">{tariffs.source ?? tariffs.url}<span class="visually-hidden"> {t.settings.newTab}</span></a> : (tariffs.source ?? '—')}</p>
+      <fieldset class="span-all adm-sub">
+        <legend class="eyebrow">{t.settings.household}</legend>
+        <Field name="threshold" label={t.settings.threshold} value={shown.threshold} error={errs('tariffs').threshold} suffix={t.settings.kwh} inputmode="decimal" num {...req} />
+        <Field name="low" label={t.settings.low} value={shown.low} error={errs('tariffs').low} suffix={t.settings.perKwh} inputmode="decimal" num {...req} />
+        <Field name="high" label={t.settings.high} value={shown.high} error={errs('tariffs').high} suffix={t.settings.perKwh} inputmode="decimal" num {...req} />
+      </fieldset>
+      <fieldset class="span-all adm-sub">
+        <legend class="eyebrow">{t.settings.businessGroup}</legend>
+        <Field name="business" label={t.settings.business} value={shown.business} error={errs('tariffs').business} suffix={t.settings.perKwh} inputmode="decimal" num {...req} />
+        <Field name="businessPeak" label={t.settings.businessPeak} value={shown.businessPeak} error={errs('tariffs').businessPeak} suffix={t.settings.perKwh} inputmode="decimal" num />
+      </fieldset>
       <Field name="exportLek" label={t.settings.export} value={shown.exportLek} error={errs('tariffs').exportLek} hint={t.settings.exportHint} suffix={t.settings.perKwh} inputmode="decimal" num />
       <div class="field span-all"><label class="check check--box"><input type="checkbox" name="exclVat" value="1" checked={exclVat} /><span>{t.settings.exclVat}</span></label></div>
       <Field name="tar_source" label={t.settings.source} value={shown.tar_source} maxlength={300} class="span-all" />
       <Field name="tar_url" label={t.settings.sourceUrl} value={shown.tar_url} error={errs('tariffs').tar_url} type="url" inputmode="url" spellcheck={false} maxlength={400} class="span-all" />
     </fieldset>
-    <div><button class="btn" type="submit">{t.settings.saveSection}</button></div>
+    <div><button class="btn" type="submit">{t.settings.saveSection}<span class="visually-hidden">: {t.settings.tariffs}</span></button></div>
   </form>
 
+  {(() => {
+    const plansForm = (
   <form class="adm-form adm-sec" method="post" action="/admin/settings#s-plans" id="s-plans" novalidate>
     <input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="section" value="plans" />
     <Errors errors={errs('plans')} title={t.err.check} labels={lbl} />
-    <h2 class="adm-h2"><span class="k">06</span>{t.settings.plans}</h2>
+    {multiSeller && <h2 class="adm-h2">{t.settings.plans}</h2>}
     <div class="adm-cols" style="gap: 1.25rem">
       {plans.map((p, i) => (
         <fieldset class="adm-fs" style="grid-template-columns: 1fr">
-          <legend><span class="k">{p.key}</span>{p.name}</legend>
+          <legend>{p.name}</legend>
           <Field name={`p${i}_name`} label={t.settings.planName} value={shown[`p${i}_name`]} maxlength={40} />
           <Field name={`p${i}_monthly`} label={t.settings.monthly} value={shown[`p${i}_monthly`]} error={errs('plans')[`p${i}_monthly`]} hint={t.settings.monthlyHint} placeholder={t.settings.onRequest} suffix={t.common.lek} inputmode="numeric" num />
-          <Field name={`p${i}_commission`} label={t.settings.commission} value={shown[`p${i}_commission`]} error={errs('plans')[`p${i}_commission`]} suffix="%" inputmode="decimal" num />
+          <Field name={`p${i}_commission`} label={t.settings.commission} value={shown[`p${i}_commission`]} error={errs('plans')[`p${i}_commission`]} suffix="%" inputmode="decimal" num {...req} />
           <Field name={`p${i}_fsq`} label={t.settings.features_sq} value={shown[`p${i}_fsq`]} textarea maxlength={3000} />
           <Field name={`p${i}_fen`} label={t.settings.features_en} value={shown[`p${i}_fen`]} textarea maxlength={3000} />
         </fieldset>
       ))}
     </div>
-    <div><button class="btn" type="submit">{t.settings.saveSection}</button></div>
+    <div><button class="btn" type="submit">{t.settings.saveSection}<span class="visually-hidden">: {t.settings.plans}</span></button></div>
   </form>
+    );
+    // Open the folded plans when they were just saved with an error, so the message is visible.
+    return multiSeller ? plansForm : (
+      <details class="adm-sec adm-plans" open={section === 'plans' && Object.keys(errs('plans')).length > 0}>
+        <summary><h2 class="adm-h2" style="display: inline">{t.settings.plansSolo}</h2></summary>
+        {plansForm}
+      </details>
+    );
+  })()}
 </Admin>

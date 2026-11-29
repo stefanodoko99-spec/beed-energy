@@ -104,7 +104,8 @@ if (Astro.request.method === 'POST') {
 const counts = existing ? await attrValueCounts(existing.id) : {};
 const gone = existing && tplUnsaved ? await removedAttrs(existing.id, rows.map((r) => Number(r.id) || null)) : [];
 const goneValues = gone.reduce((s, g) => s + g.values, 0);
-const numericKeys = rows.filter((r) => r.type === 'number' && r.key).map((r) => r.key);
+const numericRows = rows.filter((r) => r.type === 'number' && r.key);
+const numericKeys = numericRows.map((r) => r.key);
 const title = existing ? (lang === 'sq' ? existing.name_sq : existing.name_en) : t.cat.newTitle;
 // After a type change: how many stored values were converted, and how many could not be (deleted).
 const converted = Math.max(0, Math.floor(Number(url.searchParams.get('converted')) || 0));
@@ -126,31 +127,31 @@ rows.forEach((_r, i) => {
   {csrfBad && <div class="form-errors" role="alert" tabindex="-1" data-errors><p><strong>{t.err.csrf}</strong></p></div>}
 
   <section class="adm-sec" aria-labelledby="h-cat">
-    <h2 class="adm-h2" id="h-cat"><span class="k">01</span>{t.cat.fields}</h2>
+    <h2 class="adm-h2" id="h-cat"><span class="k" aria-hidden="true">01</span>{t.cat.fields}</h2>
     <form class="adm-form" method="post" novalidate>
       <input type="hidden" name="_csrf" value={user.csrf} />
       <input type="hidden" name="op" value="cat" />
       <Errors errors={catErrors} title={t.err.check} labels={catLabels} />
       <fieldset class="adm-fs">
-        <legend><span class="k">01</span>{t.cat.fields}</legend>
+        <legend class="visually-hidden">{t.cat.fields}</legend>
         <Field name="name_sq" label={t.cat.name_sq} value={cv.name_sq} error={catErrors.name_sq} required reqLabel={t.product.req} maxlength={120} />
         <Field name="name_en" label={t.cat.name_en} value={cv.name_en} error={catErrors.name_en} required reqLabel={t.product.req} maxlength={120} />
-        <Field name="slug_sq" label={t.cat.slug_sq} value={cv.slug_sq} error={catErrors.slug_sq} hint={t.err.slug} spellcheck={false} maxlength={80} />
-        <Field name="slug_en" label={t.cat.slug_en} value={cv.slug_en} error={catErrors.slug_en} hint={t.err.slug} spellcheck={false} maxlength={80} />
+        <Field name="slug_sq" label={t.cat.slug_sq} value={cv.slug_sq} error={catErrors.slug_sq} required reqLabel={t.product.req} hint={t.err.slug} spellcheck={false} maxlength={80} />
+        <Field name="slug_en" label={t.cat.slug_en} value={cv.slug_en} error={catErrors.slug_en} required reqLabel={t.product.req} hint={t.err.slug} spellcheck={false} maxlength={80} />
         <div class="field">
           <label for="f-group_key">{t.cat.group}</label>
           <select class="select" id="f-group_key" name="group_key">
             {['energy', 'efficiency', 'build'].map((g) => <option value={g} selected={g === cv.group_key}>{t.cat.groups[g]}</option>)}
           </select>
         </div>
-        <Field name="sort" label={t.cat.sort} value={cv.sort} error={catErrors.sort} inputmode="numeric" num />
+        <Field name="sort" label={t.cat.sort} value={cv.sort + 1} error={catErrors.sort} hint={t.cat.sortHint} inputmode="numeric" num />
         <Field name="intro_sq" label={t.cat.intro_sq} value={cv.intro_sq} textarea maxlength={2000} />
         <Field name="intro_en" label={t.cat.intro_en} value={cv.intro_en} textarea maxlength={2000} />
         <div class="field">
           <label for="f-unit_basis">{t.cat.unitBasis}</label>
           <select class="select" id="f-unit_basis" name="unit_basis" aria-invalid={catErrors.unit_basis ? 'true' : undefined} aria-describedby={`f-unit_basis-h${catErrors.unit_basis ? ' f-unit_basis-e' : ''}`}>
             <option value="">{t.cat.unitBasisNone}</option>
-            {numericKeys.map((k) => <option value={k} selected={k === cv.unit_basis}>{k}</option>)}
+            {numericRows.map((r) => <option value={r.key} selected={r.key === cv.unit_basis}>{(lang === 'sq' ? r.label_sq : r.label_en) || r.key}{r.unit ? ` (${r.unit})` : ''}</option>)}
             {cv.unit_basis && !numericKeys.includes(cv.unit_basis) && <option value={cv.unit_basis} selected>{cv.unit_basis}</option>}
           </select>
           <p class="hint" id="f-unit_basis-h">{t.cat.unitBasisHint}</p>
@@ -168,7 +169,7 @@ rows.forEach((_r, i) => {
   </section>
 
   <section class="adm-sec" aria-labelledby="h-tpl" id="template">
-    <h2 class="adm-h2" id="h-tpl"><span class="k">02</span>{t.tpl.title}<span class="meta">{t.common.results(rows.length)}</span></h2>
+    <h2 class="adm-h2" id="h-tpl"><span class="k" aria-hidden="true">02</span>{t.tpl.title}<span class="meta">{t.common.results(rows.length)}</span></h2>
     {!existing ? <p class="notice">{t.cat.saveFirst}</p> : (
       <>
         <p class="adm-lede">{t.tpl.lede}</p>
@@ -192,20 +193,21 @@ rows.forEach((_r, i) => {
               const p = `a${i}_`;
               const e = (k: string) => tplErrors[`${p}${k}`];
               const vals = r.id ? (counts[Number(r.id)] ?? 0) : null;
-              const name = r.key || `${t.tpl.row} ${i + 1}`;
+              const name = (lang === 'sq' ? r.label_sq : r.label_en) || r.key || `${t.tpl.row} ${i + 1}`;
+              const act = `/admin/categories/${existing.id}`;
               return (
-                <li class="tpl-row" data-new={r.id ? undefined : 'true'}>
+                <li class="tpl-row" id={`row-${i}`} data-new={r.id ? undefined : 'true'}>
                   <input type="hidden" name={`${p}id`} value={r.id} />
                   <div class="tpl-row__head">
                     <p class="tpl-row__id"><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{r.key || t.tpl.newRow}</span><span class="vals">{vals === null ? t.tpl.newRow : t.tpl.valuesOf(vals)}</span></p>
                     <div class="tpl-row__tools">
-                      {i > 0 && <button class="btn btn--ghost" type="submit" name="op" value={`up:${i}`} aria-label={t.tpl.upLabel(name)} title={t.tpl.up}>↑</button>}
-                      {i < rows.length - 1 && <button class="btn btn--ghost" type="submit" name="op" value={`down:${i}`} aria-label={t.tpl.downLabel(name)} title={t.tpl.down}>↓</button>}
-                      <button class="btn btn--ghost" type="submit" name="op" value={`remove:${i}`} aria-label={t.tpl.removeLabel(name)}>{t.tpl.remove}</button>
+                      {i > 0 && <button class="btn btn--ghost" type="submit" name="op" value={`up:${i}`} formaction={`${act}#row-${i - 1}`} aria-label={t.tpl.upLabel(name)} title={t.tpl.up}>↑</button>}
+                      {i < rows.length - 1 && <button class="btn btn--ghost" type="submit" name="op" value={`down:${i}`} formaction={`${act}#row-${i + 1}`} aria-label={t.tpl.downLabel(name)} title={t.tpl.down}>↓</button>}
+                      <button class="btn btn--ghost" type="submit" name="op" value={`remove:${i}`} formaction={rows.length > 1 ? `${act}#row-${Math.min(i, rows.length - 2)}` : `${act}#template`} aria-label={t.tpl.removeLabel(name)}>{t.tpl.remove}</button>
                     </div>
                   </div>
                   <div class="tpl-row__body">
-                    <Field id={`f-${p}key`} name={`${p}key`} label={t.tpl.key} value={r.key} error={e('key')} placeholder={t.tpl.keyHint} spellcheck={false} maxlength={60} num />
+                    <Field id={`f-${p}key`} name={`${p}key`} label={t.tpl.key} value={r.key} error={e('key')} hint={t.tpl.keyHint} placeholder="power_wp" spellcheck={false} maxlength={60} num />
                     <Field id={`f-${p}label_sq`} name={`${p}label_sq`} label={t.tpl.label_sq} value={r.label_sq} error={e('label_sq')} maxlength={120} />
                     <Field id={`f-${p}label_en`} name={`${p}label_en`} label={t.tpl.label_en} value={r.label_en} error={e('label_en')} maxlength={120} />
                     <Field id={`f-${p}unit`} name={`${p}unit`} label={t.tpl.unit} value={r.unit} spellcheck={false} maxlength={20} num />
@@ -221,7 +223,7 @@ rows.forEach((_r, i) => {
                         {['none', 'higher', 'lower'].map((b) => <option value={b} selected={b === (r.better || 'none')}>{t.tpl.betterOpts[b]}</option>)}
                       </select>
                     </div>
-                    <Field id={`f-${p}decimals`} name={`${p}decimals`} label={t.tpl.decimals} value={r.decimals} error={e('decimals')} inputmode="numeric" num maxlength={1} />
+                    <Field id={`f-${p}decimals`} name={`${p}decimals`} label={t.tpl.decimals} value={r.decimals} error={e('decimals')} hint={t.tpl.decimalsHint} inputmode="numeric" num maxlength={1} />
                     <Field id={`f-${p}options`} name={`${p}options`} label={t.tpl.options} value={r.options} error={e('options')} hint={t.tpl.optionsHint} textarea spellcheck={false} class="wide" />
                     <div class="tpl-row__flags" role="group" aria-label={`${t.tpl.flags}: ${name}`}>
                       {(['filterable', 'comparable', 'highlight', 'required'] as const).map((k) => (
@@ -235,7 +237,7 @@ rows.forEach((_r, i) => {
           </ol>
           <div class="adm-savebar">
             <button class="btn" type="submit" name="op" value="save">{t.tpl.save}</button>
-            <button class="btn btn--ghost" type="submit" name="op" value="add">+ {t.tpl.addRow}</button>
+            <button class="btn btn--ghost" type="submit" name="op" value="add" formaction={`/admin/categories/${existing.id}#row-${rows.length}`}>+ {t.tpl.addRow}</button>
             {tplUnsaved && <span class="muted">{t.tpl.unsaved}</span>}
           </div>
         </form>

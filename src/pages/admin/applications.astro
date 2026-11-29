@@ -27,7 +27,7 @@ if (Astro.request.method === 'POST') {
       } else if (op === 'reject' && await rejectApplication(user, id)) {
         return Astro.redirect('/admin/applications?ok=rejected', 303);
       }
-      formError = t.err.generic;
+      formError = t.apps.handled;
       Astro.response.status = 409;
     } catch (e) {
       if (e instanceof Forbidden) return forbiddenPage(Astro);
@@ -39,6 +39,7 @@ const rows = await applications();
 const fresh = rows.filter((a: any) => a.status === 'new').length;
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={t.apps.title} section="applications" flash={flash} sheet={[[t.sheet.records, rows.length], [t.astatus.new, fresh]]}>
+  <p class="adm-lede">{t.apps.lede}</p>
   {formError && <div class="form-errors" role="alert" tabindex="-1" data-errors style="margin-bottom: 1rem"><p><strong>{formError}</strong></p></div>}
   {rows.length === 0 ? <p class="adm-empty">{t.apps.empty}</p> : (
     <div class="table-scroll">
@@ -68,8 +69,8 @@ const fresh = rows.filter((a: any) => a.status === 'new').length;
               <td>
                 {a.status === 'new' && (
                   <div class="row" style="flex-wrap: nowrap">
-                    <form method="post"><input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="op" value="approve" /><button class="btn btn--s" type="submit">{t.apps.approve}</button></form>
-                    <form method="post"><input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="op" value="reject" /><button class="btn btn--s btn--ghost" type="submit" data-confirm={`${t.apps.reject}: ${a.company}?`}>{t.apps.reject}</button></form>
+                    <form method="post"><input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="op" value="approve" /><button class="btn btn--s" type="submit" data-confirm={t.apps.approveConfirm(a.company)}>{t.apps.approve}</button></form>
+                    <form method="post"><input type="hidden" name="_csrf" value={user.csrf} /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="op" value="reject" /><button class="btn btn--s btn--ghost" type="submit" data-confirm={t.apps.rejectConfirm(a.company)}>{t.apps.reject}</button></form>
                   </div>
                 )}
               </td>

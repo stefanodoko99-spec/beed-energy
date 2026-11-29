@@ -1,8 +1,8 @@
 ---
-// Home: the glowing-house hero, then "Shtëpia ndizet" — the same house at dusk with its equipment, pinned full
-// screen while the chapters scroll over it; the camera flies to each chapter's equipment and cuts to its close-up
-// (DESIGN.md signature, scripts/home.ts), then the manifesto, how it works, featured products, Albania in
-// numbers, the calculator and the seller band.
+// Home, in the order a shopper needs it (2026-11-29, "organize everything on the home page"): the glowing-house
+// hero; the shop's shelves (what are you looking for?); the house with clickable spots that explain the system;
+// selected products; the manifesto; packages and the guide; the calculator; "why now" in numbers; how to buy in four
+// steps; the latest articles; the band for sellers. Paper and slate bands alternate so no two slate bands touch.
 import Site from '../layouts/Site.astro';
 import '../styles/home.css';
 import { LAYERS, NUMBERS, type Fact, type Part } from '../content/story';
@@ -15,6 +15,7 @@ import HomeTeasers from '../components/HomeTeasers.astro';
 import '../styles/blog.css';
 import { POSTS, minutes, plain } from '../lib/blog';
 import { energyLines } from '../lib/energy-line';
+import { groupCategories } from '../lib/energy-nav';
 import { keepAcronyms } from '../lib/nobreak';
 import { all, get } from '../lib/db';
 import { href, type Lang } from '../lib/i18n';
@@ -111,6 +112,7 @@ const yieldTxt = tirana ? num(tirana.pv_yield, 0, lang) : '';
 const scene = (name: string) => [960, 1440, 2048].map((w) => `/scenes/${name}-${w}.webp ${w}w`).join(', ');
 
 const latestPosts = POSTS.slice(0, 3);
+const shelfGroups = groupCategories(cats.filter((c) => Number(c.product_count) > 0));
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -212,6 +214,34 @@ const jsonld = [
         </a>
       </li>
     </ul>
+  </section>
+
+  {/* The shop's shelves right after the hero (2026-11-29, "organize everything on the home page"): every category
+       with products, by group, with its count, lowest price and a product photo. */}
+  <section class="wrap section shelves" aria-labelledby="shelves-title">
+    <div class="row between shelves__head">
+      <div>
+        <p class="eyebrow">{t.shelves.eyebrow}</p>
+        <h2 class="title" id="shelves-title">{t.shelves.title}</h2>
+      </div>
+      <a class="link-arrow" href={href(lang, 'shop')}><span>{t.shelves.all}</span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    {shelfGroups.map((g) => (
+      <div class="shelves__group">
+        <h3 class="eyebrow shelves__gh">{g.key === 'energy' ? t.shelves.energy : t.shelves.build}</h3>
+        <ul class="shelves__grid" role="list">
+          {g.cats.map((c) => (
+            <li>
+              <a class="shelf" href={catHref(c)}>
+                <span class="shelf__img">{c.cover ? <img src={c.cover} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span class="shelf__ph" aria-hidden="true">{(lang === 'sq' ? c.name_sq : c.name_en).slice(0, 1)}</span>}</span>
+                <span class="shelf__name">{lang === 'sq' ? c.name_sq : c.name_en}</span>
+                <span class="shelf__meta mono">{t.shelves.products(Number(c.product_count) || 0)}{c.min_price ? ` · ${t.shelves.from} ${lek(c.min_price, lang)}` : ''}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </section>
 
   <section class="stage" data-stage aria-labelledby="stage-title">
@@ -362,37 +392,6 @@ const jsonld = [
     </div>
   </section>
 
-  <HomeTeasers lang={lang} />
-
-  <section class="manifesto on-ink section" aria-label={lang === 'sq' ? 'Manifesti' : 'Manifesto'}>
-    <div class="wrap">
-      <p class="manifesto__text" data-manifesto>
-        {manifestoWords.map((w) => <span class="w">{w} </span>)}
-      </p>
-    </div>
-  </section>
-
-  <section class="how section" aria-labelledby="how-title">
-    <div class="wrap">
-      <p class="eyebrow">{t.how.eyebrow}</p>
-      <h2 class="title title--xl" id="how-title">{t.how.title}</h2>
-      <div class="how__grid">
-        <div>
-          <h3 class="eyebrow how__who">{t.how.buyers}</h3>
-          <ol class="how__steps">
-            {t.how.b.map(([h, p], i) => <li data-reveal><span class="mono how__n">0{i + 1}</span><h4>{h}</h4><p>{p}</p></li>)}
-          </ol>
-        </div>
-        <div>
-          <h3 class="eyebrow how__who">{t.how.sellers}</h3>
-          <ol class="how__steps">
-            {t.how.s.map(([h, p], i) => <li data-reveal><span class="mono how__n">0{i + 1}</span><h4>{h}</h4><p>{p}</p></li>)}
-          </ol>
-          <a class="link-arrow" href={href(lang, 'sell')}><span>{t.how.sell}</span><span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   {featured.length > 0 && (
     <section class="wrap section featured" aria-labelledby="featured-title">
@@ -416,7 +415,6 @@ const jsonld = [
                 {e && <p class="pcard__energy" title={e.title}><span>{e.text}</span><span class="visually-hidden"> ({e.title})</span></p>}
                 <div class="pcard__foot">
                   <span class="price">{p.min_price ? `${t.from} ${lek(p.min_price, lang)}` : t.noOffers}</span>
-                  <span class="mono small muted">{p.offer_count} {lang === 'sq' ? (p.offer_count === 1 ? 'ofertë' : 'oferta') : p.offer_count === 1 ? 'offer' : 'offers'}</span>
                 </div>
               </div>
             </li>
@@ -425,6 +423,38 @@ const jsonld = [
       </ul>
     </section>
   )}
+
+  <section class="manifesto on-ink section" aria-label={lang === 'sq' ? 'Manifesti' : 'Manifesto'}>
+    <div class="wrap">
+      <p class="manifesto__text" data-manifesto>
+        {manifestoWords.map((w) => <span class="w">{w} </span>)}
+      </p>
+    </div>
+  </section>
+
+  <HomeTeasers lang={lang} />
+
+  <section class="calc-teaser wrap section" aria-labelledby="calc-title">
+    <div class="calc-teaser__copy">
+      <p class="eyebrow">{t.calc.eyebrow}</p>
+      <h2 class="title title--xl" id="calc-title">{t.calc.title}</h2>
+      <p class="lede">{keepAcronyms(t.calc.text)}</p>
+      <a class="btn" href={href(lang, 'calculator')}>{t.calc.open} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <table class="table calc-teaser__table">
+      <caption class="visually-hidden">{t.calc.per}</caption>
+      <thead><tr><th scope="col">{t.final.city}</th><th scope="col" class="num">{t.calc.per}</th><th scope="col" aria-hidden="true"></th></tr></thead>
+      <tbody>
+        {cities.map((c) => (
+          <tr>
+            <th scope="row"><a href={href(lang, 'calculator', {}, { qyteti: c.slug })}>{lang === 'sq' ? c.name_sq : c.name_en}</a></th>
+            <td class="num mono">{num(c.pv_yield, 0, lang)}</td>
+            <td class="calc-teaser__bar" aria-hidden="true"><i style={`--w:${((c.pv_yield - 1300) / 250).toFixed(3)}`}></i></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
 
   <section class="numbers on-ink section" aria-labelledby="numbers-title">
     <div class="wrap numbers__wrap">
@@ -452,26 +482,16 @@ const jsonld = [
     </div>
   </section>
 
-  <section class="calc-teaser wrap section" aria-labelledby="calc-title">
-    <div class="calc-teaser__copy">
-      <p class="eyebrow">{t.calc.eyebrow}</p>
-      <h2 class="title title--xl" id="calc-title">{t.calc.title}</h2>
-      <p class="lede">{keepAcronyms(t.calc.text)}</p>
-      <a class="btn" href={href(lang, 'calculator')}>{t.calc.open} <span class="arrow" aria-hidden="true">→</span></a>
+  <section class="how section" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">{t.how.eyebrow}</p>
+      <h2 class="title title--xl" id="how-title">{t.how.title}</h2>
+      <div class="how__grid">
+        <ol class="how__steps how__steps--four">
+          {t.how.b.map(([h, p], i) => <li data-reveal><span class="mono how__n">0{i + 1}</span><h4>{h}</h4><p>{p}</p></li>)}
+        </ol>
+      </div>
     </div>
-    <table class="table calc-teaser__table">
-      <caption class="visually-hidden">{t.calc.per}</caption>
-      <thead><tr><th scope="col">{t.final.city}</th><th scope="col" class="num">{t.calc.per}</th><th scope="col" aria-hidden="true"></th></tr></thead>
-      <tbody>
-        {cities.map((c) => (
-          <tr>
-            <th scope="row"><a href={href(lang, 'calculator', {}, { qyteti: c.slug })}>{lang === 'sq' ? c.name_sq : c.name_en}</a></th>
-            <td class="num mono">{num(c.pv_yield, 0, lang)}</td>
-            <td class="calc-teaser__bar" aria-hidden="true"><i style={`--w:${((c.pv_yield - 1300) / 250).toFixed(3)}`}></i></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   </section>
 
   {latestPosts.length > 0 && (

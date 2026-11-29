@@ -15,9 +15,10 @@ const active = rows.filter((s: any) => s.status === 'active').length;
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={t.sellers.title} section="sellers" flash={flash} sheet={[[t.sheet.records, rows.length], [t.sstatus.active, active]]}>
   <div slot="head" class="adm-head-tools">
-    <a class="btn" href="/admin/sellers/new">{t.common.addNew}</a>
+    <a class="btn" href="/admin/sellers/new">{t.sellers.add}</a>
     <a class="btn btn--ghost" href="/admin/applications">{t.nav.applications}</a>
   </div>
+  {rows.length > 0 && active <= 1 && <p class="adm-lede">{t.sellers.lede}</p>}
   {rows.length === 0 ? <p class="adm-empty">{t.sellers.empty}</p> : (
     <div class="table-scroll">
       <table class="table adm-table">
@@ -48,8 +49,8 @@ const active = rows.filter((s: any) => s.status === 'active').length;
               <td class="mono small">{t.plans[s.plan] ?? s.plan}</td>
               <td class="num mono">{num(s.commission_pct, Number.isInteger(s.commission_pct) ? 0 : 1, lang)}%</td>
               <td>{s.verified ? <span class="tag tag--ok">✓ {t.common.yes}</span> : <span class="tag">{t.common.no}</span>}</td>
-              <td class="num mono"><a href={`/admin/offers?seller=${s.id}`}>{s.offers}</a></td>
-              <td class="num mono">{s.rating ? `${num(s.rating, 1, lang)} · ${s.rating_count}` : '—'}</td>
+              <td class="num mono"><a href={`/admin/offers?seller=${s.id}`} aria-label={t.sellers.offersOf(s.offers, s.name)}>{s.offers}</a></td>
+              <td class="num mono">{s.rating ? t.sellers.ratingOf(num(s.rating, 1, lang), s.rating_count) : '—'}</td>
             </tr>
           ))}
         </tbody>

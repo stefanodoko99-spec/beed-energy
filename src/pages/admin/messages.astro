@@ -6,6 +6,7 @@ import { adminCtx, contactMessages, fstr, setHandled, withQuery, forbiddenPage }
 import { Forbidden, isAdmin } from '../../lib/admin';
 import { csrfOk } from '../../lib/auth';
 import { date } from '../../lib/i18n';
+import { tp } from '../../i18n/pages';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
@@ -30,11 +31,12 @@ if (Astro.request.method === 'POST') {
     return Astro.redirect(withQuery('/admin/messages', { state, ok: handled ? 'handled' : 'reopened' }), 303);
   }
 }
+const topics: Record<string, string> = tp(lang).topics;
 const rows = await contactMessages(state);
 const all = state ? await contactMessages('') : rows;
 const open = all.filter((m: any) => !m.handled).length;
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.msgs.title} section="messages" flash={flash} sheet={[[t.sheet.records, all.length], [t.msgs.open, open]]}>
+<Admin lang={lang} t={t} user={user} url={url} title={t.msgs.title} section="messages" flash={flash} sheet={[[t.msgs.totalCount, all.length], [t.msgs.open, open]]}>
   {formError && <div class="form-errors" role="alert" tabindex="-1" data-errors style="margin-bottom: 1rem"><p><strong>{formError}</strong></p></div>}
   <nav class="chips" aria-label={t.msgs.state}>
     <a href="/admin/messages" aria-current={state === '' ? 'true' : undefined}>{t.common.all}<span class="n">{all.length}</span></a>
@@ -44,6 +46,7 @@ const open = all.filter((m: any) => !m.handled).length;
   {rows.length === 0 ? <p class="adm-empty">{t.msgs.empty}</p> : (
     <div class="table-scroll">
       <table class="table adm-table">
+        <caption class="visually-hidden">{t.msgs.title}</caption>
         <thead>
           <tr>
             <th scope="col">{t.msgs.from}</th>
@@ -60,17 +63,17 @@ const open = all.filter((m: any) => !m.handled).length;
                 <span class="strong">{m.name}</span>
                 {m.email && <span class="sub"><a href={`mailto:${m.email}`}>{m.email}</a></span>}
                 {m.phone && <span class="sub"><a href={`tel:${m.phone}`}>{m.phone}</a></span>}
-                <span class="sub">{date(m.created_at, lang, true)} · {m.lang.toUpperCase()}</span>
+                <span class="sub">{date(m.created_at, lang, true)} · {t.msgs.writtenIn[m.lang] ?? m.lang}</span>
               </th>
-              <td class="small">{m.topic ?? '—'}</td>
-              <td style="max-width: 34rem"><p class="msg__body small">{m.body}</p></td>
+              <td class="small">{m.topic ? (topics[m.topic] ?? m.topic) : '—'}</td>
+              <td style="max-width: 34rem"><p class="msg__body small" lang={m.lang}>{m.body}</p></td>
               <td>{m.handled ? <St s="handled" label={t.msgs.handled} /> : <St s="open" label={t.msgs.open} />}</td>
               <td>
                 <form method="post" action={withQuery('/admin/messages', { state })}>
                   <input type="hidden" name="_csrf" value={user.csrf} />
                   <input type="hidden" name="id" value={m.id} />
                   <input type="hidden" name="op" value={m.handled ? 'open' : 'handled'} />
-                  <button class:list={['btn', 'btn--s', { 'btn--ghost': m.handled }]} type="submit">{m.handled ? t.msgs.markOpen : t.msgs.markHandled}</button>
+                  <button class:list={['btn', 'btn--s', { 'btn--ghost': m.handled }]} type="submit">{m.handled ? t.msgs.markOpen : t.msgs.markHandled}<span class="visually-hidden">: {m.name}, {date(m.created_at, lang, true)}</span></button>
                 </form>
               </td>
             </tr>

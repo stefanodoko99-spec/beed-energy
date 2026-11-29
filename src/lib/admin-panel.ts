@@ -13,23 +13,26 @@ import { ta, type AdminWords } from '../i18n/admin';
 export const ADMIN_LANG_COOKIE = 'beed_admin_lang';
 
 export type NavKey = 'dashboard' | 'orders' | 'products' | 'categories' | 'sellers' | 'offers' | 'monitor' | 'quotes' | 'applications' | 'messages' | 'reviews' | 'alerts' | 'projects' | 'settings';
-/** The rail, in sheet order (A-01 … A-14). Admin-only sections are hidden from sellers and refused by their pages. */
-export const NAV: { key: NavKey; href: string; adminOnly: boolean }[] = [
-  { key: 'dashboard', href: '/admin', adminOnly: false },
-  { key: 'orders', href: '/admin/orders', adminOnly: false },
-  { key: 'products', href: '/admin/products', adminOnly: false },
-  { key: 'categories', href: '/admin/categories', adminOnly: true },
-  { key: 'sellers', href: '/admin/sellers', adminOnly: true },
-  { key: 'offers', href: '/admin/offers', adminOnly: false },
-  { key: 'monitor', href: '/admin/monitor', adminOnly: true },
-  { key: 'quotes', href: '/admin/quotes', adminOnly: false },
-  { key: 'applications', href: '/admin/applications', adminOnly: true },
-  { key: 'messages', href: '/admin/messages', adminOnly: true },
-  { key: 'reviews', href: '/admin/reviews', adminOnly: true },
-  { key: 'alerts', href: '/admin/alerts', adminOnly: true },
-  { key: 'projects', href: '/admin/projects', adminOnly: true },
-  { key: 'settings', href: '/admin/settings', adminOnly: true },
+/** The rail's groups (2026-11-29, "make the admin more accessible and more easy to understand"): what the owner
+ *  does day to day comes first. Admin-only sections are hidden from sellers and refused by their pages. */
+export type NavGroup = 'start' | 'sales' | 'catalogue' | 'customers' | 'partners' | 'system';
+export const NAV: { key: NavKey; href: string; adminOnly: boolean; group: NavGroup }[] = [
+  { key: 'dashboard', href: '/admin', adminOnly: false, group: 'start' },
+  { key: 'orders', href: '/admin/orders', adminOnly: false, group: 'sales' },
+  { key: 'quotes', href: '/admin/quotes', adminOnly: false, group: 'sales' },
+  { key: 'messages', href: '/admin/messages', adminOnly: true, group: 'sales' },
+  { key: 'products', href: '/admin/products', adminOnly: false, group: 'catalogue' },
+  { key: 'offers', href: '/admin/offers', adminOnly: false, group: 'catalogue' },
+  { key: 'categories', href: '/admin/categories', adminOnly: true, group: 'catalogue' },
+  { key: 'monitor', href: '/admin/monitor', adminOnly: true, group: 'catalogue' },
+  { key: 'reviews', href: '/admin/reviews', adminOnly: true, group: 'customers' },
+  { key: 'alerts', href: '/admin/alerts', adminOnly: true, group: 'customers' },
+  { key: 'projects', href: '/admin/projects', adminOnly: true, group: 'customers' },
+  { key: 'sellers', href: '/admin/sellers', adminOnly: true, group: 'partners' },
+  { key: 'applications', href: '/admin/applications', adminOnly: true, group: 'partners' },
+  { key: 'settings', href: '/admin/settings', adminOnly: true, group: 'system' },
 ];
+export const NAV_GROUPS: NavGroup[] = ['start', 'sales', 'catalogue', 'customers', 'partners', 'system'];
 export const PAGE_SIZE = 50;
 
 export function adminLang(cookies: AstroCookies): Lang {
@@ -105,6 +108,8 @@ export async function navCounts(u: User) {
   const sellerOrders = isAdmin(u) ? '' : 'AND EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = o.id AND oi.seller_id = ?)';
   const sp = isAdmin(u) ? [] : [u.seller_id!];
   return {
+    // the price check compares sellers, so the rail hides it while there is at most one active seller
+    activeSellers: (await get<{ n: number }>("SELECT COUNT(*) AS n FROM sellers WHERE status = 'active'"))!.n,
     orders: (await get<{ n: number }>(`SELECT COUNT(*) AS n FROM orders o WHERE o.status = 'new' ${sellerOrders}`, ...sp))!.n,
     quotes: (await get<{ n: number }>("SELECT COUNT(*) AS n FROM quote_requests WHERE status = 'open'"))!.n,
     applications: isAdmin(u) ? (await get<{ n: number }>("SELECT COUNT(*) AS n FROM seller_applications WHERE status = 'new'"))!.n : 0,
@@ -297,7 +302,8 @@ export async function readCategory(f: FormData, id: number | null, t: AdminWords
     unit_basis: fstr(f, 'unit_basis', 60) || null,
     unit_label_sq: fstr(f, 'unit_label_sq', 20) || null,
     unit_label_en: fstr(f, 'unit_label_en', 20) || null,
-    sort: sort === null || Number.isNaN(sort) ? 0 : Math.round(sort),
+    // The form shows the position from 1 (as the list does); it is stored from 0.
+    sort: sort === null || Number.isNaN(sort) ? 0 : Math.max(0, Math.round(sort) - 1),
     active: fbool(f, 'active'),
   };
   for (const k of ['slug_sq', 'slug_en', 'name_sq', 'name_en'] as const) if (!v[k]) errors[k] = t.err.required;
@@ -469,7 +475,7 @@ export async function readSeller(f: FormData, id: number | null, t: AdminWords) 
 
 // ---------- offers ----------
 
-export async function offersList(u: User, f: { q: string; seller: number | null; cat: number | null; page: number }) {
+export async function offersList(u: User, f: { q: string; seller: number | null; cat: number | null; page: number; low?: boolean }) {
   const where: string[] = [];
   const params: (string | number)[] = [];
   if (!isAdmin(u)) {
@@ -487,6 +493,8 @@ export async function offersList(u: User, f: { q: string; seller: number | null;
     where.push("(p.brand || ' ' || p.model || ' ' || p.slug) LIKE ?");
     params.push(`%${f.q}%`);
   }
+  // low stock: the same rule as the overview's count (live offers with 3 pieces or fewer)
+  if (f.low) where.push('o.active = 1 AND o.stock_qty <= 3');
   const w = where.length ? `WHERE ${where.join(' AND ')}` : '';
   const from = 'FROM offers o JOIN products p ON p.id = o.product_id JOIN sellers s ON s.id = o.seller_id';
   const total = (await get<{ n: number }>(`SELECT COUNT(*) AS n ${from} ${w}`, ...params))!.n;

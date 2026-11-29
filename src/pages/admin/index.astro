@@ -1,11 +1,13 @@
 ---
-// A-01 Dashboard: the week and month in figures, what is waiting for action, low stock, sales per day,
-// orders by status, sales by category, best sellers and (staff) how much of the catalogue has photos.
+// The overview (2026-11-29, "make the admin more accessible and more easy to understand"): first a plain to-do list,
+// each task with a count, what to do and one button, only when something waits; then quick actions; then the key
+// figures; then low stock, sales per day, orders by status, sales by category, best sellers and catalogue photos.
 // Sellers see only their own lines everywhere.
 import Admin from '../../layouts/Admin.astro';
 import ColumnChart from './_parts/ColumnChart.astro';
 import BarList from './_parts/BarList.astro';
-import { adminCtx } from '../../lib/admin-panel';
+import { adminCtx, navCounts } from '../../lib/admin-panel';
+import { get } from '../../lib/db';
 import { dashboard, isAdmin } from '../../lib/admin';
 import { date } from '../../lib/i18n';
 import { groupDigits, lek } from '../../lib/money';
@@ -15,6 +17,9 @@ if ('redirect' in c) return Astro.redirect(c.redirect, 303);
 const { lang, t, user, url, flash } = c;
 const admin = isAdmin(user);
 const d = await dashboard(user);
+const nc = await navCounts(user);
+const lowStockN = (await get<{ n: number }>(`SELECT COUNT(*) AS n FROM offers WHERE active = 1 AND stock_qty <= 3 ${admin ? '' : 'AND seller_id = ?'}`, ...(admin ? [] : [user.seller_id])))!.n;
+const activeSellers = admin ? (await get<{ n: number }>("SELECT COUNT(*) AS n FROM sellers WHERE status = 'active'"))!.n : 1;
 
 // 30 calendar days ending today (UTC, like SQLite's date()).
 const byDay = new Map(d.byDay.map((r) => [r.day, r]));
@@ -45,14 +50,20 @@ const photos = d.photos;
 const photoShare = photos && photos.total ? photos.with_photo / photos.total : 0;
 
 const kpi = (n: number) => groupDigits(n);
+/** "+12% compared with the previous 7 days"; nothing when the earlier period had nothing to compare with. */
+const vs = (now: number, before: number, line: (d: string) => string) => {
+  if (!before) return undefined;
+  const pct = Math.round(((now - before) / before) * 100);
+  return line(`${pct > 0 ? '+' : pct < 0 ? '−' : ''}${Math.abs(pct)}%`);
+};
 const cells = [
-  { label: t.dash.open, sub: t.dash.openHint, n: d.open, unit: '', tone: 'ink', href: '/admin/orders?status=new' },
-  { label: `${t.dash.orders} · ${t.dash.week}`, n: d.week.orders, unit: '' },
-  { label: `${t.dash.revenue} · ${t.dash.week}`, n: d.week.revenue, unit: t.common.lek },
-  { label: `${t.dash.orders} · ${t.dash.month}`, n: d.month.orders, unit: '' },
-  { label: `${t.dash.revenue} · ${t.dash.month}`, n: d.month.revenue, unit: t.common.lek },
-  ...(admin ? [{ label: `${t.dash.commission} · ${t.dash.month}`, n: d.month.commission, unit: t.common.lek, tone: 'copper' }] : []),
-] as { label: string; sub?: string; n: number; unit: string; tone?: string; href?: string }[];
+  { label: t.dash.open, sub: t.dash.openHint, n: d.open, unit: '', tone: 'ink', href: '/admin/orders', cta: t.dash.seeOrders },
+  { label: `${t.dash.orders} · ${t.dash.week}`, n: d.week.orders, unit: '', sub: vs(d.week.orders, d.prevWeek.orders, t.dash.vsPrev7) },
+  { label: `${t.dash.revenue} · ${t.dash.week}`, n: d.week.revenue, unit: t.common.lek, sub: vs(d.week.revenue, d.prevWeek.revenue, t.dash.vsPrev7) },
+  { label: `${t.dash.orders} · ${t.dash.month}`, n: d.month.orders, unit: '', sub: vs(d.month.orders, d.prevMonth.orders, t.dash.vsPrev30) },
+  { label: `${t.dash.revenue} · ${t.dash.month}`, n: d.month.revenue, unit: t.common.lek, sub: vs(d.month.revenue, d.prevMonth.revenue, t.dash.vsPrev30) },
+  ...(admin && activeSellers > 1 ? [{ label: `${t.dash.commission} · ${t.dash.month}`, n: d.month.commission, unit: t.common.lek, tone: 'copper' }] : []),
+] as { label: string; sub?: string; n: number; unit: string; tone?: string; href?: string; cta?: string }[];
 const counts = d.counts as Record<string, number>;
 const countLinks: Record<string, string> = {
   applications: '/admin/applications',
@@ -63,21 +74,78 @@ const countLinks: Record<string, string> = {
   sellers: '/admin/sellers',
   offers: '/admin/offers',
 };
-const hot = new Set(['applications', 'quotes', 'messages', 'noOffer']);
+// To-dos live in the list above; this block keeps only catalogue totals (sellers only when there is more than one).
+const catalogue = Object.entries(counts).filter(([k]) => k === 'products' || k === 'offers' || (k === 'sellers' && activeSellers > 1));
+const multiSeller = admin && activeSellers > 1;
+// The to-do list, most urgent first; a task shows only when its count is above zero.
+const missingPhotos = d.photos ? d.photos.total - d.photos.with_photo : 0;
+const tasks = (
+  [
+    ['orders', nc.orders, '/admin/orders?status=new'],
+    ['quotes', nc.quotes, '/admin/quotes?status=open'],
+    ['messages', nc.messages, '/admin/messages?state=open'],
+    ['reviews', nc.reviews, '/admin/reviews'],
+    ['alerts', nc.alerts, '/admin/alerts'],
+    ['lowStock', lowStockN, '/admin/offers?stock=low'],
+    ['noOffer', admin ? Number(counts.noOffer ?? 0) : 0, '/admin/monitor#none'],
+    ['photos', missingPhotos, '/admin/products?status=published&photo=none'],
+    ['applications', nc.applications, '/admin/applications'],
+  ] as [keyof typeof t.dash.tasks, number, string][]
+).filter(([, n]) => n > 0);
+const quick = [
+  ...(admin ? [{ label: t.dash.actions.addProduct, href: '/admin/products/new', main: true }] : []),
+  { label: t.dash.actions.prices, href: '/admin/offers', main: !admin },
+  { label: t.dash.actions.orders, href: '/admin/orders' },
+  ...(admin ? [{ label: t.dash.actions.settings, href: '/admin/settings' }] : []),
+  { label: t.dash.actions.shop, href: lang === 'sq' ? '/' : '/en' },
+];
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.dash.title} section="dashboard" flash={flash} sheet={[[t.dash.open, d.open]]}>
+<Admin lang={lang} t={t} user={user} url={url} title={t.dash.title} section="dashboard" flash={flash} >
+  <section class="adm-sec todo" aria-labelledby="h-todo">
+    <h2 class="adm-h2" id="h-todo">{t.dash.todo}</h2>
+    {tasks.length === 0 ? (
+      <p class="todo__done" role="status"><span aria-hidden="true">✓</span> {t.dash.allDone}</p>
+    ) : (
+      <>
+        <p class="small muted todo__hint">{t.dash.todoHint}</p>
+        <ul class="todo__list" role="list">
+          {tasks.map(([k, n, href]) => {
+            const [title, what, cta] = t.dash.tasks[k](n);
+            return (
+              <li class="todo__item">
+                <span class="todo__n" aria-hidden="true">{n}</span>
+                <span class="todo__body"><span class="todo__title">{title}</span><span class="todo__what">{what}</span></span>
+                <a class="btn btn--s todo__go" href={href}>{cta}<span class="visually-hidden">: {title}</span> <span aria-hidden="true">→</span></a>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <nav class="adm-sec quick" aria-labelledby="h-quick">
+    <h2 class="adm-h2" id="h-quick">{t.dash.quick}</h2>
+    <ul class="quick__list" role="list">
+      {quick.map((q) => <li><a class:list={['btn', { 'btn--ghost': !q.main }]} href={q.href}>{q.label}</a></li>)}
+    </ul>
+  </nav>
+
   <section class="adm-sec" aria-labelledby="h-kpi">
-    <h2 class="adm-h2 visually-hidden" id="h-kpi">{t.dash.title}</h2>
+    <h2 class="adm-h2" id="h-kpi">{t.dash.numbers}</h2>
     <div class="kpis">
       {cells.map((k) => {
         const s = kpi(k.n);
-        return (
-          <div class:list={['kpi', { 'kpi--ink': k.tone === 'ink', 'kpi--copper': k.tone === 'copper' }]}>
-            <p class="kpi__label"><span>{k.label}</span></p>
-            <p class="kpi__n" style={`--len:${s.length + (k.unit ? 1 : 0)}`}>{k.href ? <a href={k.href}>{s}</a> : s}{k.unit && <small>{k.unit}</small>}</p>
-            {k.sub && <p class="kpi__sub">{k.sub}</p>}
-          </div>
-        );
+        const body = (
+            <>
+              <p class="kpi__label"><span>{k.label}</span></p>
+              <p class="kpi__n" style={`--len:${s.length + (k.unit ? 1 : 0)}`}>{s}{k.unit && <small>{k.unit}</small>}</p>
+              {k.sub && <p class="kpi__sub">{k.sub}</p>}
+              {k.cta && <p class="kpi__go">{k.cta} <span aria-hidden="true">→</span></p>}
+            </>
+          );
+          const cls = ['kpi', { 'kpi--ink': k.tone === 'ink', 'kpi--copper': k.tone === 'copper', 'kpi--link': !!k.href }];
+          return k.href ? <a class:list={cls} href={k.href}>{body}</a> : <div class:list={cls}>{body}</div>;
       })}
     </div>
     <p class="small muted" style="margin-top: 0.75rem">{admin ? t.dash.revenueNote : `${t.dash.sellerNote} ${t.dash.revenueNote}`}</p>
@@ -85,24 +153,24 @@ const hot = new Set(['applications', 'quotes', 'messages', 'noOffer']);
 
   <div class="adm-cols adm-sec">
     <section aria-labelledby="h-queue">
-      <h2 class="adm-h2" id="h-queue"><span class="k">01</span>{t.dash.queue}</h2>
+      <h2 class="adm-h2" id="h-queue">{t.dash.more}</h2>
       <div class="counts">
-        {Object.entries(counts).map(([k, n]) => (
-          <a href={countLinks[k] ?? '/admin'}><span class="l">{t.dash.counts[k] ?? k}</span><span class="n" data-hot={hot.has(k) && n > 0 ? 'true' : 'false'}>{n}</span></a>
+        {catalogue.map(([k, n]) => (
+          <a href={countLinks[k] ?? '/admin'}><span class="l">{t.dash.counts[k] ?? k}</span><span class="n" data-hot="false">{n}</span></a>
         ))}
       </div>
     </section>
     <section aria-labelledby="h-low">
-      <h2 class="adm-h2" id="h-low"><span class="k">02</span>{t.dash.lowStock}<span class="meta">{t.dash.lowStockHint}</span></h2>
+      <h2 class="adm-h2" id="h-low">{t.dash.lowStock}<span class="meta">{t.dash.lowStockHint}</span></h2>
       {d.lowStock.length === 0 ? <p class="adm-empty">{t.dash.lowStockEmpty}</p> : (
         <div class="table-scroll">
           <table class="table adm-table">
-            <thead><tr><th scope="col">{t.offers.product}</th>{admin && <th scope="col">{t.offers.seller}</th>}<th scope="col" class="num">{t.offers.stock}</th></tr></thead>
+            <thead><tr><th scope="col">{t.offers.product}</th>{multiSeller && <th scope="col">{t.offers.seller}</th>}<th scope="col" class="num">{t.offers.stock}</th></tr></thead>
             <tbody>
               {d.lowStock.map((o: any) => (
                 <tr>
                   <td><a class="rowlink" href={`/admin/offers/${o.id}`}><span translate="no">{o.brand} {o.model}</span></a></td>
-                  {admin && <td>{o.seller}</td>}
+                  {multiSeller && <td>{o.seller}</td>}
                   <td class="num mono">{o.stock_qty}</td>
                 </tr>
               ))}
@@ -114,7 +182,7 @@ const hot = new Set(['applications', 'quotes', 'messages', 'noOffer']);
   </div>
 
   <section class="adm-sec" aria-labelledby="h-chart">
-    <h2 class="adm-h2" id="h-chart"><span class="k">03</span>{t.dash.chart}</h2>
+    <h2 class="adm-h2" id="h-chart">{t.dash.chart}</h2>
     <div class="chart-box">
       <ColumnChart title={t.dash.chart} points={days} tick={tick} hint={t.dash.chartHint} asTable={t.common.asTable} head={[t.dash.day, t.dash.orders, t.dash.revenue]} empty={t.dash.chartEmpty} />
     </div>
@@ -122,23 +190,23 @@ const hot = new Set(['applications', 'quotes', 'messages', 'noOffer']);
 
   <div class="adm-cols adm-sec">
     <section aria-labelledby="h-status">
-      <h2 class="adm-h2" id="h-status"><span class="k">04</span>{t.dash.byStatus}</h2>
+      <h2 class="adm-h2" id="h-status">{t.dash.byStatus}</h2>
       {statusItems.length === 0 ? <p class="adm-empty">{t.dash.byStatusEmpty}</p> : <BarList label={t.dash.byStatus} items={statusItems} tone="ink" />}
     </section>
     <section aria-labelledby="h-cat">
-      <h2 class="adm-h2" id="h-cat"><span class="k">05</span>{t.dash.byCategory}</h2>
+      <h2 class="adm-h2" id="h-cat">{t.dash.byCategory}</h2>
       {categoryItems.length === 0 ? <p class="adm-empty">{t.dash.byCategoryEmpty}</p> : <BarList label={t.dash.byCategory} items={categoryItems} />}
     </section>
   </div>
 
   <div class="adm-cols adm-sec">
     <section aria-labelledby="h-top">
-      <h2 class="adm-h2" id="h-top"><span class="k">06</span>{t.dash.top}</h2>
+      <h2 class="adm-h2" id="h-top">{t.dash.top}</h2>
       {topItems.length === 0 ? <p class="adm-empty">{t.dash.topEmpty}</p> : <BarList label={t.dash.top} items={topItems} />}
     </section>
     {photos && (
       <section aria-labelledby="h-photos">
-        <h2 class="adm-h2" id="h-photos"><span class="k">07</span>{t.dash.photosTitle}</h2>
+        <h2 class="adm-h2" id="h-photos">{t.dash.photosTitle}</h2>
         <div class="meter">
           <p class="meter__n">{photos.with_photo}<small> / {photos.total}</small></p>
           <div class="meter__track" role="meter" aria-valuemin="0" aria-valuemax={photos.total} aria-valuenow={photos.with_photo} aria-label={t.dash.photosOf(photos.with_photo, photos.total)}>

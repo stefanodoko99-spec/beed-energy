@@ -1,6 +1,6 @@
 ---
-// Admin layout: ink rail on the left (top tabs on phones), a drawing-sheet page head with a poster title
-// and a title block, then the page. noindex; no smooth scroll and no motion over forms.
+// Admin layout: slate rail on the left (top tabs on phones) with the sections in plain groups and icons, a page head
+// with a short trail (overview / group / section), the title and the page's own figures, then the page. noindex; no smooth scroll and no motion over forms.
 import '../styles/base.css';
 // base.css (starter reset + generic tokens) first, then tokens.css so the brand :root (DESIGN.md) wins.
 import '../styles/tokens.css';
@@ -13,7 +13,8 @@ import { isHelpKey, type HelpKey } from '../i18n/admin-help';
 import type { Lang } from '../lib/i18n';
 import type { User } from '../lib/auth';
 import type { AdminWords } from '../i18n/admin';
-import { NAV, langHref, navCounts, sellerName, type NavKey } from '../lib/admin-panel';
+import { NAV, NAV_GROUPS, langHref, navCounts, sellerName, type NavKey } from '../lib/admin-panel';
+import AdminIcon from '../components/AdminIcon.astro';
 import { MOTION_SCRIPT } from '../lib/csp';
 
 interface Props {
@@ -34,14 +35,14 @@ interface Props {
 }
 const { lang, t, user, url, title, docTitle, section, flash, sheet = [], bare = false, bodyClass, hideHead = false, help } = Astro.props;
 const helpKey = help === false || bare || !user ? null : help ?? (isHelpKey(section) ? section : null);
-const idx = section ? NAV.findIndex((n) => n.key === section) : -1;
-const sheetNo = idx >= 0 ? `A-${String(idx + 1).padStart(2, '0')}` : 'A-00';
+const here = section ? NAV.find((n) => n.key === section) : undefined;
 const counts = user ? await navCounts(user) : null;
 const countFor = (k: NavKey) => (counts && k in counts ? counts[k as keyof typeof counts] : 0);
-const items = user ? NAV.filter((n) => !n.adminOnly || user.role === 'admin') : [];
+// the price check compares sellers: hidden from the rail while there is at most one active seller (the page still opens)
+const items = user ? NAV.filter((n) => (!n.adminOnly || user.role === 'admin') && (n.key !== 'monitor' || (counts?.activeSellers ?? 0) > 1 || section === 'monitor')) : [];
 const seller = user ? await sellerName(user) : null;
 const other: Lang = lang === 'sq' ? 'en' : 'sq';
-const today = new Date().toISOString().slice(0, 10);
+const groups = NAV_GROUPS.map((g) => ({ g, items: items.filter((n) => n.group === g) })).filter((x) => x.items.length);
 ---
 <!doctype html>
 <html lang={lang} data-motion="on">
@@ -69,23 +70,30 @@ const today = new Date().toISOString().slice(0, 10);
               <a class="rail__lang" href={langHref(url, other)} hreflang={other} lang={other} title={t.langOtherLabel}><span class="visually-hidden">{t.langOtherLabel}: </span>{t.langOther}</a>
             </div>
           </div>
+          <details class="rail__menu" open data-rail-menu>
+          <summary><span>{t.nav.menu}{here && <>: <b>{t.nav[here.key]}</b></>}</span></summary>
           <nav class="rail__nav" aria-label={t.nav.label}>
-            <ol>
-              {items.map((n) => {
-                const k = String(NAV.indexOf(n) + 1).padStart(2, '0');
-                const c = countFor(n.key);
-                return (
-                  <li>
-                    <a class="rail__a" href={n.href} aria-current={section === n.key ? 'page' : undefined}>
-                      <span class="k" aria-hidden="true">{k}</span>
-                      <span class="rail__label">{t.nav[n.key]}</span>
-                      {c > 0 && <span class="rail__n"><span aria-hidden="true">{c}</span><span class="visually-hidden">, {t.nav.waiting(c)}</span></span>}
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
+            {groups.map(({ g, items: gi }) => (
+              <div class="rail__group">
+                <p class="rail__gh" id={`rail-${g}`}>{t.nav.groups[g]}</p>
+                <ul aria-labelledby={`rail-${g}`}>
+                  {gi.map((n) => {
+                    const c = countFor(n.key);
+                    return (
+                      <li>
+                        <a class="rail__a" href={n.href} aria-current={section === n.key ? 'page' : undefined}>
+                          <AdminIcon k={n.key} />
+                          <span class="rail__label">{t.nav[n.key]}</span>
+                          {c > 0 && <span class="rail__n"><span aria-hidden="true">{c}</span><span class="visually-hidden">, {t.nav.waiting(c)}</span></span>}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </nav>
+          </details>
           <div class="rail__foot">
             <p class="rail__who">
               <span>{t.signedInAs}</span>
@@ -103,17 +111,14 @@ const today = new Date().toISOString().slice(0, 10);
         </aside>
       )}
       <main id="main" class="adm-main" tabindex="-1">
-        {flash && <p class="notice notice--ok adm-flash" role="status">{flash}</p>}
+        {flash && <p class="notice notice--ok adm-flash" role="status" data-flash>{flash}</p>}
         {!hideHead && (
           <header class="adm-head">
+            {here && here.key !== 'dashboard' && (
+              <p class="adm-crumb"><a href="/admin">{t.nav.dashboard}</a><span aria-hidden="true"> / </span><span>{t.nav.groups[here.group]}</span>{here.href !== url.pathname.replace(/\/$/, '') && <><span aria-hidden="true"> / </span><a href={here.href}>{t.nav[here.key]}</a></>}</p>
+            )}
             <h1 class="adm-title">{title}</h1>
-            <TitleBlock class="adm-tb" items={[
-              { label: t.sheet.no, value: sheetNo, decor: true },
-              user && { label: t.sheet.role, value: t.role[user.role], decor: true },
-              user && { label: t.sheet.scope, value: user.role === 'admin' ? t.sheet.scopeAll : seller, decor: true },
-              ...sheet.map(([k, v]) => ({ label: k, value: v })),
-              { label: t.sheet.date, value: today, decor: true },
-            ]} />
+            {sheet.length > 0 && <TitleBlock class="adm-tb" items={sheet.map(([k, v]) => ({ label: k, value: v }))} />}
             <slot name="head" />
           </header>
         )}
@@ -125,13 +130,14 @@ const today = new Date().toISOString().slice(0, 10);
       import '../scripts/admin/admin';
     </script>
     <script>
-      // Phones: the tabs scroll sideways inside their own strip; start with the current tab in view.
-      const rail = document.querySelector<HTMLElement>('.rail__nav');
-      const here = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-      if (rail && here && rail.scrollWidth > rail.clientWidth + 1) {
-        const r = rail.getBoundingClientRect();
-        const h = here.getBoundingClientRect();
-        rail.scrollLeft += h.left - r.left - (r.width - h.width) / 2;
+      // Phones and small tablets: the sections fold into a "Menu" disclosure, closed until opened. Wider screens and
+      // no-script visitors always get it open (the summary is hidden there).
+      const menu = document.querySelector<HTMLDetailsElement>('[data-rail-menu]');
+      if (menu) {
+        const narrow = window.matchMedia('(max-width: 960px)');
+        const sync = () => { menu.open = !narrow.matches; };
+        sync();
+        narrow.addEventListener('change', sync);
       }
     </script>
   </body>

@@ -46,6 +46,7 @@ if (Astro.request.method === 'POST') {
   }
 }
 const cityList = await cities();
+const activeSellers = (await get<{ n: number }>("SELECT COUNT(*) AS n FROM sellers WHERE status = 'active'"))?.n ?? 0;
 const zones = String(v.delivery_zones ?? '').split(',');
 const labels: Record<string, string> = { name: t.sellers.name, slug: t.sellers.slug, kind: t.sellers.kind, plan: t.sellers.plan, status: t.sellers.status, commission_pct: t.sellers.commissionLabel, zones: t.sellers.zones, nipt: t.sellers.nipt, email: t.sellers.email, website: t.sellers.website };
 ---
@@ -59,7 +60,7 @@ const labels: Record<string, string> = { name: t.sellers.name, slug: t.sellers.s
     <a class="btn btn--s btn--ghost" href="/admin/sellers">{t.common.back}</a>
   </div>
   {existing?.is_demo ? <p class="notice" style="margin-bottom: 1.5rem">{t.sellers.demoNote}</p> : null}
-  <form class="adm-form" method="post" novalidate style="max-width: 72rem">
+  <form class="adm-form" method="post" novalidate style="max-width: 72rem" data-confirm-leave-active={existing?.status === 'active' ? (activeSellers <= 1 ? t.sellers.statusConfirmOnly : t.sellers.statusConfirm) : undefined}>
     <input type="hidden" name="_csrf" value={user.csrf} />
     <Errors errors={errors} title={t.err.check} labels={labels} />
     <fieldset class="adm-fs">
@@ -67,7 +68,7 @@ const labels: Record<string, string> = { name: t.sellers.name, slug: t.sellers.s
       <Field name="name" label={t.sellers.name} value={v.name} error={errors.name} required reqLabel={t.product.req} maxlength={120} />
       <Field name="slug" label={t.sellers.slug} value={v.slug} error={errors.slug} hint={t.sellers.slugHint} spellcheck={false} maxlength={80} />
       <Field name="legal_name" label={t.sellers.legal_name} value={v.legal_name} maxlength={160} />
-      <Field name="nipt" label={t.sellers.nipt} value={v.nipt} error={errors.nipt} hint={t.err.nipt} spellcheck={false} maxlength={10} num />
+      <Field name="nipt" label={t.sellers.nipt} value={v.nipt} error={errors.nipt} hint={t.sellers.niptHint} spellcheck={false} maxlength={10} num />
       <div class="field">
         <label for="f-kind">{t.sellers.kind}</label>
         <select class="select" id="f-kind" name="kind">
@@ -92,24 +93,27 @@ const labels: Record<string, string> = { name: t.sellers.name, slug: t.sellers.s
       <legend><span class="k">02</span>{t.sellers.terms}</legend>
       <div class="field">
         <label for="f-status">{t.sellers.status}</label>
-        <select class="select" id="f-status" name="status">
+        <select class="select" id="f-status" name="status" aria-describedby="f-status-h">
           {['pending', 'active', 'suspended'].map((s) => <option value={s} selected={s === v.status}>{t.sstatus[s]}</option>)}
         </select>
+        <p class="hint" id="f-status-h">{t.sellers.statusHint}</p>
       </div>
       <div class="field">
         <label for="f-plan">{t.sellers.plan}</label>
-        <select class="select" id="f-plan" name="plan">
+        <select class="select" id="f-plan" name="plan" aria-describedby="f-plan-h">
           {['start', 'pro', 'partner'].map((p) => <option value={p} selected={p === v.plan}>{t.plans[p]}</option>)}
         </select>
+        <p class="hint" id="f-plan-h">{t.sellers.planHint}</p>
       </div>
-      <Field name="commission_pct" label={t.sellers.commissionLabel} value={String(v.commission_pct ?? '').replace('.', lang === 'sq' ? ',' : '.')} error={errors.commission_pct} suffix="%" inputmode="decimal" num />
+      <Field name="commission_pct" label={t.sellers.commissionLabel} value={String(v.commission_pct ?? '').replace('.', lang === 'sq' ? ',' : '.')} error={errors.commission_pct} hint={t.sellers.commissionHint} suffix="%" inputmode="decimal" num />
       <div class="field">
         <span class="label" aria-hidden="true">&nbsp;</span>
         <label class="check check--box"><input type="checkbox" name="verified" value="1" checked={!!v.verified} /><span>{t.sellers.verifiedLabel}</span></label>
       </div>
       <div class="field span-all">
-        <fieldset aria-describedby={errors.zones ? 'f-zones-e' : undefined} id="f-zones">
+        <fieldset aria-describedby={['f-zones-h', errors.zones && 'f-zones-e'].filter(Boolean).join(' ')} id="f-zones">
           <legend>{t.sellers.zones}</legend>
+          <p class="hint" id="f-zones-h">{t.sellers.zonesHint}</p>
           <div class="zones">
             {['1', '2', '3'].map((z) => <label class="check check--box"><input type="checkbox" name="zones" value={z} checked={zones.includes(z)} aria-invalid={errors.zones ? 'true' : undefined} /><span>{t.sellers.zone[z]}</span></label>)}
           </div>

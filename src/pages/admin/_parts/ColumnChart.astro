@@ -74,6 +74,7 @@ const focusAt = peak >= 0 ? peak : n - 1;
     <summary class="small">{asTable}</summary>
     <div class="table-scroll">
       <table class="table adm-table">
+        <caption class="visually-hidden">{title}</caption>
         <thead><tr><th scope="col">{head[0]}</th><th scope="col" class="num">{head[1]}</th><th scope="col" class="num">{head[2]}</th></tr></thead>
         <tbody>
           {points.filter((p) => p.value > 0).map((p) => <tr><th scope="row" class="mono" style="font-weight: 400">{p.key}</th><td class="num mono">{p.extra ?? ''}</td><td class="num price">{p.valueText}</td></tr>)}
