@@ -25,7 +25,7 @@ npm run dev                       # http://127.0.0.1:3810 on data/beed.db (migra
 ```
 `npm run build && npm start` runs the production server (`dist/server/entry.mjs`; `PORT`, `HOST`).
 
-Admin: with `DEV_LOGIN=1` in `.env`, `/admin/login` shows a developer sign-in button (dev server and 127.0.0.1 only; production builds never have it). To set a real password: `npm run admin:password -- you@example.com "Your Name"` (writes `data/beed.db`, or the file `BEED_DB` names).
+Admin: with `DEV_LOGIN=1` in `.env`, `/admin-main` (the sign-in; signed-out `/admin` pages answer 404) shows a developer sign-in button (dev server and 127.0.0.1 only; production builds never have it). To set a real password: `npm run admin:password -- you@example.com "Your Name"` (writes `data/beed.db`, or the file `BEED_DB` names).
 
 Useful flags: `npm run seed -- --force` overwrites settings, categories and products from the catalogue files (otherwise a reseed keeps admin edits).
 

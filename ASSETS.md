@@ -15,6 +15,8 @@
 
 ## Stage scenes (`public/scenes/stage-*.webp`)
 
+> **2026-11-29:** the home stage is now the house alone, standing still, with clickable spots (`src/lib/stage-scenes.ts`). The seven close-ups below (`stage-<id>-*`, 16:9 and upright) were removed from `public/scenes`; they are in git history up to commit 28bbab1 if wanted again.
+
 **AI-generated illustrations, not photos of a real building, installation or product.** No brand or model is meant to be shown; marks the model drew (a car badge, pseudo-lettering on the inverter, the battery and the heat pump) were painted out. Do not caption them as a real home or as a specific product from the catalogue.
 
 | File | What it is |

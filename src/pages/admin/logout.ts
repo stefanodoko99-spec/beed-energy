@@ -11,7 +11,7 @@ export const POST: APIRoute = async ({ request, cookies, locals, redirect }) => 
     await audit(user.id, 'auth.logout');
   }
   await endSession(cookies);
-  return redirect('/admin/login?ok=signedOut', 303);
+  return redirect('/admin-main?ok=signedOut', 303);
 };
 
 export const GET: APIRoute = ({ redirect }) => redirect('/admin', 303);

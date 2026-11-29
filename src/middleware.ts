@@ -8,7 +8,10 @@ import { paymentMode } from './lib/payments';
 import { rememberQueryCity } from './lib/city-pref';
 import { displayFor, withDisplay } from './lib/currency';
 
-const PUBLIC_ADMIN = new Set(['/admin/login', '/admin/logout']);
+// The sign-in lives at /admin-main (2026-11-29, the owner's choice). Signed out, every /admin page answers 404 rather
+// than sending visitors to the sign-in, so the panel's address is not given away.
+const LOGIN = '/admin-main';
+const PUBLIC_ADMIN = new Set(['/admin/logout']);
 const CITY_PAGES = /^(?:\/produkt\/[^/]+|\/en\/product\/[^/]+|\/shporta|\/en\/cart|\/kalkulatori-diellor|\/en\/solar-calculator|\/paketa-diellore|\/en\/solar-packages)\/?$/;
 
 export const onRequest = defineMiddleware(async (ctx, next) => {
@@ -24,13 +27,14 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   // request (a Node server keeps it going after the response); a failure is logged, never thrown at the visitor.
   void maybeSweepUnpaidCardOrders();
 
-  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
+  const isLogin = pathname === LOGIN || pathname === `${LOGIN}/`;
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/') || isLogin;
   const isAdminApi = pathname.startsWith('/api/admin/');
   if (isAdmin || isAdminApi) {
     ctx.locals.user = await readSession(ctx.cookies);
-    if (!ctx.locals.user && !PUBLIC_ADMIN.has(pathname)) {
+    if (!ctx.locals.user && !isLogin && !PUBLIC_ADMIN.has(pathname)) {
       if (isAdminApi) return new Response(JSON.stringify({ error: 'auth' }), { status: 401, headers: { 'content-type': 'application/json' } });
-      return ctx.redirect(`/admin/login?next=${encodeURIComponent(pathname + ctx.url.search)}`, 302);
+      return ctx.rewrite('/404');
     }
   }
 

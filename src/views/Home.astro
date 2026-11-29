@@ -6,7 +6,7 @@
 import Site from '../layouts/Site.astro';
 import '../styles/home.css';
 import { LAYERS, NUMBERS, type Fact, type Part } from '../content/story';
-import { FRAME, HOUSE_WIDTHS, SHOTS, SHOT_WIDTHS, TALL_SHOTS, TALL_WIDTHS, sceneFile, sceneSrcset, shotOf } from '../lib/stage-scenes';
+import { FRAME, HOUSE_WIDTHS, SPOTS, sceneSrcset, shotOf } from '../lib/stage-scenes';
 import { ts } from '../i18n/stage';
 import { categories, featuredProducts } from '../lib/catalog';
 import ProductPhoto from '../components/ProductPhoto.astro';
@@ -72,11 +72,9 @@ function factFor(f: AnyFact): Shown {
 type LayerLike = { fact?: AnyFact; extra?: Fact; facts?: readonly AnyFact[] };
 const factsOf = (l: LayerLike): AnyFact[] => [...(l.facts ?? [l.fact, l.extra])].filter((f): f is AnyFact => !!f);
 
-// The stage: each chapter's close-up and its spot on the wide shot (lib/stage-scenes.ts), and the chapter count
-// for the "01 / 07" keys.
+// The stage: each chapter's spot on the house (lib/stage-scenes.ts), and the chapter count for the "01 / 07" keys.
 const pad = (n: number) => String(n).padStart(2, '0');
 const total = pad(LAYERS.length);
-const finaleN = Math.max(0, ...LAYERS.map((l) => l.n)) + 1;
 const shotFor = new Map(LAYERS.map((l) => [l.n, shotOf(l.parts)]));
 // The tag names the shelf of what the camera looks at; a chapter with two parts (heat pump + solar water heater)
 // names both shelves, with their products counted together and the lowest price of the two.
@@ -220,44 +218,29 @@ const jsonld = [
       </div>
     </div>
 
-    {/* The film: the wide shot pinned full screen while the chapters scroll over it. With motion on, home.ts is the
-        camera (fly to the chapter's spot, cut to its close-up, pull back); without it this is a still of the house
-        with its numbered spots, and each chapter shows its own close-up. Images: public/scenes/ (ASSETS.md). */}
-    <div class="cine on-ink" data-cine data-finale={finaleN}>
+    {/* The house (2026-11-29, "make it click showing or hover showing"): the hero's dusk house, standing still, with a
+        numbered spot on each piece of equipment. Pointing at a spot (hover or click on a computer, a tap on a phone)
+        shows its chapter beside the picture, or under it on a phone; the picture itself never changes. Without
+        scripts every chapter is a card under the picture. Images: public/scenes/ (ASSETS.md). */}
+    <div class="cine on-ink" data-cine>
       <figure class="cine__view" data-view>
-        <div class="cine__cam" data-cam>
-          <div class="cine__frame" data-frame>
-            <img class="cine__house" src="/scenes/stage-house-1440.webp" srcset={sceneSrcset('stage-house', HOUSE_WIDTHS)} sizes="max(100vw, 178svh)" width="2048" height="1152" alt={t.drawingAlt} fetchpriority="low" decoding="async" />
-            <div class="cine__glow" data-glow aria-hidden="true"></div>
-            <ol class="cine__spots" aria-hidden="true">
-              {LAYERS.map((l) => {
-                const id = shotFor.get(l.n);
-                if (!id) return null;
-                const [x, y] = SHOTS[id].spot;
-                return <li class="cine__spot" data-spot={l.n} style={`--x:${((x / FRAME.w) * 100).toFixed(2)}%;--y:${((y / FRAME.h) * 100).toFixed(2)}%`}><span>{pad(l.n)}</span></li>;
-              })}
-            </ol>
-          </div>
+        <div class="cine__frame" data-frame>
+          <img class="cine__house" src="/scenes/stage-house-1440.webp" srcset={sceneSrcset('stage-house', HOUSE_WIDTHS)} sizes="(max-width: 900px) 152vw, 100vw" width="2048" height="1152" alt={t.drawingAlt} loading="lazy" decoding="async" />
+          <ol class="cine__spots" aria-label={t.layers}>
+            {LAYERS.map((l, i) => {
+              const id = shotFor.get(l.n);
+              if (!id) return null;
+              const [x, y] = SPOTS[id];
+              return (
+                <li class="cine__spot" data-spot={l.n} style={`--x:${((x / FRAME.w) * 100).toFixed(2)}%;--y:${((y / FRAME.h) * 100).toFixed(2)}%;--i:${i}`}>
+                  <a class="cine__dot" href={`#shtresa-${l.n}`} data-pick={l.n} aria-controls={`shtresa-${l.n}`} aria-label={`${pad(l.n)} · ${l.name[lang]}`}><span>{pad(l.n)}</span></a>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-        <div class="cine__shots" aria-hidden="true">
-          {LAYERS.map((l) => {
-            const id = shotFor.get(l.n);
-            if (!id) return null;
-            const [fx, fy] = SHOTS[id].focus;
-            const ty = SHOTS[id].tall[1];
-            // upright screens get the upright close-up (stage-<id>-tall, 1152 × 2048), wide ones the 16:9; both
-            // sized for a picture that covers the screen, not for its width alone
-            return (
-              <picture class="cine__shot" data-shot={l.n} style={`--op:${fx * 100}% ${fy * 100}%;--opt:${ty * 100}%`}>
-                <source media={TALL_SHOTS} srcset={sceneSrcset(`stage-${id}-tall`, TALL_WIDTHS)} sizes="100vw" width="1152" height="2048" />
-                <img src={sceneFile(`stage-${id}`, 1024)} srcset={sceneSrcset(`stage-${id}`, SHOT_WIDTHS)} sizes="max(100vw, 178svh)" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
-              </picture>
-            );
-          })}
-        </div>
-        <div class="cine__mist" data-mist aria-hidden="true"><i></i><i></i></div>
-        <div class="cine__dust" data-dust aria-hidden="true"></div>
         <div class="cine__shade" aria-hidden="true"></div>
+        <p class="cine__hint" data-hint aria-hidden="true"><span class="cine__hint-hover">{t.pickHover}</span><span class="cine__hint-touch">{t.pickTouch}</span></p>
         <div class="cine__tags" aria-hidden="true">
           {LAYERS.map((l) => {
             const shelves = hudShelves(l);
@@ -291,23 +274,26 @@ const jsonld = [
       </figure>
 
       <ol class="chapters" aria-label={t.layers}>
+        {/* before a spot is picked (scripts, wide screens): what to do, and the parts by name */}
+        <li class="chapter chapter--intro">
+          <div class="chapter__card">
+            <p class="chapter__key mono"><span class="tag tag--sun">01–{total}</span></p>
+            <h2 class="title chapter__title">{t.layers}</h2>
+            <p class="chapter__fact"><span class="cine__hint-hover">{t.pickHover}</span><span class="cine__hint-touch">{t.pickTouch}</span></p>
+            <ul class="chapter__parts">
+              {LAYERS.filter((l) => shotFor.get(l.n)).map((l) => (
+                <li><a href={`#shtresa-${l.n}`} data-key-link={l.n}><span class="mono chapter__part-n">{pad(l.n)}</span> <span>{l.name[lang]}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+              ))}
+            </ul>
+          </div>
+        </li>
         {LAYERS.map((l) => {
           const [fact, ...more] = factsOf(l).map(factFor);
           const catMeta = (c: Cat) => `${t.products(c.product_count ?? 0)} · ${c.min_price ? `${t.from} ${lek(c.min_price, lang)}` : t.noOffers}`; // no-break space: "nga" stays with the price on phones
-          const id = shotFor.get(l.n);
-          const shot = id ? SHOTS[id] : null;
           return (
-            <li
-              class="chapter"
-              id={`shtresa-${l.n}`}
-              data-chapter={l.n}
-              data-spot={shot ? `${shot.spot[0]} ${shot.spot[1]}` : undefined}
-              data-zoom={shot?.zoom}
-              data-focus={shot ? `${shot.focus[0]} ${shot.focus[1]}` : undefined}
-              data-tall={shot ? `${shot.tall[0]} ${shot.tall[1]}` : undefined}
-            >
+            <li class="chapter" id={`shtresa-${l.n}`} data-chapter={l.n}>
               <div class="chapter__card">
-                {id && <img class="chapter__shot" src={sceneFile(`stage-${id}`, 1024)} srcset={sceneSrcset(`stage-${id}`, SHOT_WIDTHS)} sizes="(max-width: 900px) 100vw, 40vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />}
+                <button class="chapter__close" type="button" data-close aria-label={t.close}><span aria-hidden="true">✕</span></button>
                 <p class="chapter__key mono"><span class="tag tag--copper">{pad(l.n)} / {total}</span> <span class="chapter__short">{l.short[lang]}</span></p>
                 <h2 class="title chapter__title">{l.name[lang]}</h2>
                 {fact && <p class="chapter__fact"><strong class="chapter__value figure">{fact.value}</strong> {fact.text}</p>}
@@ -345,7 +331,8 @@ const jsonld = [
             </li>
           );
         })}
-        <li class="chapter chapter--final" id="ndize" data-chapter={finaleN}>
+      </ol>
+      <div class="chapter chapter--final" id="ndize">
           <div class="chapter__card">
             <p class="chapter__key mono"><span class="tag tag--sun">{t.final.key}</span></p>
             <h2 class="title title--xl chapter__title">{t.final.title}</h2>
@@ -362,8 +349,7 @@ const jsonld = [
             )}
             <a class="btn" href={href(lang, 'calculator')}>{t.final.calc} <span class="arrow" aria-hidden="true">→</span></a>
           </div>
-        </li>
-      </ol>
+      </div>
     </div>
   </section>
 

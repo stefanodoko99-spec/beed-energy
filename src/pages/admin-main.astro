@@ -1,14 +1,16 @@
 ---
-// Staff sign-in. Email + password (scrypt), or on 127.0.0.1 with DEV_LOGIN=1 two developer buttons
-// (local admin, first sample seller). ?next= is honoured only for /admin paths.
-import Admin from '../../layouts/Admin.astro';
-import Logo from '../../components/Logo.astro';
-import Field from './_parts/Field.astro';
-import { adminCtx, langHref, fstr } from '../../lib/admin-panel';
-import { createSession, devLoginAllowed, verifyPassword } from '../../lib/auth';
-import { audit, get, run } from '../../lib/db';
-import { clientKey, rateLimited } from '../../lib/forms';
-import { secureCookies } from '../../lib/origin';
+// Staff sign-in at /admin-main (moved from /admin/login on 2026-11-29; signed out, /admin pages answer 404). Email +
+// password (scrypt), or on 127.0.0.1 with DEV_LOGIN=1 two developer buttons (local admin, first sample seller).
+// ?next= is honoured only for /admin paths. While no administrator has a password, the page offers a one-time form to
+// create the first one: the owner types their own password; nothing is preset.
+import Admin from '../layouts/Admin.astro';
+import Logo from '../components/Logo.astro';
+import Field from './admin/_parts/Field.astro';
+import { adminCtx, langHref, fstr } from '../lib/admin-panel';
+import { createSession, devLoginAllowed, hashPassword, verifyPassword } from '../lib/auth';
+import { audit, get, run } from '../lib/db';
+import { clientKey, rateLimited } from '../lib/forms';
+import { secureCookies } from '../lib/origin';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
@@ -16,7 +18,7 @@ const { lang, t, url } = c;
 const user = Astro.locals.user;
 
 const nextRaw = url.searchParams.get('next') ?? '';
-const next = nextRaw.startsWith('/admin') && !nextRaw.startsWith('//') && !nextRaw.startsWith('/admin/login') ? nextRaw : '/admin';
+const next = nextRaw.startsWith('/admin') && !nextRaw.startsWith('//') && !nextRaw.startsWith('/admin-main') ? nextRaw : '/admin';
 let clientAddress: string | null = null;
 try {
   clientAddress = Astro.clientAddress;
@@ -30,11 +32,53 @@ let email = '';
 const signedOut = url.searchParams.get('ok') === 'signedOut';
 
 if (Astro.request.method === 'GET' && user) return Astro.redirect(next, 303);
+const hasAdmin = async () => !!(await get("SELECT 1 FROM users WHERE role = 'admin' AND password_hash IS NOT NULL LIMIT 1"));
+let setup = !(await hasAdmin());
+let name = '';
 
 if (Astro.request.method === 'POST') {
   const f = await Astro.request.formData();
   const op = String(f.get('op') ?? 'password');
-  if (op === 'dev' || op === 'dev-seller') {
+  if (op === 'setup') {
+    let key = 'local';
+    try {
+      key = clientKey(Astro.request, Astro.clientAddress);
+    } catch {
+      key = clientKey(Astro.request);
+    }
+    email = fstr(f, 'email', 160).toLowerCase();
+    name = fstr(f, 'name', 120) || 'Administrator';
+    const password = String(f.get('password') ?? '');
+    if (rateLimited(`admin-setup:${key}`, 10)) {
+      Astro.response.status = 429;
+      error = t.login.limited;
+    } else if (await hasAdmin()) {
+      // someone made it first (or a second tab): the form is gone for good
+      Astro.response.status = 403;
+      setup = false;
+      error = t.login.setupClosed;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      error = t.login.setupEmail;
+    } else if (password.length < 12) {
+      error = t.login.setupShort;
+    } else if (password !== String(f.get('password2') ?? '')) {
+      error = t.login.setupMismatch;
+    } else {
+      await run(
+        "INSERT INTO users (email, name, role, password_hash) VALUES (?, ?, 'admin', ?) ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash, name = excluded.name, role = 'admin'",
+        email,
+        name,
+        hashPassword(password),
+      );
+      const row = await get<{ id: number }>('SELECT id FROM users WHERE lower(email) = ?', email);
+      if (row) {
+        await createSession(row.id, Astro.cookies, secure);
+        await audit(row.id, 'auth.setup');
+        return Astro.redirect('/admin', 303);
+      }
+    }
+    if (error && Astro.response.status === 200) Astro.response.status = 422;
+  } else if (op === 'dev' || op === 'dev-seller') {
     if (!dev) {
       Astro.response.status = 403;
       error = t.forbidden.body;
@@ -92,24 +136,35 @@ const other = lang === 'sq' ? 'en' : 'sq';
     </section>
     <section class="login__panel">
       <p class="adm-eyebrow"><span class="sheetno">A-00</span><span>{t.login.eyebrow}</span><a href={langHref(url, other)} hreflang={other} lang={other} title={t.langOtherLabel} class="rail__lang" style="box-shadow: inset 0 0 0 1px var(--line-strong); margin-left: auto"><span class="visually-hidden">{t.langOtherLabel}: </span>{t.langOther}</a></p>
-      <h1 class="login__title">{t.login.title}</h1>
-      <p class="adm-lede" style="margin-top: 0.75rem">{t.login.lede}</p>
+      <h1 class="login__title">{setup ? t.login.setupTitle : t.login.title}</h1>
+      <p class="adm-lede" style="margin-top: 0.75rem">{setup ? t.login.setupLede : t.login.lede}</p>
       {signedOut && <p class="notice notice--ok" role="status" style="margin-bottom: 1rem; max-width: 26rem">{t.login.signedOut}</p>}
       {error && <div class="form-errors" role="alert" tabindex="-1" data-errors style="max-width: 26rem; margin-bottom: 1rem"><p><strong>{error}</strong></p></div>}
-      <form class="login__form" method="post" action={`/admin/login${next !== '/admin' ? `?next=${encodeURIComponent(next)}` : ''}`}>
+      {setup ? (
+        <form class="login__form" method="post" action="/admin-main">
+          <input type="hidden" name="op" value="setup" />
+          <Field name="email" label={t.login.email} type="email" value={email || 'info@beedenergy.com'} autocomplete="username" inputmode="email" spellcheck={false} required />
+          <Field name="name" label={t.login.name} value={name || 'BeeD Energy'} autocomplete="name" required />
+          <Field name="password" label={t.login.password} type="password" autocomplete="new-password" hint={t.login.setupShort} required />
+          <Field name="password2" label={t.login.password2} type="password" autocomplete="new-password" required />
+          <button class="btn btn--block" type="submit">{t.login.setupSubmit}</button>
+        </form>
+      ) : (
+      <form class="login__form" method="post" action={`/admin-main${next !== '/admin' ? `?next=${encodeURIComponent(next)}` : ''}`}>
         <input type="hidden" name="op" value="password" />
         <Field name="email" label={t.login.email} type="email" value={email} autocomplete="username" inputmode="email" spellcheck={false} required />
         <Field name="password" label={t.login.password} type="password" autocomplete="current-password" required />
         <button class="btn btn--block" type="submit">{t.login.submit}</button>
       </form>
+      )}
       {dev && (
         <div class="login__dev">
           <p class="eyebrow">{t.login.dev}</p>
-          <form method="post" action={`/admin/login${next !== '/admin' ? `?next=${encodeURIComponent(next)}` : ''}`}>
+          <form method="post" action={`/admin-main${next !== '/admin' ? `?next=${encodeURIComponent(next)}` : ''}`}>
             <input type="hidden" name="op" value="dev" />
             <button class="btn btn--ghost btn--block" type="submit">{t.login.devAdmin}</button>
           </form>
-          <form method="post" action="/admin/login">
+          <form method="post" action="/admin-main">
             <input type="hidden" name="op" value="dev-seller" />
             <button class="btn btn--ghost btn--block" type="submit">{t.login.devSeller}</button>
           </form>
