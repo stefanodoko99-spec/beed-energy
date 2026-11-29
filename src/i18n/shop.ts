@@ -53,9 +53,9 @@ export const shop = {
     },
 
     category: {
-      metaTitle: (name: string) => `${name}: çmime nga disa shitës`,
+      metaTitle: (name: string) => `${name}: çmime në Shqipëri`,
       metaDesc: (name: string, n: number, intro: string) =>
-        `${name} në Shqipëri: ${sqProducts(n)} me fletë teknike, oferta nga disa shitës dhe çmim për njësi. ${intro}`,
+        `${name} në Shqipëri: ${sqProducts(n)} me fletë teknike, çmime në lekë dhe çmim për njësi. ${intro}`,
       eyebrow: (i: number) => `Fleta ${String(i).padStart(2, '0')} · Kategoria`,
       filters: 'Filtrat',
       openFilters: (n: number) => (n ? `Filtrat (${n})` : 'Filtrat'),
@@ -277,9 +277,9 @@ export const shop = {
     },
 
     category: {
-      metaTitle: (name: string) => `${name}: prices from several sellers`,
+      metaTitle: (name: string) => `${name}: prices in Albania`,
       metaDesc: (name: string, n: number, intro: string) =>
-        `${name} in Albania: ${enProducts(n)} with technical sheets, offers from several sellers and a price per unit. ${intro}`,
+        `${name} in Albania: ${enProducts(n)} with technical sheets, prices in lekë and a price per unit. ${intro}`,
       eyebrow: (i: number) => `Sheet ${String(i).padStart(2, '0')} · Category`,
       filters: 'Filters',
       openFilters: (n: number) => (n ? `Filters (${n})` : 'Filters'),

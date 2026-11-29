@@ -22,8 +22,8 @@ const sq = {
     allIn: 'Çmimet janë në lekë dhe përfshijnë TVSH-në.',
   },
   cart: {
-    title: 'Shporta juaj, një pako për çdo shitës',
-    description: 'Produktet në shportë, të ndara në një pako për çdo shitës, me transportin për qytetin tuaj dhe totalin me TVSH të përfshirë.',
+    title: 'Shporta juaj',
+    description: 'Produktet në shportë, me transportin për qytetin tuaj dhe totalin me TVSH të përfshirë.',
     h1: 'Shporta',
     intro: 'Çdo shitës e dërgon pakon e vet. Çmimet dhe stoku kontrollohen sërish kur konfirmoni porosinë.',
     tb: { items: 'Artikuj', parcels: 'Pako', city: 'Dërgesa në', total: 'Totali' },
@@ -228,8 +228,8 @@ const en: Words = {
     allIn: 'Prices are in lekë (ALL) and include VAT.',
   },
   cart: {
-    title: 'Your basket, one parcel per seller',
-    description: 'The products in your basket, grouped into one parcel per seller, with delivery to your city and the total with VAT included.',
+    title: 'Your basket',
+    description: 'The products in your basket, with delivery to your city and the total with VAT included.',
     h1: 'Basket',
     intro: 'Each seller ships its own parcel. Prices and stock are checked again when you confirm the order.',
     tb: { items: 'Items', parcels: 'Parcels', city: 'Delivery to', total: 'Total' },

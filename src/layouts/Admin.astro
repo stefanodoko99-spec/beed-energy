@@ -106,6 +106,7 @@ const groups = NAV_GROUPS.map((g) => ({ g, items: items.filter((n) => n.group ==
                 <button class="btn btn--s btn--ghost" type="submit">{t.signOut}</button>
               </form>
               <a class="btn btn--s btn--ghost" href={lang === 'sq' ? '/' : '/en'}>{t.nav.site}</a>
+              <a class="btn btn--s btn--ghost" href="/admin/account">{lang === 'sq' ? 'Fjalëkalimi' : 'Password'}</a>
             </div>
           </div>
         </aside>

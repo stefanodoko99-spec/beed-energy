@@ -41,7 +41,7 @@ const sq: Record<HelpKey, Help> = {
     seller: 'Si shitës shihni vetëm rreshtat e porosive dhe ofertat tuaja.',
   },
   orders: {
-    what: 'Të gjitha porositë e dyqanit, më të rejat në fillim. Porosia e një blerësi ndahet në një pako për çdo shitës.',
+    what: 'Të gjitha porositë e dyqanit, më të rejat në fillim.',
     steps: [
       'Filtroni sipas statusit, ose kërkoni me kodin e porosisë (BD-…) ose me numrin e telefonit.',
       'Hapni një porosi për të parë blerësin, pakot dhe historikun, dhe për t’i ndryshuar statusin.',
@@ -299,7 +299,7 @@ const en: Record<HelpKey, Help> = {
     seller: 'As a seller you see only your own order lines and offers.',
   },
   orders: {
-    what: 'Every order placed in the shop, newest first. A buyer’s order is split into one parcel per seller.',
+    what: 'Every order placed in the shop, newest first.',
     steps: [
       'Filter by status, or search by order code (BD-…) or phone number.',
       'Open an order to see the buyer, the parcels and the timeline, and to change its status.',
