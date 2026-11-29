@@ -35,7 +35,7 @@ export const shop = {
 
     landing: {
       metaTitle: 'Dyqani: energji e rinovueshme dhe ndërtim',
-      metaDesc: 'Panele diellore, inverterë, bateri, pompa nxehtësie dhe karikues nga shitës shqiptarë, bashkë me izolim dhe materiale ndërtimi. Çmime me TVSH dhe dërgesë.',
+      metaDesc: 'Panele diellore, inverterë, bateri, pompa nxehtësie dhe karikues në Shqipëri, bashkë me izolim dhe materiale ndërtimi. Çmime me TVSH dhe dërgesë.',
       eyebrow: 'Fleta 01 · Katalogu',
       h1: 'Dyqani',
       lede: 'Çdo produkt ka fletën e vet teknike dhe ofertat e shitësve krah për krah. Krahasoni çmimin, afatin dhe dërgesën deri në qytetin tuaj.',
@@ -260,7 +260,7 @@ export const shop = {
 
     landing: {
       metaTitle: 'Shop: renewable energy and building products',
-      metaDesc: 'Solar panels, inverters, batteries, heat pumps and EV chargers from Albanian sellers, plus insulation and building materials. VAT-inclusive prices and delivery.',
+      metaDesc: 'Solar panels, inverters, batteries, heat pumps and EV chargers in Albania, plus insulation and building materials. VAT-inclusive prices and delivery.',
       eyebrow: 'Sheet 01 · Catalogue',
       h1: 'Shop',
       lede: 'Every product has its own technical sheet and the sellers’ offers side by side. Compare the price, the lead time and delivery to your city.',

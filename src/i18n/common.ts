@@ -25,7 +25,7 @@ export const common = {
       // the footer as a mini website (2026-11-01): a closing hero, the shop, the tools, the map of the site
       heroEyebrow: 'Gati për diellin?',
       heroTitle: 'Ndizni shtëpinë tuaj me energjinë e diellit.',
-      heroText: 'Llogaritni sa prodhon çatia juaj, krahasoni ofertat e shitësve shqiptarë dhe porositni në një vend.',
+      heroText: 'Llogaritni sa prodhon çatia juaj, krahasoni produktet dhe porositni në një vend.',
       stats: (cats: number, products: number) => `${cats} kategori · ${products} produkte`,
       shopTitle: 'Dyqani në një vështrim',
       toolsTitle: 'Mjete falas',
@@ -63,7 +63,7 @@ export const common = {
       top: 'Back to top',
       heroEyebrow: 'Ready for the sun?',
       heroTitle: 'Switch your home on with the sun.',
-      heroText: 'See what your roof can make, compare offers from Albanian sellers and order in one place.',
+      heroText: 'See what your roof can make, compare the products and order in one place.',
       stats: (cats: number, products: number) => `${cats} categories · ${products} products`,
       shopTitle: 'The shop at a glance',
       toolsTitle: 'Free tools',
