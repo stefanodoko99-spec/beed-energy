@@ -583,6 +583,13 @@ export async function setHandled(u: User, id: number, handled: boolean) {
   await audit(u.id, handled ? 'contact.handled' : 'contact.reopen', 'contact', id);
 }
 
+/** Deletes a contact message for good (spam, tests). The audit log keeps who deleted which id. */
+export async function deleteContactMessage(u: User, id: number) {
+  requireAdmin(u);
+  await run('DELETE FROM contact_messages WHERE id = ?', id);
+  await audit(u.id, 'contact.delete', 'contact', id);
+}
+
 // ---------- settings ----------
 
 export async function saveSettingAs(u: User, key: string, value: unknown) {

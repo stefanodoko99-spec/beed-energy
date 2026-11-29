@@ -72,6 +72,7 @@ const sq = {
     newTab: '(hapet në skedë të re)',
   },
   flash: {
+    msgDeleted: 'Mesazhi u fshi.',
     testSent: 'Emaili prove u dërgua. Kontrolloni kutinë postare.',
     testFailed: 'Emaili prove nuk u dërgua. Shikoni gabimin në listën më poshtë.',
     testSkipped: 'Serveri i emailit nuk është lidhur ende, prandaj asgjë nuk u dërgua.',
@@ -769,6 +770,8 @@ const sq = {
     writtenIn: { sq: 'Shkruar në shqip', en: 'Shkruar në anglisht' } as Record<string, string>,
     markHandled: 'Shëno si të trajtuar',
     markOpen: 'Rihape',
+    remove: 'Fshije',
+    removeConfirm: 'Ta fshijmë këtë mesazh përgjithmonë? Nuk mund të rikthehet.',
     empty: 'Ende pa mesazhe. Ato vijnë nga faqja e kontaktit.',
   },
   settings: {
@@ -902,6 +905,7 @@ const en: Words = {
     newTab: '(opens in a new tab)',
   },
   flash: {
+    msgDeleted: 'Message deleted.',
     testSent: 'The test e-mail was sent. Check the inbox.',
     testFailed: 'The test e-mail was not sent. See the error in the list below.',
     testSkipped: 'The mail server is not connected yet, so nothing was sent.',
@@ -1599,6 +1603,8 @@ const en: Words = {
     writtenIn: { sq: 'Written in Albanian', en: 'Written in English' },
     markHandled: 'Mark as handled',
     markOpen: 'Reopen',
+    remove: 'Delete',
+    removeConfirm: 'Delete this message for good? It cannot be brought back.',
     empty: 'No messages yet. They come from the contact page.',
   },
   settings: {

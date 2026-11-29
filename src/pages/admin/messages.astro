@@ -1,8 +1,8 @@
 ---
-// A-10 Contact messages from the public contact form: mark handled or reopen.
+// Contact messages from the public contact form: mark handled, reopen, or delete for good (spam, tests; asks first).
 import Admin from '../../layouts/Admin.astro';
 import St from './_parts/St.astro';
-import { adminCtx, contactMessages, fstr, setHandled, withQuery, forbiddenPage } from '../../lib/admin-panel';
+import { adminCtx, contactMessages, deleteContactMessage, fstr, setHandled, withQuery, forbiddenPage } from '../../lib/admin-panel';
 import { Forbidden, isAdmin } from '../../lib/admin';
 import { csrfOk } from '../../lib/auth';
 import { date } from '../../lib/i18n';
@@ -21,14 +21,19 @@ if (Astro.request.method === 'POST') {
     formError = t.err.csrf;
     Astro.response.status = 403;
   } else {
-    const handled = fstr(f, 'op', 10) === 'handled';
+    const op = fstr(f, 'op', 10);
+    const id = Number(f.get('id'));
     try {
-      await setHandled(user, Number(f.get('id')), handled);
+      if (op === 'delete') {
+        if (id > 0) await deleteContactMessage(user, id);
+        return Astro.redirect(withQuery('/admin/messages', { state, ok: 'msgDeleted' }), 303);
+      }
+      await setHandled(user, id, op === 'handled');
     } catch (e) {
       if (e instanceof Forbidden) return forbiddenPage(Astro);
       throw e;
     }
-    return Astro.redirect(withQuery('/admin/messages', { state, ok: handled ? 'handled' : 'reopened' }), 303);
+    return Astro.redirect(withQuery('/admin/messages', { state, ok: op === 'handled' ? 'handled' : 'reopened' }), 303);
   }
 }
 const topics: Record<string, string> = tp(lang).topics;
@@ -74,6 +79,12 @@ const open = all.filter((m: any) => !m.handled).length;
                   <input type="hidden" name="id" value={m.id} />
                   <input type="hidden" name="op" value={m.handled ? 'open' : 'handled'} />
                   <button class:list={['btn', 'btn--s', { 'btn--ghost': m.handled }]} type="submit">{m.handled ? t.msgs.markOpen : t.msgs.markHandled}<span class="visually-hidden">: {m.name}, {date(m.created_at, lang, true)}</span></button>
+                </form>
+                <form method="post" action={withQuery('/admin/messages', { state })} style="margin-top: 0.4rem">
+                  <input type="hidden" name="_csrf" value={user.csrf} />
+                  <input type="hidden" name="id" value={m.id} />
+                  <input type="hidden" name="op" value="delete" />
+                  <button class="btn btn--s btn--ghost" type="submit" data-confirm={t.msgs.removeConfirm}>{t.msgs.remove}<span class="visually-hidden">: {m.name}, {date(m.created_at, lang, true)}</span></button>
                 </form>
               </td>
             </tr>
