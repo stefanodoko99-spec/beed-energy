@@ -43,4 +43,8 @@ export const SHOTS: Record<ShotId, { spot: [number, number]; zoom: number; focus
 const OF_PART: Record<Part, ShotId> = { pv: 'pv', inverter: 'inverter', battery: 'battery', heatpump: 'heatpump', swh: 'heatpump', ev: 'ev', meter: 'meter', envelope: 'envelope' };
 export const shotOf = (parts: readonly Part[]): ShotId | null => (parts.length ? OF_PART[parts[0]] : null);
 
-export const sceneSrcset = (name: string, widths: number[]) => widths.map((w) => `/scenes/${name}-${w}.webp ${w}w`).join(', ');
+/** Pictures that were replaced get a new file name (-v2): the host lets browsers keep a picture for a week, and the
+ *  camera is aimed by the new picture's numbers, so a cached old one would put the cut in the wrong place. */
+const REVISED: Record<string, number> = { 'stage-ev': 2, 'stage-battery-tall': 2 };
+export const sceneFile = (name: string, w: number) => `/scenes/${name}${REVISED[name] ? `-v${REVISED[name]}` : ''}-${w}.webp`;
+export const sceneSrcset = (name: string, widths: number[]) => widths.map((w) => `${sceneFile(name, w)} ${w}w`).join(', ');

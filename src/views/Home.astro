@@ -6,7 +6,7 @@
 import Site from '../layouts/Site.astro';
 import '../styles/home.css';
 import { LAYERS, NUMBERS, type Fact, type Part } from '../content/story';
-import { FRAME, HOUSE_WIDTHS, SHOTS, SHOT_WIDTHS, TALL_SHOTS, TALL_WIDTHS, sceneSrcset, shotOf } from '../lib/stage-scenes';
+import { FRAME, HOUSE_WIDTHS, SHOTS, SHOT_WIDTHS, TALL_SHOTS, TALL_WIDTHS, sceneFile, sceneSrcset, shotOf } from '../lib/stage-scenes';
 import { ts } from '../i18n/stage';
 import { categories, featuredProducts } from '../lib/catalog';
 import ProductPhoto from '../components/ProductPhoto.astro';
@@ -250,7 +250,7 @@ const jsonld = [
             return (
               <picture class="cine__shot" data-shot={l.n} style={`--op:${fx * 100}% ${fy * 100}%;--opt:${ty * 100}%`}>
                 <source media={TALL_SHOTS} srcset={sceneSrcset(`stage-${id}-tall`, TALL_WIDTHS)} sizes="100vw" width="1152" height="2048" />
-                <img src={`/scenes/stage-${id}-1024.webp`} srcset={sceneSrcset(`stage-${id}`, SHOT_WIDTHS)} sizes="max(100vw, 178svh)" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+                <img src={sceneFile(`stage-${id}`, 1024)} srcset={sceneSrcset(`stage-${id}`, SHOT_WIDTHS)} sizes="max(100vw, 178svh)" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
               </picture>
             );
           })}
@@ -307,7 +307,7 @@ const jsonld = [
               data-tall={shot ? `${shot.tall[0]} ${shot.tall[1]}` : undefined}
             >
               <div class="chapter__card">
-                {id && <img class="chapter__shot" src={`/scenes/stage-${id}-1024.webp`} srcset={sceneSrcset(`stage-${id}`, SHOT_WIDTHS)} sizes="(max-width: 900px) 100vw, 40vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />}
+                {id && <img class="chapter__shot" src={sceneFile(`stage-${id}`, 1024)} srcset={sceneSrcset(`stage-${id}`, SHOT_WIDTHS)} sizes="(max-width: 900px) 100vw, 40vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />}
                 <p class="chapter__key mono"><span class="tag tag--copper">{pad(l.n)} / {total}</span> <span class="chapter__short">{l.short[lang]}</span></p>
                 <h2 class="title chapter__title">{l.name[lang]}</h2>
                 {fact && <p class="chapter__fact"><strong class="chapter__value figure">{fact.value}</strong> {fact.text}</p>}
