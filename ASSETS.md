@@ -7,9 +7,9 @@
 | File | Where | What it is |
 |---|---|---|
 | `hero-house-{960,1440,2048}.webp` | home hero; the stage's reference | A modern glass-gabled house at dusk in sage mist, its roof covered with solar panels, thin orange LED lines on the eaves, a lone tree. |
-| `hero-house-tall-{720,1152}.webp` | home hero on upright phones (≤ 900 px, taller than 5:4) | The same house photographed upright and close, filling the width (FLUX.2 [klein] edit of `hero-house-2048`, 2026-11-01, `tools/art/stage-hires-prompts.mjs` `hero-tall`, the 4th of 4 tries; the first two left the house small in a tall sky). |
+| `hero-house-tall-{720,864,1152}.webp` | home hero on upright phones (≤ 900 px, taller than 5:4) | The same house photographed upright and close, filling the width (FLUX.2 [klein] edit of `hero-house-2048`, 2026-11-01, `tools/art/stage-hires-prompts.mjs` `hero-tall`, the 4th of 4 tries; the first two left the house small in a tall sky). |
 | `dusk-house-{960,1440,2048}.webp` | footer hero, seller band, packages card | A second dusk house in the same light. |
-| `battery-grass-{…}.webp` | hero's battery card | A white home battery cabinet with a glowing ring, standing in tall grass. |
+| `battery-grass-{…}.webp` | hero's battery card | A white home battery cabinet with a glowing ring, standing in tall grass. `battery-grass-wide-768` is a 2.6:1 crop of the 1536 for the card's short phone slot (≤ 900 px). |
 
 - **Model:** FLUX.1 [schnell] (Black Forest Labs, Apache 2.0 weights) through its public Hugging Face Space (black-forest-labs/FLUX.1-schnell), anonymous; its free GPU quota stopped the batch after three images. Prompts and raw files stayed in the session scratchpad.
 
@@ -21,7 +21,7 @@
 
 | File | What it is |
 |---|---|
-| `stage-house-{960,1440,2048}.webp` | The wide shot: the hero's dusk house (glass gable, solar roof, orange edge lines) with its equipment added: inverter, battery cabinet and meter on the side wall, an EV charging from a wallbox, an air-to-water heat pump on the grass. Graded down to the hero's levels. |
+| `stage-house-{960,1152,1440,2048}.webp` | The wide shot: the hero's dusk house (glass gable, solar roof, orange edge lines) with its equipment added: inverter, battery cabinet and meter on the side wall, an EV charging from a wallbox, an air-to-water heat pump on the grass. Graded down to the hero's levels. |
 | `stage-pv-{1024,2048}.webp` | Close-up: wet black panels along the roof slope, the orange edge line. |
 | `stage-inverter-…` | Close-up: the white wall inverter with its display and cables. |
 | `stage-battery-…` | Close-up: the tall white battery cabinet with its glowing status strip, the wallbox beside it. |
