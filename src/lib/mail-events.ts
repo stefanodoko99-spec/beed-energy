@@ -1,22 +1,15 @@
-// What the site e-mails, and when (lib/mail.ts sends and logs; lib/mail-templates.ts builds each message). Customers
-// get one message per event in the language they used on the site; the shop gets its own notice for each new order,
-// quote request, reply, message, application, review and refund case. Each function loads what it needs from the
-// database, so a caller only passes ids, and every send is deduplicated where an event could repeat.
-//   Order:   placed (customer + shop; card orders once paid) · confirmed · processing · shipped/ready to collect ·
-//            delivered (with the review invite) · cancelled · paid · paid after cancellation (refund)
-//   Quotes:  received (customer + shop) · answered (customer) · the customer replied (shop)
-//   Other:   contact message, seller application (shop + a fixed receipt), review (shop) · price alert saved and
-//            price alert reached (customer, automatic when a price drops)
+// When the site e-mails (lib/mail.ts sends and logs; lib/mail-templates.ts builds each message). Six kinds since
+// 2026-11-29 ("make them less type and more compact"): the customer gets an order confirmation, an order update for each
+// later change (confirmed, shipped or ready to collect, delivered, paid, cancelled, refund; "processing" sends
+// nothing), the answer to a quote request and a price drop; the shop gets a new-order e-mail and a notice for
+// everything else. No more automatic receipts for contact messages, applications, quote requests or saved alerts: the
+// site shows those on screen. Each function loads what it needs, so a caller passes ids; repeatable events are
+// deduplicated through the e-mail log.
 import { all, get, run } from './db';
 import { alreadySent, notify, send, shopAddress, validAddress } from './mail';
 import { href } from './i18n';
 import { bankDetails } from './checkout-view';
-import {
-  L, origin, type OrderMail, type QuoteMail,
-  tplAlertDue, tplAlertSaved, tplApplicationReceipt, tplContactReceipt, tplOrderPaid, tplOrderPlaced, tplOrderRefund,
-  tplOrderStatus, tplQuoteAnswer, tplQuoteReceived, tplShopApplication, tplShopContact, tplShopOrder, tplShopQuote,
-  tplShopQuoteReply, tplShopRefund, tplShopReview, tplTest,
-} from './mail-templates';
+import { L, eventForStatus, origin, type OrderEvent, type OrderMail, type QuoteMail, tplAlertDue, tplOrderPlaced, tplOrderUpdate, tplQuoteAnswer, tplShopNotice, tplShopOrder, tplTest } from './mail-templates';
 
 // ---------------------------------------------------------------- orders
 
@@ -53,27 +46,24 @@ export function orderPlaced(orderId: number) {
   });
 }
 
+async function sendUpdate(orderId: number, ev: OrderEvent, note: string | null, key: string) {
+  const d = await orderData(orderId);
+  if (!d || !validAddress(d.o.email)) return;
+  if (ev === 'paid' && d.o.status === 'cancelled') return;
+  const ref = `order:${d.o.id}:${key}`;
+  if (await alreadySent('order-update', ref)) return;
+  await send({ to: d.o.email, ...(await tplOrderUpdate(d.lang, d.o, ev, note)), kind: 'order-update', ref });
+}
+
 /** A status change made in the panel (or by the system), with the note for the customer if there is one. */
 export function orderStatusChanged(orderId: number, status: string, note?: string | null) {
-  notify(async () => {
-    const d = await orderData(orderId);
-    if (!d || !validAddress(d.o.email)) return;
-    const ref = `order:${d.o.id}:${status}`;
-    if (await alreadySent('order-status', ref)) return;
-    const m = await tplOrderStatus(d.lang, d.o, status, note ?? null);
-    if (m) await send({ to: d.o.email, ...m, kind: 'order-status', ref });
-  });
+  const ev = eventForStatus(status, note);
+  if (ev) notify(() => sendUpdate(orderId, ev, ev === 'timeout' ? null : note ?? null, status));
 }
 
 /** Payment received (card, or a transfer marked paid in the panel). */
 export function orderPaid(orderId: number) {
-  notify(async () => {
-    const d = await orderData(orderId);
-    if (!d || !validAddress(d.o.email) || d.o.status === 'cancelled') return;
-    const ref = `order:${d.o.id}`;
-    if (await alreadySent('order-paid', ref)) return;
-    await send({ to: d.o.email, ...(await tplOrderPaid(d.lang, d.o)), kind: 'order-paid', ref });
-  });
+  notify(() => sendUpdate(orderId, 'paid', null, 'paid'));
 }
 
 /** A payment arrived for an order that was already cancelled (e.g. a late card payment after the timeout): the shop
@@ -84,8 +74,8 @@ export function paidAfterCancel(orderId: number, payRef: string) {
     if (!d) return;
     const key = `order:${d.o.id}:${payRef}`;
     const shop = await shopAddress();
-    if (shop && !(await alreadySent('shop-refund', key))) await send({ to: shop, ...(await tplShopRefund(d.o, payRef)), kind: 'shop-refund', ref: key });
-    if (validAddress(d.o.email) && !(await alreadySent('order-refund', key))) await send({ to: d.o.email, ...(await tplOrderRefund(d.lang, d.o)), kind: 'order-refund', ref: key });
+    if (shop && !(await alreadySent('shop-notice', `refund:${key}`))) await send({ to: shop, ...(await tplShopNotice({ kind: 'refund', o: d.o, payRef })), kind: 'shop-notice', ref: `refund:${key}` });
+    await sendUpdate(orderId, 'refund', null, `refund:${payRef}`);
   });
 }
 
@@ -102,15 +92,15 @@ async function quoteData(quoteId: number): Promise<{ q: QuoteMail; lang: ReturnT
   };
 }
 
-/** A new quote request: a receipt to the customer and a notice to the shop. */
+/** A new quote request: a notice to the shop (the customer sees the confirmation and the request's page on screen). */
 export function quoteReceived(quoteId: number) {
   notify(async () => {
     const d = await quoteData(quoteId);
-    if (!d) return;
-    const ref = `quote:${d.q.id}`;
-    if (validAddress(d.q.email) && !(await alreadySent('quote-received', ref))) await send({ to: d.q.email, ...(await tplQuoteReceived(d.lang, d.q)), kind: 'quote-received', ref });
     const shop = await shopAddress();
-    if (shop && !(await alreadySent('shop-quote', ref))) await send({ to: shop, ...(await tplShopQuote({ ...d.q, city: d.cityShop })), kind: 'shop-quote', ref, replyTo: validAddress(d.q.email) ? d.q.email : undefined });
+    if (!d || !shop) return;
+    const ref = `quote:${d.q.id}`;
+    if (await alreadySent('shop-notice', ref)) return;
+    await send({ to: shop, ...(await tplShopNotice({ kind: 'quote', q: { ...d.q, city: d.cityShop } })), kind: 'shop-notice', ref, replyTo: validAddress(d.q.email) ? d.q.email : undefined });
   });
 }
 
@@ -129,27 +119,25 @@ export function quoteBuyerReplied(quoteId: number, body: string) {
     const d = await quoteData(quoteId);
     const shop = await shopAddress();
     if (!d || !shop) return;
-    await send({ to: shop, ...(await tplShopQuoteReply(d.q, body)), kind: 'shop-quote-reply', ref: `quote:${d.q.id}`, replyTo: validAddress(d.q.email) ? d.q.email : undefined });
+    await send({ to: shop, ...(await tplShopNotice({ kind: 'quote-reply', q: d.q, body })), kind: 'shop-notice', ref: `quote-reply:${d.q.id}`, replyTo: validAddress(d.q.email) ? d.q.email : undefined });
   });
 }
 
 // ---------------------------------------------------------------- contact, applications, reviews
 
-/** A message from the contact page: the shop's notice, and a fixed receipt to the sender. */
+/** A message from the contact page: a notice to the shop, which can answer by replying to it. */
 export function contactReceived(m: { name: string; email: string | null; phone?: string | null; topic: string; body: string; lang: string }) {
   notify(async () => {
     const shop = await shopAddress();
-    if (shop) await send({ to: shop, ...(await tplShopContact(m)), kind: 'shop-contact', replyTo: m.email ?? undefined });
-    if (validAddress(m.email)) await send({ to: m.email, ...(await tplContactReceipt(L(m.lang))), kind: 'contact-receipt' });
+    if (shop) await send({ to: shop, ...(await tplShopNotice({ kind: 'contact', m })), kind: 'shop-notice', ref: 'contact', replyTo: validAddress(m.email) ? m.email : undefined });
   });
 }
 
-/** A company applied to sell: the shop's notice and a fixed receipt to the applicant. */
+/** A company applied to sell: a notice to the shop. */
 export function applicationReceived(a: { company: string; contact_name: string; email: string; phone?: string | null; lang?: string }) {
   notify(async () => {
     const shop = await shopAddress();
-    if (shop) await send({ to: shop, ...(await tplShopApplication(a)), kind: 'shop-application', replyTo: a.email });
-    if (validAddress(a.email)) await send({ to: a.email, ...(await tplApplicationReceipt(L(a.lang))), kind: 'application-receipt' });
+    if (shop) await send({ to: shop, ...(await tplShopNotice({ kind: 'application', a })), kind: 'shop-notice', ref: 'application', replyTo: validAddress(a.email) ? a.email : undefined });
   });
 }
 
@@ -157,21 +145,14 @@ export function applicationReceived(a: { company: string; contact_name: string; 
 export function reviewSubmitted(productName: string, rating: number) {
   notify(async () => {
     const shop = await shopAddress();
-    if (shop) await send({ to: shop, ...(await tplShopReview(productName, rating)), kind: 'shop-review' });
+    if (shop) await send({ to: shop, ...(await tplShopNotice({ kind: 'review', product: productName, rating })), kind: 'shop-notice', ref: 'review' });
   });
 }
 
 // ---------------------------------------------------------------- price alerts
 
-/** A new price alert: tell the customer what will happen. */
-export function priceAlertSaved(productId: number, email: string, target: number, lang: string) {
-  notify(async () => {
-    const p = await get<{ slug: string; name_sq: string; name_en: string }>('SELECT slug, name_sq, name_en FROM products WHERE id = ?', productId);
-    if (!p || !validAddress(email)) return;
-    const l = L(lang);
-    await send({ to: email, ...(await tplAlertSaved(l, l === 'sq' ? p.name_sq : p.name_en, p.slug, target)), kind: 'alert-saved', ref: `product:${productId}` });
-  });
-}
+/** A new price alert: no e-mail (the product page confirms it on screen); kept so callers need not change. */
+export function priceAlertSaved(_productId: number, _email: string, _target: number, _lang: string) {}
 
 /** Sends every alert on this product (or all) whose target the lowest live price has now reached, once each. Called
  *  after a price or stock change in the panel, and from Admin → E-mails. Runs after the response. */

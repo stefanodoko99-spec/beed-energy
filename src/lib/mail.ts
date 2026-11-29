@@ -13,7 +13,7 @@ import { contactSettings } from './pages-db';
 export type Mail = { to: string; subject: string; text: string; html: string; kind: string; ref?: string; replyTo?: string };
 
 let transport: Transporter | null | undefined;
-const CAPPED = new Set(['contact-receipt', 'application-receipt', 'alert-saved', 'quote-received']);
+const CAPPED = new Set<string>(); // receipts to unconfirmed addresses were removed on 2026-11-29; the cap stays for any that return
 
 export function mailConfigured(): boolean {
   return !!(process.env.SMTP_HOST?.trim() && process.env.SMTP_USER?.trim() && process.env.SMTP_PASS);

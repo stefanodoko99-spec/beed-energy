@@ -65,8 +65,8 @@ const W = sq
       what: 'Çfarë dërgohet',
       whatCustomer: 'Klientit',
       whatShop: 'Dyqanit (juve)',
-      customer: ['Porosia u mor, me të dhënat e bankës kur paguan me transfertë', 'Porosia u konfirmua, po përgatitet, u nis, u dorëzua (me ftesë për vlerësim) ose u anulua, me shënimin tuaj për klientin', 'Pagesa u mor', 'Kërkesa për ofertë u mor, dhe përgjigjja juaj', 'Njoftimi për çmimin u ruajt, dhe kur çmimi bie (automatikisht)', 'Konfirmim kur dërgon një mesazh ose aplikim'],
-      shopList: ['Porosi e re (porositë me kartë, pasi paguhen)', 'Kërkesë e re për ofertë, dhe çdo përgjigje e klientit', 'Mesazh i ri nga faqja e kontaktit', 'Aplikim i ri nga një shitës', 'Vlerësim i ri për miratim', 'Një pagesë që mbërriti për një porosi të anuluar dhe duhet kthyer'],
+      customer: ['Konfirmimi i porosisë, me të dhënat e bankës kur paguan me transfertë', 'Përditësimi i porosisë: e konfirmuar, e dërguar ose gati për tërheqje, e dorëzuar (me ftesë për vlerësim), e paguar ose e anuluar, me shënimin tuaj', 'Përgjigjja juaj për një kërkesë për ofertë', 'Çmimi ra (automatikisht, kur ulni çmimin)'],
+      shopList: ['Porosi e re (me kartë: pasi paguhet)', 'Njoftim: kërkesë për ofertë, përgjigje e klientit, mesazh, aplikim shitësi, vlerësim ose rimbursim'],
       test: 'Dërgoni një email prove',
       testTo: 'Adresa',
       testGo: 'Dërgo emailin prove',
@@ -97,8 +97,8 @@ const W = sq
       what: 'What is sent',
       whatCustomer: 'To the customer',
       whatShop: 'To the shop (you)',
-      customer: ['Order received, with the bank details for a transfer', 'Order confirmed, being prepared, shipped, delivered (with a review invite) or cancelled, with your note for the customer', 'Payment received', 'Quote request received, and your answer', 'Price alert saved, and when the price drops (automatic)', 'A receipt for a message or an application'],
-      shopList: ['New order (card orders once paid)', 'New quote request, and every reply from the customer', 'New message from the contact page', 'New seller application', 'New review to approve', 'A payment that arrived for a cancelled order and must be refunded'],
+      customer: ['Order confirmation, with the bank details for a transfer', 'Order update: confirmed, shipped or ready to collect, delivered (with a review invite), paid or cancelled, with your note', 'Your answer to a quote request', 'Price drop (automatic, when you lower the price)'],
+      shopList: ['New order (by card: once paid)', 'Notice: quote request, customer reply, message, seller application, review or refund'],
       test: 'Send a test e-mail',
       testTo: 'Address',
       testGo: 'Send the test e-mail',
@@ -112,7 +112,9 @@ const W = sq
       st: { sent: 'Sent', failed: 'Failed', skipped: 'Not sent: no mail server' } as Record<string, string>,
     };
 const KIND: Record<string, [string, string]> = {
-  'order-placed': ['Porosia u mor', 'Order received'],
+  'order-placed': ['Konfirmimi i porosisë', 'Order confirmation'],
+  'order-update': ['Përditësim i porosisë', 'Order update'],
+  'shop-notice': ['Dyqani: njoftim', 'Shop: notice'],
   'order-status': ['Gjendja e porosisë', 'Order status'],
   'order-paid': ['Pagesa u mor', 'Payment received'],
   'quote-received': ['Kërkesa u mor', 'Request received'],
@@ -136,8 +138,8 @@ const kindLabel = (k: string) => KIND[k]?.[sq ? 0 : 1] ?? k;
 const pv = url.searchParams.get('pv') === 'en' ? 'en' : url.searchParams.get('pv') === 'sq' ? 'sq' : lang;
 const previews = (await Promise.all(EMAIL_CATALOGUE.map(async (e) => ({ e, m: await e.build(e.to === 'shop' ? 'sq' : pv) })))).filter((x) => x.m);
 const P = sq
-  ? { title: 'Si duken emailet', lede: 'Çdo email që dërgon dyqani, me të dhëna fiktive (asnjë klient i vërtetë). Hapeni një për ta parë ashtu si e sheh marrësi.', lang: 'Gjuha e emaileve të klientëve', customer: 'Emailet për klientët', shop: 'Emailet për ju', full: 'Hapeni të plotë në skedë të re' }
-  : { title: 'What the e-mails look like', lede: 'Every e-mail the shop sends, with example data (no real customer). Open one to see it as the recipient does.', lang: 'Language of the customer e-mails', customer: 'E-mails to customers', shop: 'E-mails to you', full: 'Open it full size in a new tab' };
+  ? { title: 'Si duken emailet', lede: 'Dyqani dërgon gjashtë lloje emailesh. Këtu i shihni të gjitha, me çdo variant, me të dhëna fiktive (asnjë klient i vërtetë). Hapeni një për ta parë ashtu si e sheh marrësi.', lang: 'Gjuha e emaileve të klientëve', customer: 'Emailet për klientët', shop: 'Emailet për ju', full: 'Hapeni të plotë në skedë të re' }
+  : { title: 'What the e-mails look like', lede: 'The shop sends six kinds of e-mail. Here they all are, with every variant, with fictional data (no real customer). Open one to see it as the recipient does.', lang: 'Language of the customer e-mails', customer: 'E-mails to customers', shop: 'E-mails to you', full: 'Open it full size in a new tab' };
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={W.title} section="emails" flash={flash} help={false}>
   <p class="adm-lede">{W.lede}</p>
@@ -198,7 +200,7 @@ const P = sq
         <h3 class="adm-h3">{to === 'customer' ? P.customer : P.shop}</h3>
         {previews.filter((x) => x.e.to === to).map(({ e, m }) => (
           <details class="em-pv">
-            <summary><span class="em-pv__when">{e.when[sq ? 0 : 1]}</span><span class="em-pv__subject">{m!.subject}</span></summary>
+            <summary><span class="em-pv__when">{e.title[sq ? 0 : 1]} · {e.when[sq ? 0 : 1]}</span><span class="em-pv__subject">{m!.subject}</span></summary>
             <iframe class="em-pv__frame" title={m!.subject} srcdoc={m!.html} sandbox="" loading="lazy"></iframe>
             <p><a href={`/admin/emails/preview?k=${e.key}&lang=${e.to === 'shop' ? 'sq' : pv}`} target="_blank" rel="noopener">{P.full}</a></p>
           </details>
