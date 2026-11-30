@@ -28,8 +28,8 @@ export const safeName = (n: string | null | undefined) => {
 // ---------------------------------------------------------------- layout
 
 const C = { ink: '#18221f', ink2: '#45524d', line: '#d9e1dc', paper: '#eef2ef', slate: '#33423e', sun: '#ece44c' };
-type Row = [string, string];
-type Mail = {
+export type Row = [string, string];
+export type Mail = {
   lang: Lang;
   subject: string;
   preheader: string;
@@ -44,9 +44,10 @@ type Mail = {
   small?: string; // one short line under the button
   audience: 'customer' | 'shop';
   why?: string; // why the customer gets this e-mail (footer)
+  optOut?: { label: string; href: string }; // a one-click cancel link in the footer (price alerts)
 };
 
-async function render(m: Mail): Promise<Built> {
+export async function render(m: Mail): Promise<Built> {
   const sq = m.lang === 'sq';
   const c = await contactSettings();
   const email = c.email?.trim() || 'info@beedenergy.com';
@@ -71,6 +72,7 @@ async function render(m: Mail): Promise<Built> {
   if (m.button) t.push(`${m.button.label}: ${m.button.href}`, '');
   if (m.small) t.push(m.small, '');
   t.push('—', 'BeeD Energy', legal, `${email} · ${phone}`, links.map(([k, v]) => `${k}: ${v}`).join('\n'), why);
+  if (m.optOut) t.push(`${m.optOut.label}: ${m.optOut.href}`);
 
   // ---- HTML (tables and inline styles: what mail programs render)
   const td = (s: string, extra = '') => `<td style="padding:7px 0;border-top:1px solid ${C.line};font-size:14px;line-height:1.4;color:${C.ink};${extra}">${s}</td>`;
@@ -113,6 +115,7 @@ async function render(m: Mail): Promise<Built> {
 <div><a href="mailto:${esc(email)}" style="color:${C.ink2}">${esc(email)}</a> · ${esc(phone)}</div>
 <div style="padding-top:6px">${links.map(([k, v]) => `<a href="${esc(v)}" style="color:${C.ink2};text-decoration:underline">${esc(k)}</a>`).join(' · ')}</div>
 ${why ? `<div style="padding-top:6px">${esc(why)}</div>` : ''}
+${m.optOut ? `<div style="padding-top:6px"><a href="${esc(m.optOut.href)}" style="color:${C.ink2};text-decoration:underline">${esc(m.optOut.label)}</a></div>` : ''}
 </td></tr></table></td></tr></table></body></html>`;
   return { subject: m.subject.replace(/[\r\n]+/g, ' ').slice(0, 200), text: t.join('\n'), html };
 }
@@ -246,7 +249,7 @@ export function tplQuoteAnswer(lang: Lang, q: QuoteMail, body: string, priceAll:
 
 // ---------------------------------------------------------------- 4. price drop (customer)
 
-export function tplAlertDue(lang: Lang, name: string, slug: string, now: number, target: number): Promise<Built> {
+export function tplAlertDue(lang: Lang, name: string, slug: string, now: number, target: number, cancelUrl?: string): Promise<Built> {
   const sq = lang === 'sq';
   return render({
     lang, audience: 'customer', why: WHY[lang].alert,
@@ -256,6 +259,7 @@ export function tplAlertDue(lang: Lang, name: string, slug: string, now: number,
     lead: sq ? `Çmimi i produktit ${name} ra në ${lekLong(now, lang)}.` : `The price of ${name} has fallen to ${lekLong(now, lang)}.`,
     rows: [[sq ? 'Çmimi sot' : 'Price today', lekLong(now, lang)], [sq ? 'Çmimi që kërkuat' : 'Your target', lekLong(target, lang)]],
     button: { label: sq ? 'Shikoni produktin' : 'View the product', href: origin() + href(lang, 'product', { slug }) },
+    optOut: cancelUrl ? { label: sq ? 'Anuloni këtë njoftim për çmimin' : 'Cancel this price alert', href: cancelUrl } : undefined,
   });
 }
 
@@ -345,7 +349,7 @@ export const EMAIL_CATALOGUE: CatalogueEntry[] = [
   upd('timeout', ['Kur pagesa me kartë nuk kryhet në kohë', 'When a card payment is not completed in time'], { payment_method: 'card' }),
   upd('refund', ['Kur paguhet një porosi tashmë e anuluar', 'When a cancelled order is paid'], { payment_method: 'card' }),
   { key: 'quote-answer', kind: 'quote-answer', to: 'customer', title: ['Përgjigje për ofertën', 'Quote answer'], when: ['Kur i përgjigjeni një kërkese për ofertë', 'When you answer a quote request'], build: (l) => tplQuoteAnswer(l, SAMPLE_QUOTE(l), l === 'sq' ? 'Për çatinë tuaj ju sugjerojmë 6 kWp panele dhe një bateri 10 kWh. Çmimi përfshin instalimin.' : 'For your roof we suggest 6 kWp of panels and a 10 kWh battery. The price includes installation.', 850_000) },
-  { key: 'alert-due', kind: 'alert-due', to: 'customer', title: ['Çmimi ra', 'Price drop'], when: ['Automatikisht, kur ulni çmimin deri te shuma që priste klienti', 'Automatically, when you lower the price to the customer’s target'], build: (l) => tplAlertDue(l, PANEL(l), 'jinko-tiger-neo-3-670', 10_900, 11_000) },
+  { key: 'alert-due', kind: 'alert-due', to: 'customer', title: ['Çmimi ra', 'Price drop'], when: ['Automatikisht, kur ulni çmimin deri te shuma që priste klienti', 'Automatically, when you lower the price to the customer’s target'], build: (l) => tplAlertDue(l, PANEL(l), 'jinko-tiger-neo-3-670', 10_900, 11_000, `${origin()}/api/price-alert/cancel?id=0&sig=shembull${l === 'en' ? '&l=en' : ''}`) },
   { key: 'shop-order', kind: 'shop-order', to: 'shop', title: ['Porosi e re', 'New order'], when: ['Për çdo porosi të re', 'For every new order'], build: () => tplShopOrder(SAMPLE_ORDER('sq', { notes: 'Ju lutem më telefononi para dërgesës.' })) },
   { key: 'notice-quote', kind: 'shop-notice', to: 'shop', title: ['Njoftim', 'Notice'], when: ['Kërkesë e re për ofertë', 'New quote request'], build: () => tplShopNotice({ kind: 'quote', q: SAMPLE_QUOTE('sq') }) },
   { key: 'notice-quote-reply', kind: 'shop-notice', to: 'shop', title: ['Njoftim', 'Notice'], when: ['Klienti u përgjigj te një kërkesë', 'The customer replied on a request'], build: () => tplShopNotice({ kind: 'quote-reply', q: SAMPLE_QUOTE('sq'), body: 'Faleminderit. A mund ta instaloni në fillim të dhjetorit?' }) },
@@ -395,7 +399,7 @@ export function tplShopBankMissing(o: OrderMail): Promise<Built> {
 /** The stored target of a "when it has a price" alert (price_alerts.target_all); the form's 9-digit maximum. */
 export const ANY_PRICE_TARGET = 999_999_999;
 
-export function tplPricedNow(lang: Lang, name: string, slug: string, now: number): Promise<Built> {
+export function tplPricedNow(lang: Lang, name: string, slug: string, now: number, cancelUrl?: string): Promise<Built> {
   const sq = lang === 'sq';
   return render({
     lang, audience: 'customer', why: WHY[lang].alert,
@@ -405,5 +409,6 @@ export function tplPricedNow(lang: Lang, name: string, slug: string, now: number
     lead: sq ? `${name} tani ka çmim në dyqan: ${lekLong(now, lang)} me TVSH.` : `${name} now has a price in the shop: ${lekLong(now, lang)} incl. VAT.`,
     rows: [[sq ? 'Çmimi sot' : 'Price today', lekLong(now, lang)]],
     button: { label: sq ? 'Shikoni produktin' : 'View the product', href: origin() + href(lang, 'product', { slug }) },
+    optOut: cancelUrl ? { label: sq ? 'Anuloni këtë njoftim' : 'Cancel this alert', href: cancelUrl } : undefined,
   });
 }

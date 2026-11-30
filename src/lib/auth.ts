@@ -5,7 +5,13 @@ import type { AstroCookies } from 'astro';
 import { batch, get, run, stmt } from './db';
 
 export const SESSION_COOKIE = 'beed_s';
+// A session ends after 12 hours without a request (each request slides that forward) and in any case 7 days after
+// sign-in. The cookie carries the 7-day limit; the database's expires_at carries the sliding one. Expired rows are
+// deleted by the hourly maintenance (lib/ops.ts).
 const SESSION_DAYS = 7;
+const IDLE_MS = 12 * 3600e3;
+/** expires_at is moved forward at most once every 5 minutes, not on every request. */
+const SLIDE_STEP_MS = 5 * 60e3;
 
 export type User = {
   id: number;
@@ -37,8 +43,9 @@ export async function createSession(userId: number, cookies: AstroCookies, secur
   const token = randomBytes(32).toString('base64url');
   const csrf = randomBytes(18).toString('base64url');
   const expires = new Date(Date.now() + SESSION_DAYS * 864e5);
+  const idle = new Date(Date.now() + IDLE_MS);
   await batch([
-    stmt('INSERT INTO sessions (id, user_id, csrf, expires_at) VALUES (?, ?, ?, ?)', sha256(token), userId, csrf, expires.toISOString()),
+    stmt('INSERT INTO sessions (id, user_id, csrf, expires_at) VALUES (?, ?, ?, ?)', sha256(token), userId, csrf, idle.toISOString()),
     stmt("UPDATE users SET last_login_at = datetime('now') WHERE id = ?", userId),
   ]);
   cookies.set(SESSION_COOKIE, token, { path: '/', httpOnly: true, sameSite: 'lax', secure, expires });
@@ -47,17 +54,24 @@ export async function createSession(userId: number, cookies: AstroCookies, secur
 export async function readSession(cookies: AstroCookies): Promise<User | null> {
   const token = cookies.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  const row = await get<User & { expires_at: string }>(
-    `SELECT u.id, u.email, u.name, u.role, u.seller_id, s.csrf, s.expires_at
+  const id = sha256(token);
+  const row = await get<User & { expires_at: string; created_at: string }>(
+    `SELECT u.id, u.email, u.name, u.role, u.seller_id, s.csrf, s.expires_at, s.created_at
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?`,
-    sha256(token),
+    id,
   );
   if (!row) return null;
-  if (new Date(row.expires_at).getTime() < Date.now()) {
-    await run('DELETE FROM sessions WHERE id = ?', sha256(token));
+  const now = Date.now();
+  // created_at is SQLite's datetime('now'): UTC, "YYYY-MM-DD HH:MM:SS"
+  const hardEnd = Date.parse(`${row.created_at.replace(' ', 'T')}Z`) + SESSION_DAYS * 864e5;
+  if (new Date(row.expires_at).getTime() < now || !(hardEnd > now)) {
+    await run('DELETE FROM sessions WHERE id = ?', id);
     return null;
   }
-  const { expires_at: _e, ...user } = row;
+  const next = Math.min(now + IDLE_MS, hardEnd);
+  // also pulls in a row from before the idle limit (2026-11-30) that still carries a 7-day expiry
+  if (Math.abs(next - new Date(row.expires_at).getTime()) > SLIDE_STEP_MS) await run('UPDATE sessions SET expires_at = ? WHERE id = ?', new Date(next).toISOString(), id);
+  const { expires_at: _e, created_at: _c, ...user } = row;
   return user;
 }
 
@@ -65,6 +79,12 @@ export async function endSession(cookies: AstroCookies) {
   const token = cookies.get(SESSION_COOKIE)?.value;
   if (token) await run('DELETE FROM sessions WHERE id = ?', sha256(token));
   cookies.delete(SESSION_COOKIE, { path: '/' });
+}
+
+/** Signs the user out everywhere except this browser: after a password change, a stolen session dies with the old password. */
+export async function endOtherSessions(userId: number, cookies: AstroCookies) {
+  const token = cookies.get(SESSION_COOKIE)?.value;
+  await run('DELETE FROM sessions WHERE user_id = ? AND id <> ?', userId, token ? sha256(token) : '');
 }
 
 const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);

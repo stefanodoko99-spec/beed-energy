@@ -105,6 +105,7 @@ const showCommission = admin && o.commission_all > 0;
     <St s={o.status} label={t.status[o.status] ?? o.status} />
     <St s={o.payment_status} label={`${t.payMethod[o.payment_method]} · ${t.payStatus[o.payment_status] ?? o.payment_status}`} />
     <a class="btn btn--s btn--ghost" href={`/admin/orders/${o.id}/print`}>{t.order.slip}</a>
+    <a class="btn btn--s btn--ghost" href={`/admin/orders/${o.id}/proforma`}>{lang === 'sq' ? 'Faturë proformë' : 'Proforma invoice'}</a>
     {admin && <a class="btn btn--s btn--ghost" href={customerLink}>{t.order.customerPage}</a>}
     <a class="btn btn--s btn--ghost" href="/admin/orders">{t.common.back}</a>
   </div>

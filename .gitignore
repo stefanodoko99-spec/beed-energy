@@ -17,3 +17,6 @@ research/brief-page-*.webp
 .wrangler/
 seed.sql
 data/media/
+
+# Backups made by scripts/backup.mjs and the daily in-app backup (data/backups/ in development)
+data/backups/

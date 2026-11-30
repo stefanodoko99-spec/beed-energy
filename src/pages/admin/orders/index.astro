@@ -18,24 +18,33 @@ const statusQ = url.searchParams.get('status') ?? '';
 const status = (ORDER_STATUSES as readonly string[]).includes(statusQ) ? statusQ : '';
 const q = (url.searchParams.get('q') ?? '').trim().slice(0, 40);
 const page = pageParam(url);
-const { rows, total, byStatus } = await ordersList(user, { status, q, page });
+// "Awaiting transfer" (2026-11-30 audit): bank-transfer orders whose money has not arrived yet
+const awaiting = url.searchParams.get('pay') === 'awaiting';
+const { rows, total, byStatus, awaitingN } = await ordersList(user, { status: awaiting ? '' : status, q, page, awaiting });
 const all = Object.values(byStatus).reduce((a, b) => a + b, 0);
+const sq = lang === 'sq';
+const X = sq
+  ? { awaiting: 'Pret transfertën', since: (d: number) => (d === 1 ? 'prej 1 dite' : `prej ${d} ditësh`), exportH: 'Shkarkoni porositë (CSV)', exportHint: 'Për kontabilistin: hapet në Excel. Lëreni datën bosh për të gjitha porositë.', from: 'Nga data', to: 'Deri më', status: 'Statusi', all: 'Të gjitha', go: 'Shkarko CSV' }
+  : { awaiting: 'Awaiting transfer', since: (d: number) => (d === 1 ? 'for 1 day' : `for ${d} days`), exportH: 'Download orders (CSV)', exportHint: 'For the accountant: opens in Excel. Leave the dates empty for every order.', from: 'From', to: 'To', status: 'Status', all: 'All', go: 'Download CSV' };
+const ageDays = (iso: string) => Math.max(0, Math.floor((Date.now() - Date.parse(iso.replace(' ', 'T') + 'Z')) / 864e5));
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={t.orders.title} section="orders" flash={flash} sheet={[[t.orders.totalCount, all], [t.status.new, byStatus.new ?? 0]]}>
   <nav class="chips" aria-label={t.orders.status}>
-    <a href={withQuery('/admin/orders', { q })} aria-current={status === '' ? 'true' : undefined}>{t.common.all}<span class="n">{all}</span></a>
+    <a href={withQuery('/admin/orders', { q })} aria-current={status === '' && !awaiting ? 'true' : undefined}>{t.common.all}<span class="n">{all}</span></a>
     {ORDER_STATUSES.map((s) => (
-      <a href={withQuery('/admin/orders', { status: s, q })} aria-current={status === s ? 'true' : undefined}>{t.status[s]}<span class="n">{byStatus[s] ?? 0}</span></a>
+      <a href={withQuery('/admin/orders', { status: s, q })} aria-current={status === s && !awaiting ? 'true' : undefined}>{t.status[s]}<span class="n">{byStatus[s] ?? 0}</span></a>
     ))}
+    {(awaitingN > 0 || awaiting) && <a href={withQuery('/admin/orders', { pay: 'awaiting', q })} aria-current={awaiting ? 'true' : undefined}>{X.awaiting}<span class="n">{awaitingN}</span></a>}
   </nav>
   <form class="adm-filters" method="get" action="/admin/orders" role="search">
-    {status && <input type="hidden" name="status" value={status} />}
+    {status && !awaiting && <input type="hidden" name="status" value={status} />}
+    {awaiting && <input type="hidden" name="pay" value="awaiting" />}
     <div class="field field--grow">
       <label for="f-q">{t.orders.search}</label>
       <input class="input" id="f-q" name="q" type="search" value={q} placeholder={t.orders.searchPh} autocomplete="off" spellcheck="false" />
     </div>
     <button class="btn" type="submit">{t.common.search}</button>
-    {(q || status) && <a class="btn btn--ghost" href="/admin/orders">{t.common.reset}</a>}
+    {(q || status || awaiting) && <a class="btn btn--ghost" href="/admin/orders">{t.common.reset}</a>}
   </form>
 
   {rows.length === 0 ? (
@@ -67,7 +76,7 @@ const all = Object.values(byStatus).reduce((a, b) => a + b, 0);
               <td><St s={o.status} label={t.status[o.status] ?? o.status} /></td>
               <td>
                 <St s={o.payment_status} label={t.payStatus[o.payment_status] ?? o.payment_status} />
-                <span class="sub">{t.payMethod[o.payment_method]}</span>
+                <span class="sub">{t.payMethod[o.payment_method]}{awaiting && ` · ${X.since(ageDays(o.created_at))}`}</span>
               </td>
               <td class="num mono">{o.lines}</td>
               <td class="num price">{lek(admin ? o.total_all : o.part, lang)}</td>
@@ -78,4 +87,23 @@ const all = Object.values(byStatus).reduce((a, b) => a + b, 0);
     </div>
   )}
   <Pager t={t} url={url} page={page} total={total} />
+
+  {admin && (
+    <details class="adm-sec box">
+      <summary><strong>{X.exportH}</strong></summary>
+      <p class="small muted">{X.exportHint}</p>
+      <form class="adm-filters" method="get" action="/admin/orders/export.csv">
+        <div class="field"><label for="x-from">{X.from}</label><input class="input" id="x-from" name="from" type="date" /></div>
+        <div class="field"><label for="x-to">{X.to}</label><input class="input" id="x-to" name="to" type="date" /></div>
+        <div class="field">
+          <label for="x-st">{X.status}</label>
+          <select class="select" id="x-st" name="status">
+            <option value="">{X.all}</option>
+            {ORDER_STATUSES.map((s) => <option value={s}>{t.status[s]}</option>)}
+          </select>
+        </div>
+        <button class="btn" type="submit">{X.go}</button>
+      </form>
+    </details>
+  )}
 </Admin>

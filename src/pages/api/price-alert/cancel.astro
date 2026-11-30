@@ -1,0 +1,80 @@
+---
+// Cancel a price alert from the link in the price-drop e-mail (2026-11-30 audit). The link carries the alert's id and
+// an HMAC (lib/mail-links.ts), never the address. GET shows a confirm button (so a mail scanner that opens links
+// cancels nothing); POST cancels: from that button, or the mail program's one-click unsubscribe (RFC 8058,
+// List-Unsubscribe-Post), which gets a plain 200 back. Cancelling deletes the alert and the address with it.
+import Site from '../../../layouts/Site.astro';
+import { alertSigOk, cancelAlert } from '../../../lib/mail-links';
+import { get } from '../../../lib/db';
+import { href, type Lang } from '../../../lib/i18n';
+
+const url = Astro.url;
+const lang: Lang = url.searchParams.get('l') === 'en' ? 'en' : 'sq';
+const sq = lang === 'sq';
+const id = Number(url.searchParams.get('id'));
+const sig = String(url.searchParams.get('sig') ?? '').slice(0, 64);
+
+let state: 'ask' | 'done' | 'gone' = 'gone';
+let product: { name_sq: string; name_en: string; slug: string } | undefined;
+const v = await alertSigOk(id, sig);
+if (v.ok && v.productId) product = await get('SELECT name_sq, name_en, slug FROM products WHERE id = ?', v.productId);
+
+if (Astro.request.method === 'POST') {
+  let oneClick = false;
+  try {
+    const f = await Astro.request.formData();
+    oneClick = f.get('List-Unsubscribe') === 'One-Click';
+  } catch { /* an empty body is fine */ }
+  const ok = await cancelAlert(id, sig);
+  if (oneClick) return new Response(ok ? 'Cancelled' : 'Not found', { status: ok ? 200 : 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  state = ok ? 'done' : 'gone';
+} else if (v.ok) {
+  state = 'ask';
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+if (state === 'gone') Astro.response.status = 404;
+
+const name = product ? (sq ? product.name_sq : product.name_en) : '';
+const W = sq
+  ? {
+      title: 'Anuloni njoftimin për çmimin',
+      ask: `Nuk do të merrni më email kur të bjerë çmimi i produktit ${name}.`,
+      go: 'Anuloni njoftimin',
+      done: 'Njoftimi u anulua',
+      doneText: 'Nuk do t’ju dërgojmë më email për këtë çmim. Adresa juaj u fshi bashkë me njoftimin.',
+      gone: 'Ky njoftim nuk ekziston më',
+      goneText: 'Mund të jetë anuluar tashmë, ose lidhja nuk është e plotë.',
+      back: 'Kthehuni te dyqani',
+    }
+  : {
+      title: 'Cancel the price alert',
+      ask: `You will no longer get an e-mail when the price of ${name} drops.`,
+      go: 'Cancel the alert',
+      done: 'The alert was cancelled',
+      doneText: 'We will not e-mail you about this price again. Your address was deleted along with the alert.',
+      gone: 'This alert no longer exists',
+      goneText: 'It may have been cancelled already, or the link is incomplete.',
+      back: 'Back to the shop',
+    };
+const self = `/api/price-alert/cancel?id=${encodeURIComponent(String(id))}&sig=${encodeURIComponent(sig)}`;
+const alt = `${self}${sq ? '&l=en' : ''}`;
+const heading = state === 'ask' ? W.title : state === 'done' ? W.done : W.gone;
+---
+<Site lang={lang} title={heading} description={heading} alternate={alt} noindex>
+  <section class="wrap sheet-head">
+    <h1 class="title">{heading}</h1>
+    {state === 'ask' && (
+      <>
+        <p class="lede">{W.ask}</p>
+        <form method="post" action={`${self}${sq ? '' : '&l=en'}`} style="margin-top: 1.5rem">
+          <button class="btn" type="submit">{W.go}</button>
+        </form>
+      </>
+    )}
+    {state === 'done' && <p class="lede" role="status">{W.doneText}</p>}
+    {state === 'gone' && <p class="lede">{W.goneText}</p>}
+    <p style="margin-top: 1.5rem">
+      <a class="link-arrow" href={product && state !== 'gone' ? href(lang, 'product', { slug: product.slug }) : href(lang, 'shop')}><span>{W.back}</span> <span class="arrow" aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</Site>

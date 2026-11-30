@@ -1,0 +1,158 @@
+---
+// Offers CSV import (2026-11-30 audit): upload the file from "Download CSV" with new prices and stock, check the preview,
+// then apply. Nothing changes before "Apply". Lines are matched by offer_id, or by sku when the product has one offer.
+// Sellers import only their own offers (lib/offers-import.ts).
+import Admin from '../../../layouts/Admin.astro';
+import { adminCtx } from '../../../lib/admin-panel';
+import { csrfOk } from '../../../lib/auth';
+import { IMPORT_MAX_BYTES, applyImport, planImport, type ImportPlan } from '../../../lib/offers-import';
+import { lek } from '../../../lib/money';
+
+const c = adminCtx(Astro);
+if ('redirect' in c) return Astro.redirect(c.redirect, 303);
+const { lang, t, user, url } = c;
+const sq = lang === 'sq';
+const W = sq
+  ? {
+      title: 'Importoni çmimet dhe stokun',
+      lede: 'Ndryshoni shumë çmime njëherësh: shkarkoni skedarin CSV, ndryshoni kolonat price_all (çmimi në lekë, me TVSH) dhe stock_qty (copë) në Excel, ruajeni si CSV dhe ngarkojeni këtu. Para se të ndryshojë diçka, shihni një parapamje.',
+      download: 'Shkarkoni CSV-në e ofertave',
+      file: 'Skedari CSV',
+      fileHint: 'Kolonat: offer_id (ose sku), price_all, stock_qty. Një qelizë bosh e lë vlerën siç është.',
+      preview: 'Shihni parapamjen',
+      csrf: 'Seanca skadoi. Ngarkojeni skedarin sërish.',
+      noFile: 'Zgjidhni një skedar CSV.',
+      tooBig: 'Skedari është shumë i madh (deri në 512 KB).',
+      header: 'Nuk i gjetëm kolonat. Rreshti i parë duhet të ketë offer_id ose sku, dhe price_all ose stock_qty.',
+      tooLong: 'U lexuan vetëm 3 000 rreshtat e parë.',
+      summary: (ch: number, same: number, bad: number) => `${ch} për t’u ndryshuar · ${same} pa ndryshim · ${bad} me gabim`,
+      apply: (n: number) => (n === 1 ? 'Zbatoni 1 ndryshim' : `Zbatoni ${n} ndryshime`),
+      nothing: 'Asnjë rresht nuk ndryshon diçka.',
+      again: 'Ngarkoni një skedar tjetër',
+      line: 'Rreshti', key: 'Oferta', product: 'Produkti', seller: 'Shitësi', price: 'Çmimi', stock: 'Stoku', result: 'Rezultati',
+      err: { notFound: 'Nuk u gjet (ose nuk është oferta juaj)', ambiguous: 'Ky produkt ka disa oferta: përdorni offer_id', price: 'Çmimi duhet të jetë një numër mbi 0', stock: 'Stoku duhet të jetë numër i plotë, 0 ose më shumë', noKey: 'Mungon offer_id ose sku' } as Record<string, string>,
+      change: 'Ndryshon', same: 'Pa ndryshim',
+      done: (s: number, f: number) => `U ruajtën ${s} ndryshime${f ? `, ${f} nuk u ruajtën` : ''}. Çdo ndryshim u shënua në regjistër, dhe çdo çmim i ri edhe në historikun e çmimeve.`,
+      back: 'Kthehuni te çmimet',
+    }
+  : {
+      title: 'Import prices and stock',
+      lede: 'Change many prices at once: download the CSV file, change the price_all (price in lekë, VAT included) and stock_qty (pieces) columns in Excel, save it as CSV and upload it here. You see a preview before anything changes.',
+      download: 'Download the offers CSV',
+      file: 'CSV file',
+      fileHint: 'Columns: offer_id (or sku), price_all, stock_qty. An empty cell keeps the current value.',
+      preview: 'See the preview',
+      csrf: 'The session expired. Upload the file again.',
+      noFile: 'Choose a CSV file.',
+      tooBig: 'The file is too large (up to 512 KB).',
+      header: 'The columns were not found. The first line must have offer_id or sku, and price_all or stock_qty.',
+      tooLong: 'Only the first 3,000 lines were read.',
+      summary: (ch: number, same: number, bad: number) => `${ch} to change · ${same} unchanged · ${bad} with an error`,
+      apply: (n: number) => (n === 1 ? 'Apply 1 change' : `Apply ${n} changes`),
+      nothing: 'No line changes anything.',
+      again: 'Upload another file',
+      line: 'Line', key: 'Offer', product: 'Product', seller: 'Seller', price: 'Price', stock: 'Stock', result: 'Result',
+      err: { notFound: 'Not found (or not your offer)', ambiguous: 'This product has several offers: use offer_id', price: 'The price must be a number above 0', stock: 'Stock must be a whole number, 0 or more', noKey: 'offer_id or sku is missing' } as Record<string, string>,
+      change: 'Changes', same: 'Unchanged',
+      done: (s: number, f: number) => `${s} changes saved${f ? `, ${f} not saved` : ''}. Each change was written to the audit log, and each new price to the price history too.`,
+      back: 'Back to prices',
+    };
+
+let error: string | null = null;
+let plan: ImportPlan | null = null;
+let text = '';
+let done: string | null = null;
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  if (!csrfOk(user, f)) {
+    error = W.csrf;
+    Astro.response.status = 403;
+  } else if (f.get('op') === 'apply') {
+    text = String(f.get('csv') ?? '');
+    if (text.length > IMPORT_MAX_BYTES) error = W.tooBig;
+    else {
+      const r = await applyImport(user, text);
+      done = W.done(r.saved, r.failed);
+    }
+  } else {
+    const file = f.get('file');
+    if (!(file instanceof File) || file.size === 0) error = W.noFile;
+    else if (file.size > IMPORT_MAX_BYTES) error = W.tooBig;
+    else {
+      text = await file.text();
+      plan = await planImport(user, text);
+      if (plan.headerError) {
+        error = W.header;
+        plan = null;
+      }
+    }
+    if (error) Astro.response.status = 422;
+  }
+}
+const changes = plan ? plan.lines.filter((l) => !l.error && l.changed).length : 0;
+const same = plan ? plan.lines.filter((l) => !l.error && !l.changed).length : 0;
+const bad = plan ? plan.lines.filter((l) => l.error).length : 0;
+const shown = plan ? [...plan.lines.filter((l) => l.error), ...plan.lines.filter((l) => !l.error && l.changed)] : [];
+const arrow = (a: number | null, b: number | null, fmt: (n: number) => string) => (a === null || b === null ? '—' : a === b ? fmt(a) : `${fmt(a)} → ${fmt(b)}`);
+---
+<Admin lang={lang} t={t} user={user} url={url} title={W.title} section="offers" flash={done}>
+  <div slot="head" class="adm-head-tools"><a class="btn btn--s btn--ghost" href="/admin/offers">{W.back}</a></div>
+  <p class="adm-lede">{W.lede}</p>
+  <p><a class="btn btn--s btn--ghost" href="/admin/offers/export.csv" download>{W.download}</a></p>
+
+  {error && <div class="form-errors" role="alert" tabindex="-1" data-errors><p><strong>{error}</strong></p></div>}
+
+  {!plan && (
+    <section class="adm-sec box" style="max-width: 40rem">
+      <form method="post" enctype="multipart/form-data" class="stack-s">
+        <input type="hidden" name="_csrf" value={user.csrf} />
+        <input type="hidden" name="op" value="preview" />
+        <label class="field">
+          <span class="label">{W.file}</span>
+          <input class="input" type="file" name="file" accept=".csv,text/csv" required aria-describedby="imp-hint" />
+          <span class="small muted" id="imp-hint">{W.fileHint}</span>
+        </label>
+        <p><button class="btn" type="submit">{W.preview}</button></p>
+      </form>
+    </section>
+  )}
+
+  {plan && (
+    <section class="adm-sec" aria-labelledby="imp-h">
+      <h2 class="adm-h2" id="imp-h">{W.summary(changes, same, bad)}</h2>
+      {plan.tooLong && <p class="small muted">{W.tooLong}</p>}
+      {shown.length === 0 ? <p class="adm-empty">{W.nothing}</p> : (
+        <div class="table-scroll">
+          <table class="table adm-table">
+            <caption class="visually-hidden">{W.summary(changes, same, bad)}</caption>
+            <thead><tr><th scope="col" class="num">{W.line}</th><th scope="col">{W.key}</th><th scope="col">{W.product}</th><th scope="col">{W.seller}</th><th scope="col" class="num">{W.price}</th><th scope="col" class="num">{W.stock}</th><th scope="col">{W.result}</th></tr></thead>
+            <tbody>
+              {shown.map((l) => (
+                <tr>
+                  <td class="num mono">{l.line}</td>
+                  <td class="mono">{l.offerId ? `#${l.offerId}` : l.key}</td>
+                  <td translate="no">{l.product || '—'}</td>
+                  <td>{l.seller || '—'}</td>
+                  <td class="num price">{arrow(l.oldPrice, l.price, (n) => lek(n, lang))}</td>
+                  <td class="num mono">{arrow(l.oldStock, l.stock, String)}</td>
+                  <td><span class:list={['tag', { 'tag--copper': !!l.error }]}>{l.error ? W.err[l.error] : W.change}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <div class="adm-filters" style="margin-top: 1rem">
+        {changes > 0 && (
+          <form method="post">
+            <input type="hidden" name="_csrf" value={user.csrf} />
+            <input type="hidden" name="op" value="apply" />
+            <textarea name="csv" hidden>{text}</textarea>
+            <button class="btn" type="submit">{W.apply(changes)}</button>
+          </form>
+        )}
+        <a class="btn btn--ghost" href="/admin/offers/import">{W.again}</a>
+      </div>
+    </section>
+  )}
+</Admin>

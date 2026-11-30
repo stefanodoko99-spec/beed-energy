@@ -4,6 +4,8 @@ import { readSession } from './lib/auth';
 import { contentSecurityPolicy } from './lib/csp';
 import { isHttps } from './lib/origin';
 import { maybeSweepUnpaidCardOrders } from './lib/orders';
+import { maybeMaintenance } from './lib/ops';
+import { maybeMailSweep } from './lib/mail-ops';
 import { paymentMode } from './lib/payments';
 import { rememberQueryCity } from './lib/city-pref';
 import { displayFor, withDisplay } from './lib/currency';
@@ -26,6 +28,11 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   // Card orders nobody paid give their stock back; throttled to once every 5 minutes. It runs alongside the
   // request (a Node server keeps it going after the response); a failure is logged, never thrown at the visitor.
   void maybeSweepUnpaidCardOrders();
+  // Hourly, after the response: expired sessions and old rate-limit rows out, the daily backup (lib/ops.ts).
+  maybeMaintenance();
+  // Every 10 minutes, after the response: payment and quote reminders, due price alerts, one retry of a failed
+  // order e-mail (lib/mail-ops.ts). Nothing runs while no mail server is configured.
+  maybeMailSweep();
 
   const isLogin = pathname === LOGIN || pathname === `${LOGIN}/`;
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/') || isLogin;
@@ -56,7 +63,9 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   // Same policy in dev and production: the dev server's scripts are files too ('self'), and its
   // HMR socket is same-origin (connect-src 'self' covers ws: on the same host in CSP 3).
   if ((h.get('content-type') ?? '').includes('text/html')) h.set('Content-Security-Policy', contentSecurityPolicy({ pok: paymentMode() === 'pok' }));
-  if (isHttps(ctx.url, ctx.request)) h.set('Strict-Transport-Security', 'max-age=31536000');
+  // two years, every subdomain, preload-ready (2026-11-30 audit). includeSubDomains forces https on every subdomain:
+  // check none needs plain http before submitting the domain at hstspreload.org
+  if (isHttps(ctx.url, ctx.request)) h.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   if (isAdmin || isAdminApi) {
     h.set('Cache-Control', 'no-store');
     h.set('X-Robots-Tag', 'noindex, nofollow');

@@ -9,7 +9,8 @@ import Field from './admin/_parts/Field.astro';
 import { adminCtx, langHref, fstr } from '../lib/admin-panel';
 import { createSession, devLoginAllowed, hashPassword, verifyPassword } from '../lib/auth';
 import { audit, get, run } from '../lib/db';
-import { clientKey, rateLimited } from '../lib/forms';
+import { clientKey } from '../lib/forms';
+import { forgetHit, overLimit, persistentLimited, recordHit } from '../lib/ops';
 import { secureCookies } from '../lib/origin';
 
 const c = adminCtx(Astro);
@@ -51,7 +52,7 @@ if (Astro.request.method === 'POST') {
     email = fstr(f, 'email', 160).toLowerCase();
     name = fstr(f, 'name', 120) || 'Administrator';
     const password = String(f.get('password') ?? '');
-    if (rateLimited(`admin-setup:${key}`, 10)) {
+    if (await persistentLimited(`admin-setup:${key}`, 10)) {
       Astro.response.status = 429;
       error = t.login.limited;
     } else if (await hasAdmin()) {
@@ -115,12 +116,20 @@ if (Astro.request.method === 'POST') {
     }
     email = fstr(f, 'email', 160).toLowerCase();
     const password = String(f.get('password') ?? '');
-    if (rateLimited(`admin-login:${key}`, 10)) {
+    // Failed sign-ins are counted in SQLite (so a restart does not reset them) twice: per address, 10 in 10 minutes,
+    // and per account, 20 in an hour, so changing addresses does not buy an attacker more guesses at one password.
+    const ipKey = `admin-login:${key}`;
+    const acctKey = `admin-login-acct:${email.slice(0, 160)}`;
+    if ((await overLimit(ipKey, 10, 10 * 60e3)) || (email && (await overLimit(acctKey, 20, 3600e3)))) {
       Astro.response.status = 429;
       error = t.login.limited;
     } else {
+      // counted before the password is checked, so parallel guesses cannot all slip under the limit; a correct
+      // sign-in takes its two hits back, so only failures count
+      const hitIds = [await recordHit(ipKey), email ? await recordHit(acctKey) : 0];
       const row = await get<{ id: number; password_hash: string | null }>('SELECT id, password_hash FROM users WHERE lower(email) = ?', email);
       if (row && password && verifyPassword(password, row.password_hash)) {
+        await forgetHit(...hitIds);
         await createSession(row.id, Astro.cookies, secure);
         await audit(row.id, 'auth.login');
         return Astro.redirect(next, 303);

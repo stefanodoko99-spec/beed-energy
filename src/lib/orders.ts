@@ -15,6 +15,7 @@ import { randomToken } from './auth';
 import { isPaidAtProvider } from './payments';
 import { orderPaid, orderPlaced, orderStatusChanged, paidAfterCancel } from './mail-events';
 import { bankDetailsMissing } from './mail-events';
+import { recordAlert } from './ops';
 
 export type OrderInput = {
   lines: CartLineInput[];
@@ -333,8 +334,9 @@ export function maybeSweepUnpaidCardOrders(): Promise<number> | null {
   if (now - lastSweep < 5 * 60 * 1000) return null;
   lastSweep = now;
   // Deliberately not awaited by the caller: the sweep runs on after the response instead of holding it up.
-  return sweepUnpaidCardOrders().catch((e) => {
+  return sweepUnpaidCardOrders().catch(async (e) => {
     console.error('[orders] sweep failed', e);
+    await recordAlert('sweep', e instanceof Error ? e.message : String(e));
     return 0;
   });
 }

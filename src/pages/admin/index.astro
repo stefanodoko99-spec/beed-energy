@@ -2,12 +2,16 @@
 // The overview (2026-11-29, "make the admin more accessible and more easy to understand"): first a plain to-do list,
 // each task with a count, what to do and one button, only when something waits; then quick actions; then the key
 // figures; then low stock, sales per day, orders by status, sales by category, best sellers and catalogue photos.
-// Sellers see only their own lines everywhere.
+// Sellers see only their own lines everywhere. Administrators also see system alerts at the top (a failed e-mail, sweep or
+// backup, lib/ops.ts) and the latest backup with its download button at the bottom (2026-11-30 audit).
 import Admin from '../../layouts/Admin.astro';
 import ColumnChart from './_parts/ColumnChart.astro';
 import BarList from './_parts/BarList.astro';
 import { adminCtx, navCounts } from '../../lib/admin-panel';
-import { get } from '../../lib/db';
+import { audit, get } from '../../lib/db';
+import { csrfOk } from '../../lib/auth';
+import { latest, markAlertsSeen, openAlerts, type AlertKind } from '../../lib/ops';
+import { FLAG_AFTER_DAYS, failedLastWeek } from '../../lib/mail-ops';
 import { dashboard, isAdmin } from '../../lib/admin';
 import { date } from '../../lib/i18n';
 import { groupDigits, lek } from '../../lib/money';
@@ -16,6 +20,92 @@ const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
 const { lang, t, user, url, flash } = c;
 const admin = isAdmin(user);
+const sq = lang === 'sq';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  if (admin && csrfOk(user, f) && f.get('op') === 'alerts-seen') {
+    await markAlertsSeen(user.id);
+    await audit(user.id, 'alerts.seen');
+    return Astro.redirect('/admin?ok=alertsSeen', 303);
+  }
+  return Astro.redirect('/admin', 303);
+}
+const alerts = admin ? await openAlerts() : [];
+const backup = admin ? await latest() : null;
+// Follow-ups (2026-11-30 audit): failed e-mails of the last 7 days (red), bank transfers still awaited, quotes open for
+// more than 24 hours and answered quotes where the customer has not replied. Admin only; each shows only above zero.
+const failedMail = admin ? await failedLastWeek() : 0;
+const followN = async (sql: string) => (admin ? ((await get<{ n: number }>(sql))?.n ?? 0) : 0);
+const transferN = await followN("SELECT COUNT(*) AS n FROM orders WHERE payment_method = 'bank' AND payment_status = 'pending' AND status != 'cancelled'");
+const transferOldN = await followN(`SELECT COUNT(*) AS n FROM orders WHERE payment_method = 'bank' AND payment_status = 'pending' AND status != 'cancelled' AND created_at <= datetime('now', '-${FLAG_AFTER_DAYS} days')`);
+const quoteOldN = await followN("SELECT COUNT(*) AS n FROM quote_requests WHERE status = 'open' AND created_at <= datetime('now', '-24 hours')");
+const quoteWaitN = await followN(
+  `SELECT COUNT(*) AS n FROM quote_requests q WHERE q.status = 'answered'
+      AND (SELECT m.author_role FROM messages m WHERE m.thread_type = 'rfq' AND m.thread_id = q.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) IN ('admin', 'seller')`,
+);
+const F = sq
+  ? {
+      h: 'Për t’u ndjekur',
+      mail: (n: number) => [n === 1 ? '1 email dështoi këtë javë' : `${n} emaile dështuan këtë javë`, 'Serveri i postës nuk i pranoi në 7 ditët e fundit. Te faqja e emaileve mund t’i dërgoni përsëri.', 'Hapni emailet', '/admin/emails#em-log'],
+      transfer: (n: number, old: number) => [n === 1 ? '1 porosi pret transfertën bankare' : `${n} porosi presin transfertën bankare`, old ? `${old === 1 ? (n === 1 ? 'Pret' : 'Njëra prej tyre pret') : `${old} prej tyre presin`} më shumë se ${FLAG_AFTER_DAYS} ditë: kontrolloni bankën, telefononi klientin ose anulojeni porosinë. Faqja nuk i anulon vetë.` : 'Kur të mbërrijë pagesa, shënojeni porosinë si të paguar.', 'Shikoni porositë', '/admin/orders?pay=awaiting'],
+      quoteOld: (n: number) => [n === 1 ? '1 kërkesë pa përgjigje prej më shumë se 24 orësh' : `${n} kërkesa pa përgjigje prej më shumë se 24 orësh`, 'Klientët që presin gjatë shpesh blejnë diku tjetër.', 'Përgjigjuni', '/admin/quotes?status=open'],
+      quoteWait: (n: number) => [n === 1 ? '1 ofertë pret përgjigjen e klientit' : `${n} oferta presin përgjigjen e klientit`, 'U përgjigjët, por klienti ende nuk ka shkruar. Pas 5 ditësh faqja i dërgon një kujtesë të vetme.', 'Shikoni ofertat', '/admin/quotes?status=answered'],
+    }
+  : {
+      h: 'To follow up',
+      mail: (n: number) => [n === 1 ? '1 e-mail failed this week' : `${n} e-mails failed this week`, 'The mail server refused them in the last 7 days. You can send them again from the e-mails page.', 'Open e-mails', '/admin/emails#em-log'],
+      transfer: (n: number, old: number) => [n === 1 ? '1 order is waiting for a bank transfer' : `${n} orders are waiting for a bank transfer`, old ? `${old === 1 ? (n === 1 ? 'It has waited' : '1 of them has waited') : `${old} of them have waited`} more than ${FLAG_AFTER_DAYS} days: check the bank, call the customer or cancel the order. The site does not cancel them.` : 'When the payment arrives, mark the order as paid.', 'See the orders', '/admin/orders?pay=awaiting'],
+      quoteOld: (n: number) => [n === 1 ? '1 request unanswered for more than 24 hours' : `${n} requests unanswered for more than 24 hours`, 'Customers who wait long often buy elsewhere.', 'Answer', '/admin/quotes?status=open'],
+      quoteWait: (n: number) => [n === 1 ? '1 quote is waiting for the customer' : `${n} quotes are waiting for the customer`, 'You answered, but the customer has not written back. After 5 days the site sends them a single reminder.', 'See the quotes', '/admin/quotes?status=answered'],
+    };
+const follow = [
+  ...(failedMail ? [{ n: failedMail, bad: true, parts: F.mail(failedMail) }] : []),
+  ...(transferN ? [{ n: transferN, bad: transferOldN > 0, parts: F.transfer(transferN, transferOldN) }] : []),
+  ...(quoteOldN ? [{ n: quoteOldN, bad: false, parts: F.quoteOld(quoteOldN) }] : []),
+  ...(quoteWaitN ? [{ n: quoteWaitN, bad: false, parts: F.quoteWait(quoteWaitN) }] : []),
+];
+const S = sq
+  ? {
+      alertsH: 'Probleme në sistem',
+      alertsHint: 'Gjëra që dështuan pa i parë njeri. Pasi t’i keni kontrolluar, shënojini si të lexuara.',
+      seen: 'Shëno si të lexuara',
+      seenDone: 'Njoftimet u shënuan si të lexuara.',
+      last: 'Hera e fundit',
+      kinds: {
+        mail: (n: number) => [n === 1 ? 'Një email nuk u dërgua' : `${n} emaile nuk u dërguan`, 'Serveri i postës nuk i pranoi. Gabimi dhe adresa janë te faqja e emaileve.', 'Hapni emailet', '/admin/emails'],
+        sweep: (n: number) => [n === 1 ? 'Kontrolli i porosive të papaguara dështoi' : `Kontrolli i porosive të papaguara dështoi ${n} herë`, 'Porositë me kartë që nuk u paguan nuk u anuluan vetë, ndaj stoku i tyre mund të mbetet i zënë.', 'Hapni porositë e reja', '/admin/orders?status=new'],
+        backup: (n: number) => [n === 1 ? 'Kopja rezervë e ditës nuk u bë' : `Kopja rezervë e ditës nuk u bë ${n} herë`, 'Faqja do ta provojë sërish pas një ore. Nëse vazhdon, kontrolloni hapësirën e lirë në disk te Hostinger.', '', ''],
+      } as Record<AlertKind, (n: number) => string[]>,
+      backupH: 'Kopja rezervë',
+      backupLede: 'Faqja bën vetë një kopje çdo ditë (bazën e të dhënave dhe fotot) dhe mban 14 më të fundit.',
+      backupLast: (when: string, size: string) => `Kopja e fundit: ${when}, ${size} MB.`,
+      backupNone: 'Ende nuk ka asnjë kopje. E para bëhet vetë brenda një ore.',
+      backupGo: 'Shkarko kopjen e fundit',
+      backupKeep: 'Ruani një kopje edhe jashtë serverit, për shembull në kompjuterin tuaj, të paktën një herë në javë.',
+    }
+  : {
+      alertsH: 'System problems',
+      alertsHint: 'Things that failed while nobody was watching. Once you have checked them, mark them as read.',
+      seen: 'Mark as read',
+      seenDone: 'The alerts were marked as read.',
+      last: 'Last time',
+      kinds: {
+        mail: (n: number) => [n === 1 ? 'An e-mail was not sent' : `${n} e-mails were not sent`, 'The mail server refused them. The error and the address are on the e-mails page.', 'Open e-mails', '/admin/emails'],
+        sweep: (n: number) => [n === 1 ? 'The unpaid-orders check failed' : `The unpaid-orders check failed ${n} times`, 'Card orders nobody paid were not cancelled automatically, so their stock may still be held.', 'Open new orders', '/admin/orders?status=new'],
+        backup: (n: number) => [n === 1 ? 'The daily backup was not made' : `The daily backup was not made ${n} times`, 'The site tries again in an hour. If it keeps failing, check the free disk space at Hostinger.', '', ''],
+      } as Record<AlertKind, (n: number) => string[]>,
+      backupH: 'Backup',
+      backupLede: 'The site makes a copy every day by itself (the database and the photos) and keeps the latest 14.',
+      backupLast: (when: string, size: string) => `Latest copy: ${when}, ${size} MB.`,
+      backupNone: 'There is no copy yet. The first one is made automatically within an hour.',
+      backupGo: 'Download the latest backup',
+      backupKeep: 'Keep a copy off the server too, for example on your computer, at least once a week.',
+    };
+const pageFlash = url.searchParams.get('ok') === 'alertsSeen' ? S.seenDone : flash;
+const mb = (n: number) => {
+  const v = (n / 1048576).toFixed(1);
+  return sq ? v.replace('.', ',') : v;
+};
 const d = await dashboard(user);
 const nc = await navCounts(user);
 const lowStockN = (await get<{ n: number }>(`SELECT COUNT(*) AS n FROM offers WHERE active = 1 AND stock_qty <= 3 ${admin ? '' : 'AND seller_id = ?'}`, ...(admin ? [] : [user.seller_id])))!.n;
@@ -100,7 +190,50 @@ const quick = [
   { label: t.dash.actions.shop, href: lang === 'sq' ? '/' : '/en' },
 ];
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.dash.title} section="dashboard" flash={flash} >
+<Admin lang={lang} t={t} user={user} url={url} title={t.dash.title} section="dashboard" flash={pageFlash} >
+  {alerts.length > 0 && (
+    <section class="adm-sec todo" aria-labelledby="h-alerts">
+      <h2 class="adm-h2" id="h-alerts">{S.alertsH}</h2>
+      <p class="small muted todo__hint">{S.alertsHint}</p>
+      <ul class="todo__list" role="list">
+        {alerts.map((a) => {
+          const [title, what, cta, href] = (S.kinds[a.kind] ?? S.kinds.mail)(a.count);
+          return (
+            <li class="todo__item">
+              <span class="todo__n todo__n--bad" aria-hidden="true">{a.count}</span>
+              <span class="todo__body">
+                <span class="todo__title">{title}</span>
+                <span class="todo__what">{what}</span>
+                <span class="todo__what">{S.last}: {date(a.last_at, lang, true)}{a.detail && <> · <code class="todo__detail">{a.detail}</code></>}</span>
+              </span>
+              {cta && <a class="btn btn--s todo__go" href={href}>{cta}<span class="visually-hidden">: {title}</span> <span aria-hidden="true">→</span></a>}
+            </li>
+          );
+        })}
+      </ul>
+      <form method="post" style="margin-top: 0.75rem">
+        <input type="hidden" name="_csrf" value={user.csrf} />
+        <input type="hidden" name="op" value="alerts-seen" />
+        <button class="btn btn--s btn--ghost" type="submit">{S.seen}</button>
+      </form>
+    </section>
+  )}
+
+  {follow.length > 0 && (
+    <section class="adm-sec todo" aria-labelledby="h-follow">
+      <h2 class="adm-h2" id="h-follow">{F.h}</h2>
+      <ul class="todo__list" role="list">
+        {follow.map(({ n, bad, parts: [title, what, cta, href] }) => (
+          <li class="todo__item">
+            <span class:list={['todo__n', { 'todo__n--bad': bad }]} aria-hidden="true">{n}</span>
+            <span class="todo__body"><span class="todo__title">{title}</span><span class="todo__what">{what}</span></span>
+            <a class="btn btn--s todo__go" href={href}>{cta}<span class="visually-hidden">: {title}</span> <span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="adm-sec todo" aria-labelledby="h-todo">
     <h2 class="adm-h2" id="h-todo">{t.dash.todo}</h2>
     {tasks.length === 0 ? (
@@ -220,4 +353,20 @@ const quick = [
       </section>
     )}
   </div>
+
+  {admin && (
+    <section class="adm-sec" aria-labelledby="h-backup">
+      <h2 class="adm-h2" id="h-backup">{S.backupH}</h2>
+      <div class="box stack-m" style="max-width: 40rem">
+        <p>{S.backupLede}</p>
+        {backup ? (
+          <>
+            <p><strong>{S.backupLast(date(new Date(backup.mtimeMs).toISOString(), lang, true), mb(backup.size))}</strong></p>
+            <p><a class="btn btn--s" href="/api/admin/backup" download>{S.backupGo}</a></p>
+            <p class="small muted">{S.backupKeep}</p>
+          </>
+        ) : <p class="adm-empty">{S.backupNone}</p>}
+      </div>
+    </section>
+  )}
 </Admin>

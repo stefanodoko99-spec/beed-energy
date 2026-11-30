@@ -133,7 +133,10 @@ export async function sellerName(u: User): Promise<string | null> {
 
 // ---------- orders ----------
 
-export async function ordersList(u: User, f: { status: string; q: string; page: number }) {
+/** Bank-transfer orders still waiting for the money (the "Awaiting transfer" filter, the overview and the reminders). */
+export const AWAITING_TRANSFER_SQL = "o.payment_method = 'bank' AND o.payment_status = 'pending' AND o.status != 'cancelled'";
+
+export async function ordersList(u: User, f: { status: string; q: string; page: number; awaiting?: boolean }) {
   const where: string[] = [];
   const params: (string | number)[] = [];
   const sellerScope = !isAdmin(u);
@@ -143,6 +146,8 @@ export async function ordersList(u: User, f: { status: string; q: string; page: 
   }
   const base = [...where];
   const baseParams = [...params];
+  const awaitingN = (await get<{ n: number }>(`SELECT COUNT(*) AS n FROM orders o WHERE ${[...base, AWAITING_TRANSFER_SQL].join(' AND ')}`, ...baseParams))!.n;
+  if (f.awaiting) where.push(AWAITING_TRANSFER_SQL);
   if (f.status) {
     where.push('o.status = ?');
     params.push(f.status);
@@ -173,7 +178,7 @@ export async function ordersList(u: User, f: { status: string; q: string; page: 
     `SELECT o.status, COUNT(*) AS n FROM orders o ${base.length ? `WHERE ${base.join(' AND ')}` : ''} GROUP BY o.status`,
     ...baseParams,
   );
-  return { rows, total, byStatus: Object.fromEntries(byStatus.map((r) => [r.status, r.n])) as Record<string, number> };
+  return { rows, total, awaitingN, byStatus: Object.fromEntries(byStatus.map((r) => [r.status, r.n])) as Record<string, number> };
 }
 
 export async function orderDetail(u: User, id: number) {

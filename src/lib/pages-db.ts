@@ -231,18 +231,19 @@ export async function quoteItems(q: Pick<QuoteRow, 'items_json'>) {
   } catch {
     items = [];
   }
-  if (!items.length) return [];
-  // Promise.all, not .map(async …): the array would otherwise be promises and .filter(Boolean) would
-  // keep every one of them, since a pending promise is truthy.
-  const rows = await Promise.all(
-    items.map(async (it) => {
-      const p = await get<{ slug: string; brand: string; model: string; name_sq: string; name_en: string }>(
-        'SELECT slug, brand, model, name_sq, name_en FROM products WHERE id = ?',
-        it.productId,
-      );
-      return p ? { ...p, qty: it.qty } : null;
-    }),
+  if (!Array.isArray(items) || !items.length) return [];
+  // one query for every product in the request (2026-11-30 audit: it was one query per line), mapped back in order
+  const ids = [...new Set(items.map((it) => Number(it?.productId)).filter((n) => Number.isInteger(n) && n > 0))];
+  if (!ids.length) return [];
+  const prods = await all<{ id: number; slug: string; brand: string; model: string; name_sq: string; name_en: string }>(
+    `SELECT id, slug, brand, model, name_sq, name_en FROM products WHERE id IN (${ids.map(() => '?').join(',')})`,
+    ...ids,
   );
+  const byId = new Map(prods.map(({ id, ...p }) => [id, p]));
+  const rows = items.map((it) => {
+    const p = byId.get(Number(it?.productId));
+    return p ? { ...p, qty: it.qty } : null;
+  });
   return rows.filter(Boolean) as { slug: string; brand: string; model: string; name_sq: string; name_en: string; qty: number }[];
 }
 

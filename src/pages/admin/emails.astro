@@ -10,6 +10,7 @@ import { date } from '../../lib/i18n';
 import { fromAddress, mailConfigured, shopAddress, validAddress } from '../../lib/mail';
 import { sendDueAlerts, sendTest } from '../../lib/mail-events';
 import { EMAIL_CATALOGUE } from '../../lib/mail-templates';
+import { OPS_CATALOGUE, canResend, resendLogged } from '../../lib/mail-ops';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
@@ -30,6 +31,12 @@ if (Astro.request.method === 'POST') {
         await audit(user.id, 'mail.test', 'email', undefined, r);
         return Astro.redirect(withQuery('/admin/emails', { ok: r === 'sent' ? 'testSent' : r === 'skipped' ? 'testSkipped' : 'testFailed' }), 303);
       }
+    } else if (op === 'resend') {
+      // a failed or skipped e-mail, sent again from the current data (lib/mail-ops.ts); deduplicated there
+      const id = Number(f.get('id'));
+      const r = Number.isInteger(id) && id > 0 ? await resendLogged(id) : 'no';
+      await audit(user.id, 'mail.resend', 'email', Number.isInteger(id) && id > 0 ? id : undefined, r);
+      return Astro.redirect(withQuery('/admin/emails', { rs: r }) + '#em-log', 303);
     } else if (op === 'alerts') {
       sendDueAlerts();
       await audit(user.id, 'mail.alerts', 'email');
@@ -40,8 +47,8 @@ if (Astro.request.method === 'POST') {
 
 const configured = mailConfigured();
 const shop = await shopAddress();
-const rows = await all<{ id: number; kind: string; to_addr: string; subject: string; status: string; error: string | null; created_at: string }>(
-  'SELECT id, kind, to_addr, subject, status, error, created_at FROM email_log ORDER BY id DESC LIMIT 100',
+const rows = await all<{ id: number; kind: string; to_addr: string; subject: string; ref: string | null; status: string; error: string | null; created_at: string }>(
+  'SELECT id, kind, to_addr, subject, ref, status, error, created_at FROM email_log ORDER BY id DESC LIMIT 100',
 );
 const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM email_log WHERE created_at >= datetime('now', '-30 days') GROUP BY status");
 const n = (s: string) => counts.find((x) => x.status === s)?.n ?? 0;
@@ -65,8 +72,8 @@ const W = sq
       what: 'Çfarë dërgohet',
       whatCustomer: 'Klientit',
       whatShop: 'Dyqanit (juve)',
-      customer: ['Konfirmimi i porosisë, me të dhënat e bankës kur paguan me transfertë', 'Përditësimi i porosisë: e konfirmuar, e dërguar ose gati për tërheqje, e dorëzuar (me ftesë për vlerësim), e paguar ose e anuluar, me shënimin tuaj', 'Përgjigjja juaj për një kërkesë për ofertë', 'Çmimi ra (automatikisht, kur ulni çmimin)'],
-      shopList: ['Porosi e re (me kartë: pasi paguhet)', 'Njoftim: kërkesë për ofertë, përgjigje e klientit, mesazh, aplikim shitësi, vlerësim ose rimbursim'],
+      customer: ['Konfirmimi i porosisë, me të dhënat e bankës kur paguan me transfertë', 'Përditësimi i porosisë: e konfirmuar, e dërguar ose gati për tërheqje, e dorëzuar (me ftesë për vlerësim), e paguar ose e anuluar, me shënimin tuaj', 'Përgjigjja juaj për një kërkesë për ofertë', 'Çmimi ra (automatikisht, kur ulni çmimin), me lidhje për ta anuluar njoftimin', 'Kujtesë për pagesën: një herë, kur transferta nuk ka ardhur pas 3 ditësh', 'Kujtesë për ofertën: një herë, 5 ditë pas përgjigjes suaj, nëse klienti nuk është përgjigjur'],
+      shopList: ['Porosi e re (me kartë: pasi paguhet)', 'Njoftim: kërkesë për ofertë, përgjigje e klientit, mesazh, aplikim shitësi, vlerësim ose rimbursim', 'Kujtesë: kërkesat për ofertë pa përgjigje pas 24 orësh, porositë me transfertë ende të papaguara pas 10 ditësh (faqja nuk i anulon vetë)'],
       test: 'Dërgoni një email prove',
       testTo: 'Adresa',
       testGo: 'Dërgo emailin prove',
@@ -78,6 +85,9 @@ const W = sq
       empty: 'Ende asnjë email.',
       when: 'Kur', kind: 'Lloji', to: 'Marrësi', subject: 'Tema', status: 'Gjendja',
       st: { sent: 'U dërgua', failed: 'Dështoi', skipped: 'Nuk u dërgua: serveri nuk është lidhur' } as Record<string, string>,
+      resend: 'Dërgoje përsëri',
+      resendOf: (s: string) => `Dërgoje përsëri: ${s}`,
+      rs: { queued: 'Emaili po dërgohet përsëri. Rezultati del në listë pas pak sekondash (rifreskoni faqen).', done: 'Ky email është dërguar tashmë një herë, ndaj nuk u dërgua përsëri.', no: 'Ky email nuk mund të dërgohet përsëri.' } as Record<string, string>,
     }
   : {
       title: 'E-mails',
@@ -97,8 +107,8 @@ const W = sq
       what: 'What is sent',
       whatCustomer: 'To the customer',
       whatShop: 'To the shop (you)',
-      customer: ['Order confirmation, with the bank details for a transfer', 'Order update: confirmed, shipped or ready to collect, delivered (with a review invite), paid or cancelled, with your note', 'Your answer to a quote request', 'Price drop (automatic, when you lower the price)'],
-      shopList: ['New order (by card: once paid)', 'Notice: quote request, customer reply, message, seller application, review or refund'],
+      customer: ['Order confirmation, with the bank details for a transfer', 'Order update: confirmed, shipped or ready to collect, delivered (with a review invite), paid or cancelled, with your note', 'Your answer to a quote request', 'Price drop (automatic, when you lower the price), with a link to cancel the alert', 'Payment reminder: once, when the transfer has not arrived after 3 days', 'Quote follow-up: once, 5 days after your answer, if the customer has not replied'],
+      shopList: ['New order (by card: once paid)', 'Notice: quote request, customer reply, message, seller application, review or refund', 'Reminder: quote requests unanswered after 24 hours, bank-transfer orders still unpaid after 10 days (the site does not cancel them)'],
       test: 'Send a test e-mail',
       testTo: 'Address',
       testGo: 'Send the test e-mail',
@@ -110,7 +120,11 @@ const W = sq
       empty: 'No e-mails yet.',
       when: 'When', kind: 'Type', to: 'To', subject: 'Subject', status: 'Status',
       st: { sent: 'Sent', failed: 'Failed', skipped: 'Not sent: no mail server' } as Record<string, string>,
+      resend: 'Send again',
+      resendOf: (s: string) => `Send again: ${s}`,
+      rs: { queued: 'The e-mail is being sent again. The result appears in the list in a few seconds (reload the page).', done: 'This e-mail has already been sent once, so it was not sent again.', no: 'This e-mail cannot be sent again.' } as Record<string, string>,
     };
+const rsFlash = W.rs[url.searchParams.get('rs') ?? ''] ?? null;
 const KIND: Record<string, [string, string]> = {
   'order-placed': ['Konfirmimi i porosisë', 'Order confirmation'],
   'order-update': ['Përditësim i porosisë', 'Order update'],
@@ -131,17 +145,19 @@ const KIND: Record<string, [string, string]> = {
   'order-refund': ['Pagesa do t’i kthehet', 'Refund notice'],
   'shop-refund': ['Dyqani: duhet rimbursim', 'Shop: refund needed'],
   'shop-quote-reply': ['Dyqani: klienti u përgjigj', 'Shop: customer replied'],
+  'order-reminder': ['Kujtesë për pagesën', 'Payment reminder'],
+  'quote-followup': ['Kujtesë për ofertën', 'Quote follow-up'],
   test: ['Email prove', 'Test'],
 };
 const kindLabel = (k: string) => KIND[k]?.[sq ? 0 : 1] ?? k;
 // The previews: every template with example data, in the language picked here (?pv=en), customers' e-mails first.
 const pv = url.searchParams.get('pv') === 'en' ? 'en' : url.searchParams.get('pv') === 'sq' ? 'sq' : lang;
-const previews = (await Promise.all(EMAIL_CATALOGUE.map(async (e) => ({ e, m: await e.build(e.to === 'shop' ? 'sq' : pv) })))).filter((x) => x.m);
+const previews = (await Promise.all([...EMAIL_CATALOGUE, ...OPS_CATALOGUE].map(async (e) => ({ e, m: await e.build(e.to === 'shop' ? 'sq' : pv) })))).filter((x) => x.m);
 const P = sq
-  ? { title: 'Si duken emailet', lede: 'Dyqani dërgon gjashtë lloje emailesh. Këtu i shihni të gjitha, me çdo variant, me të dhëna fiktive (asnjë klient i vërtetë). Hapeni një për ta parë ashtu si e sheh marrësi.', lang: 'Gjuha e emaileve të klientëve', customer: 'Emailet për klientët', shop: 'Emailet për ju', full: 'Hapeni të plotë në skedë të re' }
-  : { title: 'What the e-mails look like', lede: 'The shop sends six kinds of e-mail. Here they all are, with every variant, with fictional data (no real customer). Open one to see it as the recipient does.', lang: 'Language of the customer e-mails', customer: 'E-mails to customers', shop: 'E-mails to you', full: 'Open it full size in a new tab' };
+  ? { title: 'Si duken emailet', lede: 'Këtu shihni çdo email që dërgon dyqani, me çdo variant, me të dhëna fiktive (asnjë klient i vërtetë). Hapeni një për ta parë ashtu si e sheh marrësi.', lang: 'Gjuha e emaileve të klientëve', customer: 'Emailet për klientët', shop: 'Emailet për ju', full: 'Hapeni të plotë në skedë të re' }
+  : { title: 'What the e-mails look like', lede: 'Here is every e-mail the shop sends, with every variant, with fictional data (no real customer). Open one to see it as the recipient does.', lang: 'Language of the customer e-mails', customer: 'E-mails to customers', shop: 'E-mails to you', full: 'Open it full size in a new tab' };
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={W.title} section="emails" flash={flash} help={false}>
+<Admin lang={lang} t={t} user={user} url={url} title={W.title} section="emails" flash={rsFlash ?? flash} help={false}>
   <p class="adm-lede">{W.lede}</p>
 
   <section class="adm-sec" aria-labelledby="em-state">
@@ -224,7 +240,16 @@ const P = sq
                 <td>{kindLabel(r.kind)}</td>
                 <td>{r.to_addr}</td>
                 <td>{r.subject}</td>
-                <td><span class:list={['tag', { 'tag--copper': r.status !== 'sent' }]}>{W.st[r.status] ?? r.status}</span>{r.error && r.status === 'failed' && <span class="small muted" style="display:block">{r.error}</span>}</td>
+                <td><span class:list={['tag', { 'tag--copper': r.status !== 'sent' }]}>{W.st[r.status] ?? r.status}</span>{r.error && r.status === 'failed' && <span class="small muted" style="display:block">{r.error}</span>}
+                  {r.status !== 'sent' && configured && canResend(r.kind, r.ref) && (
+                    <form method="post" style="margin-top: 0.35rem">
+                      <input type="hidden" name="_csrf" value={user.csrf} />
+                      <input type="hidden" name="op" value="resend" />
+                      <input type="hidden" name="id" value={r.id} />
+                      <button class="btn btn--s btn--ghost" type="submit" aria-label={W.resendOf(r.subject)}>{W.resend}</button>
+                    </form>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
