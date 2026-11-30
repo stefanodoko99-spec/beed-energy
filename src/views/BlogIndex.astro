@@ -1,10 +1,11 @@
 ---
 // The blog's list (/blog, /en/blog): the newest article as a large slate card over the stage house, the rest as cards
-// on the mist sheet. The articles are in Albanian (lib/blog.ts); the English list says so and marks each card lang="sq".
+// on the mist sheet. The English list shows the English translations first, then the Albanian-only articles, each
+// card marked with its own lang and the Albanian ones with an SQ pill (lib/blog.ts postsFor).
 import Site from '../layouts/Site.astro';
 import '../styles/blog-cards.css';
 import '../styles/blog.css';
-import { POSTS, minutes, plain } from '../lib/blog';
+import { minutes, plain, postHref, postLang, postsFor } from '../lib/blog';
 import { sceneUrl } from '../lib/scenes';
 import { date, href, other, type Lang } from '../lib/i18n';
 import { tp } from '../i18n/pages';
@@ -27,19 +28,20 @@ const T = sq
     }
   : {
       title: 'Blog: solar energy, tariffs and permits in Albania',
-      description: 'Articles in Albanian on the cost of home solar systems, ERE tariffs, self-producer permits, batteries and heat pumps in Albania, with their sources.',
+      description: 'Articles on the cost of home solar systems, ERE tariffs, self-producer permits, batteries and heat pumps in Albania, with their sources.',
       eyebrow: 'BeeD Energy blog',
       h1: 'Blog',
       lede: 'Clear answers to the questions households in Albania ask before choosing solar panels, a battery or a heat pump. Every number has its source.',
       read: (n: number) => `${n} min read`,
       latest: 'Latest',
       all: 'All articles',
-      note: 'The articles are written in Albanian.',
+      note: 'Articles marked SQ are written in Albanian.',
       cta: 'Read',
     };
 const site = Astro.site?.origin ?? Astro.url.origin;
-const [first, ...rest] = POSTS;
-const postHref = (slug: string) => href(lang, 'blogPost', { slug });
+const posts = postsFor(lang);
+const [first, ...rest] = posts;
+const sqOnly = posts.some((p) => postLang(p) !== lang);
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -48,9 +50,9 @@ const jsonld = [
     name: T.h1 + ' · BeeD Energy',
     description: T.description,
     url: site + href(lang, 'blog'),
-    inLanguage: 'sq',
+    inLanguage: lang,
     publisher: { '@id': `${site}/#org` },
-    blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: site + href('sq', 'blogPost', { slug: p.slug }), datePublished: p.publishedAt, inLanguage: 'sq' })),
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: site + postHref(p), datePublished: p.publishedAt, inLanguage: postLang(p) })),
   },
   {
     '@context': 'https://schema.org',
@@ -70,15 +72,15 @@ const jsonld = [
     <p class="eyebrow">{T.eyebrow}</p>
     <h1 class="title title--xl bl-title">{T.h1}</h1>
     <p class="lede bl-lede">{T.lede}</p>
-    {T.note && <p class="bl-note"><span class="bl-pill">SQ</span> {T.note}</p>}
+    {T.note && sqOnly && <p class="bl-note"><span class="bl-pill">SQ</span> {T.note}</p>}
   </header>
 
   {first && (
     <section class="wrap bl-feature" aria-label={T.latest}>
-      <a class="bl-hero on-ink" href={postHref(first.slug)} lang="sq">
+      <a class="bl-hero on-ink" href={postHref(first)} lang={postLang(first)}>
         <img class="bl-hero__img" src={sceneUrl('stage-house-1440.webp')} srcset={`${sceneUrl('stage-house-960.webp')} 960w, ${sceneUrl('stage-house-1440.webp')} 1440w, ${sceneUrl('stage-house-2048.webp')} 2048w`} sizes="(max-width: 900px) 100vw, 60vw" width="1440" height="810" alt="" fetchpriority="high" decoding="async" />
         <span class="bl-hero__body">
-          <span class="bl-meta"><span class="bl-pill bl-pill--sun">{first.tag}</span><span lang={lang}>{T.latest} · {date(`${first.publishedAt}T12:00:00Z`, lang)} · {T.read(minutes(first))}</span></span>
+          <span class="bl-meta"><span class="bl-pill bl-pill--sun">{first.tag}</span>{postLang(first) !== lang && <span class="bl-pill">SQ</span>}<span lang={lang}>{T.latest} · {date(`${first.publishedAt}T12:00:00Z`, lang)} · {T.read(minutes(first))}</span></span>
           <span class="bl-hero__title">{first.title}</span>
           <span class="bl-hero__text">{plain(first.excerpt)}</span>
           <span class="btn bl-hero__cta" lang={lang}>{T.cta} <span class="arrow" aria-hidden="true">→</span></span>
@@ -93,8 +95,8 @@ const jsonld = [
       <ul class="bl-grid" role="list">
         {rest.map((p) => (
           <li>
-            <a class="bl-card" href={postHref(p.slug)} lang="sq">
-              <span class="bl-meta"><span class="bl-pill">{p.tag}</span><span lang={lang}>{T.read(minutes(p))}</span></span>
+            <a class="bl-card" href={postHref(p)} lang={postLang(p)}>
+              <span class="bl-meta"><span class="bl-pill">{p.tag}</span>{postLang(p) !== lang && <span class="bl-pill">SQ</span>}<span lang={lang}>{T.read(minutes(p))}</span></span>
               <span class="bl-card__title">{p.title}</span>
               <span class="bl-card__text">{plain(p.excerpt)}</span>
               <span class="bl-card__foot"><span lang={lang}>{date(`${p.publishedAt}T12:00:00Z`, lang)}</span><span class="bl-card__arrow" aria-hidden="true">→</span></span>

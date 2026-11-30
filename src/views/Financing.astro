@@ -1,0 +1,143 @@
+---
+// /financim, /en/financing (audit #40, 2026-11-30): the general ways to pay for a system: what checkout offers today
+// (the cash-on-delivery cap from Settings), bank loans and what to ask, the EBRD GEFF programme linked to its official
+// page, instalments only on request, and a worked example of the instalment formula with assumed rates. Laid out
+// like a blog article (blog.css): contents beside the text on wide screens, notes by kind, the slate "next step" band.
+import Site from '../layouts/Site.astro';
+import '../styles/blog-cards.css';
+import '../styles/blog.css';
+import { date, href, other, type Lang } from '../lib/i18n';
+import { lekLong } from '../lib/money';
+import { codLimit } from '../lib/checkout-view';
+import { GEFF_CHECKED, GEFF_URL, tf } from '../i18n/financing';
+import { tp } from '../i18n/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tf(lang);
+const limit = await codLimit();
+const site = Astro.site?.origin ?? Astro.url.origin;
+
+// the worked example: an annuity at assumed rates, computed here so the figures always match the formula
+const AMOUNT = 600_000;
+const YEARS = 5;
+const example = [6, 8, 10].map((rate) => {
+  const i = rate / 100 / 12;
+  const n = YEARS * 12;
+  const m = (AMOUNT * i) / (1 - (1 + i) ** -n);
+  return { rate, monthly: Math.round(m / 10) * 10, total: Math.round((m * n) / 100) * 100 };
+});
+const S = t.sections;
+const ids = { pay: 'pagesa', loan: 'kredia', green: 'programet', instal: 'kestet', math: 'llogaritja' } as const;
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: t.title,
+    description: t.description,
+    inLanguage: lang,
+    url: site + href(lang, 'financing'),
+    publisher: { '@id': `${site}/#org` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tp(lang).crumbsHome, item: site + href(lang, 'home') },
+      { '@type': 'ListItem', position: 2, name: t.crumb, item: site + href(lang, 'financing') },
+    ],
+  },
+];
+---
+<Site lang={lang} title={t.title} bareTitle={t.title.length + 14 > 65} description={t.description} alternate={href(other(lang), 'financing')} jsonld={jsonld}>
+  <article class="bp" aria-labelledby="fin-h1">
+    <header class="wrap bp-head">
+      <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
+        <ol class="crumbs"><li><a href={href(lang, 'home')}>{tp(lang).crumbsHome}</a></li><li aria-current="page">{t.crumb}</li></ol>
+      </nav>
+      <p class="bl-meta"><span class="bl-pill bl-pill--sun">{t.eyebrow}</span></p>
+      <h1 class="bp-title" id="fin-h1">{t.h1}</h1>
+      <p class="bp-lede">{t.lede}</p>
+    </header>
+
+    <div class="wrap bp-layout">
+      <nav class="bp-toc" aria-labelledby="fin-toc-h">
+        <h2 class="eyebrow" id="fin-toc-h">{t.toc}</h2>
+        <ol>
+          {(Object.keys(ids) as (keyof typeof ids)[]).map((k) => <li><a href={`#${ids[k]}`}>{S[k]}</a></li>)}
+        </ol>
+      </nav>
+
+      <div class="bp-body">
+        <section id={ids.pay} aria-labelledby="fin-pay-h" tabindex="-1">
+          <h2 id="fin-pay-h">{S.pay}</h2>
+          <p>{t.pay.intro}</p>
+          <ul>
+            <li>{t.pay.cod(lekLong(limit, lang))}</li>
+            <li>{t.pay.bank}</li>
+            <li>{t.pay.card}</li>
+          </ul>
+        </section>
+
+        <section id={ids.loan} aria-labelledby="fin-loan-h" tabindex="-1">
+          <h2 id="fin-loan-h">{S.loan}</h2>
+          <p>{t.loan.intro}</p>
+          <h3 class="eyebrow">{t.loan.askTitle}</h3>
+          <ol>{t.loan.ask.map((a) => <li>{a}</li>)}</ol>
+          <aside class="bp-note bp-note--tip">
+            <p class="bp-note__kind mono">{t.tags.tip}</p>
+            <p>{t.loan.offer} <a href={href(lang, 'quote', {}, { projekt: 'solar' })}>{t.next.quote}</a></p>
+          </aside>
+        </section>
+
+        <section id={ids.green} aria-labelledby="fin-green-h" tabindex="-1">
+          <h2 id="fin-green-h">{S.green}</h2>
+          <p>{t.green.p1}</p>
+          <p><a href={GEFF_URL} rel="noopener external">{t.green.link}</a> <span class="bp-host mono">ebrdgeff.com · {t.green.checked(date(`${GEFF_CHECKED}T12:00:00Z`, lang))}</span></p>
+          <aside class="bp-note bp-note--warning">
+            <p class="bp-note__kind mono">{t.tags.warning}</p>
+            <p>{t.green.p2}</p>
+          </aside>
+        </section>
+
+        <section id={ids.instal} aria-labelledby="fin-instal-h" tabindex="-1">
+          <h2 id="fin-instal-h">{S.instal}</h2>
+          <p>{t.instal.p}</p>
+        </section>
+
+        <section id={ids.math} aria-labelledby="fin-math-h" tabindex="-1">
+          <h2 id="fin-math-h">{S.math}</h2>
+          <p>{t.math.intro} <a href={href(lang, 'calculator')}>{t.next.calc}</a></p>
+          <p class="mono">{t.math.formula}</p>
+          <h3 class="eyebrow">{t.math.exampleTitle}</h3>
+          <p>{t.math.exampleIntro(lekLong(AMOUNT, lang), YEARS)}</p>
+          <div class="bp-table" role="region" aria-label={t.math.exampleTitle} tabindex="0">
+            <table>
+              <thead><tr>{t.math.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>
+                {example.map((e) => <tr><th scope="row">{e.rate}%</th><td>{lekLong(e.monthly, lang)}</td><td>{lekLong(e.total, lang)}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <aside class="bp-note bp-note--assumption">
+            <p class="bp-note__kind mono">{t.tags.assumption}</p>
+            <p>{t.math.note}</p>
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <aside class="bp-next on-ink" aria-labelledby="fin-next-h">
+      <div class="wrap bp-next__in">
+        <h2 class="bp-next__title" id="fin-next-h">{S.next}</h2>
+        <p>{t.next.p}</p>
+        <ul class="bp-next__tools" role="list">
+          <li><a class="btn" href={href(lang, 'quote', {}, { projekt: 'solar' })}>{t.next.quote} <span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a class="btn" href={href(lang, 'calculator')}>{t.next.calc} <span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a class="btn" href={href(lang, 'packages')}>{t.next.packages} <span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </aside>
+  </article>
+</Site>

@@ -1,0 +1,239 @@
+{
+  "slug": "albania-electricity-tariffs-2026",
+  "translationOf": "tarifat-e-energjise-elektrike-2026",
+  "title": "Electricity prices in Albania in 2026: the household tariffs",
+  "description": "ERE’s tariffs for 2026: 8.5 ALL/kWh up to 700 kWh a month and 9.5 ALL/kWh above that threshold. Here is what a household saves for every kWh it produces itself.",
+  "excerpt": "What households pay for electricity in 2026, how the 700 kWh threshold works, what changed in 2025 and what every kWh you produce yourself with solar panels is worth.",
+  "tag": "Tariffs",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "electricity price Albania 2026",
+    "Albania electricity tariffs",
+    "how much does 1 kWh cost in Albania",
+    "household electricity price Albania",
+    "ERE tariff 2026",
+    "electricity bill over 700 kWh",
+    "how much does solar save Albania"
+  ],
+  "lede": "In 2026, households supplied by the Universal Service Supplier (FSHU) pay 8.5 ALL/kWh when they use up to 700 kWh a month and 9.5 ALL/kWh for the whole month’s consumption when they go over that threshold, under ERE Decision no. 322 of 15.12.2025 [1]. ERE’s January 2025 notice gives these prices without VAT [3] and we assume the same holds for 2026; with 20% VAT they become 10.2 and 11.4 ALL/kWh (our calculation). The structure is the same as the one that came into force on 1 February 2025 [2]. Every kWh you produce and use yourself saves you at least this price, and more if it keeps you under the 700 kWh monthly threshold, while for the surplus that goes to the grid we have not yet found a published compensation price.",
+  "sections": [
+    {
+      "id": "household-tariffs-2026",
+      "h2": "What are the electricity tariffs in 2026?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For households there are two prices: 8.5 ALL/kWh up to 700 kWh a month and 9.5 ALL/kWh above that threshold. They apply from 1 January to 31 December 2026 and were approved by ERE Decision no. 322 of 15.12.2025 [1]."
+        },
+        {
+          "type": "p",
+          "text": "The table below sums up the FSHU’s main customer categories. The VAT column is our calculation at the standard 20% VAT rate."
+        },
+        {
+          "type": "table",
+          "caption": "FSHU prices for 2026, ALL/kWh (source: ERE [1]; VAT column: our calculation; for non-household categories we assume the prices are without VAT (see the note))",
+          "head": ["Category", "Without VAT", "With 20% VAT", "At peak hours"],
+          "rows": [
+            ["Households, up to 700 kWh a month", "8.5", "10.2", "—"],
+            ["Households, over 700 kWh a month (for all consumption)", "9.5", "11.4", "—"],
+            ["Common areas of apartment blocks (lighting, pumps, lifts)", "9.5", "11.4", "—"],
+            ["Non-household customers connected at 0.4 kV", "14", "16.8", "16.1"],
+            ["Electric-vehicle charging points over 11 kW, at 0.4 kV", "22", "26.4", "25.3"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Peak hours apply only to the categories that have a peak price: from 1 November to 31 March, 18:00–22:00, and from 1 April to 31 October, 19:00–23:00 [1]. Households have no separate peak price. Businesses usually deduct VAT, so for them the price of 14 ALL/kWh applies."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "ERE’s board notice of 08.01.2025 gives the household prices, 8.5 and 9.5 ALL/kWh, without VAT [3]. The 2026 table repeats the same values but again does not say whether they include VAT [1]. We assume the basis is the same; check it on your bill. We also assume the business and charging-point prices are without VAT; the sources do not say so explicitly."
+        }
+      ]
+    },
+    {
+      "id": "the-700-kwh-threshold",
+      "h2": "How does the 700 kWh monthly threshold work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The threshold is not applied in steps: if you use 701 kWh or more in a month, the whole of that month’s consumption is billed at 9.5 ALL/kWh, from the first kWh [1]. This means a few kWh over the threshold can raise the bill noticeably."
+        },
+        {
+          "type": "p",
+          "text": "An example (our calculation, without VAT): 750 kWh in a month cost 750 × 9.5 = 7,125 ALL, while 700 kWh cost 700 × 8.5 = 5,950 ALL. The difference is 1,175 ALL for just 50 kWh, or 23.5 ALL per kWh. With 20% VAT the bills become 8,550 and 7,140 ALL, and the difference grows to 1,410 ALL."
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "According to ERE’s annual report for 2025, about 87% of household customers use less than 700 kWh a month [4]."
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "If you often go over 700 kWh in winter or summer, the energy you produce yourself in those months is worth more than the tariff, because it can bring you back under the threshold. You find your monthly consumption on your past bills."
+        }
+      ]
+    },
+    {
+      "id": "network-tariffs-and-vat",
+      "h2": "What are the network tariffs and VAT?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Besides the retail prices, ERE also approves the tariffs for transmitting and distributing electricity. In the same 2026 table they are as follows [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Transmission tariff (OST): 0.85 ALL/kWh (Decision no. 279 of 16.12.2024), valid from 1 January 2025 to 31 December 2027.",
+            "Distribution tariff at 0.4 kV: 6.42 ALL/kWh; at 20/10/6 kV: 3.99 ALL/kWh; at 35 kV: 1.55 ALL/kWh (Decision no. 312 of 12.12.2025).",
+            "Fixed fee for a “zero” meter reading: 200 ALL a month.",
+            "Reactive energy: 1.92 ALL/kVArh."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "ERE’s table gives the distribution tariffs, the fixed fee for a “zero” reading and the reactive energy price (Decision no. 312) as valid only from 1 January to 30 April 2026. Up to 23 October 2026 we found no newer table on ERE’s tariffs page, so the distribution tariff after 1 May 2026 is not verified. Nor have we verified how these tariffs appear on a household bill."
+        },
+        {
+          "type": "p",
+          "text": "The standard VAT rate in Albania is 20%. Assuming ERE’s household prices are without VAT, in this article we give every figure both without and with VAT (our calculation)."
+        }
+      ]
+    },
+    {
+      "id": "what-changed-in-2025",
+      "h2": "What changed in 2025?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The current structure, with two prices and the 700 kWh threshold, was set by ERE Decision no. 10 of 08.01.2025 and applied from 1 February to 31 December 2025 [2]. For 2026 ERE kept the same values [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Before Decision no. 10, prices were set by ERE Decision no. 74 of 13.04.2022, whose validity was extended to 31.01.2025 [2].",
+            "The price for non-household customers at 0.4 kV stayed at 14 ALL/kWh [4].",
+            "Decision no. 255 of 15.10.2025 added, from 1 November 2025, a new tariff for electric-vehicle charging points over 11 kW: 22 ALL/kWh and 25.3 ALL/kWh at peak hours. Home chargers up to 11 kW still pay the price of the customer’s category [4]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "We have not verified exactly what households paid before 1 February 2025. ERE’s annual report is not consistent either: in one place it calls the 8.5 ALL/kWh price a “reduction”, in another it says it “remained” the same [4]."
+        },
+        {
+          "type": "p",
+          "text": "For comparison, ERE quotes Eurostat data for 2025: the average household price in the countries of the region was 13.16 ALL/kWh without VAT [4]."
+        }
+      ]
+    },
+    {
+      "id": "saving-per-kwh",
+      "h2": "How much do you save for every kWh you produce yourself?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every kWh your panels produce and you use at home is a kWh you do not buy from the grid. For a household under the 700 kWh threshold that is worth 10.2 ALL including VAT, and above the threshold 11.4 ALL (our calculation from ERE’s prices [1])."
+        },
+        {
+          "type": "p",
+          "text": "The table shows the yearly saving for 1 kWp of panels at the optimal orientation in a few cities, from the production calculated by the European Commission’s PVGIS [8]."
+        },
+        {
+          "type": "table",
+          "caption": "First-year saving for 1 kWp, if all of the energy is used at home (our calculation)",
+          "head": ["City", "Production, kWh/kWp a year", "Saving at 10.2 ALL/kWh", "Saving at 11.4 ALL/kWh"],
+          "rows": [
+            ["Tirana", "1,435", "14,637 ALL", "16,359 ALL"],
+            ["Durrës", "1,517", "15,473 ALL", "17,294 ALL"],
+            ["Fier", "1,521", "15,514 ALL", "17,339 ALL"],
+            ["Shkodër", "1,428", "14,566 ALL", "16,279 ALL"],
+            ["Korçë", "1,371", "13,984 ALL", "15,629 ALL"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The calculation assumes that 100% of the energy produced is used at home, that the panels are at the optimal orientation and that it is the first year of operation. We assume production falls by about 0.5% a year (the median of measurements according to Jordan & Kurtz, NREL, 2013) [10], so the 25-year average is about 94% of the first year’s production (our calculation). The real saving depends on how much energy you use during the day."
+        },
+        {
+          "type": "p",
+          "text": "To see the figures for your own roof and consumption, use the [solar calculator](/en/solar-calculator). You also find the figures for your city on pages such as [solar energy in Tirana](/en/solar-energy/tirane)."
+        }
+      ]
+    },
+    {
+      "id": "surplus-to-the-grid",
+      "h2": "And the energy that goes to the grid?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For the surplus self-producers feed into the grid we have not yet found a published compensation price. According to pv magazine, the May 2026 rules set the compensation procedure with net billing [9]; we have not found a published price in ALL/kWh for the surplus. That is why we advise sizing a system on your own consumption, not on selling the surplus."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Law no. 24/2023 provides for self-producers up to 500 kW a net-billing scheme, in which ERE sets the price of injected energy under a methodology approved by the Council of Ministers [5].",
+            "ERE’s page for self-producers says the surplus is compensated under the rules approved by ERE, but gives no price [6].",
+            "Instruction no. 3 of 20.06.2019 provided that, until the methodology was approved, the monthly surplus goes to the FSHU without compensation [7]. We have not verified whether this point still applies after the new 2026 rules.",
+            "The draft decision on the price methodology for self-producers was sent for comments on 19 December 2025 and, according to ERE’s annual report (March 2026), was in the final approval process [4]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "According to pv magazine, the rules for compensating self-producers with net billing were adopted in May 2026 [9], but we have not found how many ALL/kWh are paid for the surplus. In the calculator we count the energy that goes to the grid at 0 ALL until a price is published."
+        },
+        {
+          "type": "p",
+          "text": "If you are unsure about the size of the system or about a battery that stores the day’s energy for the evening, fill in the [Which system do I need](/en/which-system) questionnaire or [request a quote](/en/request-a-quote)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does 1 kWh of electricity cost households in 2026?",
+      "a": "Under ERE Decision no. 322, households pay 8.5 ALL/kWh without VAT when they use up to 700 kWh a month and 9.5 ALL/kWh when they go over that threshold. With 20% VAT these prices become 10.2 and 11.4 ALL/kWh."
+    },
+    {
+      "q": "If I go over 700 kWh in a month, do I pay 9.5 ALL only for the extra kWh?",
+      "a": "No. When the month’s consumption reaches 701 kWh or more, the whole of that month’s consumption is billed at 9.5 ALL/kWh, from the first kWh."
+    },
+    {
+      "q": "Did electricity tariffs change in 2026?",
+      "a": "Not for households. For 2026 ERE kept the same prices and the same 700 kWh threshold that applied from 1 February 2025."
+    },
+    {
+      "q": "How much does a household save with solar panels for every kWh?",
+      "a": "Every kWh you produce and use yourself saves you the price you would otherwise pay, that is 10.2 or 11.4 ALL including VAT. In Tirana 1 kWp produces about 1,435 kWh a year, which by our calculation is worth about 14,600 ALL in the first year."
+    },
+    {
+      "q": "Is the energy the panels feed into the grid paid for?",
+      "a": "We have not yet found a published compensation price for self-producers. Instruction no. 3/2019 provided that the monthly surplus goes to the FSHU without payment until the methodology is approved; for the May 2026 net-billing rules we have not found a published price. So a system should be sized mainly on your own consumption."
+    }
+  ],
+  "sources": [
+    { "label": "ERE, electricity and natural gas tariffs and prices for 2026", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "ERE, Decision no. 10 of 08.01.2025", "url": "https://ere.gov.al/media/files/2025/01/13/Vendim_Nr_10_2025.pdf" },
+    { "label": "ERE, notice of the board meeting, 08.01.2025", "url": "https://ere.gov.al/media/files/2025/01/09/Njoftim_Mbledhje_Bordi_nr._02_dt._08.01.2025.pdf" },
+    { "label": "ERE, Annual Report 2025 (English edition)", "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf" },
+    { "label": "Law no. 24/2023 “On the promotion of the use of energy from renewable sources” (ERE’s translation)", "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf" },
+    { "label": "ERE, page for self-producers", "url": "https://ere.gov.al/sq/eficence/veteprodhuesi" },
+    { "label": "Ministry of Infrastructure and Energy, Instruction no. 3 of 20.06.2019", "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "European Commission, JRC PVGIS", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc" },
+    { "label": "pv magazine, Albania’s solar market shifts toward storage, market integration, 27.08.2026", "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/" },
+    { "label": "Jordan & Kurtz, Photovoltaic Degradation Rates — An Analytical Review, NREL, 2013", "url": "https://www.osti.gov/biblio/1045052" }
+  ],
+  "related": [
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Renewable energy guide", "href": "/en/renewable-energy" },
+    { "label": "Which system do I need", "href": "/en/which-system" },
+    { "label": "Solar packages", "href": "/en/solar-packages" }
+  ],
+  "shopCategories": ["solar-panels", "batteries", "energy-monitoring"]
+}

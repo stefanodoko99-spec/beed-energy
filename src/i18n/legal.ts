@@ -179,6 +179,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Kërkesat për ofertë: të njëjtat të dhëna kontakti, përshkrimi i projektit, buxheti nëse e jepni, dhe mesazhet e bisedës.',
             'Aplikimet e shitësve: emri i biznesit, NIPT-i, personi i kontaktit, telefoni, emaili dhe mesazhi.',
             'Mesazhet e kontaktit dhe njoftimet për çmimin: emri, emaili ose telefoni dhe teksti.',
+            'Buletini: emaili, gjuha, faqja ku u regjistruat, data dhe teksti i pëlqimit që pranuat, data e konfirmimit dhe, nëse çregjistroheni, data e çregjistrimit.',
             'Të dhëna teknike: adresa IP mbahet përkohësisht në kujtesën e serverit për të kufizuar dërgimet e shumta të formularëve; nuk ruhet në bazën e të dhënave.',
           ],
         },
@@ -189,7 +190,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Për të kryer porosinë ose kërkesën tuaj: baza është kontrata (neni 7).',
             'Për faturat dhe kontabilitetin: detyrim ligjor.',
             'Për sigurinë e faqes dhe parandalimin e abuzimit: interes legjitim.',
-            'Për email ose SMS marketingu: vetëm me pëlqimin tuaj të veçantë, të dhënë në një kuti që nuk është e shënuar paraprakisht. Pëlqimin mund ta tërhiqni kur të doni. Sot nuk dërgojmë mesazhe marketingu.',
+            'Për email ose SMS marketingu: vetëm me pëlqimin tuaj të veçantë, të dhënë në një kuti që nuk është e shënuar paraprakisht. Pëlqimin mund ta tërhiqni kur të doni. Buletinin me email e dërgojmë vetëm pasi ta konfirmoni adresën nga lidhja që ju dërgojmë, dhe çdo email ka lidhjen për t’u çregjistruar.',
           ],
         },
         {
@@ -412,6 +413,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Quote requests: the same contact details, the project description, the budget if you give one, and the thread’s messages.',
             'Seller applications: business name, NIPT, contact person, phone, email and message.',
             'Contact messages and price alerts: name, email or phone and the text.',
+            'Newsletter: the email, language, the page you signed up on, the date and the consent wording you accepted, the confirmation date and, if you unsubscribe, the date you did.',
             'Technical data: the IP address is held briefly in the server’s memory to limit repeated form posts; it is not stored in the database.',
           ],
         },
@@ -422,7 +424,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'To carry out your order or request: the basis is the contract (Art. 7).',
             'For invoices and accounting: legal obligation.',
             'For site security and abuse prevention: legitimate interest.',
-            'For marketing email or SMS: only with your separate consent, given in a box that is not ticked in advance. You can withdraw it at any time. Today we send no marketing messages.',
+            'For marketing email or SMS: only with your separate consent, given in a box that is not ticked in advance. You can withdraw it at any time. We send the email newsletter only after you confirm your address from the link we send you, and every email carries an unsubscribe link.',
           ],
         },
         {

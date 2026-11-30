@@ -16,7 +16,7 @@ import { mediaSrcset } from '../lib/photo';
 import VoltMark from '../components/VoltMark.astro';
 import HomeTeasers from '../components/HomeTeasers.astro';
 import '../styles/blog-cards.css';
-import { POSTS, minutes, plain } from '../lib/blog';
+import { minutes, plain, postHref, postLang, postsFor } from '../lib/blog';
 import { energyLines } from '../lib/energy-line';
 import { groupCategories } from '../lib/energy-nav';
 import { keepAcronyms } from '../lib/nobreak';
@@ -114,7 +114,7 @@ const catHref = (c: Cat) => href(lang, 'category', { slug: lang === 'sq' ? c.slu
 const yieldTxt = tirana ? num(tirana.pv_yield, 0, lang) : '';
 const scene = (name: string) => sceneSet(name, [960, 1440, 2048]);
 
-const latestPosts = POSTS.slice(0, 3);
+const latestPosts = postsFor(lang).slice(0, 3);
 const shelfGroups = groupCategories(cats.filter((c) => Number(c.product_count) > 0));
 const jsonld = [
   {
@@ -506,11 +506,11 @@ const jsonld = [
         <h2 class="title home-blog__title" id="home-blog-h">{lang === 'sq' ? 'Nga blogu' : 'From the blog'}</h2>
         <a class="btn btn--ghost" href={href(lang, 'blog')}>{lang === 'sq' ? 'Të gjithë artikujt' : 'All articles'} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
-      {lang === 'en' && <p class="bl-note"><span class="bl-pill">SQ</span> The articles are written in Albanian.</p>}
+      {latestPosts.some((p) => postLang(p) !== lang) && <p class="bl-note"><span class="bl-pill">SQ</span> Some articles are written in Albanian.</p>}
       <ul class="bl-grid" role="list">
         {latestPosts.map((p) => (
           <li>
-            <a class="bl-card" href={href(lang, 'blogPost', { slug: p.slug })} lang="sq">
+            <a class="bl-card" href={postHref(p)} lang={postLang(p)}>
               <span class="bl-meta"><span class="bl-pill">{p.tag}</span><span lang={lang}>{minutes(p)} {lang === 'sq' ? 'min lexim' : 'min read'}</span></span>
               <span class="bl-card__title">{p.title}</span>
               <span class="bl-card__text">{plain(p.excerpt)}</span>

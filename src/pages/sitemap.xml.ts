@@ -6,9 +6,9 @@
 import type { APIRoute } from 'astro';
 import { all } from '../lib/db';
 import { href, type RouteKey } from '../lib/i18n';
-import { POSTS } from '../lib/blog';
+import { POSTS, englishOf } from '../lib/blog';
 
-const STATIC: RouteKey[] = ['home', 'shop', 'guide', 'packages', 'calculator', 'sellers', 'sell', 'quote', 'about', 'contact', 'terms', 'privacy', 'quiz', 'builder', 'installers', 'projects', 'blog'];
+const STATIC: RouteKey[] = ['home', 'shop', 'guide', 'packages', 'calculator', 'sellers', 'sell', 'quote', 'about', 'contact', 'terms', 'privacy', 'quiz', 'builder', 'installers', 'projects', 'blog', 'financing'];
 // 'track' (order tracking) is a utility form with no content of its own: noindex, and not listed here.
 
 type Entry = { sq: string; en: string | null; lastmod?: string | null }; // en null: the page is in Albanian only (blog articles)
@@ -43,7 +43,10 @@ export const GET: APIRoute = async ({ url, site }) => {
   const cities = await all<{ slug: string }>('SELECT slug FROM cities WHERE pv_yield IS NOT NULL ORDER BY sort');
   for (const c of cities) entries.push({ sq: href('sq', 'solarCity', { slug: c.slug }), en: href('en', 'solarCity', { slug: c.slug }) });
 
-  for (const p of POSTS) entries.push({ sq: href('sq', 'blogPost', { slug: p.slug }), en: null, lastmod: p.updatedAt ?? p.publishedAt });
+  for (const p of POSTS) {
+    const en = englishOf(p.slug); // translated articles are a pair; the rest are Albanian only
+    entries.push({ sq: href('sq', 'blogPost', { slug: p.slug }), en: en ? href('en', 'blogPost', { slug: en.slug }) : null, lastmod: p.updatedAt ?? p.publishedAt });
+  }
 
   const alternates = (e: Entry) =>
     e.en === null

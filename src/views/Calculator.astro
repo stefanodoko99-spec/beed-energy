@@ -5,6 +5,7 @@ import Site from '../layouts/Site.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import AlbaniaMap from '../components/AlbaniaMap.astro';
 import ReadMore from '../components/ReadMore.astro';
+import Newsletter from '../components/Newsletter.astro';
 import '../styles/pages.css';
 import '../styles/compat.css';
 import { href, other, type Lang } from '../lib/i18n';
@@ -141,6 +142,7 @@ const jsonld = {
       {out.ok ? <Fragment set:html={calcResultsHtml(out, lang)} /> : <h2 class="title" id="res-h">{t.result}</h2>}
     </section>
   </div>
+  <div class="wrap calc-nl"><Newsletter lang={lang} source="calculator" /></div>
 
   <section class="wrap section calc-how" aria-labelledby="how-h">
     <div class="calc-how__text">

@@ -1,0 +1,179 @@
+{
+  "slug": "sistem-on-grid-hibrid-apo-off-grid",
+  "title": "Sistem on-grid, hibrid apo off-grid: cilin të zgjidhni",
+  "description": "Dallimet mes sistemit diellor të lidhur me rrjetin, sistemit hibrid me bateri dhe sistemit të pavarur nga rrjeti, dhe cili i përshtatet shtëpisë suaj në Shqipëri.",
+  "excerpt": "Një sistem on-grid është më i thjeshti dhe më i liri, një sistem hibrid ruan energjinë për mbrëmjen dhe mund t’ju furnizojë gjatë ndërprerjeve, ndërsa një sistem off-grid punon pa rrjet fare. Ja si të zgjidhni.",
+  "tag": "Sisteme",
+  "publishedAt": "2026-11-09",
+  "keywords": [
+    "sistem on-grid apo off-grid",
+    "sistem diellor hibrid",
+    "inverter hibrid me bateri",
+    "sistem fotovoltaik i lidhur me rrjetin",
+    "panele diellore pa rrjet",
+    "sistem off-grid për shtëpi",
+    "a punojnë panelet kur ikin dritat"
+  ],
+  "lede": "Për shumicën e shtëpive në Shqipëri që janë të lidhura me rrjetin, zgjedhja është mes një sistemi on-grid dhe një sistemi hibrid. Sistemi on-grid ka panele dhe një inverter që e dërgon energjinë në shtëpi dhe tepricën në rrjet; është më i thjeshti, por fiket kur ndërpritet rrjeti [4]. Sistemi hibrid shton një bateri: energjinë e ditës e përdorni në mbrëmje dhe, nëse instalimi e lejon, mund t’ju furnizojë edhe gjatë ndërprerjeve [4][5]. Meqë sipas rregullave që kemi gjetur teprica që i jepni rrjetit ende nuk paguhet [2][3], bateria ka më shumë vlerë se zakonisht. Sistemi off-grid, pa rrjet fare, ka kuptim kryesisht aty ku rrjeti nuk arrin.",
+  "sections": [
+    {
+      "id": "tre-llojet",
+      "h2": "Cilat janë tre llojet e sistemeve diellore?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dallimi kryesor është lidhja me rrjetin dhe prania e baterisë. Panelet mund të jenë të njëjta; ndryshojnë inverteri, bateria dhe mënyra e instalimit."
+        },
+        {
+          "type": "table",
+          "caption": "Tre llojet e sistemeve, shkurt",
+          "head": ["Lloji", "Çfarë ka", "Kur ndërpritet rrjeti", "Për kë është"],
+          "rows": [
+            ["On-grid (i lidhur me rrjetin)", "Panele dhe inverter i lidhur me rrjetin", "Fiket, si çdo sistem pa funksion rezervë [4]", "Kush e përdor energjinë kryesisht gjatë ditës dhe do koston më të ulët"],
+            ["Hibrid", "Panele, inverter hibrid dhe bateri", "Mund të vazhdojë, nëse është instaluar me funksion rezervë [4][5]", "Kush përdor shumë energji në mbrëmje ose do rezervë gjatë ndërprerjeve"],
+            ["Off-grid (i pavarur)", "Panele, inverter që punon pa rrjet, bateri të mëdha, shpesh edhe gjenerator", "Nuk varet nga rrjeti", "Shtëpi ose objekte ku rrjeti nuk arrin"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "Jo çdo sistem diellor punon gjatë një ndërprerjeje. Sipas Fronius-it, për këtë duhet funksioni rezervë: inverteri shkëputet nga rrjeti dhe kalon në punë të pavarur, ndërsa për gjithë shtëpinë duhen edhe bateria dhe një pajisje komutimi [4]."
+        }
+      ]
+    },
+    {
+      "id": "on-grid",
+      "h2": "Sistemi on-grid: më i thjeshti dhe më i liri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Në një sistem on-grid, energjia e paneleve shkon fillimisht te pajisjet që punojnë në shtëpi. Kur panelet prodhojnë më shumë se sa përdorni, teprica kalon në rrjet përmes matësit dypalësh që kërkon Udhëzimi 3/2019 [2]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Përparësia: ka më pak pajisje, prandaj kushton më pak dhe kërkon më pak mirëmbajtje.",
+            "Kufizimi: kursen vetëm energjinë që e përdorni në orët kur dielli prodhon. Sipas Udhëzimit 3/2019, teprica mbi konsumin e muajit i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [2]; sipas ERE-s, në mars 2026 kjo metodologji ishte ende në miratim [3].",
+            "Gjatë ndërprerjes: inverteri fiket dhe shtëpia mbetet pa energji, edhe kur bie diell [4]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Nëse mendoni të shtoni bateri më vonë, zgjidhni që tani një inverter hibrid ose „gati për bateri”. Kështu nuk ju duhet ta ndërroni inverterin kur të shtoni baterinë."
+        }
+      ]
+    },
+    {
+      "id": "hibrid",
+      "h2": "Sistemi hibrid: energjia e ditës për mbrëmjen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Inverteri hibrid menaxhon njëkohësisht panelet, baterinë dhe rrjetin. Gjatë ditës mbush baterinë me tepricën, në mbrëmje e shkarkon atë në shtëpi dhe vetëm kur bateria bosh merr energji nga rrjeti."
+        },
+        {
+          "type": "p",
+          "text": "Funksioni rezervë nuk vjen gjithmonë vetvetiu. Huawei SUN2000-10KTL-M1, për shembull, jep energji pa rrjet vetëm përmes pajisjes BackupBox-B1, deri në 3 300 VA [5]. Fronius GEN24 ka si standard funksionin PV Point, që furnizon vetëm disa pajisje njëfazore nga një prizë e caktuar, edhe pa bateri kur ka diell; për gjithë shtëpinë duhen bateria dhe një pajisje komutimi për Full Backup [4]. Deye SUN-10K-SG04LP3-EU punon me bateri 48 V (40–60 V) dhe sipas prodhuesit punon edhe në rrjet, edhe pa rrjet [6]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Përparësia: përdorni vetë një pjesë më të madhe të prodhimit dhe, me instalimin e duhur, keni energji gjatë ndërprerjeve.",
+            "Kufizimi: bateria e rrit koston dhe duhet të jetë e përputhshme me inverterin; jo çdo bateri punon me çdo inverter hibrid.",
+            "Sa ruani: vlera e çdo kWh të ruajtur është sa çmimi që do ta paguanit në rrjet. Për familjet, ERE-ja cakton 8,5 lekë/kWh deri në 700 kWh në muaj dhe 9,5 lekë/kWh mbi këtë prag, për gjithë konsumin e muajit [7]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Sipas pv magazine, në maj 2026 u nxorën rregulla për kompensimin e vetëprodhuesve me faturim neto [8], por një çmim të publikuar në lekë/kWh për tepricën nuk e kemi gjetur. Nëse teprica fillon të paguhet, përfitimi nga bateria zvogëlohet."
+        }
+      ]
+    },
+    {
+      "id": "off-grid",
+      "h2": "Sistemi off-grid: kur nuk keni rrjet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Një sistem off-grid nuk lidhet me rrjetin. Gjithë energjia që përdorni vjen nga panelet dhe nga bateria, prandaj sistemi duhet të përmasohet për ditët më të shkurtra dhe me re të dimrit, jo për mesataren e vitit."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ka kuptim për një shtëpi në fshat, një stallë, një pompë uji ose një objekt ku lidhja me rrjetin mungon ose kushton shumë.",
+            "Kërkon bateri më të mëdha dhe shpesh një gjenerator për ditët pa diell; disa inverterë hibridë, si Deye SG04LP3, mund të ruajnë në bateri edhe energjinë e një gjeneratori me naftë [6].",
+            "Për një shtëpi që tashmë ka rrjet, zakonisht nuk ka kuptim ta shkëpusni: sistemi hibrid ju jep rezervën pa humbur sigurinë e rrjetit."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Prodhimi i paneleve në dimër është shumë më i ulët se në verë. Për të parë ndryshimin muaj pas muaji në qytetin tuaj, përdorni [kalkulatorin diellor](/kalkulatori-diellor), që merr të dhënat nga PVGIS-i i Komisionit Evropian."
+        }
+      ]
+    },
+    {
+      "id": "si-te-zgjidhni",
+      "h2": "Si të zgjidhni?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nisuni nga tri pyetje: kur e përdorni energjinë, sa ju shqetësojnë ndërprerjet dhe sa është buxheti. Përgjigjet ju çojnë zakonisht te njëri nga rastet më poshtë."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Jeni në shtëpi gjatë ditës, ndërprerjet janë të rralla dhe doni koston më të ulët: zgjidhni on-grid, mundësisht me inverter gati për bateri.",
+            "Shumicën e energjisë e përdorni në mbrëmje ose ju duhen pajisje që të punojnë gjatë ndërprerjeve: zgjidhni hibrid me bateri dhe kërkoni që oferta të shkruajë cilat qarqe furnizohen pa rrjet dhe me sa kW.",
+            "Objekti nuk ka rrjet ose lidhja kushton shumë: zgjidhni off-grid, me bateri dhe gjenerator rezervë."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Për një sistem të lidhur me rrjetin, madhësia caktohet nga konsumi juaj vjetor: Udhëzimi 3/2019 llogarit 1 400 kWh në vit për çdo kWp [2], ndërsa Ligji 24/2023 lejon vetëprodhues deri në 500 kW [1]. Hapat dhe dokumentet për lidhjen i gjeni te [si të bëheni vetëprodhues](/blog/si-te-beheni-vetprodhues-energjie), ndërsa për baterinë lexoni [kur ia vlen një bateri](/blog/bateria-per-shtepine-kur-ia-vlen)."
+        },
+        {
+          "type": "p",
+          "text": "Nëse nuk jeni të sigurt, plotësoni pyetësorin [Çfarë sistemi më duhet?](/cili-sistem), shikoni [paketat diellore](/paketa-diellore) ose [inverterët](/dyqani/invertere) dhe [bateritë](/dyqani/bateri) në dyqan. Për një ofertë për shtëpinë tuaj, [kërkoni ofertë](/kerko-oferte)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "A punojnë panelet diellore kur ikin dritat?",
+      "a": "Një sistem on-grid pa funksion rezervë fiket kur ndërpritet rrjeti. Për të pasur energji gjatë ndërprerjes ju duhet një inverter që punon pa rrjet, zakonisht një inverter hibrid me bateri dhe me pajisjen e duhur komutimi."
+    },
+    {
+      "q": "Cili është ndryshimi mes inverterit on-grid dhe inverterit hibrid?",
+      "a": "Inverteri on-grid e kthen energjinë e paneleve për shtëpinë dhe rrjetin. Inverteri hibrid bën të njëjtën gjë, por menaxhon edhe një bateri dhe, me instalimin e duhur, mund t’ju furnizojë kur bie rrjeti."
+    },
+    {
+      "q": "A mund ta kthej më vonë një sistem on-grid në hibrid?",
+      "a": "Po, nëse inverteri është hibrid ose „gati për bateri”: atëherë mjafton të shtoni një bateri të përputhshme. Me një inverter vetëm on-grid, zakonisht duhet një inverter i ri ose një bateri me inverterin e vet."
+    },
+    {
+      "q": "A ia vlen sistemi off-grid për një shtëpi që ka rrjet?",
+      "a": "Zakonisht jo. Një sistem off-grid kërkon bateri më të mëdha dhe shpesh gjenerator për dimrin. Një sistem hibrid ju jep rezervën gjatë ndërprerjeve pa hequr dorë nga rrjeti."
+    }
+  ],
+  "sources": [
+    { "label": "Ligji nr. 24/2023 për burimet e rinovueshme (përkthimi i ERE-s)", "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf" },
+    { "label": "Ministria e Infrastrukturës dhe Energjisë, Udhëzimi nr. 3, datë 20.6.2019", "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "ERE, Raporti vjetor 2025", "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf" },
+    { "label": "Fronius, zgjidhjet për energji rezervë (PV Point dhe Full Backup)", "url": "https://www.fronius.com/en/solar-energy/solar-solutions/backup-power" },
+    { "label": "Huawei SUN2000-10KTL-M1, specifikimet teknike", "url": "https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/" },
+    { "label": "Deye SUN-5-12K-SG04LP3-EU, fleta teknike", "url": "https://www.deyeinverter.com/deyeinverter/2024/10/21/datasheet_sun-5-12k-sg04lp3_241021_en.pdf" },
+    { "label": "ERE, tarifat dhe çmimet e energjisë elektrike për vitin 2026", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "pv magazine, 27.08.2026", "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/" }
+  ],
+  "related": [
+    { "label": "Çfarë sistemi më duhet?", "href": "/cili-sistem" },
+    { "label": "Paketat diellore", "href": "/paketa-diellore" },
+    { "label": "Ndërtoni sistemin", "href": "/nderto-sistemin" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
+  ],
+  "shopCategories": ["inverters", "batteries", "solar-panels"]
+}

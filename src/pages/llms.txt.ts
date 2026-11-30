@@ -7,7 +7,7 @@ import { all } from '../lib/db';
 import { categories } from '../lib/catalog';
 import { href, type RouteKey } from '../lib/i18n';
 import { FAQ } from '../content/renewables';
-import { POSTS, plain } from '../lib/blog';
+import { POSTS, POSTS_EN, plain } from '../lib/blog';
 
 const PAGES: [RouteKey, string][] = [
   ['shop', 'Shop: every product by category, with prices in lekë (ALL)'],
@@ -65,6 +65,10 @@ export const GET: APIRoute = async ({ url, site }) => {
     `Answers from the renewable-energy guide (${o}${href('en', 'guide')}#faq), each with its sources on that page.`,
     '',
     ...FAQ.flatMap((f) => [`### ${f.q.en}`, '', ...f.a.map((a) => a.en), '', `Sources: ${f.sources.map((s) => s.url).join(', ')}`, '']),
+    '## Blog articles in English',
+    '',
+    ...POSTS_EN.map((p) => `- [${p.title}](${o}${href('en', 'blogPost', { slug: p.slug })}) (${p.publishedAt}): ${plain(p.description)}`),
+    '',
     '## Blog articles (in Albanian)',
     '',
     ...POSTS.map((p) => `- [${p.title}](${o}${href('sq', 'blogPost', { slug: p.slug })}) (${p.publishedAt}): ${plain(p.description)}`),

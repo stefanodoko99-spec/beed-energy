@@ -1,0 +1,19 @@
+---
+// An English article (src/content/blog-en). An Albanian slug asked for under /en/blog goes to its English version when
+// there is one, else to the Albanian page; anything else is the 404 page.
+import BlogPost from '../../../views/BlogPost.astro';
+import { englishOf, enPostBySlug, postBySlug } from '../../../lib/blog';
+import { href } from '../../../lib/i18n';
+
+const slug = Astro.params.slug ?? '';
+const post = enPostBySlug(slug);
+if (!post) {
+  const sqPost = postBySlug(slug);
+  if (sqPost) {
+    const en = englishOf(sqPost.slug);
+    return Astro.redirect(en ? href('en', 'blogPost', { slug: en.slug }) : href('sq', 'blogPost', { slug: sqPost.slug }), 301);
+  }
+  return Astro.rewrite('/404');
+}
+---
+<BlogPost post={post} />

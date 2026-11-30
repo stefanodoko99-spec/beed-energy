@@ -1,0 +1,78 @@
+---
+// Newsletter opt-in (audit #44, 2026-11-30): under every blog article and under the calculator's result. A plain POST
+// to /api/newsletter that works without scripts; the answer comes back as ?buletin=<state>#buletini (no address in the
+// URL). Double opt-in: the visitor gets a confirmation e-mail first (lib/newsletter.ts). An unticked consent box is
+// refused, never assumed.
+import { CONSENT } from '../lib/newsletter';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; source: string; class?: string }
+const { lang, source, class: cls } = Astro.props;
+const sq = lang === 'sq';
+const state = Astro.url.searchParams.get('buletin');
+const back = (() => {
+  const u = new URL(Astro.url);
+  u.searchParams.delete('buletin');
+  return u.pathname + u.search;
+})();
+const W = sq
+  ? {
+      h: 'Udhëzuesit e rinj dhe ofertat, me email',
+      p: 'Rreth një email në muaj: artikujt e rinj për energjinë diellore dhe kursimin e energjisë, dhe paketat apo ofertat e reja. Pa spam.',
+      email: 'Emaili juaj',
+      submit: 'Regjistrohuni',
+      privacy: 'Si i përdorim të dhënat',
+      ok: 'Faleminderit. Ju dërguam një email: hapni lidhjen në të për ta konfirmuar abonimin. Pa konfirmim nuk ju shkruajmë.',
+      err: { email: 'Shkruani një adresë emaili të vlefshme.', consent: 'Për t’u regjistruar, shënoni kutinë e pëlqimit.', rate: 'Shumë përpjekje në pak kohë. Provoni përsëri pas disa minutash.' } as Record<string, string>,
+    }
+  : {
+      h: 'New guides and offers by e-mail',
+      p: 'About one e-mail a month: new articles on solar energy and saving energy, and new packages or offers. No spam.',
+      email: 'Your e-mail',
+      submit: 'Sign up',
+      privacy: 'How we use your data',
+      ok: 'Thank you. We have sent you an e-mail: open the link in it to confirm. Without confirmation we will not write to you.',
+      err: { email: 'Enter a valid e-mail address.', consent: 'To sign up, tick the consent box.', rate: 'Too many attempts in a short time. Try again in a few minutes.' } as Record<string, string>,
+    };
+const err = state && state !== 'ok' ? W.err[state] ?? null : null;
+const id = `nl-${source.replace(/[^a-z0-9]/g, '-').slice(0, 40)}`;
+---
+<section class:list={['nl', cls]} id="buletini" aria-labelledby={`${id}-h`} tabindex="-1">
+  <h2 class="nl__h" id={`${id}-h`}>{W.h}</h2>
+  <p class="nl__p">{W.p}</p>
+  {state === 'ok' ? (
+    <p class="notice notice--ok" role="status">{W.ok}</p>
+  ) : (
+    <form class="nl__form" method="post" action="/api/newsletter" novalidate>
+      {err && <p class="form-errors" role="alert">{err}</p>}
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="back" value={back} />
+      <div class="hp" aria-hidden="true"><label for={`${id}-website`}>Website</label><input id={`${id}-website`} name="website" tabindex="-1" autocomplete="off" /></div>
+      <div class="nl__row">
+        <div class="field nl__field">
+          <label for={`${id}-email`}>{W.email}</label>
+          <input class="input" id={`${id}-email`} name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="254" aria-invalid={state === 'email' ? 'true' : undefined} />
+        </div>
+        <button class="btn nl__go" type="submit">{W.submit}</button>
+      </div>
+      <label class="check nl__check"><input type="checkbox" name="consent" value="yes" required aria-invalid={state === 'consent' ? 'true' : undefined} /> <span>{CONSENT[lang]}</span></label>
+      <p class="nl__small"><a href={`${href(lang, 'privacy')}`}>{W.privacy}</a></p>
+    </form>
+  )}
+</section>
+
+<style>
+  .nl { position: relative; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: var(--radius-l); background: var(--sheet); box-shadow: inset 4px 0 0 var(--sun); scroll-margin-top: calc(var(--header-h, 80px) + 1rem); }
+  .nl:focus { outline: none; }
+  .nl > * + * { margin-top: 0.75rem; }
+  .nl__h { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; word-spacing: 0.08em; text-wrap: balance; }
+  .nl__p { margin: 0; color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+  .nl__form { display: grid; gap: 0.6rem; }
+  .nl__row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; }
+  .nl__field { flex: 1 1 15rem; min-width: 0; }
+  .nl__go { flex: none; }
+  .nl__check { font-size: 0.875rem; line-height: 1.45; color: var(--text-2); }
+  .nl__small { margin: 0; font-size: 0.8125rem; }
+  .nl__small a { color: var(--teal); }
+</style>

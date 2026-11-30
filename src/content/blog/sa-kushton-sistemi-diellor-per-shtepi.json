@@ -5,6 +5,7 @@
   "excerpt": "Sa kushton një sistem diellor 3, 5 ose 10 kWp, çfarë duhet të përfshijë çmimi dhe për sa vite shlyhet me tarifat e ERE-s për vitin 2026, me të gjitha supozimet të shpjeguara qartë.",
   "tag": "Kosto",
   "publishedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "keywords": [
     "sa kushton sistemi diellor",
     "panele diellore çmimi",
@@ -90,7 +91,7 @@
         },
         {
           "type": "p",
-          "text": "Te [paketat diellore](/paketa-diellore) të BeeD Energy shihni çmimin e pajisjeve sipas ofertave të shitësve, pa montimin, kabllot, instalimin dhe lejet. Për çmimin e plotë, [kërkoni ofertë](/kerko-oferte)."
+          "text": "Te [paketat diellore](/paketa-diellore) të BeeD Energy shihni çmimin e pajisjeve sipas ofertave të shitësve, pa montimin, kabllot, instalimin dhe lejet. Për çmimin e plotë, [kërkoni ofertë](/kerko-oferte). Për ta shpërndarë koston në kohë, shihni [si ta financoni](/financim)."
         }
       ]
     },
@@ -276,8 +277,8 @@
   "related": [
     { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
     { "label": "Paketat diellore", "href": "/paketa-diellore" },
-    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" },
-    { "label": "Pyetje të shpeshta për energjinë e rinovueshme", "href": "/energji-e-rinovueshme#faq" }
+    { "label": "Si ta financoni", "href": "/financim" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
   ],
   "shopCategories": ["solar-panels", "inverters", "batteries"]
 }

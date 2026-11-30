@@ -138,8 +138,8 @@ const kindLabel = (k: string) => KIND[k]?.[sq ? 0 : 1] ?? k;
 const pv = url.searchParams.get('pv') === 'en' ? 'en' : url.searchParams.get('pv') === 'sq' ? 'sq' : lang;
 const previews = (await Promise.all(EMAIL_CATALOGUE.map(async (e) => ({ e, m: await e.build(e.to === 'shop' ? 'sq' : pv) })))).filter((x) => x.m);
 const P = sq
-  ? { title: 'Si duken emailet', lede: 'Dyqani dërgon gjashtë lloje emailesh. Këtu i shihni të gjitha, me çdo variant, me të dhëna fiktive (asnjë klient i vërtetë). Hapeni një për ta parë ashtu si e sheh marrësi.', lang: 'Gjuha e emaileve të klientëve', customer: 'Emailet për klientët', shop: 'Emailet për ju', full: 'Hapeni të plotë në skedë të re' }
-  : { title: 'What the e-mails look like', lede: 'The shop sends six kinds of e-mail. Here they all are, with every variant, with fictional data (no real customer). Open one to see it as the recipient does.', lang: 'Language of the customer e-mails', customer: 'E-mails to customers', shop: 'E-mails to you', full: 'Open it full size in a new tab' };
+  ? { title: 'Si duken emailet', lede: 'Dyqani dërgon shtatë lloje emailesh. Këtu i shihni të gjitha, me çdo variant, me të dhëna fiktive (asnjë klient i vërtetë). Hapeni një për ta parë ashtu si e sheh marrësi.', lang: 'Gjuha e emaileve të klientëve', customer: 'Emailet për klientët', shop: 'Emailet për ju', full: 'Hapeni të plotë në skedë të re' }
+  : { title: 'What the e-mails look like', lede: 'The shop sends seven kinds of e-mail. Here they all are, with every variant, with fictional data (no real customer). Open one to see it as the recipient does.', lang: 'Language of the customer e-mails', customer: 'E-mails to customers', shop: 'E-mails to you', full: 'Open it full size in a new tab' };
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={W.title} section="emails" flash={flash} help={false}>
   <p class="adm-lede">{W.lede}</p>

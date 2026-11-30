@@ -4,7 +4,7 @@
 // `slugs` picks articles by name instead (city and calculator pages). Renders nothing when no article matches.
 import '../styles/blog-cards.css';
 import '../styles/cat-guide.css';
-import { POSTS, minutes, plain, type Post } from '../lib/blog';
+import { POSTS, localPost, minutes, plain, postHref, postLang, type Post } from '../lib/blog';
 import { href, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; categories?: string[]; slugs?: string[]; limit?: number; class?: string; id?: string }
@@ -23,7 +23,7 @@ if (slugs.length) {
     .sort((a, b) => a.s - b.s || a.i - b.i)
     .map((x) => x.p);
 }
-picks = picks.slice(0, limit);
+picks = picks.slice(0, limit).map((p) => localPost(lang, p)); // the English version on the English site, when there is one
 ---
 {picks.length > 0 && (
   <section class:list={['bl-list read-more', cls]} aria-labelledby={id}>
@@ -31,11 +31,11 @@ picks = picks.slice(0, limit);
       <h2 class="title home-blog__title" id={id}>{lang === 'sq' ? 'Lexoni më shumë' : 'Read more'}</h2>
       <a class="link-arrow" href={href(lang, 'blog')}><span>{lang === 'sq' ? 'Të gjithë artikujt' : 'All articles'}</span><span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    {lang === 'en' && <p class="bl-note"><span class="bl-pill">SQ</span> The articles are written in Albanian.</p>}
+    {picks.some((p) => postLang(p) !== lang) && <p class="bl-note"><span class="bl-pill">SQ</span> {picks.every((p) => postLang(p) !== lang) ? 'The articles are written in Albanian.' : 'Some articles are written in Albanian.'}</p>}
     <ul class="bl-grid" role="list">
       {picks.map((p) => (
         <li>
-          <a class="bl-card" href={href(lang, 'blogPost', { slug: p.slug })} lang="sq">
+          <a class="bl-card" href={postHref(p)} lang={postLang(p)}>
             <span class="bl-meta"><span class="bl-pill">{p.tag}</span><span lang={lang}>{minutes(p)} {lang === 'sq' ? 'min lexim' : 'min read'}</span></span>
             <span class="bl-card__title">{p.title}</span>
             <span class="bl-card__text">{plain(p.excerpt)}</span>

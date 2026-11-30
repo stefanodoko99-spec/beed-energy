@@ -9,7 +9,7 @@ import { all, get, run } from './db';
 import { alreadySent, notify, send, shopAddress, validAddress } from './mail';
 import { href } from './i18n';
 import { bankDetails } from './checkout-view';
-import { L, eventForStatus, origin, type OrderEvent, type OrderMail, type QuoteMail, tplAlertDue, tplOrderPlaced, tplOrderUpdate, tplQuoteAnswer, tplShopNotice, tplShopOrder, tplTest } from './mail-templates';
+import { L, eventForStatus, origin, type OrderEvent, type OrderMail, type QuoteMail, tplAlertDue, tplNewsletterConfirm, tplOrderPlaced, tplOrderUpdate, tplQuoteAnswer, tplShopNotice, tplShopOrder, tplTest } from './mail-templates';
 
 // ---------------------------------------------------------------- orders
 
@@ -152,6 +152,16 @@ export function reviewSubmitted(productName: string, rating: number) {
 // ---------------------------------------------------------------- price alerts
 
 /** A new price alert: no e-mail (the product page confirms it on screen); kept so callers need not change. */
+/** The newsletter's double opt-in e-mail (lib/newsletter.ts). Capped per address in lib/mail.ts like every e-mail to an
+ *  address nobody has confirmed yet. */
+export function newsletterConfirm(subscriberId: number) {
+  notify(async () => {
+    const s = await get<{ email: string; lang: string; token: string; status: string }>('SELECT email, lang, token, status FROM newsletter_subscribers WHERE id = ?', subscriberId);
+    if (!s || s.status !== 'pending' || !validAddress(s.email)) return;
+    await send({ to: s.email, ...(await tplNewsletterConfirm(L(s.lang), s.token)), kind: 'newsletter-confirm', ref: `newsletter:${subscriberId}` });
+  });
+}
+
 export function priceAlertSaved(_productId: number, _email: string, _target: number, _lang: string) {}
 
 /** Sends every alert on this product (or all) whose target the lowest live price has now reached, once each. Called

@@ -1,0 +1,183 @@
+{
+  "slug": "inverteri-si-zgjidhet-madhesia-dhe-lloji",
+  "title": "Inverteri: si zgjidhet madhësia dhe lloji",
+  "description": "Si të zgjidhni inverterin për panelet diellore: on-grid apo hibrid, njëfazor apo trefazor, sa kW në raport me panelet, tensioni i MPPT-ve dhe bateria, me shembuj nga fletët teknike.",
+  "excerpt": "Inverteri zgjidhet sipas paneleve, lidhjes së shtëpisë dhe baterisë që doni tani ose më vonë. Ja si ta llogaritni fuqinë në raport me panelet dhe çfarë të kontrolloni në fletën teknike.",
+  "tag": "Inverterë",
+  "publishedAt": "2026-11-16",
+  "keywords": [
+    "si zgjidhet inverteri",
+    "sa kW inverter më duhet",
+    "inverter hibrid apo on-grid",
+    "inverter njëfazor apo trefazor",
+    "raporti panele inverter",
+    "inverter për panele diellore",
+    "MPPT inverter"
+  ],
+  "lede": "Inverteri zgjidhet në tre hapa: lloji (on-grid ose hibrid, sipas asaj nëse doni bateri tani ose më vonë), fazat (njëfazor ose trefazor, sipas lidhjes së shtëpisë) dhe fuqia, në raport me fuqinë e paneleve. Prodhuesit lejojnë më shumë panele se fuqia e inverterit: Huawei SUN2000-10KTL-M1 rekomandon deri në 15 000 Wp panele për 10 000 W dalje [1], ndërsa Deye SUN-10K-SG04LP3-EU pranon deri në 15 000 W panele për 10 000 W [2]. Ndërtuesi ynë i sistemit pranon një raport panele/inverter nga 0,75 deri në 1,4.",
+  "sections": [
+    {
+      "id": "cfare-ben",
+      "h2": "Çfarë bën inverteri?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Panelet prodhojnë rrymë të vazhduar (DC); shtëpia dhe rrjeti përdorin rrymë alternative (AC). Inverteri e kthen njërën në tjetrën, ndjek pikën e fuqisë maksimale të paneleve me MPPT-të e tij dhe, te një inverter hibrid, menaxhon edhe baterinë."
+        },
+        {
+          "type": "p",
+          "text": "Është edhe pajisja që i mbron njerëzit dhe rrjetin: inverterët e lidhur me rrjetin mbikëqyrin rrjetin dhe kanë mbrojtje kundër punës në ishull, siç e shënon fleta teknike e Deye-s [2], që të mos dërgojnë energji në një linjë ku punojnë teknikët."
+        }
+      ]
+    },
+    {
+      "id": "lloji",
+      "h2": "On-grid apo hibrid?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Inverteri on-grid lidh vetëm panelet me shtëpinë dhe rrjetin. Inverteri hibrid ka edhe një hyrje për bateri. Nëse mendoni të shtoni bateri edhe pas disa vitesh, zgjidhni që tani një inverter hibrid: ndërrimi i inverterit më vonë kushton më shumë."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kontrolloni tensionin e baterisë që pranon: Deye SUN-10K-SG04LP3-EU punon me bateri 48 V, në intervalin 40–60 V [2], ndërsa Huawei SUN2000-10KTL-M1 me bateri me tension të lartë, 600–980 V [1].",
+            "Kontrolloni listën e baterive të miratuara: Huawei, për shembull, lejon me këtë inverter vetëm bateritë e veta LUNA2000 [1].",
+            "Kontrolloni funksionin rezervë: te Huawei, furnizimi pa rrjet bëhet përmes BackupBox-B1, deri në 3 300 VA [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Për krahasimin e plotë mes sistemit on-grid, hibrid dhe off-grid, lexoni [cilin sistem të zgjidhni](/blog/sistem-on-grid-hibrid-apo-off-grid); për përputhshmërinë me baterinë, [kur ia vlen një bateri](/blog/bateria-per-shtepine-kur-ia-vlen)."
+        }
+      ]
+    },
+    {
+      "id": "fazat",
+      "h2": "Njëfazor apo trefazor?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Inverteri duhet të përputhet me lidhjen e shtëpisë me rrjetin. Në një shtëpi me furnizim njëfazor vendoset inverter njëfazor; në një shtëpi me furnizim trefazor, zakonisht inverter trefazor, që e ndan prodhimin në tri faza."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Huawei SUN2000-10KTL-M1 dhe Deye SUN-10K-SG04LP3-EU janë inverterë trefazorë [1][2].",
+            "Deye jep deri në 50 % të fuqisë nominale në secilën fazë, edhe kur fazat janë të pabalancuara [2]. Kjo ka rëndësi kur në një fazë punojnë pajisje të mëdha njëfazore.",
+            "Lidhjen e shtëpisë e gjeni në kontratën me OSHEE-në ose te elektricisti. [Ndërtuesi i sistemit](/nderto-sistemin) e kontrollon fazën e inverterit me furnizimin e shtëpisë."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuqia",
+      "h2": "Sa kW duhet të jetë inverteri?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nisuni nga panelet. Madhësia e paneleve caktohet nga konsumi vjetor: Udhëzimi 3/2019 llogarit 1 400 kWh në vit për çdo kWp [3]. Pastaj zgjidhni inverterin në mënyrë që raporti panele/inverter të jetë brenda kufijve të prodhuesit."
+        },
+        {
+          "type": "table",
+          "caption": "Shembuj me raportin 0,75–1,4 që përdor ndërtuesi ynë i sistemit (llogaritja jonë)",
+          "head": ["Konsumi vjetor", "Panelet (÷ 1 400 kWh/kWp)", "Inverteri brenda raportit 0,75–1,4"],
+          "rows": [
+            ["4 200 kWh", "3 kWp", "2,1–4 kW"],
+            ["7 000 kWh", "5 kWp", "3,6–6,7 kW"],
+            ["8 400 kWh", "6 kWp", "4,3–8 kW"],
+            ["14 000 kWh", "10 kWp", "7,1–13,3 kW"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pse lejohen më shumë panele se fuqia e inverterit? Panelet arrijnë fuqinë e tyre nominale vetëm në kushte të caktuara; pjesën më të madhe të kohës prodhojnë më pak. Prandaj prodhuesit lejojnë një tepricë panelesh: Huawei rekomandon deri në 15 000 Wp për inverterin 10 kW [1], ndërsa Deye pranon deri në 15 000 W panele për modelin 10 kW [2]. Në mesditët më të mira të verës, inverteri e kufizon pak prodhimin; humbja zakonisht është e vogël kundrejt fitimit në orët e tjera."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Kufijtë 0,75–1,4 janë rregulli që përdorim në ndërtuesin e sistemit, jo një normë zyrtare. Kufiri i fundit është gjithmonë ai i fletës teknike të inverterit që zgjidhni."
+        }
+      ]
+    },
+    {
+      "id": "tensioni",
+      "h2": "Tensioni dhe MPPT-të: çfarë kontrollon instaluesi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Panelet lidhen në vargje (stringje), dhe tensioni i çdo vargu duhet të jetë brenda dritares së MPPT-së së inverterit, por kurrë mbi tensionin maksimal të hyrjes. Këtë e llogarit instaluesi me fletën teknike të panelit, edhe për mëngjeset e ftohta të dimrit, kur tensioni i paneleve rritet."
+        },
+        {
+          "type": "table",
+          "caption": "Dy inverterë 10 kW sipas fletëve teknike",
+          "head": ["Inverteri", "MPPT", "Dritarja e MPPT-së", "Tensioni maksimal i hyrjes"],
+          "rows": [
+            ["Huawei SUN2000-10KTL-M1", "2 [1]", "140–980 V [1]", "1 100 V [1]"],
+            ["Deye SUN-10K-SG04LP3-EU", "2 [2]", "200–650 V [2]", "800 V [2]"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Dy MPPT ju lejojnë të vendosni panele në dy anë të çatisë (për shembull lindje dhe perëndim), secila në vargun e vet.",
+            "Inverterët me tension të lartë hyrjeje lejojnë vargje më të gjata me më pak kabllo; inverterët 48 V me bateri të ulët kanë dritare më të ngushtë [1][2]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "para-blerjes",
+      "h2": "Çfarë të kontrolloni para se të blini?",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Lloji: on-grid apo hibrid, dhe me cilat bateri është i miratuar.",
+            "Fazat: njëfazor apo trefazor, sipas lidhjes së shtëpisë.",
+            "Fuqia: raporti panele/inverter brenda kufirit të prodhuesit.",
+            "Tensioni: vargjet e paneleve brenda dritares së MPPT-së dhe nën tensionin maksimal.",
+            "Funksioni rezervë: nëse ka, me çfarë pajisjesh dhe sa fuqi jep pa rrjet.",
+            "Monitorimi dhe garancia me shkrim, dhe kush i trajton reklamimet në Shqipëri."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Inverterët e katalogut i gjeni te [inverterët](/dyqani/invertere); faqja e secilit tregon me cilat bateri punon. Për të provuar kombinime, përdorni [ndërtuesin e sistemit](/nderto-sistemin) ose shikoni [paketat diellore](/paketa-diellore). Prodhimin e paneleve në qytetin tuaj e llogarit [kalkulatori diellor](/kalkulatori-diellor), me të dhëna nga PVGIS [4]."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sa kW inverter më duhet për 5 kWp panele?",
+      "a": "Me raportin 0,75–1,4 që përdor ndërtuesi ynë, një inverter nga rreth 3,6 deri në 6,7 kW; shpesh zgjidhet 5 kW. Kufiri i fundit është ai i fletës teknike të inverterit."
+    },
+    {
+      "q": "A mund të vendos më shumë panele se fuqia e inverterit?",
+      "a": "Po, brenda kufirit të prodhuesit. Huawei rekomandon deri në 15 000 Wp panele për inverterin SUN2000-10KTL-M1 me 10 000 W dalje, dhe Deye pranon deri në 15 000 W për SUN-10K-SG04LP3-EU."
+    },
+    {
+      "q": "Inverter hibrid apo on-grid?",
+      "a": "Nëse doni bateri tani ose më vonë, zgjidhni hibrid. Nëse jo, një inverter on-grid kushton më pak. Me hibridin, kontrolloni tensionin dhe listën e baterive që pranon."
+    },
+    {
+      "q": "Çfarë është MPPT-ja?",
+      "a": "Është pjesa e inverterit që e mban vargun e paneleve në pikën ku prodhon më shumë. Dy MPPT ju lejojnë dy vargje të pavarura, për shembull në dy anë të çatisë."
+    }
+  ],
+  "sources": [
+    { "label": "Huawei SUN2000-10KTL-M1, specifikimet teknike", "url": "https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/" },
+    { "label": "Deye SUN-5-12K-SG04LP3-EU, fleta teknike", "url": "https://www.deyeinverter.com/deyeinverter/2024/10/21/datasheet_sun-5-12k-sg04lp3_241021_en.pdf" },
+    { "label": "Ministria e Infrastrukturës dhe Energjisë, Udhëzimi nr. 3, datë 20.6.2019", "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "Komisioni Evropian (JRC), PVGIS", "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/" }
+  ],
+  "related": [
+    { "label": "Ndërtoni sistemin", "href": "/nderto-sistemin" },
+    { "label": "Paketat diellore", "href": "/paketa-diellore" },
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
+  ],
+  "shopCategories": ["inverters", "batteries", "solar-panels"]
+}

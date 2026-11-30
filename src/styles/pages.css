@@ -436,3 +436,7 @@ fieldset.field > legend { padding: 0; margin-bottom: 0.4rem; }
 .pj__body { display: grid; gap: 0.5rem; padding: 1.25rem 1.35rem 1.4rem; }
 .pj__title { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; word-spacing: 0.08em; }
 .pj__figs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
+
+/* the newsletter opt-in under the calculator's result (components/Newsletter.astro, 2026-11-30) */
+.calc-nl { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.calc-nl .nl { max-width: 60rem; }

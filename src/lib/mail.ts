@@ -13,7 +13,7 @@ import { contactSettings } from './pages-db';
 export type Mail = { to: string; subject: string; text: string; html: string; kind: string; ref?: string; replyTo?: string };
 
 let transport: Transporter | null | undefined;
-const CAPPED = new Set<string>(); // receipts to unconfirmed addresses were removed on 2026-11-29; the cap stays for any that return
+const CAPPED = new Set<string>(['newsletter-confirm']); // e-mails to addresses typed into public forms and not yet confirmed (the newsletter's confirmation link, 2026-11-30)
 
 export function mailConfigured(): boolean {
   return !!(process.env.SMTP_HOST?.trim() && process.env.SMTP_USER?.trim() && process.env.SMTP_PASS);
@@ -69,7 +69,7 @@ export async function send(m: Mail): Promise<'sent' | 'failed' | 'skipped'> {
   // Receipts to addresses typed into public forms: at most 5 a day per address, so the forms cannot be used to flood
   // someone else's inbox. Order and quote e-mails and the shop's own notices are not capped.
   if (CAPPED.has(m.kind)) {
-    const n = (await get<{ n: number }>("SELECT COUNT(*) AS n FROM email_log WHERE to_addr = ? AND kind IN ('contact-receipt', 'application-receipt', 'alert-saved', 'quote-received') AND created_at >= datetime('now', '-1 day')", to))?.n ?? 0;
+    const n = (await get<{ n: number }>("SELECT COUNT(*) AS n FROM email_log WHERE to_addr = ? AND kind IN ('contact-receipt', 'application-receipt', 'alert-saved', 'quote-received', 'newsletter-confirm') AND created_at >= datetime('now', '-1 day')", to))?.n ?? 0;
     if (n >= 5) {
       await log(m.kind, to, subject, m.ref, 'skipped', 'daily limit for this address');
       return 'skipped';

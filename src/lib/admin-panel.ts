@@ -12,7 +12,7 @@ import { ta, type AdminWords } from '../i18n/admin';
 
 export const ADMIN_LANG_COOKIE = 'beed_admin_lang';
 
-export type NavKey = 'dashboard' | 'orders' | 'products' | 'categories' | 'sellers' | 'offers' | 'monitor' | 'quotes' | 'applications' | 'messages' | 'reviews' | 'alerts' | 'projects' | 'settings' | 'emails';
+export type NavKey = 'dashboard' | 'orders' | 'products' | 'categories' | 'sellers' | 'offers' | 'monitor' | 'quotes' | 'applications' | 'messages' | 'reviews' | 'alerts' | 'newsletter' | 'projects' | 'settings' | 'emails';
 /** The rail's groups (2026-11-29, "make the admin more accessible and more easy to understand"): what the owner
  *  does day to day comes first. Admin-only sections are hidden from sellers and refused by their pages. */
 export type NavGroup = 'start' | 'sales' | 'catalogue' | 'customers' | 'partners' | 'system';
@@ -27,6 +27,7 @@ export const NAV: { key: NavKey; href: string; adminOnly: boolean; group: NavGro
   { key: 'monitor', href: '/admin/monitor', adminOnly: true, group: 'catalogue' },
   { key: 'reviews', href: '/admin/reviews', adminOnly: true, group: 'customers' },
   { key: 'alerts', href: '/admin/alerts', adminOnly: true, group: 'customers' },
+  { key: 'newsletter', href: '/admin/newsletter', adminOnly: true, group: 'customers' },
   { key: 'projects', href: '/admin/projects', adminOnly: true, group: 'customers' },
   { key: 'sellers', href: '/admin/sellers', adminOnly: true, group: 'partners' },
   { key: 'applications', href: '/admin/applications', adminOnly: true, group: 'partners' },

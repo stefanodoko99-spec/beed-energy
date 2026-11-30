@@ -113,6 +113,9 @@ Each in both languages, styled with the site's cards and pills; words in `src/i1
 | Price alerts | product page form (existing), `admin/alerts` | "Due" when the cheapest live offer reaches the target; sent by hand from a pre-written e-mail until an e-mail service is connected. |
 | Lekë / euro | `lib/currency.ts`, `components/CurrencySwitch.astro`, `/api/currency` | Display only, at the admin's rate (`settings.currency.eurAll`); every `lek()` call follows the visitor's choice (AsyncLocalStorage on the server, `<html data-cur>` in the browser); checkout, order pages and the admin stay in lekë. |
 | Completed projects | `/projekte`, `admin/projects` | Real installations by sellers, shown only when published with the owner's consent; an honest empty page until then. |
+| Financing | `/financim`, `views/Financing.astro`, `i18n/financing.ts` | General ways to pay (checkout methods with the live COD cap, bank loans and what to ask, the EBRD GEFF page linked with the date checked, instalments only on request) and the instalment formula with assumed rates; no bank rate is quoted. Linked from the packages page and the checkout's COD-cap note. |
+| Newsletter | `components/Newsletter.astro`, `/api/newsletter`, `/buletini`, `admin/newsletter` | Opt-in under every article and the calculator's result: unticked consent box, double opt-in e-mail, unsubscribe link, admin list with CSV export. Nothing is sent to the list automatically. |
+| English articles | `src/content/blog-en/`, `/en/blog/:slug` | Translations of the most commercial articles, paired with their Albanian originals by `translationOf` (hreflang both ways, same sources). |
 
 ## Motion rules
 - UI 150–250 ms ease-out; choreography (loader, house, offers fan-out, page transition) only, skippable.
