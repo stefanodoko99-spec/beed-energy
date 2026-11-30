@@ -714,3 +714,11 @@ html[data-motion="off"] .js-reveal, html:not(.js) .js-reveal { opacity: 1 !impor
 .cur button { min-width: 44px; min-height: 38px; padding: 0 0.75rem; border: 0; border-radius: var(--pill); background: none; color: inherit; font: 600 0.875rem var(--font-mono); cursor: pointer; }
 .cur button[aria-pressed="true"] { background: var(--sun); color: var(--text); }
 .cur-note { font-size: 0.8125rem; color: var(--text-2); }
+
+/* Phones: the two-column grids (products, the home shelves, the footer's shelves) never end on one card beside an
+   empty cell: a lone last card takes the whole row, with a wider, shorter picture (2026-11-30). */
+@media (max-width: 600px) {
+  :is(.results:not(.results--list), .featured__grid, .shelves__grid, .fshop__grid) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  :is(.results:not(.results--list), .featured__grid) > li:last-child:nth-child(odd) .pcard__fig { aspect-ratio: 2 / 1; }
+  .shelves__grid > li:last-child:nth-child(odd) .shelf__img { aspect-ratio: 4 / 1; }
+}
