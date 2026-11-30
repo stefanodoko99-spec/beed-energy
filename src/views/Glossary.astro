@@ -1,0 +1,210 @@
+---
+// /fjalori, /en/glossary (2026-11-30): the words a household meets when it buys solar and energy equipment, from
+// src/content/glossary.ts. An A–Z index (Albanian order on the Albanian page: Ç after C, Sh after S), then the terms
+// grouped by topic; every term is an anchor (#kwp) and leads to the article, shelf, product or tool that says more.
+// Links are resolved here against the live catalogue and the articles: a shelf or product that is not published is
+// left out rather than linked to a 404. JSON-LD: DefinedTermSet with one DefinedTerm per entry, BreadcrumbList.
+import Site from '../layouts/Site.astro';
+import '../styles/pages.css';
+import '../styles/glossary.css';
+import { all } from '../lib/db';
+import { categories } from '../lib/catalog';
+import { href, other, type Lang } from '../lib/i18n';
+import { englishOf, postBySlug } from '../lib/blog';
+import { EN_POST, TERMS, TOPICS, type GlossaryLink, type Term } from '../content/glossary';
+import { tg } from '../i18n/glossary';
+import { tp } from '../i18n/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tg(lang);
+const alt = other(lang);
+const site = Astro.site?.origin ?? Astro.url.origin;
+const pageUrl = site + href(lang, 'glossary');
+const n = TERMS.length;
+
+// ---- link targets, read once
+const cats = new Map((await categories()).map((c) => [c.slug_en, c]));
+const prodSlugs = [...new Set(TERMS.flatMap((x) => x.links.flatMap((l) => ('product' in l ? [l.product] : []))))];
+const prods = new Map(
+  prodSlugs.length
+    ? (await all<{ slug: string; name_sq: string; name_en: string }>(
+        `SELECT slug, name_sq, name_en FROM products WHERE status = 'published' AND slug IN (${prodSlugs.map(() => '?').join(',')})`,
+        ...prodSlugs,
+      )).map((p) => [p.slug, p])
+    : [],
+);
+const citySlugs = [...new Set(TERMS.flatMap((x) => x.links.flatMap((l) => ('city' in l ? [l.city] : []))))];
+const cities = new Map(
+  citySlugs.length
+    ? (await all<{ slug: string; name_sq: string; name_en: string }>(
+        `SELECT slug, name_sq, name_en FROM cities WHERE pv_yield IS NOT NULL AND slug IN (${citySlugs.map(() => '?').join(',')})`,
+        ...citySlugs,
+      )).map((c) => [c.slug, c])
+    : [],
+);
+
+type Resolved = { href: string; kind: string; label: string };
+function resolve(l: GlossaryLink): Resolved | null {
+  if ('cat' in l) {
+    const c = cats.get(l.cat);
+    return c ? { href: href(lang, 'category', { slug: lang === 'sq' ? c.slug_sq : c.slug_en }), kind: t.shelf, label: lang === 'sq' ? c.name_sq : c.name_en } : null;
+  }
+  if ('product' in l) {
+    const p = prods.get(l.product);
+    return p ? { href: href(lang, 'product', { slug: p.slug }), kind: t.product, label: (lang === 'sq' ? p.name_sq : p.name_en) || p.name_sq } : null;
+  }
+  if ('city' in l) {
+    const c = cities.get(l.city);
+    return c ? { href: href(lang, 'solarCity', { slug: c.slug }), kind: t.tool, label: t.city(lang === 'sq' ? c.name_sq : c.name_en) } : null;
+  }
+  if ('route' in l) return { href: href(lang, l.route), kind: t.tool, label: t.routes[l.route] };
+  const sqPost = postBySlug(l.post);
+  if (!sqPost) return null;
+  if (lang === 'sq') return { href: href('sq', 'blogPost', { slug: sqPost.slug }) + (l.sec ? `#${l.sec}` : ''), kind: t.article, label: sqPost.title };
+  // English page: the English article; its section is the one at the same place as the Albanian section
+  const enPost = englishOf(l.post);
+  const fallback = EN_POST[l.post];
+  if (!enPost && !fallback) return null;
+  let hash = '';
+  if (enPost && l.sec) {
+    const i = sqPost.sections.findIndex((s) => s.id === l.sec);
+    if (i >= 0 && enPost.sections.length === sqPost.sections.length) hash = `#${enPost.sections[i].id}`;
+  }
+  return { href: href('en', 'blogPost', { slug: enPost?.slug ?? fallback.slug }) + hash, kind: t.article, label: enPost?.title ?? fallback.title };
+}
+const linksOf = (x: Term) => x.links.map(resolve).filter((r): r is Resolved => !!r);
+const byId = new Map(TERMS.map((x) => [x.id, x]));
+
+// ---- the A–Z index, in the page language's alphabetical order
+const collator = new Intl.Collator(lang === 'sq' ? 'sq' : 'en', { sensitivity: 'base', numeric: true });
+const DIGRAPHS = ['dh', 'gj', 'll', 'nj', 'rr', 'sh', 'th', 'xh', 'zh'];
+function letterOf(s: string): string {
+  const w = s.trim();
+  if (lang === 'sq') {
+    const two = w.slice(0, 2).toLowerCase();
+    if (DIGRAPHS.includes(two)) return two[0].toUpperCase() + two[1];
+  }
+  return w.charAt(0).toUpperCase();
+}
+const sorted = [...TERMS].sort((a, b) => collator.compare(a.term[lang], b.term[lang]));
+const letters: { l: string; terms: Term[] }[] = [];
+for (const x of sorted) {
+  const l = letterOf(x.term[lang]);
+  const last = letters[letters.length - 1];
+  if (last && last.l === l) last.terms.push(x);
+  else letters.push({ l, terms: [x] });
+}
+const topics = TOPICS.map((tpc) => ({ ...tpc, terms: TERMS.filter((x) => x.topic === tpc.id) })).filter((tpc) => tpc.terms.length);
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': `${pageUrl}#set`,
+    name: t.title,
+    description: t.description(n),
+    inLanguage: lang,
+    url: pageUrl,
+    publisher: { '@id': `${site}/#org` },
+    hasDefinedTerm: TERMS.map((x) => ({
+      '@type': 'DefinedTerm',
+      '@id': `${pageUrl}#${x.id}`,
+      name: x.term[lang],
+      alternateName: x.term[alt],
+      description: x.def[lang],
+      url: `${pageUrl}#${x.id}`,
+      inDefinedTermSet: `${pageUrl}#set`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tp(lang).crumbsHome, item: site + href(lang, 'home') },
+      { '@type': 'ListItem', position: 2, name: t.crumb, item: pageUrl },
+    ],
+  },
+];
+---
+<Site lang={lang} title={t.title} description={t.description(n)} alternate={href(alt, 'glossary')} jsonld={jsonld}>
+  <header class="wrap sheet-head pg-head">
+    <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
+      <ol class="crumbs"><li><a href={href(lang, 'home')}>{tp(lang).crumbsHome}</a></li><li aria-current="page">{t.crumb}</li></ol>
+    </nav>
+    <p class="eyebrow">{t.eyebrow} · {t.count(n)}</p>
+    <h1 class="title title--xl pg-title">{t.h1}</h1>
+    <div class="pg-head__row rule-double"><p class="lede">{t.lede(n)}</p></div>
+  </header>
+
+  <div class="wrap gl">
+    <nav class="gl-index" id="indeksi" aria-labelledby="gl-topics-h" tabindex="-1">
+      <h2 class="eyebrow" id="gl-topics-h">{t.topicsTitle}</h2>
+      <ul class="gl-topics" role="list">
+        {topics.map((tpc) => <li><a class="gl-chip" href={`#t-${tpc.id}`}>{tpc.name[lang]} <span class="gl-chip__n mono">{tpc.terms.length}</span></a></li>)}
+      </ul>
+      <h2 class="eyebrow" id="gl-az-h">{t.azTitle}</h2>
+      <ul class="gl-az" role="list" aria-labelledby="gl-az-h">
+        {letters.map((g) => (
+          <li class="gl-az__row">
+            <span class="gl-az__l mono" aria-hidden="true">{g.l}</span>
+            <ul class="gl-az__terms" role="list">
+              {g.terms.map((x) => <li><a href={`#${x.id}`}>{x.term[lang]}</a></li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {topics.map((tpc) => (
+      <section class="gl-topic" id={`t-${tpc.id}`} aria-labelledby={`t-${tpc.id}-h`} tabindex="-1">
+        <div class="gl-topic__head">
+          <h2 class="gl-topic__title" id={`t-${tpc.id}-h`}>{tpc.name[lang]}</h2>
+          <p class="mono small muted">{t.count(tpc.terms.length)}</p>
+        </div>
+        <div class="gl-grid">
+          {tpc.terms.map((x) => {
+            const links = linksOf(x);
+            const see = (x.see ?? []).map((id) => byId.get(id)).filter((s): s is Term => !!s);
+            return (
+              <article class="gl-term" id={x.id} aria-labelledby={`${x.id}-h`} tabindex="-1">
+                {(x.alsoIds ?? []).map((a) => <span class="gl-anchor" id={a}></span>)}
+                <h3 class="gl-term__name" id={`${x.id}-h`}><dfn>{x.term[lang]}</dfn></h3>
+                <p class="gl-term__alt mono"><span class="gl-term__lang">{t.otherLang}</span> <span lang={alt}>{x.term[alt]}</span></p>
+                <p class="gl-term__def">{x.def[lang]}</p>
+                {links.length > 0 && (
+                  <div class="gl-term__more">
+                    <p class="eyebrow">{t.more}</p>
+                    <ul role="list">
+                      {links.map((r) => <li><a href={r.href}><span class="gl-term__kind mono">{r.kind}</span> {r.label}</a></li>)}
+                    </ul>
+                  </div>
+                )}
+                {see.length > 0 && (
+                  <p class="gl-term__see small">{t.see}: {see.map((s, i) => <>{i > 0 && ', '}<a href={`#${s.id}`}>{s.term[lang]}</a></>)}</p>
+                )}
+                {x.source && (
+                  <p class="gl-term__src small muted">{t.source}: <a href={x.source.url} rel="noopener external">{x.source.label}</a> · {t.checked}</p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+        <p class="gl-topic__top small"><a href="#indeksi">↑ {t.top}</a></p>
+      </section>
+    ))}
+  </div>
+
+  <aside class="gl-next on-ink" aria-labelledby="gl-next-h">
+    <div class="wrap gl-next__in">
+      <h2 class="gl-next__title" id="gl-next-h">{t.next.title}</h2>
+      <p>{t.next.p}</p>
+      <ul class="gl-next__tools" role="list">
+        <li><a class="btn" href={href(lang, 'calculator')}>{t.routes.calculator} <span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="btn" href={href(lang, 'guide')}>{t.routes.guide} <span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="btn" href={href(lang, 'quiz')}>{t.routes.quiz} <span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="btn" href={href(lang, 'blog')}>Blog <span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </aside>
+</Site>

@@ -1,0 +1,45 @@
+/* The glossary (/fjalori, /en/glossary; views/Glossary.astro): topic chips and an A–Z index on a tint panel, then
+   the terms as white rounded cards in two columns, grouped by topic; a slate band closes the page. Tokens only. */
+.gl { display: grid; gap: clamp(2.5rem, 1.5rem + 3vw, 4rem); padding-bottom: var(--section-gap); }
+
+.gl-index { display: grid; gap: 1rem; padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); border-radius: var(--radius-l); background: var(--teal-tint); }
+.gl-index h2 { margin: 0; }
+.gl-index h2 + ul { margin-bottom: 0.75rem; }
+.gl-topics { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.gl-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.35rem 0.6rem 0.35rem 1rem; border-radius: 999px; background: var(--teal); color: var(--on-teal); text-decoration: none; font-weight: 500; }
+.gl-chip__n { min-width: 1.75rem; padding: 0.2rem 0.45rem; border-radius: 999px; background: var(--sun); color: var(--text); font-size: 0.75rem; text-align: center; }
+@media (hover: hover) and (pointer: fine) { .gl-chip:hover { background: var(--teal-deep); } }
+
+.gl-az { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 0.4rem 1.5rem; }
+.gl-az__row { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; padding-block: 0.45rem; border-top: 1px solid var(--line); }
+.gl-az__l { font-size: 1.05rem; font-weight: 600; color: var(--amber-deep); }
+.gl-az__terms { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+.gl-az__terms a { display: inline-block; padding-block: 0.15rem; overflow-wrap: anywhere; }
+
+.gl-topic { display: grid; gap: 1.25rem; scroll-margin-top: var(--header-h); }
+.gl-topic__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; border-bottom: 1px solid var(--line-strong); padding-bottom: 0.75rem; }
+.gl-topic__title { margin: 0; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem); font-weight: 300; letter-spacing: -0.03em; word-spacing: 0.1em; line-height: 1.05; }
+.gl-topic__head p { margin: 0; }
+.gl-topic__top { margin: 0; }
+
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr)); gap: 1rem; }
+.gl-term { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.1rem, 0.9rem + 1vw, 1.6rem); border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 0.75rem); }
+.gl-term:target, .gl-term:has(.gl-anchor:target) { box-shadow: 0 0 0 3px var(--sun), 0 0 0 4px var(--teal); }
+.gl-anchor { position: absolute; top: 0; scroll-margin-top: calc(var(--header-h) + 0.75rem); }
+.gl-term__name { margin: 0; font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); font-weight: 600; letter-spacing: -0.015em; word-spacing: 0.07em; line-height: 1.2; overflow-wrap: anywhere; }
+.gl-term__name dfn { font-style: normal; }
+.gl-term__alt { margin: 0; font-size: 0.8rem; color: var(--text-2); }
+.gl-term__lang { display: inline-block; padding: 0.1rem 0.4rem; margin-right: 0.25rem; border-radius: 4px; background: var(--teal-tint); color: var(--text); font-size: 0.7rem; }
+.gl-term__def { margin: 0; line-height: 1.55; }
+.gl-term__more { margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.gl-term__more .eyebrow { margin: 0 0 0.35rem; }
+.gl-term__more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.gl-term__more a { display: inline-block; padding-block: 0.25rem; overflow-wrap: anywhere; }
+.gl-term__kind { display: inline-block; margin-right: 0.35rem; padding: 0.12rem 0.45rem; border-radius: 999px; background: var(--sun); color: var(--text); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; vertical-align: 0.1em; }
+.gl-term__see, .gl-term__src { margin: 0; }
+
+.gl-next { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
+.gl-next__in { display: grid; gap: 1.25rem; }
+.gl-next__title { margin: 0; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); letter-spacing: -0.03em; word-spacing: 0.1em; font-weight: 600; }
+.gl-next__in > p { margin: 0; max-width: 60ch; }
+.gl-next__tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
