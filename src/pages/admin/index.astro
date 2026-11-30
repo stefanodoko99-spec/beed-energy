@@ -47,8 +47,8 @@ const F = sq
   ? {
       h: 'Për t’u ndjekur',
       mail: (n: number) => [n === 1 ? '1 email dështoi këtë javë' : `${n} emaile dështuan këtë javë`, 'Serveri i postës nuk i pranoi në 7 ditët e fundit. Te faqja e emaileve mund t’i dërgoni përsëri.', 'Hapni emailet', '/admin/emails#em-log'],
-      transfer: (n: number, old: number) => [n === 1 ? '1 porosi pret transfertën bankare' : `${n} porosi presin transfertën bankare`, old ? `${old === 1 ? (n === 1 ? 'Pret' : '1 prej tyre pret') : `${old} prej tyre presin`} prej më shumë se ${FLAG_AFTER_DAYS} ditësh: kontrolloni bankën, telefononi klientin ose anulojeni porosinë. Faqja nuk i anulon vetë.` : 'Kur të mbërrijë pagesa, shënojeni porosinë si të paguar.', 'Shikoni porositë', '/admin/orders?pay=awaiting'],
-      quoteOld: (n: number) => [n === 1 ? '1 kërkesë pa përgjigje prej më shumë se 24 orësh' : `${n} kërkesa pa përgjigje prej më shumë se 24 orësh`, 'Klientët që presin shumë shpesh blejnë diku tjetër.', 'Përgjigjuni', '/admin/quotes?status=open'],
+      transfer: (n: number, old: number) => [n === 1 ? '1 porosi pret transfertën bankare' : `${n} porosi presin transfertën bankare`, old ? `${old === 1 ? (n === 1 ? 'Pret' : 'Njëra prej tyre pret') : `${old} prej tyre presin`} më shumë se ${FLAG_AFTER_DAYS} ditë: kontrolloni bankën, telefononi klientin ose anulojeni porosinë. Faqja nuk i anulon vetë.` : 'Kur të mbërrijë pagesa, shënojeni porosinë si të paguar.', 'Shikoni porositë', '/admin/orders?pay=awaiting'],
+      quoteOld: (n: number) => [n === 1 ? '1 kërkesë pa përgjigje prej më shumë se 24 orësh' : `${n} kërkesa pa përgjigje prej më shumë se 24 orësh`, 'Klientët që presin gjatë shpesh blejnë diku tjetër.', 'Përgjigjuni', '/admin/quotes?status=open'],
       quoteWait: (n: number) => [n === 1 ? '1 ofertë pret përgjigjen e klientit' : `${n} oferta presin përgjigjen e klientit`, 'U përgjigjët, por klienti ende nuk ka shkruar. Pas 5 ditësh faqja i dërgon një kujtesë të vetme.', 'Shikoni ofertat', '/admin/quotes?status=answered'],
     }
   : {
@@ -72,8 +72,8 @@ const S = sq
       seenDone: 'Njoftimet u shënuan si të lexuara.',
       last: 'Hera e fundit',
       kinds: {
-        mail: (n: number) => [n === 1 ? 'Një email nuk u dërgua' : `${n} emaile nuk u dërguan`, 'Serveri i postës nuk i pranoi. Gabimi dhe adresa janë te faqja e emaileve.', 'Hap emailet', '/admin/emails'],
-        sweep: (n: number) => [n === 1 ? 'Kontrolli i porosive të papaguara dështoi' : `Kontrolli i porosive të papaguara dështoi ${n} herë`, 'Porositë me kartë që nuk u paguan nuk u anuluan vetë, ndaj stoku i tyre mund të mbetet i zënë.', 'Hap porositë e reja', '/admin/orders?status=new'],
+        mail: (n: number) => [n === 1 ? 'Një email nuk u dërgua' : `${n} emaile nuk u dërguan`, 'Serveri i postës nuk i pranoi. Gabimi dhe adresa janë te faqja e emaileve.', 'Hapni emailet', '/admin/emails'],
+        sweep: (n: number) => [n === 1 ? 'Kontrolli i porosive të papaguara dështoi' : `Kontrolli i porosive të papaguara dështoi ${n} herë`, 'Porositë me kartë që nuk u paguan nuk u anuluan vetë, ndaj stoku i tyre mund të mbetet i zënë.', 'Hapni porositë e reja', '/admin/orders?status=new'],
         backup: (n: number) => [n === 1 ? 'Kopja rezervë e ditës nuk u bë' : `Kopja rezervë e ditës nuk u bë ${n} herë`, 'Faqja do ta provojë sërish pas një ore. Nëse vazhdon, kontrolloni hapësirën e lirë në disk te Hostinger.', '', ''],
       } as Record<AlertKind, (n: number) => string[]>,
       backupH: 'Kopja rezervë',

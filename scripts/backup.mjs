@@ -2,7 +2,7 @@
 // newest 14. The site also makes one by itself once a day (src/lib/ops.ts); this script is for a Hostinger cron job
 // or a backup by hand before a risky change. Restoring is described in README.md (Backups).
 //
-// Usage: BEED_DATA_DIR=/home/<account>/beed-site/beed-energy-data node scripts/backup.mjs [--keep 14]
+// Usage: BEED_DATA_DIR=<the data folder, as set in hPanel> node scripts/backup.mjs [--keep 14]
 // Without BEED_DATA_DIR it uses data/ in this project, the development data folder (as src/lib/data-dir.ts does in dev).
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync } from 'node:fs';

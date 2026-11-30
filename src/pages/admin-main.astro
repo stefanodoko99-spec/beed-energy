@@ -10,7 +10,7 @@ import { adminCtx, langHref, fstr } from '../lib/admin-panel';
 import { createSession, devLoginAllowed, hashPassword, verifyPassword } from '../lib/auth';
 import { audit, get, run } from '../lib/db';
 import { clientKey } from '../lib/forms';
-import { overLimit, persistentLimited, recordHit } from '../lib/ops';
+import { forgetHit, overLimit, persistentLimited, recordHit } from '../lib/ops';
 import { secureCookies } from '../lib/origin';
 
 const c = adminCtx(Astro);
@@ -124,14 +124,16 @@ if (Astro.request.method === 'POST') {
       Astro.response.status = 429;
       error = t.login.limited;
     } else {
+      // counted before the password is checked, so parallel guesses cannot all slip under the limit; a correct
+      // sign-in takes its two hits back, so only failures count
+      const hitIds = [await recordHit(ipKey), email ? await recordHit(acctKey) : 0];
       const row = await get<{ id: number; password_hash: string | null }>('SELECT id, password_hash FROM users WHERE lower(email) = ?', email);
       if (row && password && verifyPassword(password, row.password_hash)) {
+        await forgetHit(...hitIds);
         await createSession(row.id, Astro.cookies, secure);
         await audit(row.id, 'auth.login');
         return Astro.redirect(next, 303);
       }
-      await recordHit(ipKey);
-      if (email) await recordHit(acctKey);
       Astro.response.status = 401;
       error = t.login.bad;
       bad = 'login';

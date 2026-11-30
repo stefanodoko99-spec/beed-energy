@@ -13,13 +13,19 @@ async function hits(key: string, windowMs: number): Promise<number> {
   return (await get<{ n: number }>('SELECT COUNT(*) AS n FROM rate_hits WHERE key = ? AND at > ?', key, Date.now() - windowMs))?.n ?? 0;
 }
 
-/** Counts one attempt for `key`. */
-export async function recordHit(key: string): Promise<void> {
+/** Counts one attempt for `key`. Returns the row's id (for forgetHit), or 0 when it could not be stored. */
+export async function recordHit(key: string): Promise<number> {
   try {
-    await run('INSERT INTO rate_hits (key, at) VALUES (?, ?)', key, Date.now());
+    return (await run('INSERT INTO rate_hits (key, at) VALUES (?, ?)', key, Date.now())).id;
   } catch (e) {
     console.error('[ops] rate hit not stored', e);
+    return 0;
   }
+}
+
+/** Takes back attempts counted by recordHit (a sign-in that turned out right). */
+export async function forgetHit(...ids: number[]): Promise<void> {
+  for (const id of ids) if (id > 0) await run('DELETE FROM rate_hits WHERE rowid = ?', id).catch(() => {});
 }
 
 /** true when `key` already made `max` attempts in `windowMs`. Counts nothing; pair it with recordHit. */

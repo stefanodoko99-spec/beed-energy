@@ -115,7 +115,7 @@ export function tplQuoteFollowup(lang: Lang, q: { code: string; name: string; pr
       ? `Disa ditë më parë ju dërguam përgjigjen tonë për kërkesën ${q.code} (${p}). Nëse keni pyetje ose doni të ndryshojmë diçka, na shkruani te faqja e kërkesës dhe do t’ju përgjigjemi.`
       : `A few days ago we sent you our answer to request ${q.code} (${p}). If you have questions or would like us to change anything, write to us on the request’s page and we will answer.`),
     button: { label: sq ? 'Shikoni ofertën dhe përgjigjuni' : 'View the quote and reply', href: q.link },
-    small: sq ? 'Ky është i vetmi kujtim që ju dërgojmë për këtë kërkesë.' : 'This is the only reminder we will send about this request.',
+    small: sq ? 'Kjo është e vetmja kujtesë që ju dërgojmë për këtë kërkesë.' : 'This is the only reminder we will send about this request.',
   });
 }
 
