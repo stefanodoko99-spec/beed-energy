@@ -8,7 +8,7 @@ export const GEFF_CHECKED = '2026-11-30';
 
 const sq = {
   title: 'Si ta financoni sistemin diellor ose pompën e nxehtësisë',
-  description: 'Mënyrat për të paguar një sistem diellor, bateri ose pompë nxehtësie në Shqipëri: pagesa në dorëzim, transferta bankare, karta, kreditë bankare dhe çfarë të pyesni bankën.',
+  description: 'Si të paguani një sistem diellor, bateri ose pompë nxehtësie: pagesa në dorëzim, transferta, karta, kreditë bankare dhe çfarë të pyesni bankën.',
   crumb: 'Financimi',
   eyebrow: 'Pagesa dhe financimi',
   h1: 'Si ta financoni',
