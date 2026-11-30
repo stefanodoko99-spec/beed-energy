@@ -90,8 +90,8 @@
         },
         {
           "type": "table",
-          "caption": "Tirana: yearly production by roof type (kWh per kWp) [1]; the percentage against the optimal placement is our calculation",
-          "head": ["Placement", "Per year", "Against the optimal"],
+          "caption": "Tirana: yearly production by roof type (kWh per kWp) [1]; the percentage compared with the optimal placement is our calculation",
+          "head": ["Placement", "Per year", "Compared with optimal"],
           "rows": [
             ["Optimal, 36°, almost due south", "1,435", "100%"],
             ["Pitched roof 30°, south, ventilated behind", "1,429", "99.5%"],

@@ -46,7 +46,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The flat-plate collector is the most common type on homes; the vacuum-tube collector loses less heat but is less widespread [2]. The choice depends on the climate, the budget and how much hot water you need."
+          "text": "The flat-plate collector is the most common type for homes; the vacuum-tube collector loses less heat but is less widespread [2]. The choice depends on the climate, the budget and how much hot water you need."
         },
         {
           "type": "table",
@@ -187,7 +187,7 @@
           "type": "ul",
           "items": [
             "A simple check: on a clear, warm day, carefully touch the pipe that goes into the tank. If it is hot, the system is working [2].",
-            "Clean the collector glass if little rain falls and dust stays on it [2].",
+            "Clean the collector glass if there is little rain and dust settles on it [2].",
             "The tank has a magnesium anode [1]; ask the maker or the installer how often it should be checked.",
             "In systems with electrical parts, one or two parts usually need replacing after about 10 years [2]."
           ]
@@ -219,7 +219,7 @@
     },
     {
       "q": "Which is better: a flat-plate or a vacuum-tube collector?",
-      "a": "The flat-plate collector is the most common type on homes. The vacuum-tube collector loses less heat thanks to the vacuum, but the choice depends on the climate, the budget and how much hot water you need."
+      "a": "The flat-plate collector is the most common type for homes. The vacuum-tube collector loses less heat thanks to the vacuum, but the choice depends on the climate, the budget and how much hot water you need."
     },
     {
       "q": "Solar water heater or PV panels with an electric water heater?",

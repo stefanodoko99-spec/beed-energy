@@ -81,7 +81,7 @@
     },
     {
       "id": "heat-pump-air-conditioner-or-water-heater",
-      "h2": "Heat pump, inverter air conditioner or electric heater?",
+      "h2": "Heat pump, inverter air conditioner or electric water heater?",
       "blocks": [
         {
           "type": "p",
