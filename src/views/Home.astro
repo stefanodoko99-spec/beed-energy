@@ -104,7 +104,9 @@ const faces = new Map<number, (typeof faceRows)[number]>();
 for (const r of faceRows) if (!faces.has(r.category_id)) faces.set(r.category_id, r);
 const cities = await all<{ slug: string; name_sq: string; name_en: string; pv_yield: number }>('SELECT slug, name_sq, name_en, pv_yield FROM cities WHERE pv_yield IS NOT NULL ORDER BY pv_yield DESC');
 const tirana = cities.find((c) => c.slug === 'tirane') ?? cities[0];
-const featured = await featuredProducts(8);
+// a multiple of 4, so the 4-column grid on a computer never ends on a short row
+const featuredAll = await featuredProducts(8);
+const featured = featuredAll.length >= 4 ? featuredAll.slice(0, featuredAll.length - (featuredAll.length % 4)) : featuredAll;
 const soloSeller = await singleSeller(); // one active seller: a featured card shows its price, not "nga" (lib/trust.ts)
 const catOf = new Map(cats.map((c) => [c.id, c]));
 const energy = await energyLines(featured, (id) => catOf.get(id)?.slug_en, { url: Astro.url, cookies: Astro.cookies, locals: Astro.locals }, lang);
@@ -238,7 +240,7 @@ const jsonld = [
     {shelfGroups.map((g) => (
       <div class="shelves__group">
         <h3 class="eyebrow shelves__gh">{g.key === 'energy' ? t.shelves.energy : t.shelves.build}</h3>
-        <ul class="shelves__grid" role="list">
+        <ul class="shelves__grid" role="list" style={`--n: ${g.cats.length <= 8 ? g.cats.length : Math.ceil(g.cats.length / 2)}`}>
           {g.cats.map((c) => (
             <li>
               <a class="shelf" href={catHref(c)}>
