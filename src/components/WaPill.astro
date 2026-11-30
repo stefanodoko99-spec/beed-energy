@@ -33,6 +33,10 @@ const links = chatLinks(phone, about ? w.hello(`${about} – ${url}`) : w.page(t
     .wapill svg { width: 1.25rem; height: 1.25rem; flex: none; color: #1f9d55; }
     html[data-motion="on"] .wapill { transition: transform var(--dur-press, 100ms) ease-out; }
     html[data-motion="on"] .wapill:active { transform: scale(0.96); }
+    /* above a product's action bar the words cover the description: just the round icon there (the label stays for
+       screen readers) */
+    :global(.has-actionbar) .wapill { width: 44px; padding: 0; justify-content: center; }
+    :global(.has-actionbar) .wapill span { display: none; }
     /* not over the open full-screen menu */
     html:has(.menu[data-menu]:not([hidden])) .wapill { display: none; }
   }
