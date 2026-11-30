@@ -1,0 +1,196 @@
+---
+// /harta-e-faqes, /en/site-map (2026-11-30, "more internal links, more indexable pages"): the human-readable site map.
+// One link to every indexable page, in sections: main pages, the free tools, every category with a priced offer (the
+// same rule as lib/sitemap.ts and the category page's noindex), every published product grouped by its category, every
+// brand of a published product (lib/brands.ts brandSlug) with the brands index, the solar page of every city with PVGIS
+// data, the blog articles of this language and the glossary. Everything is read from the database and the blog files
+// on each request, so a new product, city or article shows here without a change to this file.
+import Site from '../layouts/Site.astro';
+import '../styles/pages.css';
+import '../styles/sitemap-page.css';
+import { all } from '../lib/db';
+import { href, other, type Lang, type RouteKey } from '../lib/i18n';
+import { brandSlug } from '../lib/brands';
+import { POSTS, POSTS_EN, plain, postHref } from '../lib/blog';
+import { displayGroup } from '../lib/energy-nav';
+import { tsm } from '../i18n/sitemap-page';
+import { tp } from '../i18n/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tsm(lang);
+const site = Astro.site?.origin ?? Astro.url.origin;
+const sq = lang === 'sq';
+
+const [cats, products, sellers, projects, installers, cities] = await Promise.all([
+  all<{ id: number; slug_sq: string; slug_en: string; name_sq: string; name_en: string; group_key: string; priced: number }>(
+    `SELECT c.id, c.slug_sq, c.slug_en, c.name_sq, c.name_en, c.group_key, EXISTS (
+       SELECT 1 FROM offers o JOIN products p ON p.id = o.product_id
+        WHERE p.category_id = c.id AND p.status = 'published' AND o.active = 1
+          AND o.seller_id IN (SELECT id FROM sellers WHERE status = 'active')) AS priced
+       FROM categories c WHERE c.active = 1 ORDER BY c.sort, c.id`,
+  ),
+  all<{ slug: string; brand: string; name_sq: string; name_en: string; category_id: number }>(
+    "SELECT slug, brand, name_sq, name_en, category_id FROM products WHERE status = 'published' ORDER BY category_id, brand, name_sq",
+  ),
+  all<{ slug: string; name: string }>("SELECT slug, name FROM sellers WHERE status = 'active' ORDER BY name"),
+  all<{ id: number }>("SELECT id FROM projects WHERE status = 'published' AND consent = 1 LIMIT 1"),
+  all<{ id: number }>("SELECT id FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') LIMIT 1"),
+  all<{ slug: string; name_sq: string; name_en: string }>('SELECT slug, name_sq, name_en FROM cities WHERE pv_yield IS NOT NULL ORDER BY sort, name_sq'),
+]);
+
+const P = t.pages;
+// The same rule as lib/sitemap.ts: the seller directory only with several sellers, /projekte only with a project,
+// /instaluesit only with an active installer or building company (otherwise those pages are noindex).
+const main: { key: RouteKey; label: string }[] = [
+  { key: 'home', label: P.home },
+  { key: 'shop', label: P.shop },
+  { key: 'guide', label: P.guide },
+  { key: 'blog', label: P.blog },
+  { key: 'about', label: P.about },
+  { key: 'contact', label: P.contact },
+  { key: 'quote', label: P.quote },
+  { key: 'sell', label: P.sell },
+  ...(sellers.length > 1 ? [{ key: 'sellers' as const, label: P.sellers }] : []),
+  ...(installers.length ? [{ key: 'installers' as const, label: P.installers }] : []),
+  ...(projects.length ? [{ key: 'projects' as const, label: P.projects }] : []),
+  { key: 'terms', label: P.terms },
+  { key: 'privacy', label: P.privacy },
+];
+const tools: { key: RouteKey; label: string }[] = [
+  { key: 'calculator', label: P.calculator },
+  { key: 'quiz', label: P.quiz },
+  { key: 'builder', label: P.builder },
+  { key: 'packages', label: P.packages },
+  { key: 'financing', label: P.financing },
+];
+
+const name = (c: { name_sq: string; name_en: string }) => (sq ? c.name_sq : c.name_en);
+const catHref = (c: { slug_sq: string; slug_en: string }) => href(lang, 'category', { slug: sq ? c.slug_sq : c.slug_en });
+const priced = cats.filter((c) => c.priced);
+const catGroups = (['energy', 'efficiency-build'] as const)
+  .map((g) => ({ key: g, label: g === 'energy' ? t.groups.energy : t.groups.build, cats: priced.filter((c) => displayGroup(c.group_key) === g) }))
+  .filter((g) => g.cats.length > 0);
+// products under their category, in the shop's category order; a product's category link only when it is indexable
+const byCat = cats
+  .map((c) => ({ c, items: products.filter((p) => p.category_id === c.id) }))
+  .filter((x) => x.items.length > 0);
+const countIn = (id: number) => products.filter((p) => p.category_id === id).length;
+// every brand of a published product, once, by its page slug (two spellings of a brand share one page)
+const brands = [...new Map(products.map((p) => [brandSlug(p.brand), p.brand] as const)).entries()]
+  .filter(([slug]) => slug)
+  .sort((a, b) => a[1].localeCompare(b[1], lang === 'sq' ? 'sq' : 'en'));
+const posts = sq ? POSTS : POSTS_EN;
+const ids = { main: 'faqet', tools: 'mjetet', categories: 'kategorite', products: 'produktet', brands: 'markat', cities: 'qytetet', blog: 'blogu', glossary: 'fjalori' } as const;
+const sectionKeys = (Object.keys(ids) as (keyof typeof ids)[]).filter((k) => (k === 'blog' ? posts.length > 0 : k === 'brands' ? brands.length > 0 : k === 'cities' ? cities.length > 0 : true));
+
+const self = site + href(lang, 'sitemapPage');
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: t.title,
+    description: t.description,
+    inLanguage: lang,
+    url: self,
+    publisher: { '@id': `${site}/#org` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tp(lang).crumbsHome, item: site + href(lang, 'home') },
+      { '@type': 'ListItem', position: 2, name: t.crumb, item: self },
+    ],
+  },
+];
+---
+<Site lang={lang} title={t.title} description={t.description} alternate={href(other(lang), 'sitemapPage')} jsonld={jsonld}>
+  <header class="wrap sheet-head pg-head">
+    <nav aria-label={sq ? 'Gjurma' : 'Breadcrumb'}>
+      <ol class="crumbs"><li><a href={href(lang, 'home')}>{tp(lang).crumbsHome}</a></li><li aria-current="page">{t.crumb}</li></ol>
+    </nav>
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1 class="title title--xl pg-title">{t.h1}</h1>
+    <div class="pg-head__row rule-double">
+      <p class="lede">{t.lede(products.length, priced.length, brands.length)}</p>
+      <nav class="smap-toc" aria-labelledby="smap-toc-h">
+        <h2 class="eyebrow" id="smap-toc-h">{t.toc}</h2>
+        <ul>{sectionKeys.map((k) => <li><a href={`#${ids[k]}`}>{t.sections[k]}</a></li>)}</ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap smap">
+    <section id={ids.main} class="smap__sec" aria-labelledby="smap-main-h" tabindex="-1">
+      <h2 class="title smap__h" id="smap-main-h">{t.sections.main}</h2>
+      <ul class="smap__list">
+        {main.map((m) => <li><a href={href(lang, m.key)}>{m.label}</a></li>)}
+        {sellers.map((s) => <li><a href={href(lang, 'seller', { slug: s.slug })}>{s.name}</a> <span class="smap__meta mono">{t.seller}</span></li>)}
+      </ul>
+    </section>
+
+    <section id={ids.tools} class="smap__sec" aria-labelledby="smap-tools-h" tabindex="-1">
+      <h2 class="title smap__h" id="smap-tools-h">{t.sections.tools}</h2>
+      <ul class="smap__list">{tools.map((m) => <li><a href={href(lang, m.key)}>{m.label}</a></li>)}</ul>
+    </section>
+
+    <section id={ids.categories} class="smap__sec" aria-labelledby="smap-cat-h" tabindex="-1">
+      <h2 class="title smap__h" id="smap-cat-h">{t.sections.categories}</h2>
+      <div class="smap__cols">
+        {catGroups.map((g) => (
+          <div>
+            <h3 class="eyebrow smap__gh">{g.label}</h3>
+            <ul class="smap__list">{g.cats.map((c) => <li><a href={catHref(c)}>{name(c)}</a> <span class="smap__meta mono">{t.products(countIn(c.id))}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id={ids.products} class="smap__sec" aria-labelledby="smap-prod-h" tabindex="-1">
+      <h2 class="title smap__h" id="smap-prod-h">{t.sections.products}</h2>
+      <div class="smap__grid">
+        {byCat.map(({ c, items }) => (
+          <div class="smap__group">
+            <h3 class="smap__gh2">{c.priced ? <a href={catHref(c)}>{name(c)}</a> : name(c)}</h3>
+            <ul class="smap__list smap__list--tight">
+              {items.map((p) => <li><a href={href(lang, 'product', { slug: p.slug })}>{sq ? p.name_sq : p.name_en}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {brands.length > 0 && (
+      <section id={ids.brands} class="smap__sec" aria-labelledby="smap-brand-h" tabindex="-1">
+        <h2 class="title smap__h" id="smap-brand-h">{t.sections.brands}</h2>
+        <p><a class="link-arrow" href={href(lang, 'brands')}><span>{t.allBrands}</span><span class="arrow" aria-hidden="true">→</span></a></p>
+        <ul class="smap__pills">{brands.map(([slug, b]) => <li><a href={href(lang, 'brand', { slug })}>{b}</a></li>)}</ul>
+      </section>
+    )}
+
+    {cities.length > 0 && (
+      <section id={ids.cities} class="smap__sec" aria-labelledby="smap-city-h" tabindex="-1">
+        <h2 class="title smap__h" id="smap-city-h">{t.sections.cities}</h2>
+        <ul class="smap__pills">{cities.map((c) => <li><a href={href(lang, 'solarCity', { slug: c.slug })}>{name(c)}</a></li>)}</ul>
+      </section>
+    )}
+
+    {posts.length > 0 && (
+      <section id={ids.blog} class="smap__sec" aria-labelledby="smap-blog-h" tabindex="-1">
+        <h2 class="title smap__h" id="smap-blog-h">{t.sections.blog}</h2>
+        {t.enNote && <p class="small muted smap__note">{t.enNote} <a href={href('sq', 'sitemapPage')} hreflang="sq" lang="sq">Harta e faqes</a></p>}
+        <ul class="smap__list smap__list--posts">
+          {posts.map((p) => <li><a href={postHref(p)}>{p.title}</a> <span class="smap__meta">{plain(p.excerpt)}</span></li>)}
+        </ul>
+        <p><a class="link-arrow" href={href(lang, 'blog')}><span>{t.allPosts}</span><span class="arrow" aria-hidden="true">→</span></a></p>
+      </section>
+    )}
+
+    <section id={ids.glossary} class="smap__sec" aria-labelledby="smap-gl-h" tabindex="-1">
+      <h2 class="title smap__h" id="smap-gl-h">{t.sections.glossary}</h2>
+      <p>{t.glossaryText}</p>
+      <p><a class="link-arrow" href={href(lang, 'glossary')}><span>{t.glossaryLink}</span><span class="arrow" aria-hidden="true">→</span></a></p>
+    </section>
+  </div>
+</Site>

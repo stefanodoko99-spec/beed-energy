@@ -24,6 +24,7 @@ import { all, get } from '../lib/db';
 import { href, type Lang } from '../lib/i18n';
 import { lek, num } from '../lib/money';
 import { th } from '../i18n/home';
+import { tsm } from '../i18n/sitemap-page';
 import { singleSeller } from '../lib/trust';
 
 interface Props { lang: Lang; }
@@ -250,6 +251,7 @@ const jsonld = [
         </ul>
       </div>
     ))}
+    <p class="small muted">{tsm(lang).homeLine[0]} <a href={href(lang, 'brands')}>{tsm(lang).homeLine[1]}</a>{tsm(lang).homeLine[2]} <a href={href(lang, 'glossary')}>{tsm(lang).homeLine[3]}</a>{tsm(lang).homeLine[4]}</p>
   </section>
 
   <section class="stage" data-stage aria-labelledby="stage-title">

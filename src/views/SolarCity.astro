@@ -17,6 +17,9 @@ import { runCalc, readCalcInput } from '../lib/pages-solar';
 import { solarAssumptions } from '../lib/solar';
 import { tx } from '../i18n/extras';
 import { tp } from '../i18n/pages';
+import { tsm } from '../i18n/sitemap-page';
+import { categories } from '../lib/catalog';
+import { categoryHref, categoryName } from '../lib/energy-nav';
 
 interface Props { lang: Lang; city: { id: number; slug: string; name_sq: string; name_en: string; pv_yield: number; pv_monthly_json: string | null; zone: number } }
 const { lang, city } = Astro.props;
@@ -69,6 +72,13 @@ const dv = fees[0]?.fee_lo != null ? fees[0] : null;
 const example = lang === 'sq'
   ? `Një shtëpi që harxhon 400 kWh në muaj në ${name} ka nevojë për rreth ${num(calc.kwp, 1, lang)} kWp (${calc.panels} panele).`
   : `A home using 400 kWh a month in ${name} needs about ${num(calc.kwp, 1, lang)} kWp (${calc.panels} panels).`;
+// the shelves a solar system is built from (2026-11-30): panels, inverters, batteries, only when they have products
+const L = tsm(lang);
+const allCats = await categories();
+const kit = ['solar-panels', 'inverters', 'batteries'].flatMap((s) => {
+  const c = allCats.find((x) => x.slug_en === s);
+  return c && (c.product_count ?? 0) > 0 ? [c] : [];
+});
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h1(name), inLanguage: lang, about: { '@type': 'City', name } };
 ---
 <Site lang={lang} title={t.title(name)} description={t.description(name, y)} alternate={href(other(lang), 'solarCity', { slug: city.slug })} jsonld={[jsonld]}>
@@ -163,7 +173,14 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h
       </section>
     )}
 
-    <ReadMore lang={lang} slugs={['sa-prodhon-paneli-diellor-ne-shqiperi', 'sa-kushton-sistemi-diellor-per-shtepi']} id="sc-read" />
+    {kit.length > 0 && (
+      <nav aria-labelledby="sc-kit">
+        <h2 class="eyebrow" id="sc-kit">{L.equipment}</h2>
+        <ul class="scity__others">{kit.map((c) => <li><a href={categoryHref(lang, c)}>{categoryName(lang, c)}</a></li>)}</ul>
+      </nav>
+    )}
+
+    <ReadMore lang={lang} slugs={['sa-prodhon-paneli-diellor-ne-shqiperi', 'sa-kushton-sistemi-diellor-per-shtepi', 'bateria-per-shtepine-kur-ia-vlen']} limit={3} id="sc-read" />
 
     <nav aria-labelledby="sc-others">
       <h2 class="eyebrow" id="sc-others">{t.others}</h2>
