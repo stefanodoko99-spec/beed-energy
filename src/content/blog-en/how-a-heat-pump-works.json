@@ -1,0 +1,271 @@
+{
+  "slug": "how-a-heat-pump-works",
+  "translationOf": "pompa-e-nxehtesise-si-funksionon",
+  "title": "Heat pumps: how they work and what SCOP tells you",
+  "description": "How air-to-water and air-to-air heat pumps work, what COP and SCOP mean, how they compare with an air conditioner and a water heater, and what to check.",
+  "excerpt": "How a heat pump takes heat from the air, what COP and SCOP tell you, and how it compares with an inverter air conditioner and an electric water heater. With examples from datasheets and ERE’s tariffs for 2026.",
+  "tag": "Heating",
+  "keywords": [
+    "heat pump",
+    "how does a heat pump work",
+    "air to water heat pump",
+    "heat pump for the home",
+    "heat pump COP and SCOP",
+    "inverter air conditioner or heat pump",
+    "heat pump with solar panels",
+    "heating with a heat pump"
+  ],
+  "publishedAt": "2026-11-30",
+  "lede": "A heat pump does not make heat by burning fuel. It takes heat from the outside air and moves it into the house: into the water of the radiators, the underfloor heating and the hot water supply (air-to-water), or straight into the room air (air-to-air). It uses electricity for this work, but gives several times more heat: for example, a pump with a COP of 4.85 gives 4.85 kWh of heat for every 1 kWh of electricity under test conditions [1]. So, for the same amount of heat, it uses much less electricity than a water heater or a resistance heater.",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "How does a heat pump work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A heat pump works like a refrigerator running in reverse: it draws heat out of the outside air, even when it is cold outside, and moves it into the house."
+        },
+        {
+          "type": "p",
+          "text": "A refrigerant circulates in a closed circuit. In the outdoor unit it evaporates and absorbs heat from the air. The compressor squeezes it and raises its temperature. In the indoor unit the refrigerant condenses and gives its heat to the water or to the room air. The electricity is used mainly by the compressor and the fans, while the heat itself is only moved."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Air-to-water: it moves the heat into the heating water (radiators or underfloor heating) and into the hot water supply. Some models also cool in summer.",
+            "Air-to-air: this is the inverter air conditioner with a heating function. It moves the heat straight into the air of the room where the indoor unit is and does not heat water."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "If you already have radiators or underfloor heating, an air-to-water system can use the same pipework. If you want to heat only a few rooms, inverter air conditioners are usually the simplest solution. If you are not sure, try the [questionnaire: which system do I need](/en/which-system)."
+        }
+      ]
+    },
+    {
+      "id": "cop-and-scop",
+      "h2": "What do COP and SCOP tell you?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The COP tells you how many kWh of heat the pump gives for 1 kWh of electricity at a single test point. The SCOP tells you the pump’s efficiency over the whole heating season [5]; that is why, in our view, it is the most useful number for comparing models."
+        },
+        {
+          "type": "p",
+          "text": "The test point is written, for example, as A7/W35: outside air at 7 °C and water leaving the pump at 35 °C, a temperature suited to underfloor heating. The hotter the water the radiators need, the lower the efficiency. For this reason, the energy label of air-to-water heat pumps gives two classes: one for 35 °C and one for 55 °C [4]. For air conditioners, the SEER is the matching figure for the cooling season [5]."
+        },
+        {
+          "type": "table",
+          "caption": "Examples from makers’ datasheets and from the EU’s EPREL register",
+          "head": ["Model", "Type", "Declared values", "Refrigerant"],
+          "rows": [
+            ["Daikin Altherma 3 R, 6 kW", "air-to-water", "COP 4.85 (A7/W35); SCOP 4.47 and class A+++ with water at 35 °C [1]", "R32 [1]"],
+            ["Vaillant aroTHERM plus VWL 75/6", "air-to-water", "COP 4.80 (A7/W35) [2]; the aroTHERM plus range is declared A+++ with water at 35 °C [3]; this model: class A++ and 133% seasonal efficiency with water at 55 °C in an average climate [15]", "R290 [3]"],
+            ["Daikin Perfera FTXM35A", "air-to-air (air conditioner)", "SEER 9.25, SCOP 5.20, class A+++ [6]", "R32 [6]"],
+            ["Gree Pular GWH12AGB-K6DNA1A", "air-to-air (air conditioner)", "SEER 6.1 (A++), SCOP 4.0 (A+) [7]", "R32 [7]"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "The SCOP of the Daikin Altherma 3 R varies slightly with size: the catalogue gives 4.48, 4.47 and 4.56 for sizes 04, 06 and 08 [1]. The air conditioner label gives the heating class for the average season and for the warmer season [5]."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "These are test values declared by the maker, not measurements in a house in Albania. On the coldest days and when the water has to be hotter, the real efficiency is lower than the test COP."
+        }
+      ]
+    },
+    {
+      "id": "heat-pump-air-conditioner-or-water-heater",
+      "h2": "Heat pump, inverter air conditioner or electric water heater?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For the same amount of heat, an air-to-water pump and an inverter air conditioner use several times less electricity than a water heater or a resistance heater. A resistance element turns 1 kWh of electricity into about 1 kWh of heat and no more."
+        },
+        {
+          "type": "table",
+          "caption": "A general comparison",
+          "head": ["", "Air-to-water heat pump", "Inverter air conditioner (air-to-air)", "Water heater or resistance heater"],
+          "rows": [
+            ["What it heats", "the water of the radiators and underfloor heating, and the hot water supply", "the air of the room where the unit is", "the water in the tank or the room air"],
+            ["Heat per 1 kWh of electricity", "according to the SCOP, e.g. 4.47 [1]", "according to the SCOP, e.g. 4.0 to 5.20 [7][6]", "about 1"],
+            ["Cooling in summer", "only some models", "yes", "no"],
+            ["Installation", "a bigger job; needs a heat-loss calculation", "simpler, room by room", "the simplest"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An example with our own calculation: let us assume the house needs 6,000 kWh of heat in a season. With a SCOP of 4.47 (the value for water at 35 °C, as with underfloor heating), this takes about 1,342 kWh of electricity, while with a resistance heater it takes about 6,000 kWh. At the tariff of 8.5 ALL/kWh for households using up to 700 kWh a month [8], the pump costs about 11,400 ALL. With the resistance heater, 6,000 kWh over a season of 5–6 months average 1,000–1,200 kWh a month, which is over 700 kWh even without the rest of the house’s consumption; if we assume every month of the season goes over the threshold, the whole amount is charged at 9.5 ALL/kWh [8]: about 57,000 ALL (our calculation)."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The figure of 6,000 kWh is only an example, not the average for Albania. The real need depends on the floor area, the insulation and the area where the house is, and the declared SCOP does not guarantee the same result in your house. According to ERE’s notice for 2025, the 8.5 and 9.5 ALL/kWh tariffs are without VAT; we have not confirmed this for 2026, but if the same applies, with 20% VAT the figures above rise by about 20% (our calculation)."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Watch the 700 kWh threshold. If a household’s consumption goes over it in a winter month, the whole bill for that month is charged at 9.5 ALL/kWh, not only the kWh above the threshold [8]."
+        }
+      ]
+    },
+    {
+      "id": "solar-panels-and-insulation",
+      "h2": "Is it worth combining it with solar panels and insulation?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, but with realistic expectations. Solar panels cut the bill, but they produce less precisely in winter, when the pump works most; insulation cuts the need for heat itself, so it is usually worth doing first."
+        },
+        {
+          "type": "p",
+          "text": "According to PVGIS, in Tirana a 1 kWp solar system produces about 1,435 kWh a year, but only about 82 kWh in December, against about 161 kWh in July [9]. By our calculation, December gives roughly half of July’s production. For your city, use the [solar calculator](/en/solar-calculator)."
+        },
+        {
+          "type": "p",
+          "text": "Under Instruction no. 3/2019, which under Article 31 of Law no. 24/2023 stays in force until the new acts are approved, the balance between the energy produced and the energy consumed is struck every month, while the monthly surplus goes to the Universal Service Supplier without payment until the price methodology is approved [10]. Law no. 24/2023 provides for net billing [11], but according to ERE’s annual report (March 2026), the Council of Ministers’ draft decision on the price methodology for self-producers was still in the approval process; once approved, ERE will set the price [12]."
+        },
+        {
+          "type": "p",
+          "text": "If the instruction’s monthly balance applies, the summer surplus cannot be banked on the bill for winter. So it pays to use the solar energy in the same month it is produced, for example for cooling in summer with the heat pump or the air conditioner, and for hot water."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "We have not verified whether the price methodology for self-producers was approved after March 2026. Also, ERE’s translation of Law no. 24/2023 describes the balance as yearly [11], while the instruction sets it as monthly [10]; we have not verified which of the two applies in practice."
+        },
+        {
+          "type": "p",
+          "text": "For insulation, compare the thermal conductivity (λ): the lower it is, the better the material insulates. For example, the Albanian-language datasheet of ROCKWOOL Frontrock MAX Plus gives λ 0.035 W/(m·K) and fire reaction class A1 [13]. A house that loses less heat needs a smaller pump and fewer kWh in winter."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check",
+      "h2": "What to check before you buy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask the installer for a heat-loss calculation and compare models only under the same test conditions. These are the main points:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Heating capacity (kW): set by the house’s heat loss, not by eye. In Albania air conditioners are often sold by BTU, so ask for the value in kW as well.",
+            "The COP and SCOP at the water temperature you will use: 35 °C or 55 °C [4].",
+            "The energy class: for air-to-water pumps look at both classes, for 35 °C and for 55 °C [4]; for air conditioners, the cooling class and the heating class [5].",
+            "The refrigerant: new models use, for example, R32 or R290. Vaillant presents R290 as a natural refrigerant with a low global warming potential [3].",
+            "Noise: the label gives the sound power of the indoor and outdoor units in dB(A) [4][5]. Makers measure it under different conditions: Daikin gives 60 dB(A) for the Altherma 3 R outdoor unit at nominal heating [14], while Vaillant gives 53 dB(A) for the aroTHERM plus at A7/W35 [2]. These two numbers cannot be compared directly.",
+            "The electrical connection: whether the pump is single-phase or three-phase and whether your connection can take the load.",
+            "Warranty and service: ask who does the maintenance in your city and what the warranty covers."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "We have not found verified public prices in Albania for air-to-water heat pumps, so we give no figures here. The price depends on the model and on the installation work."
+        },
+        {
+          "type": "p",
+          "text": "In the BeeD Energy shop, you will find the pumps under [heat pumps](/en/shop/heat-pumps), the air conditioners under [air conditioners](/en/shop/air-conditioners) and the insulation materials under [thermal insulation](/en/shop/insulation). For an exact price for your house, [request a quote](/en/request-a-quote)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much electricity does a heat pump use?",
+      "a": "It depends on how much heat the house needs and on the pump’s SCOP. With a SCOP of 4.47, the pump uses about 1 kWh of electricity for every 4.47 kWh of heat, while a resistance heater uses about 1 kWh for every 1 kWh of heat."
+    },
+    {
+      "q": "Is an inverter air conditioner a heat pump?",
+      "a": "Yes. An inverter air conditioner that heats is an air-to-air heat pump: it heats the room air. An air-to-water pump heats the water of the radiators and underfloor heating, and the hot water supply."
+    },
+    {
+      "q": "What is SCOP?",
+      "a": "The SCOP tells you the pump’s efficiency over the whole heating season, while the COP is measured at a single test point. The higher the SCOP, the less electricity the pump uses for the same amount of heat."
+    },
+    {
+      "q": "At what water temperature does a heat pump work best?",
+      "a": "With cooler water, such as 35 °C for underfloor heating. At 55 °C, a temperature radiators often need, the efficiency is lower, which is why the energy label gives a separate class for each temperature."
+    },
+    {
+      "q": "Can I power a heat pump with solar panels?",
+      "a": "Partly. According to PVGIS, in Tirana a 1 kWp solar system produces about 82 kWh in December and about 161 kWh in July, so less precisely when the pump works most. Under Instruction no. 3/2019, the monthly surplus is not paid for until the price methodology for self-producers is approved."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Daikin, Altherma 3 R catalogue (ECPEN22-786)",
+      "url": "https://www.daikin.eu/content/dam/global-assets/internet-denv/catalogues_brochures/commercial/Daikin%20Altherma%203%20R%20Product%20Catalogue%20ECPEN22-786.pdf"
+    },
+    {
+      "label": "Vaillant, aroTHERM plus installation manual, technical data",
+      "url": "https://www.vaillant.co.uk/product-images/0020330791-03.pdf.pdf"
+    },
+    {
+      "label": "Vaillant, aroTHERM plus page",
+      "url": "https://www.vaillant.co.uk/product-systems/heat-pumps/arotherm-plus/"
+    },
+    {
+      "label": "European Commission, energy label for space heaters",
+      "url": "https://energy-efficient-products.ec.europa.eu/product-list/space-heaters_en"
+    },
+    {
+      "label": "European Commission, energy label for air conditioners",
+      "url": "https://energy-efficient-products.ec.europa.eu/product-list/air-conditioners-and-comfort-fans_en"
+    },
+    {
+      "label": "Daikin, Perfera FTXM-A product flyer (ECPEN24-022)",
+      "url": "https://www.daikin.eu/content/dam/document-library/catalogues/ac/split/ftxm-a/FTXM-A,%20RXM-A_Product%20flyer_ECPEN24-022_English.pdf"
+    },
+    {
+      "label": "EPREL (EU), product fiche of the Gree GWH12AGB-K6DNA1A",
+      "url": "https://eprel.ec.europa.eu/fiches/airconditioners/Fiche_372450_EN.pdf"
+    },
+    {
+      "label": "ERE, electricity tariffs and prices for 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "JRC PVGIS 5.3, production of 1 kWp in Tirana",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json"
+    },
+    {
+      "label": "Ministry of Infrastructure and Energy, Instruction no. 3 of 20.6.2019",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "Law no. 24/2023 on renewable sources (ERE’s translation)",
+      "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
+    },
+    {
+      "label": "ERE, Annual Report 2025",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "ROCKWOOL, Frontrock MAX Plus datasheet (Albanian)",
+      "url": "https://brandportal.rockwool.com/public-assets/8748580/frontrock-max-plus-alb.pdf"
+    },
+    {
+      "label": "Daikin, technical table of the ERGA-EVH units",
+      "url": "https://www.daikin.eu/en_us/products/product.table.html/ERGA-EVH.html"
+    },
+    {
+      "label": "Vaillant, product fiche under Regulation (EU) no. 811/2013 for the aroTHERM plus",
+      "url": "https://www.vaillant.co.uk/product-images/0020292189-02.pdf.pdf"
+    }
+  ],
+  "related": [
+    { "label": "Renewable energy guide", "href": "/en/renewable-energy" },
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Which system do I need", "href": "/en/which-system" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["heat-pumps", "air-conditioners", "insulation"]
+}

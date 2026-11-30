@@ -1,0 +1,274 @@
+{
+  "slug": "solar-water-heater-guide",
+  "translationOf": "ngrohesi-diellor-i-ujit-udhezues",
+  "title": "Solar water heater: how it works, how many litres",
+  "description": "How a solar water heater works: flat plate or vacuum tubes, how many litres per person, how it compares with PV panels, and care in winter.",
+  "excerpt": "The collector, the tank and the backup element, the types of system and how many litres a household needs. How it compares with photovoltaic panels and what we know about solar water heaters in Albania.",
+  "tag": "Hot water",
+  "publishedAt": "2026-11-30",
+  "keywords": [
+    "solar water heater",
+    "solar boiler",
+    "solar collector",
+    "solar water heater for a family of 4",
+    "how many litres solar water heater",
+    "vacuum tube solar water heater",
+    "solar water heater price"
+  ],
+  "lede": "A solar water heater warms water with a collector on the roof and stores it in an insulated tank; on sunless days an electric element helps out. For a family of 4–5 people, one Greek maker offers, among others, a system with a 151-litre tank and a 2.60 m² collector [1]. Compared with an electric water heater, it can save you a large share of the energy you use for hot water, but the exact saving depends on your consumption, your location and the installation.",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "How does a solar water heater work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The collector turns the sun’s radiation into heat and passes it to the water, which is stored in an insulated tank for the evening and the morning. When the sun is not enough, the water is heated with electricity."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The solar collector: usually an insulated box with a dark absorber plate under glass [2].",
+            "The tank: on the Calpak Mark-5 it is made of enamelled steel, with 50 mm of polyurethane insulation [1].",
+            "The backup electric element: 3.5 kW on the same model [1]. According to the DOE, almost every solar system needs a backup heater for cloudy days and for times when demand rises [2].",
+            "The magnesium anode: it protects the tank from corrosion [1]."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In a thermosiphon system, the warm water rises into the tank by itself, because it is lighter than the cold water, which sinks. That is why the collector must sit lower than the tank [2]. This system has no pump and keeps working during a power cut [2]. Pumped systems circulate the water or an antifreeze fluid with a pump and a controller; they usually cost more, but are also more efficient [2]. In pumped systems the tank does not need to be above the collector."
+        }
+      ]
+    },
+    {
+      "id": "flat-plate-or-vacuum-tubes",
+      "h2": "Flat-plate or vacuum-tube collector?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The flat-plate collector is the most common type for homes; the vacuum-tube collector loses less heat but is less widespread [2]. The choice depends on the climate, the budget and how much hot water you need."
+        },
+        {
+          "type": "table",
+          "caption": "The two main types of collector (according to the DOE)",
+          "head": ["Type", "How it is built", "What you should know"],
+          "rows": [
+            [
+              "Flat plate",
+              "Insulated box with a dark absorber plate under glass or plastic",
+              "The most common type for homes [2]"
+            ],
+            [
+              "Vacuum tubes",
+              "Rows of glass tubes; between the outer tube and the metal absorber tube there is a vacuum",
+              "The vacuum eliminates heat losses through conduction and convection; in the USA it is used more on commercial buildings [2]"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Thermosiphon or pumped system",
+          "head": ["", "Thermosiphon (passive)", "Pumped (active)"],
+          "rows": [
+            ["Pump and controller", "No", "Yes"],
+            ["During a power cut", "Keeps working [2]", "Circulation stops"],
+            ["Price", "Usually lower [2]", "Usually higher [2]"],
+            ["Efficiency", "Usually lower [2]", "Usually higher [2]"],
+            ["Maintenance", "Needs little maintenance [2]", "As in the maker’s manual [2]"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "When you compare models, look at the tank volume in litres, the collector area in m², the tank material and the power of the electric element. You will find the models in our catalogue under [solar water heaters](/en/shop/solar-water-heaters)."
+        }
+      ]
+    },
+    {
+      "id": "how-many-litres",
+      "h2": "How many litres does your family need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For a family of 4–5 people, Calpak offers the 160/2.6 model, with a 151-litre tank and a 2.60 m² collector, but also two models with a 192-litre tank [1]. With 151 litres, that comes to about 30–38 litres per person (our calculation)."
+        },
+        {
+          "type": "table",
+          "caption": "Some models in the Calpak Mark-5 range: number of people according to the maker [1]",
+          "head": ["Model", "Tank volume", "Collector", "Number of people"],
+          "rows": [
+            ["160/2.1", "151 L", "2.09 m²", "3–4"],
+            ["160/2.6", "151 L", "2.60 m²", "4–5"],
+            ["200/3", "192 L", "3.00 m²", "5–6"],
+            ["300/4.2", "295 L", "4.18 m²", "7–8"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The rules of thumb differ from one source to another. According to the DOE, in the southern USA installers usually allow about 2 m² of collector for each of the first two family members and 0.7 m² for each additional member. The aim is to cover 90–100% of the hot water demand in summer [2]. If your family takes many showers in the evening or has a dishwasher and a washing machine that take hot water, choose the bigger model."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "A litre of water weighs about 1 kg, so a full 151-litre tank weighs over 150 kg, not counting the weight of the tank itself. The DOE advises that the installer check the roof carefully [2]."
+        }
+      ]
+    },
+    {
+      "id": "compared-with-pv",
+      "h2": "Solar water heater or PV panels with an electric heater?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Both solutions use the sun for hot water: the solar water heater stores the energy directly as hot water, while photovoltaic panels produce electricity, which you can use for the water heater or for any other appliance."
+        },
+        {
+          "type": "p",
+          "text": "Calpak states that the 160/2.6 model delivers 2,323 kWh of heat a year under the test conditions for Athens and 1,277 kWh for Würzburg in Germany, with water at 50 °C [1]. If this amount of heat were produced with an electric water heater, at the 8.5 ALL/kWh tariff [3], it would cost about 19,700 ALL a year without VAT (our calculation, with the Athens test figure). To produce the same 2,323 kWh with panels in Tirana, where 1 kWp produces about 1,435 kWh a year [4], you need about 1.6 kWp (our calculation)."
+        },
+        {
+          "type": "table",
+          "caption": "A simple comparison",
+          "head": ["", "Solar water heater", "PV panels + electric water heater"],
+          "rows": [
+            ["What it produces", "Heat in water", "Electricity"],
+            ["Where the energy is stored", "In the tank", "In the water heater, in a battery or in the grid"],
+            [
+              "The surplus",
+              "Stays in the tank",
+              "Can be used for other appliances; as a self-producer you can feed it into the grid, but we have not found a published price for the surplus"
+            ],
+            ["Use", "Hot water only", "The whole house"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "At the end of 2025, 3,551 households, businesses and institutions were producing their own solar energy [5]. If you are thinking about panels, try the [solar calculator](/en/solar-calculator) for your city."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "We assume the electric water heater turns almost every kWh into heat, and we do not count the tank’s losses. Calpak’s figures are for Athens and Würzburg, not for Albania, and the real saving depends on how much hot water you use. Households that use over 700 kWh a month pay 9.5 ALL/kWh for their whole consumption [3]. ERE’s notice of 8 January 2025 gives these prices “without VAT”; the 2026 table does not say, so we assume the same basis. With 20% VAT, 8.5 ALL/kWh becomes 10.2 ALL/kWh and the cost in the example becomes about 23,700 ALL a year (our calculation)."
+        }
+      ]
+    },
+    {
+      "id": "in-albania",
+      "h2": "How widely are solar water heaters used in Albania?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We did not find an up-to-date official figure for solar water heaters in Albania. The latest figures we can confirm come from the UNDP/GEF programme, from a presentation of March 2013 [6]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "According to the programme, a total of 111,920 m² of solar collectors had been installed in Albania, most likely up to 2012; the year is not shown on the chart [6].",
+            "The programme aimed at annual sales of 20,000 m² and a total of 520,000 m² of installed collectors by 2020 [6]. We do not know whether this target was reached.",
+            "The programme’s map shows over 2,700 hours of sunshine a year on the Fier–Vlorë coast and 2,500–2,700 hours for Durrës, Tirana, Lushnjë, Berat and Sarandë [6]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "In 2013, the National Renewable Energy Action Plan foresaw mandatory solar water heaters in new or renovated buildings, while the law at the time made them mandatory in some categories of public buildings and exempted imported systems from VAT and customs duties [6]. We have not verified whether these rules still apply today. Also, some newer figures in circulation (for 2017) and the old claim that over 70% of household hot water is heated with electric water heaters were not confirmed by any official source."
+        }
+      ]
+    },
+    {
+      "id": "maintenance-and-winter",
+      "h2": "Maintenance and winter",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Passive systems need little maintenance; for simple systems, regular servicing by a specialist may be needed only once every 3–5 years [2]. In winter, the main risk is the water freezing in the collector and in the outdoor pipes."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A simple check: on a clear, warm day, carefully touch the pipe that goes into the tank. If it is hot, the system is working [2].",
+            "Clean the collector glass if there is little rain and dust settles on it [2].",
+            "The tank has a magnesium anode [1]; ask the maker or the installer how often it should be checked.",
+            "In systems with electrical parts, one or two parts usually need replacing after about 10 years [2]."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "According to the DOE, passive systems should not be used where temperatures often fall below zero; in climates with frost, pumped systems that circulate an antifreeze fluid through the collector and a heat exchanger are common [2]. The Calpak Mark-5 is a thermosiphon system, but its collector circuit is filled with a propylene-glycol-based antifreeze fluid [1]; ask the maker down to what temperature this fluid protects it. In winter the sun is weaker, so the electric element works more."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The average annual air temperature is 11.3 °C in Korçë and 17.3 °C in Vlorë [7][8], but we have no official data on the number of frost days in each city. If you live in a mountain area, such as [Korçë](/en/solar-energy/korce) or [Kukës](/en/solar-energy/kukes), ask the installer whether you need a pumped system with antifreeze and how the system is protected from freezing."
+        },
+        {
+          "type": "p",
+          "text": "For an offer tailored to your family and your roof, you can [ask us here](/en/request-a-quote) or find one of the [installers](/en/installers)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many litres should a solar water heater have for a family of 4?",
+      "a": "For 4–5 people, the maker Calpak offers, among others, a system with a 151-litre tank and a 2.60 m² collector; for the same number of people it also has models with a 192-litre tank. If the family uses a lot of hot water, choose a bigger model."
+    },
+    {
+      "q": "Does a solar water heater work in winter?",
+      "a": "Yes, but the sun is weaker and the electric element works more. According to the DOE, passive systems are not advised in areas where temperatures often fall below zero; there, pumped systems with antifreeze are used. Ask the installer about frost protection."
+    },
+    {
+      "q": "Which is better: a flat-plate or a vacuum-tube collector?",
+      "a": "The flat-plate collector is the most common type for homes. The vacuum-tube collector loses less heat thanks to the vacuum, but the choice depends on the climate, the budget and how much hot water you need."
+    },
+    {
+      "q": "Solar water heater or PV panels with an electric water heater?",
+      "a": "A solar water heater stores the energy as hot water and serves only that purpose. Photovoltaic panels produce electricity for the whole house. As a self-producer you can feed the surplus into the grid, but we have not yet found a published price for it; ask the distribution system operator."
+    },
+    {
+      "q": "How many solar water heaters are there in Albania?",
+      "a": "There is no up-to-date official figure. The UNDP/GEF programme reported about 111,920 m² of installed solar collectors, most likely up to 2012."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Calpak, Mark-5 datasheet",
+      "url": "https://calpak.gr/wp-content/uploads/2024/10/Mark5_brochure_2022.05.08_EN_high-res-1.pdf"
+    },
+    {
+      "label": "US Department of Energy (DOE), consumer guide to solar water heating",
+      "url": "http://www1.eere.energy.gov/solar/pdfs/34279.pdf"
+    },
+    {
+      "label": "ERE, electricity tariffs and prices for 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "PVGIS 5.3, JRC (European Commission), Tirana",
+      "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json"
+    },
+    {
+      "label": "ERE, Annual Report 2025 (p. 226)",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "UNDP/GEF, solar water heating programme (2013)",
+      "url": "https://solarthermalworld.org/wp-content/uploads/2013/04/albania_presentation_kamberi_undp_workshop.pdf"
+    },
+    {
+      "label": "Global Solar Atlas, World Bank, Korçë",
+      "url": "https://api.globalsolaratlas.info/data/lta?loc=40.6186,20.7808"
+    },
+    {
+      "label": "Global Solar Atlas, World Bank, Vlorë",
+      "url": "https://api.globalsolaratlas.info/data/lta?loc=40.4667,19.4897"
+    }
+  ],
+  "related": [
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Renewable energy guide", "href": "/en/renewable-energy" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" },
+    { "label": "Which system do I need", "href": "/en/which-system" }
+  ],
+  "shopCategories": ["solar-water-heaters", "solar-panels"]
+}

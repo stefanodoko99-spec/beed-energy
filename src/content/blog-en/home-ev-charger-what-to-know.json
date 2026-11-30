@@ -1,0 +1,174 @@
+{
+  "slug": "home-ev-charger-what-to-know",
+  "translationOf": "karikues-per-makine-elektrike-ne-shtepi",
+  "title": "Home EV charger: what you need to know",
+  "description": "A home EV charger: 7, 11 or 22 kW, the protections it needs, what a charge costs on ERE’s tariffs and how to charge from solar panels.",
+  "excerpt": "How much power you need from a home charger, why a single-phase or three-phase connection changes the choice, what 100 km cost on the 2026 tariffs and how to charge the car with your panels’ surplus.",
+  "tag": "Charging",
+  "publishedAt": "2026-11-30",
+  "keywords": [
+    "electric car charger",
+    "home EV charger",
+    "EV wallbox",
+    "11 kW or 22 kW charger",
+    "how much does it cost to charge an electric car",
+    "charging from solar panels",
+    "three-phase EV charger"
+  ],
+  "lede": "For most homes a 7 or 11 kW wall charger (wallbox) is enough: the power you actually get depends on the house’s connection, because on one phase a 22 kW charger delivers up to 7.36 kW and an 11 kW charger up to 3.68 kW [1]. With ERE’s household tariff of 8.5 ALL/kWh without VAT up to 700 kWh a month [3], and the average consumption of 19.1 kWh per 100 km according to EV Database [5], 100 km cost about 195 ALL including VAT (our calculation). Home chargers up to 11 kW pay the customer’s normal price [4]. If you have panels, a charger that follows the solar surplus charges the car with energy that would otherwise go to the grid without payment.",
+  "sections": [
+    {
+      "id": "how-much-power",
+      "h2": "How much power do you need: 7, 11 or 22 kW?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The power the car takes depends on three things: the charger, the house’s grid connection (one or three phases) and the car’s on-board charger. The weakest of the three decides."
+        },
+        {
+          "type": "table",
+          "caption": "Power by phases for two chargers in our catalogue, according to the makers",
+          "head": ["Charger", "On one phase (230 V)", "On three phases (400 V)"],
+          "rows": [
+            ["Fronius Wattpilot Flex Home 11", "up to 3.68 kW [1]", "up to 11 kW [1]"],
+            ["Fronius Wattpilot Flex Home 22", "up to 7.36 kW [1]", "up to 22 kW [1]"],
+            ["Deye SUN-EVSE22K01-EU-AC", "7 kW [2]", "22 kW [2]"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "How many kilometres an hour of charging adds (our calculation with 19.1 kWh per 100 km [5], without charging losses): at 3.68 kW about 19 km, at 7.36 kW about 38 km, at 11 kW about 58 km and at 22 kW about 115 km. For a car that charges overnight, even 7 kW is usually enough for everyday driving."
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Many cars accept less than 22 kW on alternating current (AC). Check the power of the on-board charger in the car’s specifications before paying for a more powerful charger."
+        }
+      ]
+    },
+    {
+      "id": "house-connection",
+      "h2": "The house’s connection: single-phase or three-phase?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Before choosing the charger, check your contract with OSHEE or ask your electrician whether the house has a single-phase or three-phase supply and how much power the connection allows. In a single-phase house, a three-phase charger works on one phase only and gives the lower power in the table."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The charger’s power adds to the other appliances running at the same time (heat pump, oven, water heater). Ask the electrician to check whether the connection can take it.",
+            "The Wattpilot Flex has dynamic load balancing, which adjusts the charging power, but it needs an internet connection for this [1].",
+            "The charger’s current can be limited in the settings: on the Wattpilot Flex Home 22, from 6 to 32 A [1]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protections",
+      "h2": "What protections should it have?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A good charger has residual current protection, including against direct current (DC) leakage, and is installed on its own circuit, with its own breakers."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The Fronius Wattpilot Flex has built-in 20 mA AC and 6 mA DC residual current detection; the maker also requires a residual current device and a circuit breaker ahead of the charger, according to the country’s installation standard [1].",
+            "The Deye SUN-EVSE22K01-EU-AC has type B residual current protection and 6 mA DC leakage protection [2].",
+            "Both are rated IP66, so they can also be mounted outdoors [1][2]. Fronius notes that in direct sunlight the power may be limited by heat [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Installing an 11 or 22 kW charger is a job for a licensed electrician: the cable cross-section, the protections and the connection must be calculated for your house. Do not plug it into an ordinary socket."
+        }
+      ]
+    },
+    {
+      "id": "how-much-it-costs",
+      "h2": "How much does a charge at home cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Charging at home is paid at the normal household tariff. According to ERE, the special tariff of 22 ALL/kWh, introduced on 1 November 2025, applies to charging points above 11 kW connected at 0.4 kV; home chargers up to 11 kW pay the price of the customer’s category [4]."
+        },
+        {
+          "type": "table",
+          "caption": "Cost per 100 km at 19.1 kWh/100 km (our calculation; we assume ERE’s prices are without VAT)",
+          "head": ["Household tariff", "Without VAT", "With 20% VAT"],
+          "rows": [
+            ["Up to 700 kWh a month: 8.5 ALL/kWh [3]", "about 162 ALL", "about 195 ALL"],
+            ["Above 700 kWh a month: 9.5 ALL/kWh [3]", "about 181 ALL", "about 218 ALL"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Watch the 700 kWh threshold. When you go over it, the whole month’s consumption is billed at 9.5 ALL/kWh [3]. Example (our calculation): at 15,000 km a year, the car uses about 2,865 kWh, or about 239 kWh a month. If the house already uses 500 kWh a month, the car takes it over the threshold and the whole bill gets more expensive."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "19.1 kWh per 100 km is the average real-world consumption of electric cars according to EV Database; the most efficient models use about 13 kWh and the heaviest about 29 kWh per 100 km [5]. We have not included charging losses in the calculation; your car’s consumption is in its specifications."
+        }
+      ]
+    },
+    {
+      "id": "with-solar-panels",
+      "h2": "How do you charge the car with solar panels?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A charger that follows the panels’ surplus raises or lowers the charging power with the sun. The Wattpilot Flex charges from the surplus from 1.38 kW up to 11 or 22 kW and switches by itself between one and three phases; for this it needs extra equipment, which the maker describes in the operating instructions [1]. The Deye SUN-EVSE22K01-EU-AC has a solar-only charging mode and scheduled charging [2]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "It makes most sense when the car is at home during the day, for example at weekends or when you work from home.",
+            "How many panels the car needs (our calculation): 2,865 kWh a year ÷ 1,435 kWh per kWp in Tirana [6] ≈ 2 kWp. But that energy has to be produced in the hours when the car is plugged in, or be stored in a battery.",
+            "As long as the surplus that goes to the grid is not paid for, every kWh from the panels that goes into the car saves a kWh bought."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You will find the catalogue’s chargers under [EV chargers](/en/shop/ev-chargers), for example the [Fronius Wattpilot Flex Home 22](/en/product/fronius-wattpilot-flex-home-22-c6). To work out how many panels you need for the house and the car, use the [solar calculator](/en/solar-calculator) and add the car’s kWh to your monthly consumption; for an offer including installation, [request a quote](/en/request-a-quote)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I charge my electric car from an ordinary socket?",
+      "a": "Many cars come with a cable for a household socket, but charging is slow and the socket and wiring must carry the current for hours on end. For everyday charging, a wall charger installed by an electrician is the safer solution."
+    },
+    {
+      "q": "11 kW or 22 kW charger?",
+      "a": "It depends on the house’s connection and on the car. On one phase, the 22 kW charger delivers up to 7.36 kW and the 11 kW one up to 3.68 kW. On three phases, 22 kW makes sense only if the car accepts 22 kW on AC; many cars accept less."
+    },
+    {
+      "q": "How much does it cost to charge an electric car at home in Albania?",
+      "a": "With the household tariff of 8.5 ALL/kWh without VAT up to 700 kWh a month and 19.1 kWh per 100 km, 100 km cost about 162 ALL without VAT or about 195 ALL with VAT (our calculation). Above the 700 kWh threshold, about 218 ALL with VAT."
+    },
+    {
+      "q": "Do I pay the 22 ALL/kWh tariff for a home charger?",
+      "a": "No. According to ERE, the 22 ALL/kWh tariff applies to charging points above 11 kW at 0.4 kV. Home chargers up to 11 kW pay the price of the customer’s category."
+    }
+  ],
+  "sources": [
+    { "label": "Fronius Wattpilot Flex, datasheet", "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_Flex_EN.pdf" },
+    { "label": "Deye Smart EV Charger SUN-EVSE11K/22K01-EU-AC, datasheet", "url": "https://hqcdn.hqsmartcloud.com/deyeinverter/2026/08/21/BDatasheetSmartEVCharger20260821en.pdf" },
+    { "label": "ERE, electricity tariffs and prices for 2026", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "ERE, Annual Report 2025", "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf" },
+    { "label": "EV Database, energy consumption of electric cars", "url": "https://ev-database.org/cheatsheet/energy-consumption-electric-car" },
+    { "label": "PVGIS 5.3, JRC (Tirana, optimal tilt)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json" }
+  ],
+  "related": [
+    { "label": "EV chargers", "href": "/en/shop/ev-chargers" },
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Electricity tariffs 2026", "href": "/en/blog/albania-electricity-tariffs-2026" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["ev-chargers", "solar-panels", "energy-monitoring"]
+}
