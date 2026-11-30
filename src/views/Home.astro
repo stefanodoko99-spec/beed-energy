@@ -151,13 +151,13 @@ const jsonld = [
         </picture>
         {/* leader lines in the photo's own coordinates (1600 × 900 = the frame), from a point on the house to its tag */}
         <svg class="vhero__leads" viewBox="0 0 1600 900">
-          <line x1="720" y1="360" x2="880" y2="306" pathLength="1" />
+          <line x1="720" y1="360" x2="880" y2="333" pathLength="1" />
           <line x1="1008" y1="531" x2="928" y2="432" pathLength="1" />
           <circle class="vhero__ping" cx="720" cy="360" r="7" /><circle class="vhero__dot" cx="720" cy="360" r="5" />
           <circle class="vhero__ping" cx="1008" cy="531" r="7" style="animation-delay:1.2s" /><circle class="vhero__dot" cx="1008" cy="531" r="5" />
         </svg>
-        <span class="vtag" style="--x:55%;--y:34%">{t.hero.tagPanels}</span>
-        {yieldTxt && <span class="vtag" style="--x:58%;--y:48%">{t.hero.tagYield(yieldTxt)}</span>}
+        <span class="vtag" style="--x:55%;--y:37%">{t.hero.tagPanels}</span>
+        {yieldTxt && <span class="vtag" style="--x:58%;--y:48%"><Fragment set:html={t.hero.tagYield(yieldTxt).replace(/kWh\/kWp|kWh|kWp/g, (u) => `<span class="unit">${u}</span>`)} /></span>}
       </div>
       <div class="vhero__shade"></div>
     </div>
@@ -253,7 +253,7 @@ const jsonld = [
         </ul>
       </div>
     ))}
-    <p class="small muted">{tsm(lang).homeLine[0]} <a href={href(lang, 'brands')}>{tsm(lang).homeLine[1]}</a>{tsm(lang).homeLine[2]} <a href={href(lang, 'glossary')}>{tsm(lang).homeLine[3]}</a>{tsm(lang).homeLine[4]}</p>
+    <p class="small muted shelves__note">{tsm(lang).homeLine[0]} <a href={href(lang, 'brands')}>{tsm(lang).homeLine[1]}</a>{tsm(lang).homeLine[2]} <a href={href(lang, 'glossary')}>{tsm(lang).homeLine[3]}</a>{tsm(lang).homeLine[4]}</p>
   </section>
 
   <section class="stage" data-stage aria-labelledby="stage-title">
@@ -394,7 +394,7 @@ const jsonld = [
                 <select class="select final__select" id="final-city" data-final-city>
                   {cities.map((c) => <option value={c.slug} selected={c.slug === tirana.slug}>{lang === 'sq' ? c.name_sq : c.name_en}</option>)}
                 </select>
-                <p class="final__out"><span class="final__num figure" data-final-num>{num(Math.round(tirana.pv_yield * 5), 0, lang).replace(/ /g, ' ')}</span> <span class="mono">{t.final.perYear}</span></p>
+                <p class="final__out"><span class="final__num figure" data-final-num>{num(Math.round(tirana.pv_yield * 5), 0, lang)}</span> <span class="mono">{t.final.perYear}</span></p>
                 <p class="small muted mono">{t.final.note}</p>
               </div>
             )}

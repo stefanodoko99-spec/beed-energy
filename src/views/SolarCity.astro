@@ -133,7 +133,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h
       {bestM >= 0 && <p>{t.season(t.monthsLong[bestM], num(Math.round(monthly[bestM]), 0, lang), t.monthsLong[worstM], num(Math.round(monthly[worstM]), 0, lang), Math.round((monthly[worstM] / monthly[bestM]) * 100))}</p>}
       {fam && (
         <>
-          <h3 class="eyebrow">{t.familyH3}</h3>
+          <h3 class="eyebrow"><Fragment set:html={t.familyH3.replace(/kWh\/kWp|kWh|kWp/g, (u) => `<span class="unit">${u}</span>`)} /></h3>
           <p>{t.family(name, num(fam.year, 0, lang), Math.round((fam.year / 4200) * 100), num(fam.dec, 0, lang), num(fam.jul, 0, lang))}</p>
           <p class="small muted">{lang === 'sq' ? 'Burimet' : 'Sources'}: PVGIS 5.3 (JRC); <a href="https://web.archive.org/web/20250420015647/https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" rel="noopener external" target="_blank">{t.instrSource}</a>.</p>
         </>

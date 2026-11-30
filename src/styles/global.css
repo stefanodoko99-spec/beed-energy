@@ -131,6 +131,8 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .tag--sun, .tag--copper { background: var(--sun); border-color: var(--sun); color: var(--text); }
 .tag--ink, .tag--teal { background: var(--teal); color: var(--paper); border-color: var(--teal); }
 :is(.on-ink, .on-teal) :is(.tag--ink, .tag--teal) { background: var(--paper); color: var(--teal); border-color: var(--paper); }
+/* the sun chip keeps its lemon fill on dark panels too (the .on-ink .tag rule above would otherwise win) */
+:is(.on-ink, .on-teal) :is(.tag--sun, .tag--copper) { background: var(--sun); border-color: var(--sun); color: var(--text); }
 .tag--ok { border-color: var(--teal); color: var(--teal); background: transparent; }
 :is(.on-ink, .on-teal) .tag--ok { border-color: var(--paper); color: var(--paper); background: transparent; }
 .tag--warn { border-color: var(--amber-deep); color: var(--amber-deep); background: transparent; }
@@ -164,6 +166,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
 :is(.on-ink, .on-teal) :is(.input, .textarea)::placeholder { color: var(--on-teal-2); opacity: 1; }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--teal); }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 0; box-shadow: none; border-color: var(--teal); }
+:is(.on-ink, .on-teal, [data-tone="ink"], .menu) :is(.input, .select, .textarea):focus-visible { outline-color: var(--sun); }
 .input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
 .select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.25rem; }
 .check { display: flex; gap: 0.65rem; align-items: flex-start; min-height: 44px; padding-block: 0.6rem; cursor: pointer; }
@@ -438,7 +441,7 @@ body::before { content: ''; position: fixed; z-index: 49; inset: 0 0 auto; heigh
 .fhero__text { font-size: var(--step-1); line-height: 1.4; color: rgb(255 255 255 / 0.86); max-width: 34rem; }
 .fhero__cta { gap: 0.6rem; margin-top: 0.4rem; }
 .fhero .btn--ghost { --b-fg: #fff; --b-bd: rgb(255 255 255 / 0.7); }
-.fhero__stats { position: absolute; right: clamp(1.25rem, 3vw, 3rem); top: clamp(1.25rem, 3vw, 2.5rem); margin: 0; padding: 0.55rem 0.9rem; border-radius: var(--pill); font-size: 0.75rem; color: #fff; background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.fhero__stats { position: absolute; right: clamp(1.25rem, 3vw, 3rem); top: clamp(1.25rem, 3vw, 2.5rem); margin: 0; padding: 0.55rem 0.9rem; border-radius: var(--pill); font-size: 0.75rem; color: #fff; background: rgb(24 32 30 / 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--glass-line); }
 
 /* section heads */
 .fsec__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
@@ -473,6 +476,8 @@ body::before { content: ''; position: fixed; z-index: 49; inset: 0 0 auto; heigh
 .ftool--quiz a { background: var(--mist-hi); color: var(--text) !important; }
 .ftool--builder a { background: var(--teal-2); color: #fff; box-shadow: inset 0 0 0 1px var(--line-on-teal); }
 .ftool--builder .ftool__cta { background: rgb(255 255 255 / 0.14); }
+.ftool--blog a { background: var(--slate-4); color: #fff; }
+.ftool--blog .ftool__cta { background: rgb(255 255 255 / 0.14); }
 /* the city solar pages, as a row of chips under the tools */
 .fcities { margin-top: 1.5rem; }
 .fcities ul { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -496,7 +501,7 @@ body::before { content: ''; position: fixed; z-index: 49; inset: 0 0 auto; heigh
 .fcontact { grid-column: 1 / -1; display: grid; gap: 0.6rem; align-content: start; justify-items: start; padding: 1.5rem; border-radius: var(--radius-l); background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px var(--line-on-teal); }
 .fcontact h2 { font-size: 1.35rem; font-weight: 400; letter-spacing: -0.02em; word-spacing: 0.08em; }
 .fcontact p { color: var(--on-teal-2); }
-.fcontact__line { font-weight: 500; }
+.fcontact__line { font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 900px) {
   .footer__about { grid-column: 1 / span 5; }
   .footer__col { grid-column: span 2; }
@@ -721,4 +726,14 @@ html[data-motion="off"] .js-reveal, html:not(.js) .js-reveal { opacity: 1 !impor
   :is(.results:not(.results--list), .featured__grid, .shelves__grid, .fshop__grid) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   :is(.results:not(.results--list), .featured__grid) > li:last-child:nth-child(odd) .pcard__fig { aspect-ratio: 2 / 1; }
   .shelves__grid > li:last-child:nth-child(odd) .shelf__img { aspect-ratio: 4 / 1; }
+}
+
+/* unit symbols inside uppercase eyebrows and tags keep their case (kWh, not KWH) */
+.unit { text-transform: none; }
+
+/* Windows High Contrast: buttons, chips and cards keep a visible edge */
+@media (forced-colors: active) {
+  .btn::before { border: 1px solid ButtonText; clip-path: none; }
+  .chip, .choice, .card, .pcard { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .choice:has(input:checked), .chip[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }

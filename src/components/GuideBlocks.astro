@@ -50,8 +50,7 @@ const shelfList = (part.categories ?? []).map((c) => shelves.get(c)).filter((s):
     )}
     {l.source && (
       <p class="rn-src mono">
-        {g.source}: <a href={l.source.url} rel="noopener external">{src(l.source).label}</a>
-        {l.also && <>; {g.alsoSource}: <a href={l.also.url} rel="noopener external">{src(l.also).label}</a></>}
+        {g.source}: <a href={l.source.url} rel="noopener external">{src(l.source).label}</a>{l.also && <>; {g.alsoSource}: <a href={l.also.url} rel="noopener external">{src(l.also).label}</a></>}
       </p>
     )}
   </div>
@@ -78,8 +77,7 @@ const shelfList = (part.categories ?? []).map((c) => shelves.get(c)).filter((s):
     <p>{nb(n.text[lang])}</p>
     {n.source && (
       <p class="rn-src mono">
-        {g.source}: <a href={n.source.url} rel="noopener external">{src(n.source).label}</a>
-        {n.also && <>; {g.alsoSource}: <a href={n.also.url} rel="noopener external">{src(n.also).label}</a></>}
+        {g.source}: <a href={n.source.url} rel="noopener external">{src(n.source).label}</a>{n.also && <>; {g.alsoSource}: <a href={n.also.url} rel="noopener external">{src(n.also).label}</a></>}
       </p>
     )}
   </div>

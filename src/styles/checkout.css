@@ -208,9 +208,9 @@ html.js .stepper__save { display: none; }
 .rv-stars { border: 0; padding: 0; margin: 0; }
 .rv-stars legend { padding: 0; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.875rem; }
 .rv-stars__row { display: inline-flex; flex-direction: row-reverse; gap: 0.15rem; }
-.rv-stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; font-size: 1.6rem; color: var(--teal-tint-2); }
+.rv-stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; font-size: 1.6rem; color: #7f8984; } /* empty star 3.6:1 on white */
 .rv-stars input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
 .rv-stars label:has(input:checked), .rv-stars label:has(input:checked) ~ label { color: var(--amber-deep); }
 /* fill the stars up to the pointer: the row runs 5…1 in the markup and is drawn reversed */
 .rv-stars label:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 8px; }
-@media (hover: hover) and (pointer: fine) { .rv-stars__row:hover label { color: var(--teal-tint-2); } .rv-stars__row label:hover, .rv-stars__row label:hover ~ label { color: var(--amber-deep); } }
+@media (hover: hover) and (pointer: fine) { .rv-stars__row:hover label { color: #7f8984; } .rv-stars__row label:hover, .rv-stars__row label:hover ~ label { color: var(--amber-deep); } }

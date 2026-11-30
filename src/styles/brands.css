@@ -8,7 +8,7 @@
   border: 1px solid var(--line-strong); border-radius: var(--pill, 999px); background: var(--paper);
   font-weight: 600; font-size: 0.9375rem; text-decoration: none; color: var(--text);
 }
-.brand-chip__n { font: 400 0.75rem/1 var(--font-mono); color: var(--text-2); }
+.brand-chip__n { font: 400 0.75rem/1 var(--font-mono); color: var(--text-2); white-space: nowrap; flex-shrink: 0; }
 @media (hover: hover) and (pointer: fine) {
   .brand-chip:hover { background: var(--teal-tint); border-color: var(--text); }
 }
@@ -16,7 +16,7 @@
 /* ---------- one brand ---------- */
 .brand-about { display: grid; gap: 0.75rem; justify-items: start; padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
 .brand-about__title { font-size: var(--step-3); }
-.brand-about__text { max-width: 70ch; font-size: var(--step-0); line-height: 1.55; color: var(--text); }
+.brand-about__text { max-width: 40em; font-size: var(--step-0); line-height: 1.55; color: var(--text); }
 .brand-about__src { font-family: var(--font-mono); font-size: 0.75rem; }
 .brand-about__src a { color: var(--text); text-decoration-color: var(--line-strong); }
 .brand-cats, .brand-others { display: grid; gap: 1.25rem; padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }

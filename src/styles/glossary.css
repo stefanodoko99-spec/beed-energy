@@ -32,16 +32,19 @@
 .gl-term__name dfn { font-style: normal; }
 .gl-term__alt { margin: 0; font-size: 0.8rem; color: var(--text-2); }
 .gl-term__lang { display: inline-block; padding: 0.1rem 0.4rem; margin-right: 0.25rem; border-radius: 4px; background: var(--teal-tint); color: var(--text); font-size: 0.7rem; }
-.gl-term__def { margin: 0; line-height: 1.55; }
+.gl-term__def { margin: 0; line-height: 1.55; max-width: 42em; }
 .gl-term__more { margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line); }
 .gl-term__more .eyebrow { margin: 0 0 0.35rem; }
+.gl-term__more a { text-decoration: none; }
+.gl-term__more a .gl-term__label { text-decoration: underline; }
 .gl-term__more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
 .gl-term__more a { display: inline-block; padding-block: 0.25rem; overflow-wrap: anywhere; }
 .gl-term__kind { display: inline-block; margin-right: 0.35rem; padding: 0.12rem 0.45rem; border-radius: 999px; background: var(--sun); color: var(--text); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; vertical-align: 0.1em; }
 .gl-term__see, .gl-term__src { margin: 0; }
 
 .gl-next { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
-.gl-next__in { display: grid; gap: 1.25rem; }
+.gl-next__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .gl-next__title { margin: 0; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); letter-spacing: -0.03em; word-spacing: 0.1em; font-weight: 600; }
 .gl-next__in > p { margin: 0; max-width: 60ch; }
 .gl-next__tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.gl-next__tools .btn { white-space: normal; text-align: left; line-height: 1.2; padding-block: 0.75rem; }

@@ -88,10 +88,10 @@ const cParam = lang === 'sq' ? 'qyteti' : 'city';
             {cities.map((c) => <option value={c.slug} selected={c.slug === v.city}>{cityName(c)}</option>)}
           </select>
         </div>
-        <div class="field"><label for="vz-name">{f.name}</label><input class="input" id="vz-name" name="name" required autocomplete="name" value={v.name} aria-invalid={err.name ? 'true' : undefined} />{err.name && <p class="err">{err.name}</p>}</div>
-        <div class="field"><label for="vz-phone">{f.phone}</label><input class="input" id="vz-phone" name="phone" type="tel" required autocomplete="tel" value={v.phone} aria-invalid={err.phone ? 'true' : undefined} />{err.phone && <p class="err">{err.phone}</p>}</div>
-        <div class="field"><label for="vz-email">{f.email}</label><input class="input" id="vz-email" name="email" type="email" autocomplete="email" value={v.email} aria-invalid={err.email ? 'true' : undefined} />{err.email && <p class="err">{err.email}</p>}</div>
-        <div class="field"><label for="vz-details">{t.details}</label><textarea class="textarea" id="vz-details" name="details" required minlength="20" rows="4" aria-invalid={err.details ? 'true' : undefined}>{v.details}</textarea>{err.details && <p class="err">{err.details}</p>}</div>
+        <div class="field"><label for="vz-name">{f.name}</label><input class="input" id="vz-name" name="name" required autocomplete="name" value={v.name} aria-invalid={err.name ? 'true' : undefined} />{err.name && <p class="error">{err.name}</p>}</div>
+        <div class="field"><label for="vz-phone">{f.phone}</label><input class="input" id="vz-phone" name="phone" type="tel" required autocomplete="tel" value={v.phone} aria-invalid={err.phone ? 'true' : undefined} />{err.phone && <p class="error">{err.phone}</p>}</div>
+        <div class="field"><label for="vz-email">{f.email}</label><input class="input" id="vz-email" name="email" type="email" autocomplete="email" value={v.email} aria-invalid={err.email ? 'true' : undefined} />{err.email && <p class="error">{err.email}</p>}</div>
+        <div class="field"><label for="vz-details">{t.details}</label><textarea class="textarea" id="vz-details" name="details" required minlength="20" rows="4" aria-invalid={err.details ? 'true' : undefined}>{v.details}</textarea>{err.details && <p class="error">{err.details}</p>}</div>
         <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
         <button class="btn" type="submit">{t.send} <span class="arrow" aria-hidden="true">→</span></button>
       </form>

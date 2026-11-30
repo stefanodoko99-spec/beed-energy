@@ -174,7 +174,7 @@
 .gd-sec__key { margin: 0; font-size: clamp(3.25rem, 2rem + 4.5vw, 6.5rem); line-height: 0.78; font-weight: 500; letter-spacing: -0.06em; word-spacing: 0.16em; color: var(--teal); }
 .gd-sec__title { font-weight: 300; font-size: var(--step-5); line-height: 0.95; letter-spacing: -0.035em; word-spacing: 0.07em; overflow-wrap: anywhere; }
 
-.gd-prose { display: grid; gap: 1em; max-width: 68ch; }
+.gd-prose { display: grid; gap: 1em; max-width: 40em; }
 .gd-list { display: grid; gap: 0.9rem; max-width: 74ch; }
 .gd-list__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
 .gd-list__title { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
@@ -192,7 +192,7 @@
 .gd-facts > li { flex: 1 1 17rem; min-width: 0; }
 .gd-fact { display: grid; align-content: start; gap: 0.65rem; padding: 1.1rem 0 1.75rem; border-top: 1px solid var(--line-strong); min-width: 0; }
 .gd-fact__value { width: fit-content; max-width: 100%; margin: 0; padding: 0.2em 0.45em 0.14em; border: 1.5px solid var(--teal); border-radius: var(--radius-s); font-size: clamp(1.45rem, 1.05rem + 1.3vw, 2.25rem); line-height: 1; letter-spacing: -0.03em; word-spacing: 0.1em; font-weight: 500; color: var(--teal); overflow-wrap: anywhere; }
-.gd-fact__text { font-size: 0.9375rem; line-height: 1.45; }
+.gd-fact__text { font-size: 0.9375rem; line-height: 1.45; max-width: 40em; }
 
 /* shop shelves with live counts and the lowest price */
 .gd-shelves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0.6rem; }

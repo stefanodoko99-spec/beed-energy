@@ -15,8 +15,8 @@ import { tx } from '../i18n/extras';
 import { tsm } from '../i18n/sitemap-page';
 import CurrencySwitch from './CurrencySwitch.astro';
 import ChatContact from './ChatContact.astro';
-interface Props { lang: Lang; cats: Category[]; hasProjects?: boolean; hasInstallers?: boolean; }
-const { lang, cats, hasProjects = false, hasInstallers = false } = Astro.props;
+interface Props { lang: Lang; cats: Category[]; hasProjects?: boolean; hasInstallers?: boolean; hideHero?: boolean; }
+const { lang, cats, hasProjects = false, hasInstallers = false, hideHero = false } = Astro.props;
 const t = tc(lang);
 const f = t.footer;
 const r = tr(lang).nav;
@@ -49,19 +49,22 @@ const explore = [
 const solarCities = await all<{ slug: string; name_sq: string; name_en: string }>('SELECT slug, name_sq, name_en FROM cities WHERE pv_yield IS NOT NULL ORDER BY sort, name_sq');
 ---
 <footer class="site-footer" data-tone="ink">
-  <section class="fhero" aria-labelledby="fhero-title">
-    <img class="fhero__img" src={sceneUrl('dusk-house-1440.webp')} srcset={`${sceneUrl('dusk-house-960.webp')} 960w, ${sceneUrl('dusk-house-1440.webp')} 1440w, ${sceneUrl('dusk-house-2048.webp')} 2048w`} sizes="(max-width: 1600px) 100vw, 1600px" width="1440" height="810" alt="" loading="lazy" decoding="async" />
-    <div class="fhero__body">
-      <p class="eyebrow fhero__eyebrow">{f.heroEyebrow}</p>
-      <h2 class="fhero__title" id="fhero-title">{f.heroTitle}</h2>
-      <p class="fhero__text">{f.heroText}</p>
-      <div class="row fhero__cta">
-        <a class="btn" href={href(lang, 'calculator')}>{t.nav.calculator} <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href={href(lang, 'quote')}>{t.nav.quote}</a>
+  {/* the home page ends on its own dusk-house sell band, so it skips this one (no repeat) */}
+  {!hideHero && (
+    <section class="fhero" aria-labelledby="fhero-title">
+      <img class="fhero__img" src={sceneUrl('dusk-house-1440.webp')} srcset={`${sceneUrl('dusk-house-960.webp')} 960w, ${sceneUrl('dusk-house-1440.webp')} 1440w, ${sceneUrl('dusk-house-2048.webp')} 2048w`} sizes="(max-width: 1600px) 100vw, 1600px" width="1440" height="810" alt="" loading="lazy" decoding="async" />
+      <div class="fhero__body">
+        <p class="eyebrow fhero__eyebrow">{f.heroEyebrow}</p>
+        <h2 class="fhero__title" id="fhero-title">{f.heroTitle}</h2>
+        <p class="fhero__text">{f.heroText}</p>
+        <div class="row fhero__cta">
+          <a class="btn" href={href(lang, 'calculator')}>{t.nav.calculator} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href={href(lang, 'quote')}>{t.nav.quote}</a>
+        </div>
       </div>
-    </div>
-    <p class="fhero__stats mono">{f.stats(cats.length, products)}</p>
-  </section>
+      <p class="fhero__stats mono">{f.stats(cats.length, products)}</p>
+    </section>
+  )}
 
   <section class="fshop" aria-labelledby="fshop-title">
     <div class="fsec__head">
@@ -151,7 +154,7 @@ const solarCities = await all<{ slug: string; name_sq: string; name_en: string }
   <p class="footer__word" aria-hidden="true">Bee<b>D</b> Energy</p>
   <div class="footer__bottom">
     <span>© {year} BeeD Consulting sh.p.k.</span>
-    <span class="row" style="gap:.25rem">
+    <span class="row" style="gap:.5rem 1.25rem">
       <button class="saver" type="button" aria-pressed="false" data-saver><span class="saver__track" aria-hidden="true"></span><span>{t.saver.label}</span></button>
       <CurrencySwitch lang={lang} />
       <a href="#top" class="link-arrow small">{f.top} ↑</a>

@@ -42,7 +42,7 @@
 /* ---------- product page: "Punon me / Works with" ---------- */
 .ww__lede { margin: 0; max-width: 72ch; }
 .ww { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem var(--gutter); }
-.ww__item { display: grid; align-content: start; gap: 0.55rem; min-width: 0; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--text); background: var(--paper); }
+.ww__item { display: grid; align-content: start; gap: 0.55rem; min-width: 0; padding: 1rem 1.1rem 1.1rem; border: 0; border-radius: var(--radius-l); background: var(--card); box-shadow: var(--card-ring); }
 .ww__name { margin: 0; padding-bottom: 0.5rem; border-bottom: 3px solid var(--teal); font-size: var(--step-1); font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
 .ww__name a { display: inline-block; padding-block: 0.15rem; color: var(--text); text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
 @media (hover: hover) and (pointer: fine) { .ww__name a:hover { text-decoration-color: currentColor; } }

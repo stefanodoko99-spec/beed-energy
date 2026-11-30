@@ -76,7 +76,7 @@ fieldset.field > legend { padding: 0; margin-bottom: 0.4rem; }
 .calc-next { display: grid; gap: 0.35rem; padding-top: 1rem; border-top: 3px solid var(--teal); position: relative; }
 .calc-next::before { content: ''; position: absolute; left: 0; right: 0; top: 3px; border-top: 1px solid var(--teal); }
 .calc-next__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 2rem; }
-.calc-how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem var(--gutter); border-top: 1px solid var(--line-strong); }
+.calc-how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem var(--gutter); background: linear-gradient(var(--line-strong), var(--line-strong)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
 .calc-how__list { margin: 1.25rem 0 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: 0.75rem; max-width: 68ch; }
 .calc-how__list li { counter-increment: how; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
 .calc-how__list li::before { content: counter(how, decimal-leading-zero); font: 500 0.75rem/1.9 var(--font-mono); color: var(--amber-deep); }
@@ -365,9 +365,12 @@ fieldset.field > legend { padding: 0; margin-bottom: 0.4rem; }
 .scity__months { list-style: none; margin: 1rem 0 0.5rem; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.35rem; align-items: end; height: 14rem; }
 .scity__months li { display: grid; grid-template-rows: 1fr auto auto; justify-items: center; gap: 0.2rem; height: 100%; }
 .scity__bar { align-self: end; width: min(100%, 2.25rem); height: calc(var(--v) * 100%); border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--sun), var(--glow)); box-shadow: inset 0 0 0 1px rgb(95 86 0 / 0.25); }
-.scity__local p { max-width: 68ch; line-height: 1.55; }
-.scity__local h3 { margin: 1.25rem 0 0.4rem; }
-.scity__facts { margin: 0.75rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; max-width: 68ch; line-height: 1.5; }
+.scity__local { display: grid; gap: 0.75rem; justify-items: start; }
+.scity__local p { max-width: 40em; line-height: 1.55; margin: 0; }
+.scity__local h3 { margin: 0.75rem 0 0; }
+/* the first block under a section heading keeps a gap (beats .ins__list { margin: 0 }) */
+.scity section:not(.scity__local) > .title + * { margin-top: 1rem; }
+.scity__facts { margin: 0.75rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; max-width: 40em; line-height: 1.5; }
 .scity__others { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .scity__others a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.9rem; border-radius: var(--pill); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); text-decoration: none; font-size: 0.875rem; transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .scity__others a:hover { background: var(--teal-tint); box-shadow: inset 0 0 0 1px var(--teal); } }
@@ -438,5 +441,5 @@ fieldset.field > legend { padding: 0; margin-bottom: 0.4rem; }
 .pj__figs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
 
 /* the newsletter opt-in under the calculator's result (components/Newsletter.astro, 2026-11-30) */
-.calc-nl { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.calc-nl { margin-block: clamp(2rem, 5vw, 3.5rem); }
 .calc-nl .nl { max-width: 60rem; }

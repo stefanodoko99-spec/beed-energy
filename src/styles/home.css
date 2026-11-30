@@ -311,7 +311,7 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 .vhero__scene { position: absolute; inset: 0 0 auto; height: max(100lvh, 46rem); z-index: -1; overflow: hidden; container-type: size; }
 .vhero__frame { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; translate: -50% -50%; }
 .vhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vhero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(24 32 30 / 0.62) 0%, rgb(24 32 30 / 0.18) 28%, rgb(24 32 30 / 0) 46%, rgb(24 32 30 / 0) 66%, rgb(36 47 44 / 0.5) 86%, var(--teal-deep) 100%); }
+.vhero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(24 32 30 / 0.72) 0%, rgb(24 32 30 / 0.5) 16%, rgb(24 32 30 / 0.18) 30%, rgb(24 32 30 / 0) 46%, rgb(24 32 30 / 0) 66%, rgb(36 47 44 / 0.5) 86%, var(--teal-deep) 100%); }
 .vhero__leads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .vhero__leads line { stroke: #fff; stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .vhero__dot { fill: #fff; filter: drop-shadow(0 0 6px var(--ember)); }
@@ -322,7 +322,7 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); border-radius: 3px 0 0 3px; box-shadow: 0 8px 20px rgb(0 0 0 / 0.25); }
 
 .vhero__top { text-align: center; }
-.vhero__eyebrow { color: rgb(255 255 255 / 0.78); margin-bottom: clamp(0.5rem, 1.5svh, 1.25rem); }
+.vhero__eyebrow { color: #fff; text-shadow: 0 1px 10px rgb(24 32 30 / 0.55); margin-bottom: clamp(0.5rem, 1.5svh, 1.25rem); }
 .vhero__title { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 0.14em; margin: 0;
   font-weight: 200; font-size: min(clamp(3.25rem, 8.6vw, 11.5rem), 16svh); line-height: 1; letter-spacing: -0.055em; word-spacing: 0.15em; color: #fff;
   text-shadow: 0 2px 30px rgb(0 0 0 / 0.25); }
@@ -331,7 +331,7 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 .vhero__volt-wrap { display: inline-grid; }
 .vhero__volt { width: 0.6em; height: 0.6em; filter: drop-shadow(0 0.08em 0.14em rgb(0 0 0 / 0.35)); }
 
-.vhero__mid { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr) minmax(0, 26rem); align-items: center; gap: var(--gutter); min-height: 0; }
+.vhero__mid { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr) minmax(0, min(26rem, 30vw)); align-items: center; gap: var(--gutter); min-height: 0; }
 .vhero__card { grid-column: 1; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; align-items: stretch; padding: 0.9rem; border-radius: var(--radius-l);
   color: #fff; text-decoration: none; background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
   box-shadow: inset 0 0 0 1px var(--glass-line), 0 18px 40px rgb(0 0 0 / 0.25); }
@@ -343,6 +343,9 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 .vhero__side { grid-column: 3; }
 .vhero__claim { margin: 0 0 1.4rem; font-size: clamp(1.4rem, 0.9rem + 1.05vw, 2.2rem); font-weight: 400; line-height: 1.16; letter-spacing: -0.025em; word-spacing: 0.09em; color: #fff; text-shadow: 0 2px 20px rgb(0 0 0 / 0.3); }
 .vhero__sun { color: var(--sun); white-space: nowrap; }
+/* a soft dark halo behind the claim, so the lemon word holds 3:1 on the pale sky */
+.vhero__side { position: relative; isolation: isolate; }
+.vhero__side::before { content: ''; position: absolute; inset: -2.5rem -3rem; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgb(24 32 30 / 0.4), transparent); }
 .vhero__sun svg { display: inline-block; width: 0.78em; height: 0.78em; vertical-align: -0.08em; margin-right: 0.2em; }
 .vhero__cta { gap: 0.6rem; }
 .vhero .btn--ghost { --b-fg: #fff; --b-bd: rgb(255 255 255 / 0.7); }
@@ -360,6 +363,7 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 .vcard--a a { background: var(--slate-3); border-radius: var(--radius-xl) var(--radius-xl) 0 0; clip-path: polygon(clamp(2rem, 4vw, 4.5rem) 0, 100% 0, 100% 100%, 0 100%); padding-left: clamp(2.6rem, 5vw, 5.5rem); }
 .vcard--a .vcard__img { position: absolute; right: 0; bottom: 0; width: 52%; height: 64%; object-fit: cover; border-top-left-radius: 18px; }
 .vcard--a .vcard__text { max-width: 46%; }
+@media (max-width: 480px) { .vcard--a .vcard__text { max-width: 40%; } }
 .vcard--b a { background: var(--slate-4); border-radius: var(--radius-xl) var(--radius-xl) 0 0; align-items: center; text-align: center; }
 .vcard--b .vcard__img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 72%; object-fit: cover; object-position: 50% 26%;
   -webkit-mask-image: linear-gradient(to top, #000 72%, transparent); mask-image: linear-gradient(to top, #000 72%, transparent); }
@@ -464,6 +468,8 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 @media (min-width: 1100px) {
   .numbers__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(2.5rem, 1.5rem + 2vw, 4rem); }
   .numbers__list > li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no half-empty last row */
+  /* a figure that wraps (21 → 631 MW) keeps its rule level with its neighbour's */
+  .numbers__list > li:not(:last-child:nth-child(odd)) .dim { display: flex; align-items: flex-end; min-height: calc(1.9 * clamp(2.5rem, 1.2rem + 2.6vw, 4.4rem) + 0.7rem); }
   .numbers__value { font-size: clamp(2.5rem, 1.2rem + 2.6vw, 4.4rem); }
   .numbers__text { font-size: 1.0625rem; }
 }
@@ -480,3 +486,6 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
    screen; their remembered size takes over once drawn. Nothing above .numbers: a placeholder height there would move
    the ScrollTrigger start lines. The footer gets the same in global.css. */
 .how, .home-blog, .sell-band { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+
+/* the note under the category shelves keeps its distance from the last group */
+.shelves__note { margin-top: 1.25rem; }

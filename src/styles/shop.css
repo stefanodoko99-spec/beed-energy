@@ -4,7 +4,7 @@
 /* ---------- page head ---------- */
 .shop-head { display: grid; gap: 1rem; }
 .shop-head__title { overflow-wrap: anywhere; text-wrap: balance; max-width: 18ch; }
-.shop-poster { line-height: 0.82; margin-block: 0.25rem 0.5rem; }
+.shop-poster { line-height: 0.82; margin-block: 0.25rem 0.16em; }
 .shop-head__tb { margin-top: 0.75rem; }
 .shop-head__lede { max-width: 60ch; margin-top: 0.25rem; }
 /* sibling shelves of one family (solar: five, heat: two), plain links; the current one underlined, never colour alone */
@@ -46,6 +46,7 @@
 .catgroup__title { font-size: var(--step-4); }
 .compare__energy { margin-top: 0.45rem; font-size: 0.75rem; text-transform: none; letter-spacing: 0; white-space: normal; }
 .catgroup__links { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: -0.35rem; }
+.catgroup__text { flex-basis: 100%; max-width: 40em; margin: 0; }
 /* flex, not auto-fill grid: the last row stretches to the full width instead of leaving empty cells (2026-11-30) */
 .catlist { list-style: none; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--gutter); }
 .catlist > li { flex: 1 1 26rem; min-width: 0; }
@@ -387,7 +388,7 @@ html[data-motion="off"] .fan-layer { display: none; }
 .history { margin: 0; display: grid; gap: 0.5rem; }
 .history__chart { width: 100%; height: clamp(160px, 22vw, 240px); border-bottom: 1px solid var(--text); overflow: visible; }
 .history__grid line { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 4; }
-.history__area { fill: rgb(12 76 55 / 0.1); }
+.history__area { fill: color-mix(in srgb, var(--teal) 10%, transparent); }
 .history__line { fill: none; stroke: var(--teal); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .history__lo { fill: var(--sun); stroke: var(--amber-deep); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .history__now { fill: var(--teal); }
@@ -399,7 +400,7 @@ html[data-motion="off"] .fan-layer { display: none; }
 .history__table summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
 .history__table .table-scroll { max-height: 20rem; overflow-y: auto; }
 .history__empty { padding: 2rem 0; border-block: 1px dashed var(--line-strong); text-align: center; }
-.alert-form { display: grid; gap: 1rem; max-width: 30rem; }
+.alert-form { display: grid; gap: 1rem; max-width: 30rem; margin-top: 1rem; }
 .alert-form .btn { justify-self: start; }
 
 /* phone action bar (above the dock) */
@@ -410,6 +411,7 @@ html[data-motion="off"] .fan-layer { display: none; }
     position: fixed; z-index: 44; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom));
     display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0.5rem;
     padding: 0.5rem var(--gutter); background: var(--paper); border-top: 1px solid var(--teal); box-shadow: inset 0 3px 0 var(--sun), 0 -10px 30px -14px rgb(24 34 31 / 0.35);
+    border-radius: 0;
   }
   .actionbar:not(:has(.actionbar__form)) { grid-template-columns: auto minmax(0, 1fr); }
   .actionbar__form { display: grid; min-width: 0; }
@@ -466,7 +468,7 @@ html.js .compare__tools [data-diff-submit] { display: none; }
 .offer__name { padding-block: 0.7rem; margin-block: -0.7rem 0.25rem; }
 
 /* long prices and the compare toggle wrap instead of widening the card */
-.pcard__foot { flex-wrap: wrap; }
+.pcard__foot { flex-direction: column; align-items: start; gap: 0.35rem; }
 @media (max-width: 559.98px) {
   .results--list .pcard { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .results--list .pcard__fig { padding: 0.5rem; }

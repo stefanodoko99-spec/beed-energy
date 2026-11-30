@@ -165,7 +165,7 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} cats={cats} hasProjects={hasProjects} hasInstallers={hasInstallers} />
+    <Footer lang={lang} cats={cats} hasProjects={hasProjects} hasInstallers={hasInstallers} hideHero={current === 'home'} />
     <Tray lang={lang} ids={cmp} hide={hideTray} />
     <Dock lang={lang} current={current} cartCount={cartCount(cart)} compareCount={cmp.length} />
     {/* not on the basket, checkout and order pages (hideTray): there the page's own buttons come first */}
