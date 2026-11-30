@@ -24,3 +24,6 @@
 @media (hover: hover) and (pointer: fine) { .smap__pills a:hover { background: var(--teal-tint); box-shadow: inset 0 0 0 1px var(--teal); } }
 .smap-toc ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 .smap-toc a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 500; }
+
+/* the brand and city link rows under a category listing (views/Category.astro) */
+.shelf-links { display: grid; gap: 0.5rem; margin-bottom: var(--section-gap); }

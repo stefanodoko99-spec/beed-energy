@@ -47,8 +47,8 @@ const sq = {
   equipment: 'Pajisjet për sistemin tuaj',
   fromShop: 'Produkte nga dyqani',
   brand: 'Marka',
-  guideLine: ['Fjalë teknike që nuk i njihni? Shihni', 'fjalorin', '. Pajisjet sipas prodhuesit:', 'markat', '.'],
-  homeLine: ['Zgjidhni sipas prodhuesit te', 'faqja e markave', ', ose shihni kuptimin e termave teknike në', 'fjalor', '.'],
+  guideLine: ['Fjalë teknike që nuk i njihni? Shihni', 'fjalorin', '. Pajisjet sipas prodhuesit i gjeni në', 'faqen e markave', '.'],
+  homeLine: ['Zgjidhni pajisjet sipas prodhuesit në', 'faqen e markave', ' ose shihni kuptimin e termave teknike në', 'fjalor', '.'],
 };
 
 const en: typeof sq = {
@@ -93,7 +93,7 @@ const en: typeof sq = {
   equipment: 'Equipment for your system',
   fromShop: 'Products from the shop',
   brand: 'Brand',
-  guideLine: ['A technical word you do not know? See the', 'glossary', '. Equipment by maker:', 'brands', '.'],
+  guideLine: ['A technical word you do not know? See the', 'glossary', '. Equipment by maker is on the', 'brands page', '.'],
   homeLine: ['Shop by maker on the', 'brands page', ', or look up a technical term in the', 'glossary', '.'],
 };
 

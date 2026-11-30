@@ -25,6 +25,7 @@ import { brandSlug } from '../lib/brands';
 import { all } from '../lib/db';
 import { tsm } from '../i18n/sitemap-page';
 import '../styles/shop.css';
+import '../styles/sitemap-page.css';
 
 interface Props { lang: Lang; category: Category; }
 const { lang, category: cat } = Astro.props;
@@ -298,7 +299,7 @@ if (guideFaq.length > 0) {
       </div>
     )}
     {(shelfBrands.length > 0 || shelfCities.length > 0) && (
-      <div class="wrap shelf-links" style="display:grid;gap:0.5rem;margin-bottom:var(--section-gap)">
+      <div class="wrap shelf-links">
         {shelfBrands.length > 0 && (
           <nav class="shelf-sibs" aria-label={L.brandsHere}>
             <p class="shelf-sibs__h" aria-hidden="true">{L.brandsHere}</p>
