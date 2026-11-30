@@ -1,14 +1,15 @@
 // /sitemap.xml: every indexable public page in both languages, each with its hreflang alternates (xhtml:link).
 // Static pages, the four renewable-energy routes among them, then active categories, published products and active
 // sellers. Absolute URLs on the request's origin (or PUBLIC_ORIGIN when it is set, as the canonical tags in
-// Site.astro do, so the two never disagree). Left out: basket, checkout, compare, search, orders, quote threads,
+// Site.astro do, so the two never disagree). Left out: basket, checkout, compare, search, order tracking, orders, quote threads,
 // /admin, /api and /dev (robots.txt.ts).
 import type { APIRoute } from 'astro';
 import { all } from '../lib/db';
 import { href, type RouteKey } from '../lib/i18n';
 import { POSTS } from '../lib/blog';
 
-const STATIC: RouteKey[] = ['home', 'shop', 'guide', 'packages', 'calculator', 'sellers', 'sell', 'quote', 'about', 'contact', 'terms', 'privacy', 'quiz', 'builder', 'installers', 'projects', 'track', 'blog'];
+const STATIC: RouteKey[] = ['home', 'shop', 'guide', 'packages', 'calculator', 'sellers', 'sell', 'quote', 'about', 'contact', 'terms', 'privacy', 'quiz', 'builder', 'installers', 'projects', 'blog'];
+// 'track' (order tracking) is a utility form with no content of its own: noindex, and not listed here.
 
 type Entry = { sq: string; en: string | null; lastmod?: string | null }; // en null: the page is in Albanian only (blog articles)
 
@@ -19,13 +20,22 @@ const day = (v: string | null | undefined) => (v && /^\d{4}-\d{2}-\d{2}/.test(v)
 export const GET: APIRoute = async ({ url, site }) => {
   const origin = site?.origin ?? url.origin;
   const [cats, products, sellers, projects] = await Promise.all([
-    all<{ slug_sq: string; slug_en: string }>('SELECT slug_sq, slug_en FROM categories WHERE active = 1 ORDER BY sort, id'),
+    // only shelves with at least one priced offer: an empty shelf is noindex (Category.astro) until something is on sale
+    all<{ slug_sq: string; slug_en: string }>(
+      `SELECT c.slug_sq, c.slug_en FROM categories c WHERE c.active = 1 AND EXISTS (
+         SELECT 1 FROM offers o JOIN products p ON p.id = o.product_id
+          WHERE p.category_id = c.id AND p.status = 'published' AND o.active = 1
+            AND o.seller_id IN (SELECT id FROM sellers WHERE status = 'active'))
+       ORDER BY c.sort, c.id`,
+    ),
     all<{ slug: string; updated_at: string | null }>("SELECT slug, updated_at FROM products WHERE status = 'published' ORDER BY id"),
     all<{ slug: string }>("SELECT slug FROM sellers WHERE status = 'active' ORDER BY id"),
     all<{ id: number }>("SELECT id FROM projects WHERE status = 'published' AND consent = 1 LIMIT 1"),
   ]);
-  // Same rule as the pages' noindex: the seller directory only with several sellers, /projekte only with a project.
-  const skip = (k: RouteKey) => (k === 'sellers' && sellers.length <= 1) || (k === 'projects' && projects.length === 0);
+  const installers = await all<{ id: number }>("SELECT id FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') LIMIT 1");
+  // Same rule as the pages' noindex: the seller directory only with several sellers, /projekte only with a project,
+  // /instaluesit only with an active installer or building company.
+  const skip = (k: RouteKey) => (k === 'sellers' && sellers.length <= 1) || (k === 'projects' && projects.length === 0) || (k === 'installers' && installers.length === 0);
   const entries: Entry[] = STATIC.filter((k) => !skip(k)).map((k) => ({ sq: href('sq', k), en: href('en', k) }));
   for (const c of cats) entries.push({ sq: href('sq', 'category', { slug: c.slug_sq }), en: href('en', 'category', { slug: c.slug_en }) });
   for (const p of products) entries.push({ sq: href('sq', 'product', { slug: p.slug }), en: href('en', 'product', { slug: p.slug }), lastmod: day(p.updated_at) });

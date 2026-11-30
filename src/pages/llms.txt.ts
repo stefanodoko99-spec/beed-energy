@@ -34,6 +34,8 @@ export const GET: APIRoute = async ({ url, site }) => {
     all<{ slug: string; name_en: string; pv_yield: number }>('SELECT slug, name_en, pv_yield FROM cities WHERE pv_yield IS NOT NULL ORDER BY sort'),
   ]);
   const products = cats.reduce((n, c) => n + (c.product_count ?? 0), 0);
+  // the installer finder is listed only once it lists someone (the same rule as its noindex and the sitemap)
+  const hasInstallers = (await all("SELECT 1 FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') LIMIT 1")).length > 0;
   const L: string[] = [
     '# BeeD Energy',
     '',
@@ -46,7 +48,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     '',
     '## Main pages',
     '',
-    ...PAGES.map(([k, d]) => `- [${d.split(':')[0]}](${o}${href('en', k)}): ${d}. Albanian: ${o}${href('sq', k)}`),
+    ...PAGES.filter(([k]) => k !== 'installers' || hasInstallers).map(([k, d]) => `- [${d.split(':')[0]}](${o}${href('en', k)}): ${d}. Albanian: ${o}${href('sq', k)}`),
     '',
     '## Shop categories',
     '',

@@ -1,4 +1,4 @@
-// Prompts for the home stage's cinematic house (public/scenes/stage-*.webp, see ASSETS.md "Stage scenes"):
+// Prompts for the home stage's cinematic house (src/assets/scenes/stage-*.webp, see ASSETS.md "Stage scenes"):
 // the hero's dusk house with its energy equipment added, and one close-up per chapter that the camera cuts to.
 // FLUX.2 [klein] 4B on Workers AI (tools/art/flux2.mjs). Every brief is an edit of a reference image, so the
 // house, the light and the mist stay the hero's: the house brief takes the hero photo (--ref), the close-ups take

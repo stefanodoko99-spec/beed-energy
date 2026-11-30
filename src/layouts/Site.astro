@@ -16,7 +16,11 @@ import { get } from '../lib/db';
 import { LOCALE, type Lang, type RouteKey } from '../lib/i18n';
 import { tc } from '../i18n/common';
 import { jsonForScript } from '../lib/html';
+import { contactSettings, openingHoursSpec } from '../lib/pages-db';
 import { MOTION_SCRIPT, LOADER_SCRIPT, SPECULATION } from '../lib/csp';
+// the two first-paint fonts, preloaded at the same hashed /_astro/ address tokens.css loads them from (immutable cache)
+import jakartaFont from '../assets/fonts/plus-jakarta-latin.v1.woff2?url';
+import monoFont from '../assets/fonts/geist-mono-latin.v1.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -45,6 +49,8 @@ const display = Astro.locals.display ?? { cur: 'all' as const, rate: 0 };
 const cats = await categories();
 // /projekte stays out of the menu and footer until a published project exists (it is an empty placeholder until then)
 const hasProjects = !!(await get(`SELECT 1 FROM projects WHERE status = 'published' AND consent = 1 LIMIT 1`));
+// /instaluesit stays out of the menu and footer while no active installer or building company is listed (empty page)
+const hasInstallers = !!(await get(`SELECT 1 FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') LIMIT 1`));
 const t = tc(lang);
 const site = Astro.site?.origin ?? Astro.url.origin;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -57,6 +63,11 @@ const cmp = readCompare(Astro.cookies);
 const fullTitle = bareTitle || title.includes('BeeD') ? title : `${title} · BeeD Energy`;
 // Who stands behind the site, on every page: Google's knowledge panel, AI answers ("who runs beedenergy.com?").
 // The same details as the terms and privacy pages (i18n/legal.ts). One @id, so page-level data can point at it.
+// The owner's official profiles (Google Business Profile, social pages), postcode and opening hours, from Admin →
+// Settings → Contact: added to the org data only once filled in, never guessed.
+const contact = await contactSettings();
+const sameAs = (contact.same_as ?? []).filter((u) => /^https:\/\//.test(u));
+const hoursSpec = openingHoursSpec(contact.opening_hours);
 const org = {
   '@context': 'https://schema.org',
   '@type': 'OnlineStore',
@@ -71,7 +82,9 @@ const org = {
   image: `${site}/og.png`,
   email: 'info@beedenergy.com',
   telephone: '+355 68 514 4144',
-  address: { '@type': 'PostalAddress', streetAddress: 'Rruga Kongresi i Manastirit', addressLocality: 'Tiranë', addressCountry: 'AL' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Rruga Kongresi i Manastirit', addressLocality: 'Tiranë', ...(contact.postal_code ? { postalCode: contact.postal_code } : {}), addressCountry: 'AL' },
+  ...(sameAs.length ? { sameAs } : {}),
+  ...(hoursSpec ? { openingHoursSpecification: hoursSpec } : {}),
   areaServed: { '@type': 'Country', name: 'Albania' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+355 68 514 4144', email: 'info@beedenergy.com', availableLanguage: ['sq', 'en'], areaServed: 'AL' },
   knowsAbout: ['solar panels', 'solar inverters', 'home batteries', 'heat pumps', 'EV chargers', 'net metering in Albania', 'thermal insulation'],
@@ -129,8 +142,8 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/plus-jakarta-latin.v1.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/geist-mono-latin.v1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
     <style is:inline>@view-transition { navigation: auto; }</style>
     {/* Internal links are fetched on hover or press (Chromium): the response time overlaps the hand's movement. Prefetch
         only, never prerender (that would spend the home loader's once-per-session flag and run basket scripts); never
@@ -146,11 +159,11 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     {loader && <Loader lang={lang} />}
     <a class="skip-link" href="#main">{t.skip}</a>
     <Header lang={lang} alternate={alternate} current={current} categorySlug={categorySlug} cats={cats} cartCount={cartCount(cart)} compareCount={cmp.length} tone={tone} />
-    <Menu lang={lang} cats={cats} hasProjects={hasProjects} />
+    <Menu lang={lang} cats={cats} hasProjects={hasProjects} hasInstallers={hasInstallers} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} cats={cats} hasProjects={hasProjects} />
+    <Footer lang={lang} cats={cats} hasProjects={hasProjects} hasInstallers={hasInstallers} />
     <Tray lang={lang} ids={cmp} hide={hideTray} />
     <Dock lang={lang} current={current} cartCount={cartCount(cart)} compareCount={cmp.length} />
     <div class="toasts" aria-live="polite" data-toasts data-msg={JSON.stringify({ added: t.toast.added, view: t.toast.view, error: t.toast.error, compared: t.toast.compared, full: t.tray.full, reset: t.tray.reset, saverOn: t.saver.on, saverOff: t.saver.off, cartHref: lang === 'sq' ? '/shporta' : '/en/cart', compareHref: lang === 'sq' ? '/krahaso' : '/en/compare', srCart1: t.cartCount(1), srCartN: t.cartCount(9999).replace('9999', '{n}'), srCompare1: t.compareCount(1), srCompareN: t.compareCount(9999).replace('9999', '{n}') })}></div>

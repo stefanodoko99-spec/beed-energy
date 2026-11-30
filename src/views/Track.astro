@@ -13,7 +13,7 @@ const t = tx(lang).track;
 const w = tp(lang);
 const err = state?.error ? t[state.error] : null;
 ---
-<Site lang={lang} title={t.title} description={t.description} alternate={href(other(lang), 'track')}>
+<Site lang={lang} title={t.title} description={t.description} alternate={href(other(lang), 'track')} noindex>
   <header class="wrap sheet-head pg-head">
     <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
       <ol class="crumbs"><li><a href={href(lang, 'home')}>{w.crumbsHome}</a></li><li aria-current="page">{t.h1}</li></ol>

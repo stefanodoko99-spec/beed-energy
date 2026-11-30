@@ -64,7 +64,7 @@ export function calcResultsHtml(o: CalcOutput, lang: Lang): string {
   if (o.fromBill) notes += `<p>${esc(t.fromBill(num(o.kwhMonth, 0, lang)))}</p>`;
   if (o.billClamped && tr) notes += `<p>${esc(t.billGap(num(tr.gapLo, 0, lang), num(tr.gapHi, 0, lang)))}</p>`;
   if (o.input.kind === 'household' && tr) {
-    notes += `<p>${esc(t.cliff(num(tr.threshold, 0, lang), num(tr.low, 1, lang), num(tr.high, 1, lang)))}${o.crossesCliff ? ' <strong>' + esc(t.cliffCross(num(tr.threshold, 0, lang))) + '</strong>' : ''}</p>`;
+    notes += `<p>${esc(t.cliff(num(tr.threshold, 0, lang), num(tr.low, 1, lang), num(tr.high, 1, lang)))}${o.crossesCliff ? ' <strong>' + esc(t.cliffCross(num(tr.threshold, 0, lang))) + '</strong>' : ''} <a href="${href(lang, 'blogPost', { slug: 'tarifat-e-energjise-elektrike-2026' })}"${lang === 'en' ? ' hreflang="sq"' : ''}>${lang === 'sq' ? 'Tarifat e energjisë për vitin 2026, të shpjeguara' : 'The 2026 electricity tariffs explained (in Albanian)'}</a></p>`;
   } else if (tr?.business) {
     notes += `<p>${esc(t.bizTariff(num(tr.business, 0, lang)))}</p>`;
   }

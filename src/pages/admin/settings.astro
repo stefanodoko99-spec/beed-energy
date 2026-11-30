@@ -8,6 +8,7 @@ import { adminCtx, cities, fbool, fnum, fstr, saveSettingAs, type Errors as Errs
 import { Forbidden, isAdmin } from '../../lib/admin';
 import { csrfOk } from '../../lib/auth';
 import { get, setting } from '../../lib/db';
+import { openingHoursSpec } from '../../lib/pages-db';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
@@ -28,6 +29,7 @@ const shown: Record<string, string> = {
   zone1: dec(delivery.zoneSurcharge?.['1']), zone2: dec(delivery.zoneSurcharge?.['2']), zone3: dec(delivery.zoneSurcharge?.['3']), codLimit: dec(delivery.codLimit),
   beneficiary: bank.beneficiary ?? '', bankName: bank.bank ?? '', iban: bank.iban ?? '', swift: bank.swift ?? '',
   c_email: contact.email ?? '', c_phone: contact.phone ?? '', c_address: contact.address ?? '', hours_sq: contact.hours_sq ?? '', hours_en: contact.hours_en ?? '',
+  c_postal: contact.postal_code ?? '', c_sameas: (contact.same_as ?? []).join('\n'), c_ohours: contact.opening_hours ?? '',
   eurAll: dec(currency.eurAll), cur_source: currency.source ?? '', cur_url: currency.url ?? '', cur_date: currency.date ?? '',
   threshold: dec(tariffs.household?.thresholdKwh), low: dec(tariffs.household?.lowLekPerKwh), high: dec(tariffs.household?.highLekPerKwh),
   business: dec(tariffs.business), businessPeak: dec(tariffs.businessPeak), exportLek: dec(tariffs.exportLekPerKwh), tar_source: tariffs.source ?? '', tar_url: tariffs.url ?? '',
@@ -86,8 +88,13 @@ if (Astro.request.method === 'POST') {
     } else if (section === 'contact') {
       const email = text('c_email');
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.c_email = t.err.email;
+      // Organization JSON-LD (Site.astro): official profile links and machine-readable hours, only when filled in
+      const sameAs = fstr(f, 'c_sameas', 2000).split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+      if (sameAs.some((u) => !/^https:\/\/[^\s]+\.[^\s]+$/.test(u))) errors.c_sameas = t.settings.sameAsErr;
+      const ohours = text('c_ohours');
+      if (ohours && !openingHoursSpec(ohours)) errors.c_ohours = t.settings.openingHoursErr;
       key = 'contact';
-      value = { ...contact, email, phone: text('c_phone'), address: text('c_address'), hours_sq: text('hours_sq'), hours_en: text('hours_en') };
+      value = { ...contact, email, phone: text('c_phone'), address: text('c_address'), hours_sq: text('hours_sq'), hours_en: text('hours_en'), postal_code: fstr(f, 'c_postal', 20) || null, same_as: sameAs.slice(0, 10), opening_hours: ohours };
     } else if (section === 'currency') {
       const u = text('cur_url');
       if (u && !/^https?:\/\//.test(u)) errors.cur_url = t.err.url;
@@ -144,6 +151,7 @@ const multiSeller = (await get<{ n: number }>("SELECT COUNT(*) AS n FROM sellers
 const req = { required: true, reqLabel: t.product.req };
 const lbl: Record<string, string> = {
   zone1: t.settings.zone('1'), zone2: t.settings.zone('2'), zone3: t.settings.zone('3'), codLimit: t.settings.codLimit, c_email: t.settings.email, eurAll: t.settings.rate,
+  c_ohours: t.settings.openingHours, c_sameas: t.settings.sameAs,
   cur_url: t.settings.sourceUrl, cur_date: t.settings.date, threshold: t.settings.threshold, low: t.settings.low, high: t.settings.high, business: t.settings.business,
   businessPeak: t.settings.businessPeak, exportLek: t.settings.export, tar_url: t.settings.sourceUrl,
 };
@@ -204,6 +212,9 @@ const sections = [
         <Field name="c_address" label={t.settings.address} value={shown.c_address} placeholder={t.settings.notSet} maxlength={300} class="span-all" />
         <Field name="hours_sq" label={t.settings.hours_sq} value={shown.hours_sq} placeholder={t.settings.notSet} maxlength={200} />
         <Field name="hours_en" label={t.settings.hours_en} value={shown.hours_en} placeholder={t.settings.notSet} maxlength={200} />
+        <Field name="c_postal" label={t.settings.postalCode} value={shown.c_postal} placeholder={t.settings.notSet} maxlength={20} />
+        <Field name="c_ohours" label={t.settings.openingHours} value={shown.c_ohours} error={errs('contact').c_ohours} hint={t.settings.openingHoursHint} placeholder="Mo-Fr 09:00-17:00" spellcheck={false} maxlength={200} />
+        <Field name="c_sameas" label={t.settings.sameAs} value={shown.c_sameas} error={errs('contact').c_sameas} hint={t.settings.sameAsHint} textarea spellcheck={false} maxlength={2000} class="span-all" />
       </fieldset>
       <div><button class="btn" type="submit">{t.settings.saveSection}<span class="visually-hidden">: {t.settings.contact}</span></button></div>
     </form>

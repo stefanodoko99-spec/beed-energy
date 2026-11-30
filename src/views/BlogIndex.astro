@@ -5,6 +5,7 @@ import Site from '../layouts/Site.astro';
 import '../styles/blog-cards.css';
 import '../styles/blog.css';
 import { POSTS, minutes, plain } from '../lib/blog';
+import { sceneUrl } from '../lib/scenes';
 import { date, href, other, type Lang } from '../lib/i18n';
 import { tp } from '../i18n/pages';
 
@@ -75,7 +76,7 @@ const jsonld = [
   {first && (
     <section class="wrap bl-feature" aria-label={T.latest}>
       <a class="bl-hero on-ink" href={postHref(first.slug)} lang="sq">
-        <img class="bl-hero__img" src="/scenes/stage-house-1440.webp" srcset="/scenes/stage-house-960.webp 960w, /scenes/stage-house-1440.webp 1440w, /scenes/stage-house-2048.webp 2048w" sizes="(max-width: 900px) 100vw, 60vw" width="1440" height="810" alt="" fetchpriority="high" decoding="async" />
+        <img class="bl-hero__img" src={sceneUrl('stage-house-1440.webp')} srcset={`${sceneUrl('stage-house-960.webp')} 960w, ${sceneUrl('stage-house-1440.webp')} 1440w, ${sceneUrl('stage-house-2048.webp')} 2048w`} sizes="(max-width: 900px) 100vw, 60vw" width="1440" height="810" alt="" fetchpriority="high" decoding="async" />
         <span class="bl-hero__body">
           <span class="bl-meta"><span class="bl-pill bl-pill--sun">{first.tag}</span><span lang={lang}>{T.latest} · {date(`${first.publishedAt}T12:00:00Z`, lang)} · {T.read(minutes(first))}</span></span>
           <span class="bl-hero__title">{first.title}</span>

@@ -3,6 +3,7 @@
 // a glance (every category with its live count and lowest price, in its two groups), the three free tools, then the
 // map of the site with the contact card, the big wordmark and the bottom bar.
 import type { Category } from '../lib/catalog';
+import { sceneUrl } from '../lib/scenes';
 import { href, type Lang } from '../lib/i18n';
 import { lek } from '../lib/money';
 import { categoryHref, categoryName, groupCategories } from '../lib/energy-nav';
@@ -12,8 +13,8 @@ import { contactSettings } from '../lib/pages-db';
 import { all } from '../lib/db';
 import { tx } from '../i18n/extras';
 import CurrencySwitch from './CurrencySwitch.astro';
-interface Props { lang: Lang; cats: Category[]; hasProjects?: boolean; }
-const { lang, cats, hasProjects = false } = Astro.props;
+interface Props { lang: Lang; cats: Category[]; hasProjects?: boolean; hasInstallers?: boolean; }
+const { lang, cats, hasProjects = false, hasInstallers = false } = Astro.props;
 const t = tc(lang);
 const f = t.footer;
 const r = tr(lang).nav;
@@ -38,7 +39,7 @@ const solarCities = await all<{ slug: string; name_sq: string; name_en: string }
 ---
 <footer class="site-footer" data-tone="ink">
   <section class="fhero" aria-labelledby="fhero-title">
-    <img class="fhero__img" src="/scenes/dusk-house-1440.webp" srcset="/scenes/dusk-house-960.webp 960w, /scenes/dusk-house-1440.webp 1440w, /scenes/dusk-house-2048.webp 2048w" sizes="(max-width: 1600px) 100vw, 1600px" width="1440" height="810" alt="" loading="lazy" decoding="async" />
+    <img class="fhero__img" src={sceneUrl('dusk-house-1440.webp')} srcset={`${sceneUrl('dusk-house-960.webp')} 960w, ${sceneUrl('dusk-house-1440.webp')} 1440w, ${sceneUrl('dusk-house-2048.webp')} 2048w`} sizes="(max-width: 1600px) 100vw, 1600px" width="1440" height="810" alt="" loading="lazy" decoding="async" />
     <div class="fhero__body">
       <p class="eyebrow fhero__eyebrow">{f.heroEyebrow}</p>
       <h2 class="fhero__title" id="fhero-title">{f.heroTitle}</h2>
@@ -105,7 +106,7 @@ const solarCities = await all<{ slug: string; name_sq: string; name_en: string }
         <li><a href={href(lang, 'about')}>{t.nav.about}</a></li>
         <li><a href={href(lang, 'sell')}>{t.nav.sell}</a></li>
         <li><a href={href(lang, 'quote')}>{t.nav.quote}</a></li>
-        <li><a href={href(lang, 'installers')}>{x.installers.eyebrow}</a></li>
+        {hasInstallers && <li><a href={href(lang, 'installers')}>{x.installers.eyebrow}</a></li>}
         {hasProjects && <li><a href={href(lang, 'projects')}>{x.projects.eyebrow}</a></li>}
         <li><a href={href(lang, 'track')}>{x.track.h1}</a></li>
         <li><a href={href(lang, 'contact')}>{t.nav.contact}</a></li>

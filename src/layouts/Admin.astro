@@ -16,6 +16,9 @@ import type { AdminWords } from '../i18n/admin';
 import { NAV, NAV_GROUPS, langHref, navCounts, sellerName, type NavKey } from '../lib/admin-panel';
 import AdminIcon from '../components/AdminIcon.astro';
 import { MOTION_SCRIPT } from '../lib/csp';
+// the two first-paint fonts, preloaded at the same hashed /_astro/ address tokens.css loads them from (immutable cache)
+import jakartaFont from '../assets/fonts/plus-jakarta-latin.v1.woff2?url';
+import monoFont from '../assets/fonts/geist-mono-latin.v1.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -53,8 +56,8 @@ const groups = NAV_GROUPS.map((g) => ({ g, items: items.filter((n) => n.group ==
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#33423e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/plus-jakarta-latin.v1.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/geist-mono-latin.v1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
     <script is:inline set:html={MOTION_SCRIPT} />
   </head>
   <body class:list={['adm-body', bodyClass, { 'adm-body--bare': bare }]}>

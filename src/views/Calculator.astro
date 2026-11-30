@@ -4,6 +4,7 @@
 import Site from '../layouts/Site.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import AlbaniaMap from '../components/AlbaniaMap.astro';
+import ReadMore from '../components/ReadMore.astro';
 import '../styles/pages.css';
 import '../styles/compat.css';
 import { href, other, type Lang } from '../lib/i18n';
@@ -158,6 +159,7 @@ const jsonld = {
       <p class="small muted">{t.mapDesc}</p>
     </div>
   </section>
+  <ReadMore lang={lang} slugs={['sa-prodhon-paneli-diellor-ne-shqiperi', 'sa-kushton-sistemi-diellor-per-shtepi']} class="wrap" />
   <script>
     import '../scripts/calculator';
   </script>

@@ -1,0 +1,41 @@
+---
+// A shelf's short buying guide (src/content/category-guides.ts) under its product grid: the guide text with numbered
+// source markers, the FAQ as disclosures and the sources. The FAQ answers come in ready (Category.astro adds the live
+// price line), so the visible text and the page's FAQPage data are the same words.
+import '../styles/cat-guide.css';
+import { inline } from '../lib/blog';
+import type { CategoryGuide } from '../content/category-guides';
+import type { Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; guide: CategoryGuide; faq: { q: string; a: string }[] }
+const { lang, guide, faq } = Astro.props;
+const n = guide.sources.length;
+const segs = (text: string) => inline(text, n);
+const srcWord = lang === 'sq' ? 'Burimi' : 'Source';
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+---
+<section class="wrap cat-guide" aria-labelledby="cat-guide-h">
+  <div class="cat-guide__text">
+    <h2 class="title" id="cat-guide-h">{guide.h2[lang]}</h2>
+    {guide.paragraphs.map((p) => (
+      <p>{segs(p[lang]).map((s) => s.t === 'text' ? s.v : s.t === 'link' ? <a href={s.href}>{s.v}</a> : <sup class="cg-cite"><a href={`#cg-src-${s.n}`} aria-label={`${srcWord} ${s.n}`}>{s.n}</a></sup>)}</p>
+    ))}
+  </div>
+  {faq.length > 0 && (
+    <div class="cat-guide__faq">
+      <h3 class="eyebrow">{lang === 'sq' ? 'Pyetje të shpeshta' : 'Frequently asked questions'}</h3>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{segs(f.a).map((s) => s.t === 'text' ? s.v : s.t === 'link' ? <a href={s.href}>{s.v}</a> : <sup class="cg-cite"><a href={`#cg-src-${s.n}`} aria-label={`${srcWord} ${s.n}`}>{s.n}</a></sup>)}</p>
+        </details>
+      ))}
+    </div>
+  )}
+  <div class="cat-guide__src">
+    <h3 class="eyebrow">{lang === 'sq' ? 'Burimet' : 'Sources'}</h3>
+    <ol>
+      {guide.sources.map((s, i) => <li id={`cg-src-${i + 1}`}><a href={s.url} rel="noopener external" target="_blank">{s.label[lang]}</a> <span class="mono small muted">{host(s.url)}</span></li>)}
+    </ol>
+  </div>
+</section>

@@ -4,6 +4,7 @@
 import { productReviews } from '../lib/reviews';
 import { tx } from '../i18n/extras';
 import Site from '../layouts/Site.astro';
+import ReadMore from '../components/ReadMore.astro';
 import ProductPhoto from '../components/ProductPhoto.astro';
 import ProductCard from '../components/ProductCard.astro';
 import OffersTable from '../components/OffersTable.astro';
@@ -381,6 +382,8 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
         </ul>
       </section>
     )}
+
+    <ReadMore lang={lang} categories={[cat.slug_en]} class="wrap product__section" id="product-read-h" />
 
     <div class="actionbar" data-actionbar>
       <div class="actionbar__price">

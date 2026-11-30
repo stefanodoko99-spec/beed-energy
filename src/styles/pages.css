@@ -365,6 +365,9 @@ fieldset.field > legend { padding: 0; margin-bottom: 0.4rem; }
 .scity__months { list-style: none; margin: 1rem 0 0.5rem; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.35rem; align-items: end; height: 14rem; }
 .scity__months li { display: grid; grid-template-rows: 1fr auto auto; justify-items: center; gap: 0.2rem; height: 100%; }
 .scity__bar { align-self: end; width: min(100%, 2.25rem); height: calc(var(--v) * 100%); border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--sun), var(--glow)); box-shadow: inset 0 0 0 1px rgb(95 86 0 / 0.25); }
+.scity__local p { max-width: 68ch; line-height: 1.55; }
+.scity__local h3 { margin: 1.25rem 0 0.4rem; }
+.scity__facts { margin: 0.75rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; max-width: 68ch; line-height: 1.5; }
 .scity__others { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .scity__others a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.9rem; border-radius: var(--pill); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); text-decoration: none; font-size: 0.875rem; transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .scity__others a:hover { background: var(--teal-tint); box-shadow: inset 0 0 0 1px var(--teal); } }

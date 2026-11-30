@@ -1,0 +1,25 @@
+/* A shelf's buying guide under its product grid (components/CategoryGuide.astro) and the "read more" articles
+   (components/ReadMore.astro) on shop, product, city and calculator pages. Same FAQ and source look as the blog
+   (blog.css .bp-faq, .bp-sources), kept here so shop pages do not load the article styles. */
+.cat-guide { display: grid; gap: 2rem; padding-bottom: var(--section-gap); }
+@media (min-width: 1000px) { .cat-guide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; column-gap: var(--gutter); } }
+.cat-guide__text { display: grid; gap: 1rem; max-inline-size: var(--measure); }
+.cat-guide__text > .title { margin: 0; }
+.cat-guide__text p { margin: 0; line-height: 1.6; }
+.cat-guide__faq > h3 { margin: 0 0 0.5rem; }
+.cat-guide__faq details { border-top: 1px solid var(--line-strong); }
+.cat-guide__faq details:last-of-type { border-bottom: 1px solid var(--line-strong); }
+.cat-guide__faq summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 52px; padding: 0.6rem 0; cursor: pointer; font-weight: 600; list-style: none; }
+.cat-guide__faq summary::-webkit-details-marker { display: none; }
+.cat-guide__faq summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-tint); font-family: var(--font-mono); transition: transform var(--dur-ui) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.cat-guide__faq details[open] summary::after { transform: rotate(45deg); background: var(--sun); }
+.cat-guide__faq details p { margin: 0; padding-bottom: 1rem; color: var(--text-2); line-height: 1.55; }
+.cat-guide__src { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.45; color: var(--text-2); }
+.cat-guide__src > h3 { margin: 0 0 0.25rem; }
+.cat-guide__src ol { margin: 0.25rem 0 0; padding-left: 1.5rem; display: grid; gap: 0.25rem; }
+.cat-guide__src li { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.cat-guide__src li:target { background: color-mix(in srgb, var(--sun) 40%, transparent); border-radius: 4px; }
+.cg-cite { font-size: 0.68em; line-height: 0; margin-left: 0.1em; }
+.cg-cite a { font-family: var(--font-mono); text-decoration: none; padding: 0.1em 0.3em; border-radius: 4px; background: var(--teal-tint); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .cg-cite a:hover { background: var(--sun); } }
+.read-more { padding-bottom: var(--section-gap); }

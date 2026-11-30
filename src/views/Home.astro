@@ -7,6 +7,7 @@ import Site from '../layouts/Site.astro';
 import '../styles/home.css';
 import { LAYERS, NUMBERS, type Fact, type Part } from '../content/story';
 import { FRAME, HOUSE_WIDTHS, SPOTS, sceneSrcset, shotOf } from '../lib/stage-scenes';
+import { sceneSet, sceneUrl } from '../lib/scenes';
 import { ts } from '../i18n/stage';
 import { categories, featuredProducts } from '../lib/catalog';
 import ProductPhoto from '../components/ProductPhoto.astro';
@@ -109,7 +110,7 @@ const panelsCat = bySlug.get('solar-panels');
 const batteriesCat = bySlug.get('batteries');
 const catHref = (c: Cat) => href(lang, 'category', { slug: lang === 'sq' ? c.slug_sq : c.slug_en });
 const yieldTxt = tirana ? num(tirana.pv_yield, 0, lang) : '';
-const scene = (name: string) => [960, 1440, 2048].map((w) => `/scenes/${name}-${w}.webp ${w}w`).join(', ');
+const scene = (name: string) => sceneSet(name, [960, 1440, 2048]);
 
 const latestPosts = POSTS.slice(0, 3);
 const shelfGroups = groupCategories(cats.filter((c) => Number(c.product_count) > 0));
@@ -131,15 +132,15 @@ const jsonld = [
 <Site lang={lang} title={t.title} description={t.description} alternate={href(other, 'home')} current="home" chrome="#33423e" loader jsonld={jsonld}>
   {/* The hero (after the glowing-house reference): the house at dusk fills the whole first screen under three words
       and two volt marks, two leader tags on the house, a glass card and the claim; three cards follow just below the
-      picture. Images: public/scenes/ (ASSETS.md). */}
+      picture. Images: src/assets/scenes/ (ASSETS.md). */}
   <section class="vhero" data-vhero aria-labelledby="vhero-title">
     <div class="vhero__scene" aria-hidden="true">
       <div class="vhero__frame" data-vhero-frame>
         {/* phones held upright get the house photographed upright (hero-house-tall, 1152 × 2048): the 16:9 photo was
             blown up 2.2 times to cover them. The leader tags only show on wide screens, which keep the 16:9 frame. */}
         <picture>
-          <source media="(max-aspect-ratio: 4/5) and (max-width: 900px)" srcset="/scenes/hero-house-tall-720.webp 720w, /scenes/hero-house-tall-864.webp 864w, /scenes/hero-house-tall-1152.webp 1152w" sizes="max(100vw, 56.25lvh)" width="1152" height="2048" />
-          <img class="vhero__img" src="/scenes/hero-house-1440.webp" srcset={scene('hero-house')} sizes="max(100vw, 178svh)" width="2048" height="1152" alt="" fetchpriority="high" decoding="async" />
+          <source media="(max-aspect-ratio: 4/5) and (max-width: 900px)" srcset={`${sceneUrl('hero-house-tall-720.webp')} 720w, ${sceneUrl('hero-house-tall-864.webp')} 864w, ${sceneUrl('hero-house-tall-1152.webp')} 1152w`} sizes="max(100vw, 56.25lvh)" width="1152" height="2048" />
+          <img class="vhero__img" src={sceneUrl('hero-house-1440.webp')} srcset={scene('hero-house')} sizes="max(100vw, 178svh)" width="2048" height="1152" alt="" fetchpriority="high" decoding="async" />
         </picture>
         {/* leader lines in the photo's own coordinates (1600 × 900 = the frame), from a point on the house to its tag */}
         <svg class="vhero__leads" viewBox="0 0 1600 900">
@@ -195,7 +196,7 @@ const jsonld = [
           <span class="vcard__title">{t.hero.packages}</span>
           <span class="vcard__text">{t.hero.packagesText}</span>
           <span class="vcard__cta">{t.hero.packagesCta}</span>
-          <img class="vcard__img" src="/scenes/dusk-house-960.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
+          <img class="vcard__img" src={sceneUrl('dusk-house-960.webp')} width="960" height="540" alt="" loading="lazy" decoding="async" />
         </a>
       </li>
       <li class="vcard vcard--b" data-reveal data-reveal-delay="0.06">
@@ -203,8 +204,8 @@ const jsonld = [
           <span class="vcard__title">{t.hero.battery}</span>{' '}
           {batteriesCat && <span class="vcard__meta mono">{t.products(batteriesCat.product_count ?? 0)}{batteriesCat.min_price ? ` · ${t.from} ${lek(batteriesCat.min_price, lang)}` : ''}</span>}
           <picture>
-            <source media="(max-width: 900px)" srcset="/scenes/battery-grass-wide-768.webp 768w" sizes="90vw" width="768" height="296" />
-            <img class="vcard__img" src="/scenes/battery-grass-1024.webp" srcset="/scenes/battery-grass-640.webp 640w, /scenes/battery-grass-1024.webp 1024w, /scenes/battery-grass-1536.webp 1536w" sizes="33vw" width="1024" height="1024" alt="" loading="lazy" decoding="async" />
+            <source media="(max-width: 900px)" srcset={`${sceneUrl('battery-grass-wide-768.webp')} 768w`} sizes="90vw" width="768" height="296" />
+            <img class="vcard__img" src={sceneUrl('battery-grass-1024.webp')} srcset={`${sceneUrl('battery-grass-640.webp')} 640w, ${sceneUrl('battery-grass-1024.webp')} 1024w, ${sceneUrl('battery-grass-1536.webp')} 1536w`} sizes="33vw" width="1024" height="1024" alt="" loading="lazy" decoding="async" />
           </picture>
         </a>
       </li>
@@ -263,11 +264,11 @@ const jsonld = [
     {/* The house (2026-11-29, "make it click showing or hover showing"): the hero's dusk house, standing still, with a
         numbered spot on each piece of equipment. Pointing at a spot (hover or click on a computer, a tap on a phone)
         shows its chapter beside the picture, or under it on a phone; the picture itself never changes. Without
-        scripts every chapter is a card under the picture. Images: public/scenes/ (ASSETS.md). */}
+        scripts every chapter is a card under the picture. Images: src/assets/scenes/ (ASSETS.md). */}
     <div class="cine on-ink" data-cine>
       <figure class="cine__view" data-view>
         <div class="cine__frame" data-frame>
-          <img class="cine__house" src="/scenes/stage-house-1440.webp" srcset={sceneSrcset('stage-house', HOUSE_WIDTHS)} sizes="(max-width: 900px) 152vw, 100vw" width="2048" height="1152" alt={t.drawingAlt} loading="lazy" decoding="async" />
+          <img class="cine__house" src={sceneUrl('stage-house-1440.webp')} srcset={sceneSrcset('stage-house', HOUSE_WIDTHS)} sizes="(max-width: 900px) 152vw, 100vw" width="2048" height="1152" alt={t.drawingAlt} loading="lazy" decoding="async" />
           <ol class="cine__spots" aria-label={t.layers}>
             {LAYERS.map((l, i) => {
               const id = shotFor.get(l.n);

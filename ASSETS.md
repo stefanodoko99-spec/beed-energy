@@ -1,6 +1,6 @@
 # BeeD Energy — image assets
 
-## Hero scenes (`public/scenes/hero-house-*`, `dusk-house-*`, `battery-grass-*`)
+## Hero scenes (`src/assets/scenes/hero-house-*`, `dusk-house-*`, `battery-grass-*`)
 
 **AI-generated illustrations, not photos.** Made on 2026-11-01 for the Mist + Volt redesign, after the client's glowing-house reference.
 
@@ -13,9 +13,9 @@
 
 - **Model:** FLUX.1 [schnell] (Black Forest Labs, Apache 2.0 weights) through its public Hugging Face Space (black-forest-labs/FLUX.1-schnell), anonymous; its free GPU quota stopped the batch after three images. Prompts and raw files stayed in the session scratchpad.
 
-## Stage scenes (`public/scenes/stage-*.webp`)
+## Stage scenes (`src/assets/scenes/stage-*.webp`)
 
-> **2026-11-29:** the home stage is now the house alone, standing still, with clickable spots (`src/lib/stage-scenes.ts`). The seven close-ups below (`stage-<id>-*`, 16:9 and upright) were removed from `public/scenes`; they are in git history up to commit 28bbab1 if wanted again.
+> **2026-11-29:** the home stage is now the house alone, standing still, with clickable spots (`src/lib/stage-scenes.ts`). The seven close-ups below (`stage-<id>-*`, 16:9 and upright) were removed from the scenes folder (then `public/scenes`, now `src/assets/scenes`); they are in git history up to commit 28bbab1 if wanted again.
 
 **AI-generated illustrations, not photos of a real building, installation or product.** No brand or model is meant to be shown; marks the model drew (a car badge, pseudo-lettering on the inverter, the battery and the heat pump) were painted out. Do not caption them as a real home or as a specific product from the catalogue.
 

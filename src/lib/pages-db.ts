@@ -115,7 +115,33 @@ export async function plans(): Promise<Plan[]> {
   return await setting<Plan[]>('plans', []);
 }
 
-export type Contact = { email: string | null; phone: string | null; address: string | null; hours_sq: string | null; hours_en: string | null };
+/** postal_code, same_as and opening_hours (since 2026-11-30) feed the Organization JSON-LD in Site.astro; each is
+ *  emitted only when the owner has filled it in (Admin → Settings → Contact). opening_hours uses schema.org's
+ *  openingHours text, e.g. "Mo-Fr 09:00-17:00; Sa 09:00-13:00". */
+export type Contact = { email: string | null; phone: string | null; address: string | null; hours_sq: string | null; hours_en: string | null; postal_code?: string | null; same_as?: string[] | null; opening_hours?: string | null };
+
+const DAY: Record<string, string> = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday' };
+const DAYS = Object.keys(DAY);
+const HOURS_PART = /^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*) ([01]\d|2[0-3]):([0-5]\d)-([01]\d|2[0-4]):([0-5]\d)$/;
+/** "Mo-Fr 09:00-17:00; Sa 09:00-13:00" → schema.org OpeningHoursSpecification[]; null when any part does not parse. */
+export function openingHoursSpec(text: string | null | undefined): { '@type': 'OpeningHoursSpecification'; dayOfWeek: string[]; opens: string; closes: string }[] | null {
+  const parts = (text ?? '').split(';').map((p) => p.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  if (!parts.length) return null;
+  const out = [];
+  for (const p of parts) {
+    const m = HOURS_PART.exec(p);
+    if (!m) return null;
+    const days = m[1].split(',').flatMap((r) => {
+      const [a, b] = r.split('-');
+      if (!b) return [a];
+      const i = DAYS.indexOf(a);
+      const j = DAYS.indexOf(b);
+      return i <= j ? DAYS.slice(i, j + 1) : [...DAYS.slice(i), ...DAYS.slice(0, j + 1)];
+    });
+    out.push({ '@type': 'OpeningHoursSpecification' as const, dayOfWeek: [...new Set(days)].map((d) => DAY[d]), opens: `${m[2]}:${m[3]}`, closes: `${m[4]}:${m[5]}` });
+  }
+  return out;
+}
 export async function contactSettings(): Promise<Contact> {
   return await setting<Contact>('contact', { email: null, phone: null, address: null, hours_sq: null, hours_en: null });
 }
