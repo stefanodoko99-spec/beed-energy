@@ -16,6 +16,7 @@ import { posterLines } from '../lib/poster';
 import { keepAcronyms as nb } from '../lib/nobreak';
 import { tr } from '../i18n/renewables';
 import { tp } from '../i18n/pages';
+import { tsm } from '../i18n/sitemap-page';
 import { ts } from '../i18n/stage';
 
 interface Props { lang: Lang }
@@ -275,6 +276,7 @@ const jsonld = [
         <ol class="gd-sources">
           {sources.map((s) => <li><a href={s.url} rel="noopener external">{s.label[lang]}{urlCity.has(s.url) && ` (${urlCity.get(s.url)})`}</a></li>)}
         </ol>
+        <p class="small">{tsm(lang).guideLine[0]} <a href={href(lang, 'glossary')}>{tsm(lang).guideLine[1]}</a>{tsm(lang).guideLine[2]} <a href={href(lang, 'brands')}>{tsm(lang).guideLine[3]}</a>{tsm(lang).guideLine[4]}</p>
         <div class="row gd-foot__cta">
           <a class="btn" href={href(lang, 'packages')}>{g.toPackages} <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href={href(lang, 'calculator')}>{g.toCalculator}</a>

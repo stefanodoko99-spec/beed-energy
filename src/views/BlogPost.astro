@@ -10,7 +10,8 @@ import Newsletter from '../components/Newsletter.astro';
 import '../styles/blog-cards.css';
 import '../styles/blog.css';
 import { englishOf, minutes, plain, postBySlug, postHref, postLang, postsFor, type Post } from '../lib/blog';
-import { categories } from '../lib/catalog';
+import { categories, productsInCategory } from '../lib/catalog';
+import { tsm } from '../i18n/sitemap-page';
 import { date, href } from '../lib/i18n';
 import { lek } from '../lib/money';
 
@@ -34,7 +35,30 @@ const shelves = post.shopCategories.flatMap((s) => {
   const c = cats.find((x) => x.slug_en === s);
   return c ? [{ name: sq ? c.name_sq : c.name_en, href: href(lang, 'category', { slug: sq ? c.slug_sq : c.slug_en }), count: Number(c.product_count) || 0, from: c.min_price ? lek(c.min_price, lang) : null }] : [];
 });
-const more = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
+// a shelf the article's own "next step" buttons already link to is not listed twice in the same block
+const shelvesShown = shelves.filter((x) => !post.related.some((r) => r.href === x.href));
+// Products from the article's shelves (2026-11-30): up to two priced products from each of its first two shelves,
+// featured first, then the cheapest, so the article links to real product pages as well as to the shelves.
+const L = tsm(lang);
+const picks = (
+  await Promise.all(
+    post.shopCategories.slice(0, 2).map(async (s) => {
+      const c = cats.find((x) => x.slug_en === s);
+      if (!c) return [];
+      const items = (await productsInCategory(c.id)).filter((p) => p.min_price !== null);
+      items.sort((a, b) => b.featured - a.featured || (a.min_price ?? 0) - (b.min_price ?? 0) || a.id - b.id);
+      return items.slice(0, 2);
+    }),
+  )
+).flat();
+// Three related articles in this language: those sharing the most shelves and the same tag first, then the newest.
+const shared = (p: Post) => p.shopCategories.filter((c) => post.shopCategories.includes(c)).length + (p.tag === post.tag ? 1 : 0) + (p.shopCategories[0] === post.shopCategories[0] ? 1 : 0);
+const pool = postsFor(lang).filter((p) => p.slug !== post.slug && p.slug !== pair?.slug);
+const more = pool
+  .map((p, i) => ({ p, i, s: shared(p), same: postLang(p) === lang ? 1 : 0 }))
+  .sort((a, b) => b.same - a.same || b.s - a.s || a.i - b.i)
+  .slice(0, 3)
+  .map((x) => x.p);
 const mins = minutes(post);
 const published = date(`${post.publishedAt}T12:00:00Z`, lang);
 
@@ -157,7 +181,7 @@ const jsonld = [
       </div>
     </div>
 
-    {(post.related.length > 0 || shelves.length > 0) && (
+    {(post.related.length > 0 || shelves.length > 0 || picks.length > 0) && (
       <aside class="bp-next on-ink" aria-labelledby="bp-next-h">
         <div class="wrap bp-next__in">
           <h2 class="bp-next__title" id="bp-next-h">{W.next}</h2>
@@ -166,10 +190,17 @@ const jsonld = [
               {post.related.map((r) => <li><a class="btn" href={r.href}>{r.label} <span class="arrow" aria-hidden="true">→</span></a></li>)}
             </ul>
           )}
-          {shelves.length > 0 && (
+          {shelvesShown.length > 0 && (
             <ul class="bp-next__shelves" role="list">
-              {shelves.map((s) => (
+              {shelvesShown.map((s) => (
                 <li><a href={s.href}><span class="bp-shelf__name">{s.name}</span><span class="bp-shelf__meta mono">{s.count} {W.products}{s.from ? ` · ${W.from} ${s.from}` : ''}</span></a></li>
+              ))}
+            </ul>
+          )}
+          {picks.length > 0 && (
+            <ul class="bp-next__shelves" role="list" aria-label={L.fromShop}>
+              {picks.map((p) => (
+                <li><a href={href(lang, 'product', { slug: p.slug })}><span class="bp-shelf__name">{sq ? p.name_sq : p.name_en}</span><span class="bp-shelf__meta mono">{p.brand}{p.min_price !== null ? ` · ${W.from} ${lek(p.min_price, lang)}` : ''}</span></a></li>
               ))}
             </ul>
           )}

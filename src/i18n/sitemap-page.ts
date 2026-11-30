@@ -1,0 +1,101 @@
+// Words for the human-readable site map (/harta-e-faqes, /en/site-map, views/SiteMap.astro) and for the internal
+// links added on 2026-11-30 ("more internal links, more indexable pages"): the footer's "explore" row, the city and
+// brand strips on category pages, the equipment links on city pages, the product links under blog articles and the
+// one-line pointers to the brands index and the glossary on the guide and the home page.
+import type { Lang } from '../lib/i18n';
+
+const sq = {
+  title: 'Harta e faqes',
+  description: 'Të gjitha faqet e BeeD Energy në një vend: kategoritë, produktet, markat, faqet diellore sipas qytetit, artikujt e blogut, fjalori dhe mjetet falas.',
+  crumb: 'Harta e faqes',
+  eyebrow: 'Të gjitha faqet',
+  h1: 'Harta e faqes',
+  lede: (products: number, cats: number, brands: number) => `Çdo faqe e dyqanit, e renditur sipas temës: ${cats} kategori me oferta, ${products} produkte, ${brands} marka, faqet diellore sipas qytetit, artikujt e blogut dhe mjetet falas.`,
+  toc: 'Në këtë faqe',
+  sections: {
+    main: 'Faqet kryesore',
+    tools: 'Mjete falas',
+    categories: 'Kategoritë',
+    products: 'Produktet sipas kategorisë',
+    brands: 'Markat',
+    cities: 'Energjia diellore sipas qytetit',
+    blog: 'Artikujt e blogut',
+    glossary: 'Fjalori',
+  },
+  pages: {
+    home: 'Kreu', shop: 'Dyqani', guide: 'Udhëzuesi i energjisë së rinovueshme', blog: 'Blogu', about: 'Rreth nesh', contact: 'Kontakt',
+    sell: 'Shit me ne', quote: 'Kërko ofertë', sellers: 'Shitësit', installers: 'Instaluesit', projects: 'Projektet',
+    terms: 'Kushtet e përdorimit', privacy: 'Privatësia',
+    calculator: 'Kalkulatori diellor', quiz: 'Cili sistem ju duhet?', builder: 'Ndërtoni sistemin', packages: 'Paketa diellore', financing: 'Financimi',
+  },
+  groups: { energy: 'Energji e rinovueshme', build: 'Efikasitet dhe ndërtim' },
+  products: (n: number) => (n === 1 ? '1 produkt' : `${n} produkte`),
+  allBrands: 'Të gjitha markat',
+  allPosts: 'Të gjithë artikujt',
+  enNote: '',
+  glossaryText: 'Kuptimi i fjalëve teknike që hasni në fletët e produkteve, në udhëzues dhe në artikujt e blogut.',
+  glossaryLink: 'Hapni fjalorin',
+  seller: 'Shitës',
+  // links elsewhere on the site
+  footerExplore: 'Zbuloni më shumë',
+  brandsIndex: 'Markat',
+  glossary: 'Fjalori',
+  siteMap: 'Harta e faqes',
+  byCity: 'Sipas qytetit',
+  byCityAll: 'Të gjitha qytetet',
+  brandsHere: 'Markat në këtë kategori',
+  equipment: 'Pajisjet për sistemin tuaj',
+  fromShop: 'Produkte nga dyqani',
+  brand: 'Marka',
+  guideLine: ['Fjalë teknike që nuk i njihni? Shihni', 'fjalorin', '. Pajisjet sipas prodhuesit i gjeni në', 'faqen e markave', '.'],
+  homeLine: ['Zgjidhni pajisjet sipas prodhuesit në', 'faqen e markave', ' ose shihni kuptimin e termave teknike në', 'fjalor', '.'],
+};
+
+const en: typeof sq = {
+  title: 'Site map',
+  description: 'Every BeeD Energy page in one place: categories, products, brands, solar pages by city, blog articles, the glossary and the free tools.',
+  crumb: 'Site map',
+  eyebrow: 'Every page',
+  h1: 'Site map',
+  lede: (products, cats, brands) => `Every page of the shop, sorted by topic: ${cats} categories with offers, ${products} products, ${brands} brands, the solar pages by city, the blog articles and the free tools.`,
+  toc: 'On this page',
+  sections: {
+    main: 'Main pages',
+    tools: 'Free tools',
+    categories: 'Categories',
+    products: 'Products by category',
+    brands: 'Brands',
+    cities: 'Solar energy by city',
+    blog: 'Blog articles',
+    glossary: 'Glossary',
+  },
+  pages: {
+    home: 'Home', shop: 'Shop', guide: 'Renewable energy guide', blog: 'Blog', about: 'About', contact: 'Contact',
+    sell: 'Sell with us', quote: 'Request a quote', sellers: 'Sellers', installers: 'Installers', projects: 'Projects',
+    terms: 'Terms of use', privacy: 'Privacy',
+    calculator: 'Solar calculator', quiz: 'Which system do you need?', builder: 'Build your system', packages: 'Solar packages', financing: 'Financing',
+  },
+  groups: { energy: 'Renewable energy', build: 'Efficiency and building' },
+  products: (n) => (n === 1 ? '1 product' : `${n} products`),
+  allBrands: 'All brands',
+  allPosts: 'All articles',
+  enNote: 'These articles are translated into English. The others are written in Albanian and are listed on the Albanian site map.',
+  glossaryText: 'What the technical words on the product sheets, in the guide and in the blog articles mean.',
+  glossaryLink: 'Open the glossary',
+  seller: 'Seller',
+  footerExplore: 'Explore',
+  brandsIndex: 'Brands',
+  glossary: 'Glossary',
+  siteMap: 'Site map',
+  byCity: 'By city',
+  byCityAll: 'All cities',
+  brandsHere: 'Brands in this category',
+  equipment: 'Equipment for your system',
+  fromShop: 'Products from the shop',
+  brand: 'Brand',
+  guideLine: ['A technical word you do not know? See the', 'glossary', '. Equipment by maker is on the', 'brands page', '.'],
+  homeLine: ['Shop by maker on the', 'brands page', ', or look up a technical term in the', 'glossary', '.'],
+};
+
+const words = { sq, en };
+export const tsm = (lang: Lang) => words[lang];
