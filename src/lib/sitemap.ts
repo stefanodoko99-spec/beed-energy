@@ -10,7 +10,7 @@
 import { all } from './db';
 import { href, type Lang, type RouteKey } from './i18n';
 import { POSTS, englishOf } from './blog';
-import { brandSlug } from './brands';
+import { brandIndex, brandIndexable } from './brands';
 
 const STATIC: RouteKey[] = ['home', 'shop', 'guide', 'packages', 'calculator', 'sellers', 'sell', 'quote', 'about', 'contact', 'terms', 'privacy', 'quiz', 'builder', 'installers', 'projects', 'blog', 'financing', 'glossary', 'sitemapPage'];
 const SHOP_STATIC: RouteKey[] = ['shop', 'packages'];
@@ -40,7 +40,7 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
     all<{ id: number }>("SELECT id FROM projects WHERE status = 'published' AND consent = 1 LIMIT 1"),
     all<{ id: number }>("SELECT id FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') LIMIT 1"),
     all<{ slug: string }>('SELECT slug FROM cities WHERE pv_yield IS NOT NULL ORDER BY sort'),
-    all<{ brand: string; updated_at: string | null }>("SELECT brand, MAX(updated_at) AS updated_at FROM products WHERE status = 'published' GROUP BY brand ORDER BY brand"),
+    brandIndex(),
   ]);
   // Same rule as the pages' noindex: the seller directory only with several sellers, /projekte only with a project,
   // /instaluesit only with an active installer or building company.
@@ -49,13 +49,11 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
   for (const im of images) photos.set(im.product_id, [...(photos.get(im.product_id) ?? []), im.path]);
 
   const entries: SitemapEntry[] = STATIC.filter((k) => !skip(k)).map((k) => ({ kind: k === 'blog' ? 'blog' : SHOP_STATIC.includes(k) ? 'shop' : 'pages', sq: href('sq', k), en: href('en', k) }));
-  if (brands.length) entries.push({ kind: 'shop', sq: href('sq', 'brands'), en: href('en', 'brands') });
+  if (brands.some(brandIndexable)) entries.push({ kind: 'shop', sq: href('sq', 'brands'), en: href('en', 'brands') });
   for (const c of cats) entries.push({ kind: 'shop', sq: href('sq', 'category', { slug: c.slug_sq }), en: href('en', 'category', { slug: c.slug_en }) });
   for (const p of products) entries.push({ kind: 'shop', sq: href('sq', 'product', { slug: p.slug }), en: href('en', 'product', { slug: p.slug }), lastmod: day(p.updated_at), images: photos.get(p.id) });
-  // one page per brand slug (two spellings of a brand share a page: lib/brands.ts)
-  const seen = new Map<string, string | null>();
-  for (const b of brands) { const slug = brandSlug(b.brand); const lm = day(b.updated_at); if (slug && (!seen.has(slug) || (lm && lm > (seen.get(slug) ?? '')))) seen.set(slug, lm); }
-  for (const [slug, lm] of seen) entries.push({ kind: 'shop', sq: href('sq', 'brand', { slug }), en: href('en', 'brand', { slug }), lastmod: lm });
+  // one page per brand that sells something (lib/brands.ts brandIndexable, the same test as the page's noindex)
+  for (const b of brands.filter(brandIndexable)) entries.push({ kind: 'shop', sq: href('sq', 'brand', { slug: b.slug }), en: href('en', 'brand', { slug: b.slug }) });
   for (const s of sellers) entries.push({ kind: 'shop', sq: href('sq', 'seller', { slug: s.slug }), en: href('en', 'seller', { slug: s.slug }) });
   for (const c of cities) entries.push({ kind: 'places', sq: href('sq', 'solarCity', { slug: c.slug }), en: href('en', 'solarCity', { slug: c.slug }) });
   for (const p of POSTS) {
