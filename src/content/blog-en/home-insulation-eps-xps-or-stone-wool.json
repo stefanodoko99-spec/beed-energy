@@ -164,7 +164,7 @@
   ],
   "related": [
     { "label": "Thermal insulation in the shop", "href": "/en/shop/insulation" },
-    { "label": "Heat pumps", "href": "/en/blog/how-a-heat-pump-works" },
+    { "label": "How a heat pump works", "href": "/en/blog/how-a-heat-pump-works" },
     { "label": "Request a quote", "href": "/en/request-a-quote" }
   ],
   "shopCategories": ["insulation", "windows", "heat-pumps"]
