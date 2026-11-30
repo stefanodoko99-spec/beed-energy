@@ -117,7 +117,7 @@ const IN_STOCK = 'https://schema.org/InStock';
 const OUT_OF_STOCK = 'https://schema.org/OutOfStock';
 // Structured data (findings 14 and 23). One seller: a plain Offer with its delivery and the return rule of /kushtet.
 // Several sellers: an AggregateOffer. No offer and no review: not a Product at all (Google requires offers, review or
-// aggregateRating), just the WebPage, and the product stays out of sitemap.xml until it has a price.
+// aggregateRating), just the WebPage, and no price in the snippet; the page itself is listed in the sitemap like any product.
 const rating = reviews.count && reviews.avg
   ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: Math.round(reviews.avg * 10) / 10, reviewCount: reviews.count, bestRating: 5, worstRating: 1 } }
   : null;

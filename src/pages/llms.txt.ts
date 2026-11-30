@@ -1,7 +1,7 @@
 // /llms.txt (llmstxt.org): a plain-text map of the site for AI answer engines (ChatGPT search, Claude, Perplexity,
 // Gemini). Who runs the shop, what it sells, the pages worth citing in both languages, the shop shelves with live
 // product counts and lowest prices, each city's solar yield, and the renewable-energy guide's FAQ in full (sourced
-// answers, content/renewables.ts). Built from the live database, like sitemap.xml.ts. Added 2026-11-29.
+// answers, content/renewables.ts). Built from the live database, like the sitemaps (lib/sitemap.ts). Added 2026-11-29.
 import type { APIRoute } from 'astro';
 import { all } from '../lib/db';
 import { categories } from '../lib/catalog';

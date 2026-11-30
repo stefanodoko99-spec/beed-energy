@@ -7,8 +7,9 @@ const KEY = '1539078a0bc34ec1703da4b5eef02692';
 const origin = `https://${HOST}`;
 let urls = process.argv.slice(2).map((p) => new URL(p, origin).href);
 if (!urls.length) {
-  const xml = await (await fetch(`${origin}/sitemap.xml`)).text();
-  urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  // /sitemap.xml is an index of one sitemap per language: read each of them (<image:loc> photos don't match <loc>)
+  const locs = async (u) => [...(await (await fetch(u)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  for (const sm of await locs(`${origin}/sitemap.xml`)) urls.push(...(sm.endsWith('.xml') ? await locs(sm) : [sm]));
 }
 const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',

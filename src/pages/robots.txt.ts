@@ -22,6 +22,8 @@ export const GET: APIRoute = ({ url, site }) => {
     ...rules,
     '',
     `Sitemap: ${origin}/sitemap.xml`,
+    `Sitemap: ${origin}/sitemap-sq.xml`,
+    `Sitemap: ${origin}/sitemap-en.xml`,
     '',
   ].join('\n');
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
