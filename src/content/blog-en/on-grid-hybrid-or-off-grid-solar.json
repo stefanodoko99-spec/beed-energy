@@ -1,0 +1,180 @@
+{
+  "slug": "on-grid-hybrid-or-off-grid-solar",
+  "translationOf": "sistem-on-grid-hibrid-apo-off-grid",
+  "title": "On-grid, hybrid or off-grid solar: which to choose",
+  "description": "The differences between a grid-tied solar system, a hybrid system with a battery and an off-grid system, and which one suits your home in Albania.",
+  "excerpt": "An on-grid system is the simplest and cheapest, a hybrid system stores energy for the evening and can supply you during outages, while an off-grid system works with no grid at all. Here is how to choose.",
+  "tag": "Systems",
+  "publishedAt": "2026-11-30",
+  "keywords": [
+    "on-grid or off-grid system",
+    "hybrid solar system",
+    "hybrid inverter with battery",
+    "grid-tied photovoltaic system",
+    "solar panels without the grid",
+    "off-grid system for a house",
+    "do solar panels work during a power cut"
+  ],
+  "lede": "For most homes in Albania that are connected to the grid, the choice is between an on-grid system and a hybrid system. An on-grid system has panels and an inverter that sends the energy to the house and the surplus to the grid; it is the simplest, but it switches off when the grid goes down [4]. A hybrid system adds a battery: you use the day’s energy in the evening and, if the installation allows it, it can also supply you during outages [4][5]. Since, under the rules we have found, the surplus you give to the grid is still not paid for [2][3], a battery is worth more than usual. An off-grid system, with no grid at all, makes sense mainly where the grid does not reach.",
+  "sections": [
+    {
+      "id": "three-types",
+      "h2": "What are the three types of solar system?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The main difference is the grid connection and whether there is a battery. The panels can be the same; what changes is the inverter, the battery and the way it is installed."
+        },
+        {
+          "type": "table",
+          "caption": "The three types of system, in short",
+          "head": ["Type", "What it has", "When the grid goes down", "Who it is for"],
+          "rows": [
+            ["On-grid (grid-tied)", "Panels and a grid-tied inverter", "It switches off, like any system without a backup function [4]", "Those who use energy mainly during the day and want the lowest cost"],
+            ["Hybrid", "Panels, a hybrid inverter and a battery", "It can keep going, if it is installed with a backup function [4][5]", "Those who use a lot of energy in the evening or want backup during outages"],
+            ["Off-grid (stand-alone)", "Panels, an inverter that works without the grid, large batteries, often a generator too", "It does not depend on the grid", "Homes or buildings the grid does not reach"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "Not every solar system works during an outage. According to Fronius, this needs a backup function: the inverter disconnects from the grid and switches to stand-alone operation, while for the whole house a battery and switching equipment are also needed [4]."
+        }
+      ]
+    },
+    {
+      "id": "on-grid",
+      "h2": "The on-grid system: the simplest and cheapest",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In an on-grid system, the panels’ energy goes first to the appliances running in the house. When the panels produce more than you use, the surplus goes to the grid through the two-way meter required by Instruction 3/2019 [2]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The advantage: it has fewer parts, so it costs less and needs less maintenance.",
+            "The limit: it saves only the energy you use during the hours the sun is producing. Under Instruction 3/2019, the surplus above the month’s consumption goes to the supplier without compensation until the price methodology is approved [2]; according to ERE, in March 2026 that methodology was still being approved [3].",
+            "During an outage: the inverter switches off and the house is left without power, even when the sun is shining [4]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "If you are thinking of adding a battery later, choose a hybrid or “battery-ready” inverter now. That way you will not need to replace the inverter when you add the battery."
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "h2": "The hybrid system: the day’s energy for the evening",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A hybrid inverter manages the panels, the battery and the grid at the same time. During the day it charges the battery with the surplus, in the evening it discharges it into the house, and only when the battery is empty does it draw energy from the grid."
+        },
+        {
+          "type": "p",
+          "text": "The backup function does not always come built in. The Huawei SUN2000-10KTL-M1, for example, supplies power without the grid only through the BackupBox-B1, up to 3,300 VA [5]. The Fronius GEN24 has the PV Point function as standard, which supplies only a few single-phase appliances from a dedicated socket, even without a battery when the sun is out; for the whole house a battery and switching equipment for Full Backup are needed [4]. The Deye SUN-10K-SG04LP3-EU works with 48 V batteries (40–60 V) and, according to the maker, works both on and off the grid [6]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The advantage: you use a larger share of the production yourself and, with the right installation, you have power during outages.",
+            "The limit: the battery raises the cost and must be compatible with the inverter; not every battery works with every hybrid inverter.",
+            "What you save: each kWh stored is worth what you would pay for it from the grid. For households, ERE sets 8.5 ALL/kWh up to 700 kWh a month and 9.5 ALL/kWh above that threshold, for the whole month’s consumption [7]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "According to pv magazine, rules for compensating self-producers with net billing were issued in May 2026 [8], but we have not found a published price in ALL/kWh for the surplus. If the surplus starts being paid for, the benefit of a battery shrinks."
+        }
+      ]
+    },
+    {
+      "id": "off-grid",
+      "h2": "The off-grid system: when you have no grid",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An off-grid system is not connected to the grid. All the energy you use comes from the panels and the battery, so the system must be sized for the shortest, cloudiest days of winter, not for the yearly average."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "It makes sense for a village house, a stable, a water pump or a building where a grid connection is missing or costs a lot.",
+            "It needs larger batteries and often a generator for sunless days; some hybrid inverters, such as the Deye SG04LP3, can also store energy from a diesel generator in the battery [6].",
+            "For a house that already has the grid, disconnecting usually makes no sense: a hybrid system gives you backup without losing the security of the grid."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The panels’ production in winter is much lower than in summer. To see the month-by-month difference in your city, use the [solar calculator](/en/solar-calculator), which takes its data from the European Commission’s PVGIS."
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose",
+      "h2": "How to choose?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start from three questions: when you use energy, how much outages bother you and what your budget is. The answers usually lead you to one of the cases below."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "You are at home during the day, outages are rare and you want the lowest cost: choose on-grid, preferably with a battery-ready inverter.",
+            "You use most of your energy in the evening or need appliances to work during outages: choose hybrid with a battery, and ask for the offer to state which circuits are supplied without the grid and with how many kW.",
+            "The building has no grid or the connection costs a lot: choose off-grid, with a battery and a backup generator."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For a grid-tied system, the size is set by your yearly consumption: Instruction 3/2019 counts 1,400 kWh a year for every kWp [2], while Law 24/2023 allows self-producers up to 500 kW [1]. You will find the steps and documents for the connection in [how to become a self-producer](/en/blog/how-to-become-a-self-producer-in-albania), and for the battery read [when a home battery is worth it](/en/blog/home-battery-for-solar-when-is-it-worth-it)."
+        },
+        {
+          "type": "p",
+          "text": "If you are not sure, fill in the questionnaire [Which system do I need?](/en/which-system), look at the [solar packages](/en/solar-packages) or the [inverters](/en/shop/inverters) and [batteries](/en/shop/batteries) in the shop. For an offer for your house, [request a quote](/en/request-a-quote)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do solar panels work during a power cut?",
+      "a": "An on-grid system without a backup function switches off when the grid goes down. To have power during an outage you need an inverter that works without the grid, usually a hybrid inverter with a battery and the right switching equipment."
+    },
+    {
+      "q": "What is the difference between an on-grid inverter and a hybrid inverter?",
+      "a": "An on-grid inverter converts the panels’ energy for the house and the grid. A hybrid inverter does the same, but also manages a battery and, with the right installation, can supply you when the grid goes down."
+    },
+    {
+      "q": "Can I turn an on-grid system into a hybrid later?",
+      "a": "Yes, if the inverter is hybrid or “battery-ready”: then you only need to add a compatible battery. With an on-grid-only inverter, you usually need a new inverter or a battery with its own inverter."
+    },
+    {
+      "q": "Is an off-grid system worth it for a house that has the grid?",
+      "a": "Usually not. An off-grid system needs larger batteries and often a generator for winter. A hybrid system gives you backup during outages without giving up the grid."
+    }
+  ],
+  "sources": [
+    { "label": "Law no. 24/2023 on renewable sources (ERE’s translation)", "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf" },
+    { "label": "Ministry of Infrastructure and Energy, Instruction no. 3 of 20.6.2019", "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "ERE, Annual Report 2025", "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf" },
+    { "label": "Fronius, backup power solutions (PV Point and Full Backup)", "url": "https://www.fronius.com/en/solar-energy/solar-solutions/backup-power" },
+    { "label": "Huawei SUN2000-10KTL-M1, technical specifications", "url": "https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/" },
+    { "label": "Deye SUN-5-12K-SG04LP3-EU, datasheet", "url": "https://www.deyeinverter.com/deyeinverter/2024/10/21/datasheet_sun-5-12k-sg04lp3_241021_en.pdf" },
+    { "label": "ERE, electricity tariffs and prices for 2026", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "pv magazine, 27.08.2026", "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/" }
+  ],
+  "related": [
+    { "label": "Which system do I need", "href": "/en/which-system" },
+    { "label": "Solar packages", "href": "/en/solar-packages" },
+    { "label": "Build your system", "href": "/en/build-your-system" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["inverters", "batteries", "solar-panels"]
+}

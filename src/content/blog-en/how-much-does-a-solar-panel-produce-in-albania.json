@@ -1,0 +1,230 @@
+{
+  "slug": "how-much-does-a-solar-panel-produce-in-albania",
+  "translationOf": "sa-prodhon-paneli-diellor-ne-shqiperi",
+  "title": "How much does a solar panel produce in Albania?",
+  "description": "How many kWh 1 kWp of solar panels makes in Albania: PVGIS data for 14 cities, the effect of orientation, summer vs winter and how many panels you need.",
+  "excerpt": "In Albania, 1 kWp of solar panels produces about 1,360 to 1,520 kWh a year, depending on the city. Here you will find the table for 14 cities, the effect of the roof type and a worked example for a household.",
+  "tag": "Production",
+  "keywords": [
+    "how much does a solar panel produce",
+    "how much does 1 kW of solar panels produce",
+    "solar panel production in Albania",
+    "how many solar panels do I need for a house",
+    "solar panels Tirana production",
+    "how many kWh does a PV system produce",
+    "solar panel orientation"
+  ],
+  "publishedAt": "2026-11-30",
+  "lede": "In Albania, a 1 kWp photovoltaic system at the optimal tilt and facing south produces about 1,360 to 1,520 kWh of electricity a year, depending on the city [1]. Fier and Durrës have the highest production, Kukës and Korçë the lowest. In July a panel produces about two to two and a half times as much as in December, depending on the city (our calculation from PVGIS data). In Tirana, a flat roof with panels facing east and west produces about 16% less than the optimal placement (our calculation).",
+  "sections": [
+    {
+      "id": "what-kwh-per-kwp-means",
+      "h2": "What does kWh per kWp mean?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Production in kWh per kWp tells you how much energy each kilowatt of the panels’ rated power produces in a year. With this value you can compare cities and systems of different sizes."
+        },
+        {
+          "type": "p",
+          "text": "The kilowatt peak (kWp) is the panels’ rated power under standard test conditions. For example, two panels of 485 W each add up to 0.97 kWp. If production in your city is 1,435 kWh/kWp a year, a 3 kWp system produces about 3 × 1,435 = 4,305 kWh a year (our calculation)."
+        },
+        {
+          "type": "p",
+          "text": "The figures in this article come from PVGIS 5.3, the tool of the European Commission’s Joint Research Centre (JRC). We used the satellite radiation data for the years 2005–2023 and a total system loss of 14% [1]. According to the PVGIS manual, these 14% include losses in the cables, in the inverter and from dirt on the panels [2]."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "PVGIS does not take the ageing of the panels into account. The manual says that the average production over the system’s life is a few per cent lower than in the first years [2]. In the literature, the median measured degradation is about 0.5% a year [4]. Production in a given year also varies with the weather: the standard deviation from one year to the next is about 52–66 kWh/kWp, roughly 4% of the yearly production (our calculation) [1]."
+        }
+      ]
+    },
+    {
+      "id": "production-by-city",
+      "h2": "How much does 1 kWp produce in each city?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yearly production ranges from about 1,358 kWh/kWp in Kukës to 1,521 kWh/kWp in Fier. Production is higher in coastal and lowland cities, and lower in mountain cities."
+        },
+        {
+          "type": "table",
+          "caption": "Production of 1 kWp at the optimal tilt, PVGIS 5.3, 14% loss (kWh per kWp) [1]",
+          "head": ["City", "Per year", "December", "July"],
+          "rows": [
+            ["Fier", "1,521", "85.7", "166.6"],
+            ["Durrës", "1,517", "81.3", "168.6"],
+            ["Sarandë", "1,500", "81.4", "167.6"],
+            ["Lushnjë", "1,494", "85.2", "163.9"],
+            ["Vlorë", "1,489", "81.3", "165.7"],
+            ["Lezhë", "1,474", "79.1", "166.4"],
+            ["Elbasan", "1,451", "83.8", "160.6"],
+            ["Berat", "1,448", "81.4", "162.5"],
+            ["Tirana", "1,435", "81.8", "161.1"],
+            ["Shkodër", "1,428", "77.0", "162.0"],
+            ["Gjirokastër", "1,384", "71.4", "162.2"],
+            ["Pogradec", "1,379", "63.9", "161.8"],
+            ["Korçë", "1,371", "69.9", "156.8"],
+            ["Kukës", "1,358", "63.9", "159.5"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tirana ranks a little below Durrës. One reason is that PVGIS takes the terrain horizon into account, including Mount Dajti to the east [1]. The full data for each city is on its own page, for example [Tirana](/en/solar-energy/tirane), [Fier](/en/solar-energy/fier) or [Korçë](/en/solar-energy/korce)."
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "Instruction no. 3 of 20.6.2019 of the Ministry of Infrastructure and Energy sets the power of a self-producer’s plant on the basis of an average production of 1,400 kWh/kWp, regardless of the region, until the radiation map is approved [3]. This value is close to the arithmetic mean of the 14 cities, about 1,446 kWh/kWp (our calculation)."
+        }
+      ]
+    },
+    {
+      "id": "orientation-and-tilt",
+      "h2": "How do the roof’s orientation and tilt matter?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On a pitched roof facing south the loss is small or zero, while on a flat roof with panels facing east and west about 16% of the yearly production is lost. These figures apply to Tirana, where we ran the calculations for several roof types [1]."
+        },
+        {
+          "type": "table",
+          "caption": "Tirana: yearly production by roof type (kWh per kWp) [1]; the percentage against the optimal placement is our calculation",
+          "head": ["Placement", "Per year", "Against the optimal"],
+          "rows": [
+            ["Optimal, 36°, almost due south", "1,435", "100%"],
+            ["Pitched roof 30°, south, ventilated behind", "1,429", "99.5%"],
+            ["Pitched roof 30°, south, panels flush with the roof", "1,369", "95.4%"],
+            ["Flat roof 10°, south", "1,321", "92.1%"],
+            ["Horizontal, 0°", "1,220", "85.0%"],
+            ["Flat roof 10°, east-west (average)", "1,209", "84.2%"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Facing south, tilts from 30° to 36° give almost the same production [1].",
+            "When the panels sit flush with the roof and get no air behind them, they run hotter and produce less. According to the PVGIS manual, they can run up to 15 °C hotter [2]; in Tirana that means about 4.2% less production (our calculation) [1].",
+            "Panels facing east and west produce less over the year, but spread the production more over the morning and afternoon."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "The Tirana ratios can be used as an approximation for other cities too. For example, an east-west flat roof in Fier would produce about 0.842 × 1,521 ≈ 1,281 kWh/kWp a year. This is our calculation and not a direct PVGIS result for Fier."
+        }
+      ]
+    },
+    {
+      "id": "summer-and-winter",
+      "h2": "How much does production change between summer and winter?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In July a panel produces about two to two and a half times as much as in December, depending on the city (our calculation from PVGIS data). In Tirana, 1 kWp at the optimal tilt gives about 161 kWh in July and about 82 kWh in December [1]."
+        },
+        {
+          "type": "p",
+          "text": "In Tirana, the months from April to September give about 852 kWh of the 1,435 kWh total for the year, or about 59% of the yearly production. June, July and August alone give about 32%, while December, January and February give about 18% (our calculation from PVGIS monthly data) [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "In winter, the differences between cities are bigger: in December Fier gives 85.7 kWh/kWp, while Kukës and Pogradec give 63.9 kWh/kWp [1].",
+            "Tilt matters more in winter. In Tirana, in December, a 10° south-facing flat roof gives about 55 kWh/kWp and an east-west flat roof about 41 kWh/kWp, against about 77 kWh/kWp for a 30° south-facing roof [1].",
+            "In summer, slightly tilted panels produce the same as or a little more than steeper ones: in July the 10° south-facing flat roof gives about 173 kWh/kWp [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "If your consumption rises a lot in winter, for example because of heating with a heat pump, size the system month by month, not only by the yearly total. You can see the monthly production for your city and roof in the [solar calculator](/en/solar-calculator)."
+        }
+      ]
+    },
+    {
+      "id": "how-many-panels",
+      "h2": "How many panels and how much roof area do you need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Divide your yearly consumption in kWh by the production per kWp in your city: the result is the system’s power in kWp. Then divide this power by the power of one panel to find the number of panels."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Add up the kWh on your bills for the last 12 months.",
+            "Divide the total by the yearly production per kWp from the table above, for your city and roof type.",
+            "Divide the result by the power of one panel in kWp; do not exceed your yearly consumption when you round.",
+            "Multiply the number of panels by the area of one panel and add space for the edges and walkways."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "An example with assumptions: a household that uses 300 kWh a month, or 3,600 kWh a year. In Tirana, at the optimal tilt, it needs about 3,600 / 1,435 ≈ 2.5 kWp. With 485 W panels, this means about 5 panels, 2.43 kWp in total, producing about 3,480 kWh a year (our calculation). Do not exceed your yearly consumption: under Instruction no. 3/2019, OSHEE may disconnect a plant designed to produce more than the yearly consumption [3]. The consumption of 300 kWh a month is only an example, not an official average."
+        },
+        {
+          "type": "p",
+          "text": "A 485 W Trina Solar panel measures 1,762 × 1,134 mm [5], or about 2.0 m². That gives about 4.1 m² of panel area per kWp, and for 5 panels about 10 m² for the panels alone (our calculation). On a roof you also need space around the edges. On a flat roof, the tilted rows must be spaced far enough apart not to shade each other, so the area needed is clearly larger."
+        },
+        {
+          "type": "p",
+          "text": "For a more exact answer, try the [questionnaire for choosing a system](/en/which-system) or [request a quote](/en/request-a-quote): the installer should check the roof, the shading and the grid connection on site."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many kWh does 1 kW of solar panels produce in Albania?",
+      "a": "According to PVGIS, 1 kWp at the optimal tilt produces about 1,358 kWh a year in Kukës and up to 1,521 kWh in Fier. In Tirana production is about 1,435 kWh a year."
+    },
+    {
+      "q": "How much do solar panels produce in winter?",
+      "a": "In December, 1 kWp produces about 64 to 86 kWh, depending on the city, or about 40 to 52% of July’s production (our calculation). In Tirana, December, January and February together give about 18% of the yearly production."
+    },
+    {
+      "q": "Do panels on a flat roof produce less than on a pitched roof?",
+      "a": "Yes, if they are mounted at a low tilt. In Tirana, panels at 10° facing south produce about 92% of the optimal production, while panels at 10° facing east-west produce about 84%."
+    },
+    {
+      "q": "How many solar panels does a house need?",
+      "a": "Divide your yearly consumption in kWh by the production per kWp in your city, then divide the result by the power of one panel. For example, for 3,600 kWh a year in Tirana you need about 2.5 kWp, or about 5 panels of 485 W."
+    },
+    {
+      "q": "How much roof area does 1 kWp of solar panels take?",
+      "a": "The panels themselves take about 4 m² per kWp, based on the size of a 485 W panel. In practice you need more space for the edges, the walkways and, on a flat roof, the distance between rows."
+    }
+  ],
+  "sources": [
+    {
+      "label": "European Commission, JRC: PVGIS 5.3",
+      "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/"
+    },
+    {
+      "label": "JRC: PVGIS user manual",
+      "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/pvgis-user-manual_en"
+    },
+    {
+      "label": "Ministry of Infrastructure and Energy, Instruction no. 3 of 20.6.2019",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "Jordan and Kurtz, NREL: photovoltaic degradation rates (2013)",
+      "url": "https://www.osti.gov/biblio/1045052"
+    },
+    {
+      "label": "Trina Solar: Vertex S+ 485 W datasheet",
+      "url": "https://www-cdn.trinasolar.com/wwwstorage/sites/3/dt-m-0138-g-en-a-datasheet-vertex-sgen3-neg9rp.28z-2026-a-20260811022447788004.pdf"
+    }
+  ],
+  "related": [
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Solar energy in Tirana", "href": "/en/solar-energy/tirane" },
+    { "label": "Which system do I need", "href": "/en/which-system" },
+    { "label": "Solar packages", "href": "/en/solar-packages" }
+  ],
+  "shopCategories": ["solar-panels", "mounting-systems", "inverters"]
+}
