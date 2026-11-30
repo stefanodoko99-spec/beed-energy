@@ -37,6 +37,12 @@ export const ROUTES = {
   blogPost: { sq: '/blog/:slug', en: '/en/blog/:slug' },
   financing: { sq: '/financim', en: '/en/financing' },
   newsletter: { sq: '/buletini', en: '/en/newsletter' },
+  // added 2026-11-30 for more indexable pages: brand pages (slug = lib/brands.ts brandSlug), the glossary and the
+  // human-readable site map
+  brands: { sq: '/markat', en: '/en/brands' },
+  brand: { sq: '/markat/:slug', en: '/en/brands/:slug' },
+  glossary: { sq: '/fjalori', en: '/en/glossary' },
+  sitemapPage: { sq: '/harta-e-faqes', en: '/en/site-map' },
 } as const;
 
 export type RouteKey = keyof typeof ROUTES;
