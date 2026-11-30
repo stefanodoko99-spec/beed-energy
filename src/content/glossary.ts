@@ -42,23 +42,6 @@ export const TOPICS: { id: TopicId; name: Bi }[] = [
   { id: 'wiring', name: { sq: 'Kabllot dhe montimi', en: 'Wiring and mounting' } },
 ];
 
-/** The English versions of our Albanian articles (some are being translated now: until one is published, the
- *  English glossary still links its address and labels it with this title). */
-export const EN_POST: Record<string, { slug: string; title: string }> = {
-  'sa-kushton-sistemi-diellor-per-shtepi': { slug: 'how-much-does-a-home-solar-system-cost-in-albania', title: 'How much a home solar system costs in Albania' },
-  'si-te-beheni-vetprodhues-energjie': { slug: 'how-to-become-a-self-producer-in-albania', title: 'How to become an energy self-producer in Albania' },
-  'tarifat-e-energjise-elektrike-2026': { slug: 'albania-electricity-tariffs-2026', title: 'Electricity prices in Albania in 2026' },
-  'bateria-per-shtepine-kur-ia-vlen': { slug: 'home-battery-for-solar-when-is-it-worth-it', title: 'Home battery for solar: when is it worth it?' },
-  'sa-prodhon-paneli-diellor-ne-shqiperi': { slug: 'how-much-does-a-solar-panel-produce-in-albania', title: 'How much a solar panel produces in Albania' },
-  'inverteri-si-zgjidhet-madhesia-dhe-lloji': { slug: 'how-to-choose-a-solar-inverter', title: 'How to choose a solar inverter' },
-  'sistem-on-grid-hibrid-apo-off-grid': { slug: 'on-grid-hybrid-or-off-grid-solar', title: 'On-grid, hybrid or off-grid solar' },
-  'pompa-e-nxehtesise-si-funksionon': { slug: 'how-a-heat-pump-works', title: 'How a heat pump works' },
-  'ngrohesi-diellor-i-ujit-udhezues': { slug: 'solar-water-heater-guide', title: 'Solar water heater guide' },
-  'izolimi-i-shtepise-eps-xps-apo-lesh-guri': { slug: 'home-insulation-eps-xps-or-stone-wool', title: 'Home insulation: EPS, XPS or stone wool' },
-  'karikues-per-makine-elektrike-ne-shtepi': { slug: 'home-ev-charger-what-to-know', title: 'Home EV charger: what to know' },
-  'energjia-ne-shqiperi-hidro-dhe-dielli': { slug: 'albania-energy-hydro-and-solar', title: 'Electricity in Albania: hydro and solar' },
-};
-
 export const TERMS: Term[] = [
   // ---------------------------------------------------------------- solar
   {
@@ -241,8 +224,8 @@ export const TERMS: Term[] = [
     id: 'net-metering', topic: 'grid',
     term: { sq: 'Matja neto, faturimi neto dhe teprica', en: 'Net metering, net billing and surplus' },
     def: {
-      sq: 'Teprica është energjia e paneleve që nuk e përdorni dhe nuk e ruani, pra shkon në rrjet. Te matja neto ajo zbritet në kWh nga energjia që merrni; te faturimi neto paguhet me një çmim që e cakton ERE-ja. Ligji 24/2023 kalon te faturimi neto, por sipas burimeve që kemi lexuar ende nuk ka një çmim të publikuar në lekë/kWh, ndaj kalkulatori ynë e llogarit tepricën me 0 lekë.',
-      en: 'The surplus is the solar energy you neither use nor store, so it flows into the grid. With net metering it is offset in kWh against the energy you take; with net billing it is paid at a price set by ERE. Law 24/2023 moves to net billing, but in the sources we have read no price in lekë/kWh has been published yet, so our calculator values the surplus at 0 lekë.',
+      sq: 'Teprica është energjia e paneleve që nuk e përdorni dhe nuk e ruani, pra shkon në rrjet. Te matja neto ajo zbritet në kWh nga energjia që merrni; te faturimi neto kompensohet sipas rregullave që miraton ERE-ja. Ligji 24/2023 parashikon faturimin neto, por sipas burimeve që kemi lexuar ende nuk ka një çmim të publikuar në lekë/kWh, ndaj kalkulatori ynë e llogarit tepricën me 0 lekë.',
+      en: 'The surplus is the solar energy you neither use nor store, so it flows into the grid. With net metering it is offset in kWh against the energy you take; with net billing it is compensated under rules approved by ERE. Law 24/2023 provides for net billing, but in the sources we have read no price in lekë/kWh has been published yet, so our calculator values the surplus at 0 lekë.',
     },
     links: [{ post: 'si-te-beheni-vetprodhues-energjie', sec: 'teprica' }, { post: 'tarifat-e-energjise-elektrike-2026', sec: 'teprica-ne-rrjet' }],
     see: ['self-producer', 'ere', 'payback'],
@@ -262,8 +245,8 @@ export const TERMS: Term[] = [
     id: 'ere', topic: 'grid', alsoIds: ['threshold'],
     term: { sq: 'ERE (Enti Rregullator i Energjisë)', en: 'ERE (Energy Regulatory Authority)' },
     def: {
-      sq: 'Autoriteti që miraton tarifat e energjisë elektrike, licencon prodhuesit dhe do ta caktojë çmimin e tepricës së vetëprodhuesve. Për vitin 2026 (Vendimi nr. 322, datë 15.12.2025) familjet paguajnë 8,5 lekë/kWh deri në 700 kWh në muaj; kur e kalojnë këtë prag, i gjithë konsumi i muajit paguhet 9,5 lekë/kWh. Sipas ERE-s, rreth 87 % e familjeve konsumojnë më pak se 700 kWh në muaj.',
-      en: 'The authority that approves electricity tariffs, licenses producers and is to set the price of self-producers’ surplus. For 2026 (Decision no. 322 of 15 December 2025) households pay 8.5 lekë/kWh up to 700 kWh a month; above that threshold the whole month’s consumption is billed at 9.5 lekë/kWh. According to ERE, about 87% of households use less than 700 kWh a month.',
+      sq: 'Autoriteti që miraton tarifat e energjisë elektrike, licencon prodhuesit dhe miraton rregullat për kompensimin e tepricës së vetëprodhuesve. Për vitin 2026 (Vendimi nr. 322, datë 15.12.2025) familjet paguajnë 8,5 lekë/kWh deri në 700 kWh në muaj; kur e kalojnë këtë prag, i gjithë konsumi i muajit paguhet 9,5 lekë/kWh. Sipas ERE-s, rreth 87 % e familjeve konsumojnë më pak se 700 kWh në muaj.',
+      en: 'The authority that approves electricity tariffs, licenses producers and approves the rules for compensating self-producers’ surplus. For 2026 (Decision no. 322 of 15 December 2025) households pay 8.5 lekë/kWh up to 700 kWh a month; above that threshold the whole month’s consumption is billed at 9.5 lekë/kWh. According to ERE, about 87% of households use less than 700 kWh a month.',
     },
     links: [{ post: 'tarifat-e-energjise-elektrike-2026', sec: 'pragu-700-kwh' }, { route: 'calculator' }],
     see: ['net-metering', 'kwh'],
@@ -273,8 +256,8 @@ export const TERMS: Term[] = [
     id: 'kesh', topic: 'grid',
     term: { sq: 'KESH (Korporata Elektroenergjetike Shqiptare)', en: 'KESH (Albanian Power Corporation)' },
     def: {
-      sq: 'Prodhuesi që menaxhon hidrocentralet e kaskadës së Drinit (Fierza, Komani dhe Vau i Dejës), gjithsej 1 350 MW sipas ERE-s, si dhe disa impiante fotovoltaike mbi diga. Centrali diellor Karavasta Solar në Fier ia shet gjithë prodhimin KESH-it.',
-      en: 'The producer that runs the hydropower plants of the Drin cascade (Fierza, Komani and Vau i Dejës), 1,350 MW in all according to ERE, as well as some photovoltaic plants on dams. The Karavasta Solar plant in Fier sells its entire output to KESH.',
+      sq: 'Prodhuesi që menaxhon hidrocentralet e kaskadës së Drinit (Fierza, Komani dhe Vau i Dejës), gjithsej 1 350 MW, si dhe disa impiante fotovoltaike mbi diga. Centrali diellor Karavasta Solar në Fier ia shet gjithë prodhimin KESH-it.',
+      en: 'The producer that runs the hydropower plants of the Drin cascade (Fierza, Komani and Vau i Dejës), 1,350 MW in all, as well as some photovoltaic plants on dams. The Karavasta Solar plant in Fier sells its entire output to KESH.',
     },
     links: [{ post: 'energjia-ne-shqiperi-hidro-dhe-dielli', sec: 'nga-vjen-energjia-elektrike' }, { route: 'guide' }],
     see: ['ere', 'ossh'],
@@ -294,10 +277,10 @@ export const TERMS: Term[] = [
     id: 'smart-meter', topic: 'grid',
     term: { sq: 'Matësi dypalësh dhe matësi i energjisë', en: 'Bidirectional meter and energy meter' },
     def: {
-      sq: 'Matësi inteligjent dypalësh mat veçmas energjinë që merrni nga rrjeti dhe atë që i jepni; për një vetëprodhues vendoset në pikën e lidhjes, me shpenzimet e klientit, bashkë me një matës prodhimi pas inverterit. Matësit në kuadrin elektrik, si Shelly Pro 3EM, nuk e zëvendësojnë matësin e faturimit: ata tregojnë konsumin për çdo fazë dhe disa inverterë hibridë i kërkojnë.',
-      en: 'A bidirectional smart meter records separately the energy you take from the grid and the energy you send to it; for a self-producer it is fitted at the connection point, at the customer’s cost, together with a production meter after the inverter. Meters in your consumer unit, such as the Shelly Pro 3EM, do not replace the billing meter: they show consumption per phase, and some hybrid inverters require one.',
+      sq: 'Matësi inteligjent dypalësh mat veçmas energjinë që merrni nga rrjeti dhe atë që i jepni; për një vetëprodhues vendoset në pikën e lidhjes, me shpenzimet e klientit, bashkë me një matës prodhimi pas inverterit. Matësit në kuadrin elektrik, si Shelly Pro 3EM, nuk e zëvendësojnë matësin e faturimit: ata tregojnë konsumin për çdo fazë. Disa prodhues inverterësh kërkojnë matësin e tyre në pikën e lidhjes me rrjetin, p.sh. Fronius Smart Meter te sistemet Fronius.',
+      en: 'A bidirectional smart meter records separately the energy you take from the grid and the energy you send to it; for a self-producer it is fitted at the connection point, at the customer’s cost, together with a production meter after the inverter. Meters in your consumer unit, such as the Shelly Pro 3EM, do not replace the billing meter: they show consumption per phase. Some inverter makers require their own meter at the grid connection point, for example the Fronius Smart Meter in Fronius systems.',
     },
-    links: [{ cat: 'energy-monitoring' }, { post: 'si-te-beheni-vetprodhues-energjie', sec: 'hapat-dhe-dokumentet' }],
+    links: [{ cat: 'energy-monitoring' }, { post: 'si-te-beheni-vetprodhues-energjie', sec: 'hapat-dhe-dokumentet' }, { post: 'bateria-per-shtepine-kur-ia-vlen', sec: 'para-blerjes' }],
     see: ['self-producer', 'hybrid'],
   },
 
@@ -346,7 +329,7 @@ export const TERMS: Term[] = [
     id: 'split-ac', topic: 'heating',
     term: { sq: 'Kondicioneri split', en: 'Split air conditioner' },
     def: {
-      sq: 'Kondicioner me dy njësi: një e brendshme në dhomë dhe një e jashtme me kompresorin, të lidhura me tuba gazi ftohës. Ngroh dhe fton ajrin e dhomës ku ndodhet, pra është një pompë nxehtësie ajër–ajër. Në Shqipëri shitet shpesh sipas BTU-ve; kërkoni edhe fuqinë në kW.',
+      sq: 'Kondicioner me dy njësi: një e brendshme në dhomë dhe një e jashtme me kompresorin, të lidhura me tuba gazi ftohës. Ngroh dhe ftoh ajrin e dhomës ku ndodhet, pra është një pompë nxehtësie ajër–ajër. Në Shqipëri shitet shpesh sipas BTU-ve; kërkoni edhe fuqinë në kW.',
       en: 'An air conditioner with two units: an indoor one in the room and an outdoor one holding the compressor, joined by refrigerant pipes. It heats and cools the air of the room it is in, so it is an air-to-air heat pump. In Albania it is often sold by BTU; ask for the power in kW too.',
     },
     links: [{ cat: 'air-conditioners' }, { post: 'pompa-e-nxehtesise-si-funksionon', sec: 'pompe-kondicioner-apo-bojler' }],

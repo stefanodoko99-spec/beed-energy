@@ -23,7 +23,7 @@
 .gl-topic__top { margin: 0; }
 
 .gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr)); gap: 1rem; }
-.gl-term { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.1rem, 0.9rem + 1vw, 1.6rem); border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 0.75rem); }
+.gl-term { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.1rem, 0.9rem + 1vw, 1.6rem); border-radius: var(--radius-m); background: var(--card); border: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 0.75rem); }
 .gl-term:target, .gl-term:has(.gl-anchor:target) { box-shadow: 0 0 0 3px var(--sun), 0 0 0 4px var(--teal); }
 .gl-anchor { position: absolute; top: 0; scroll-margin-top: calc(var(--header-h) + 0.75rem); }
 .gl-term__name { margin: 0; font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); font-weight: 600; letter-spacing: -0.015em; word-spacing: 0.07em; line-height: 1.2; overflow-wrap: anywhere; }

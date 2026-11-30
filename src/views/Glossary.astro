@@ -11,7 +11,7 @@ import { all } from '../lib/db';
 import { categories } from '../lib/catalog';
 import { href, other, type Lang } from '../lib/i18n';
 import { englishOf, postBySlug } from '../lib/blog';
-import { EN_POST, TERMS, TOPICS, type GlossaryLink, type Term } from '../content/glossary';
+import { TERMS, TOPICS, type GlossaryLink, type Term } from '../content/glossary';
 import { tg } from '../i18n/glossary';
 import { tp } from '../i18n/pages';
 
@@ -62,16 +62,16 @@ function resolve(l: GlossaryLink): Resolved | null {
   const sqPost = postBySlug(l.post);
   if (!sqPost) return null;
   if (lang === 'sq') return { href: href('sq', 'blogPost', { slug: sqPost.slug }) + (l.sec ? `#${l.sec}` : ''), kind: t.article, label: sqPost.title };
-  // English page: the English article; its section is the one at the same place as the Albanian section
+  // English page: the English article, only once it is published (no link to a 404); its section is the one at
+  // the same place as the Albanian section
   const enPost = englishOf(l.post);
-  const fallback = EN_POST[l.post];
-  if (!enPost && !fallback) return null;
+  if (!enPost) return null;
   let hash = '';
-  if (enPost && l.sec) {
+  if (l.sec) {
     const i = sqPost.sections.findIndex((s) => s.id === l.sec);
     if (i >= 0 && enPost.sections.length === sqPost.sections.length) hash = `#${enPost.sections[i].id}`;
   }
-  return { href: href('en', 'blogPost', { slug: enPost?.slug ?? fallback.slug }) + hash, kind: t.article, label: enPost?.title ?? fallback.title };
+  return { href: href('en', 'blogPost', { slug: enPost.slug }) + hash, kind: t.article, label: enPost.title };
 }
 const linksOf = (x: Term) => x.links.map(resolve).filter((r): r is Resolved => !!r);
 const byId = new Map(TERMS.map((x) => [x.id, x]));
