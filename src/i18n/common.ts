@@ -70,7 +70,7 @@ export const common = {
       tools: {
         packages: ['Solar packages', 'Panels, inverter and battery, chosen for your roof.'],
         guide: ['The guide', 'How to become a self-producer: permits, tariffs and equipment, step by step.'],
-        blog: ['Blog', 'Articles in Albanian on costs, tariffs, permits and equipment, with their sources.'],
+        blog: ['Blog', 'Articles on costs, tariffs, permits and equipment, with their sources.'],
         calc: ['Solar calculator', 'kWh a year, savings, and how many years the investment takes to pay back.'],
       },
       contactTitle: 'Get in touch',

@@ -54,7 +54,7 @@ const name = (p: any) => `${p.brand} ${p.model.split(' (')[0]}`;
 const spec = (p: any) => {
   const s = p.specs;
   if (p.cat === 'solar-panels') return s.power_wp ? `${s.power_wp} Wp` : '';
-  if (p.cat === 'inverters') return [s.rated_ac_power_kw && `${num(Number(s.rated_ac_power_kw), 1, lang)} kW`, s.phases && (Number(s.phases) === 3 ? (lang === 'sq' ? 'trefazor' : 'three phase') : (lang === 'sq' ? 'njëfazor' : 'single phase')), (s.hybrid === 1 || s.battery_ready === 1) && (lang === 'sq' ? 'hibrid' : 'hybrid')].filter(Boolean).join(' · ');
+  if (p.cat === 'inverters') return [s.rated_ac_power_kw && `${num(Number(s.rated_ac_power_kw), 1, lang)} kW`, s.phases && (Number(s.phases) === 3 ? (lang === 'sq' ? 'trefazor' : 'three-phase') : (lang === 'sq' ? 'njëfazor' : 'single-phase')), (s.hybrid === 1 || s.battery_ready === 1) && (lang === 'sq' ? 'hibrid' : 'hybrid')].filter(Boolean).join(' · ');
   if (p.cat === 'batteries') return [s.usable_capacity_kwh && `${num(Number(s.usable_capacity_kwh), 1, lang)} kWh`, s.nominal_voltage_v && `${s.nominal_voltage_v} V`].filter(Boolean).join(' · ');
   return '';
 };

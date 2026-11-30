@@ -41,7 +41,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
           title: '1. Kush jemi dhe si funksionon tregu',
           paras: [
             'BeeD Energy është një treg online që drejtohet nga BeeD Consulting sh.p.k., NIPT M41722050A, me seli në Rruga Kongresi i Manastirit, Tiranë, e regjistruar në Qendrën Kombëtare të Biznesit më 22 maj 2024. Email: info@beedenergy.com, telefon: +355 68 514 4144.',
-            'Produktet në BeeD Energy i shesin shitës të pavarur: furnitorë, instalues, prodhues dhe kompani ndërtimi. Kontrata e shitjes lidhet ndërmjet jush dhe shitësit. Emri, NIPT-i dhe kontaktet e shitësit shfaqen në faqen e tij dhe në porosi.',
+            'Produktet në BeeD Energy i shet BeeD Consulting sh.p.k. ose, kur një ofertë emërton një shitës tjetër, ai shitës i pavarur. Kontrata e shitjes lidhet me shitësin e emërtuar në ofertë dhe në porosi. Emri, NIPT-i dhe kontaktet e shitësit shfaqen në faqen e tij dhe në porosi.',
             'BeeD Energy ruan ofertat që publikojnë shitësit. Kur na njoftoni për një ofertë të paligjshme ose mashtruese, e shqyrtojmë dhe, nëse është e paligjshme, e heqim pa vonesë (ligji 10128/2009, neni 17). Njoftimet na i dërgoni përmes faqes së kontaktit.',
           ],
         },
@@ -84,7 +84,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Transfertë bankare, me të dhënat që shfaqen në faqen e porosisë.',
             'Kartë debiti ose krediti përmes POK (RPAY sh.p.k., institucion i parasë elektronike i licencuar nga Banka e Shqipërisë), me 3-D Secure.',
             'Nuk shtohet asnjë tarifë për mënyrën e pagesës mbi koston reale (ligji 9902/2008, neni 37/11).',
-            'Faturën e fiskalizuar (me NIVF, NSLF dhe kod QR) e lëshon shitësi. Për pagesat me kartë fatura mund t’ju dërgohet me email si PDF; për bizneset që paguajnë me transfertë, shitësi lëshon faturë elektronike.',
+            'Faturën e fiskalizuar (me NIVF, NSLF dhe kod QR) e lëshon shitësi i emërtuar në porosi (sot BeeD Consulting sh.p.k.). Për pagesat me kartë fatura mund t’ju dërgohet me email si PDF; për bizneset që paguajnë me transfertë, shitësi lëshon faturë elektronike.',
           ],
         },
         {
@@ -128,7 +128,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
           title: '9. Ankesat',
           list: [
             'Shkruajini fillimisht shitësit përmes porosisë ose bisedës së kërkesës. Nëse nuk zgjidhet, na shkruani te faqja e kontaktit.',
-            'Mund t’i drejtoheni edhe Komisionit për Mbrojtjen e Konsumatorit.',
+            'Mund t’i drejtoheni edhe Komisionit për Mbrojtjen e Konsumatorëve.',
           ],
         },
         {
@@ -262,7 +262,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
       title: 'Terms of use and purchase',
       description: 'BeeD Energy terms: the role of the platform and sellers, prices, ordering, payments, delivery, the right of withdrawal, the legal guarantee and complaints.',
       eyebrow: 'Legal',
-      h1: 'Terms of use',
+      h1: 'Terms of use and purchase',
       draftTitle: 'Draft for review',
       draft: '',
       updated: '28 November 2026',
@@ -275,7 +275,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
           title: '1. Who we are and how the marketplace works',
           paras: [
             'BeeD Energy is an online marketplace run by BeeD Consulting sh.p.k., NIPT M41722050A, based at Rruga Kongresi i Manastirit, Tirana, registered with the National Business Centre on 22 May 2024. Email: info@beedenergy.com, phone: +355 68 514 4144.',
-            'Products on BeeD Energy are sold by independent sellers: suppliers, installers, manufacturers and construction companies. The sales contract is between you and the seller. The seller’s name, NIPT and contacts are shown on its page and on the order.',
+            'Products on BeeD Energy are sold by BeeD Consulting sh.p.k. or, where an offer names another seller, by that independent seller. The sales contract is with the seller named on the offer and the order. The seller’s name, NIPT and contacts are shown on its page and on the order.',
             'BeeD Energy hosts the offers sellers publish. When you tell us about an unlawful or misleading offer, we review it and, if it is unlawful, remove it without delay (Law 10128/2009, Art. 17). Send your notices to us through the contact page.',
           ],
         },
@@ -318,7 +318,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
             'Bank transfer, with the details shown on the order page.',
             'Debit or credit card through POK (RPAY sh.p.k., an electronic money institution licensed by the Bank of Albania), with 3-D Secure.',
             'No fee is added for a payment method beyond its real cost (Law 9902/2008, Art. 37/11).',
-            'The fiscalised invoice (with NIVF, NSLF and QR code) is issued by the seller. For card payments it can be emailed to you as a PDF; for businesses paying by transfer, the seller issues an electronic invoice.',
+            'The fiscalised invoice (with NIVF, NSLF and QR code) is issued by the seller named on the order (today BeeD Consulting sh.p.k.). For card payments it can be emailed to you as a PDF; for businesses paying by transfer, the seller issues an electronic invoice.',
           ],
         },
         {

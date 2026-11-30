@@ -3,7 +3,7 @@
 import type { Lang } from '../lib/i18n';
 
 const sq = {
-  title: 'Fjalori i energjisë diellore dhe efiçencës',
+  title: 'Fjalori i energjisë diellore dhe efikasitetit',
   description: (n: number) => `${n} terma të shpjeguar thjesht: kWp, inverter hibrid, MPPT, bateri LFP, vetëprodhues, OSSH, SCOP, EPS, vlera U, karikues Type 2 dhe të tjera.`,
   crumb: 'Fjalori',
   eyebrow: 'Fjalori',

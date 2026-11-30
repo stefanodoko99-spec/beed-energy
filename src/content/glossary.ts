@@ -89,7 +89,7 @@ export const TERMS: Term[] = [
     id: 'bifacial', topic: 'solar',
     term: { sq: 'Panel dyfaqësor', en: 'Bifacial panel' },
     def: {
-      sq: 'Panel që kap dritë edhe nga ana e pasme, zakonisht me xham në të dyja anët. Prodhimi shtesë nga pas varet nga drita e reflektuar poshtë tij, prandaj fiton më shumë mbi një tarracë të çelët ose në tokë sesa ngjitur me çatinë. Prodhuesi e jep dyfaqësinë në përqindje, p.sh. 80 %.',
+      sq: 'Panel që kap dritë edhe nga ana e pasme, zakonisht me xham në të dyja anët. Prodhimi shtesë nga pas varet nga drita e reflektuar poshtë tij, prandaj fiton më shumë mbi një tarracë të çelët ose në tokë sesa ngjitur me çatinë. Prodhuesi e jep dyfaqësinë në përqindje, p.sh. 80%.',
       en: 'A panel that also catches light on its back, usually with glass on both sides. The extra output from the back depends on the light reflected underneath, so it gains more over a light-coloured flat roof or on the ground than flush on a pitched roof. The maker gives the bifaciality as a percentage, for example 80%.',
     },
     links: [{ product: 'canadian-solar-topbihiku6-535' }, { cat: 'solar-panels' }],
@@ -99,7 +99,7 @@ export const TERMS: Term[] = [
     id: 'topcon', topic: 'solar',
     term: { sq: 'TOPCon', en: 'TOPCon' },
     def: {
-      sq: 'Teknologji qelizash silici të tipit N (Tunnel Oxide Passivated Contact): një shtresë shumë e hollë oksidi në anën e pasme të qelizës ul humbjet dhe rrit efikasitetin. Shumë panele të reja janë TOPCon, si Jinko Tiger Neo me 24,80 % efikasitet në STC sipas prodhuesit.',
+      sq: 'Teknologji qelizash silici të tipit N (Tunnel Oxide Passivated Contact): një shtresë shumë e hollë oksidi në anën e pasme të qelizës ul humbjet dhe rrit efikasitetin. Shumë panele të reja janë TOPCon, si Jinko Tiger Neo me 24,80% efikasitet në STC sipas prodhuesit.',
       en: 'An N-type silicon cell technology (Tunnel Oxide Passivated Contact): a very thin oxide layer on the back of the cell cuts losses and raises efficiency. Many new panels are TOPCon, such as the Jinko Tiger Neo at 24.80% efficiency at STC according to the maker.',
     },
     links: [{ product: 'jinko-tiger-neo-3-670' }, { cat: 'solar-panels' }],
@@ -182,7 +182,7 @@ export const TERMS: Term[] = [
     id: 'dod', topic: 'batteries',
     term: { sq: 'DoD (thellësia e shkarkimit)', en: 'DoD (depth of discharge)' },
     def: {
-      sq: 'Sa përqind e kapacitetit nominal të baterisë mund të përdoret. Pylontech US5000 ka 4,8 kWh nominale dhe DoD 95 %, pra 4,56 kWh të përdorshme. Për të gjetur madhësinë: kWh që përdorni nga mbrëmja deri në mëngjes ÷ DoD.',
+      sq: 'Sa përqind e kapacitetit nominal të baterisë mund të përdoret. Pylontech US5000 ka 4,8 kWh nominale dhe DoD 95%, pra 4,56 kWh të përdorshme. Për të gjetur madhësinë: kWh që përdorni nga mbrëmja deri në mëngjes ÷ DoD.',
       en: 'The share of a battery’s rated capacity that can actually be used. The Pylontech US5000 has 4.8 kWh rated and 95% DoD, so 4.56 kWh usable. To size a battery: the kWh you use from evening to morning ÷ DoD.',
     },
     links: [{ post: 'bateria-per-shtepine-kur-ia-vlen', sec: 'sa-kwh' }, { product: 'pylontech-us5000' }],
@@ -245,7 +245,7 @@ export const TERMS: Term[] = [
     id: 'ere', topic: 'grid', alsoIds: ['threshold'],
     term: { sq: 'ERE (Enti Rregullator i Energjisë)', en: 'ERE (Energy Regulatory Authority)' },
     def: {
-      sq: 'Autoriteti që miraton tarifat e energjisë elektrike, licencon prodhuesit dhe miraton rregullat për kompensimin e tepricës së vetëprodhuesve. Për vitin 2026 (Vendimi nr. 322, datë 15.12.2025) familjet paguajnë 8,5 lekë/kWh deri në 700 kWh në muaj; kur e kalojnë këtë prag, i gjithë konsumi i muajit paguhet 9,5 lekë/kWh. Sipas ERE-s, rreth 87 % e familjeve konsumojnë më pak se 700 kWh në muaj.',
+      sq: 'Autoriteti që miraton tarifat e energjisë elektrike, licencon prodhuesit dhe miraton rregullat për kompensimin e tepricës së vetëprodhuesve. Për vitin 2026 (Vendimi nr. 322, datë 15.12.2025) familjet paguajnë 8,5 lekë/kWh deri në 700 kWh në muaj; kur e kalojnë këtë prag, i gjithë konsumi i muajit paguhet 9,5 lekë/kWh. Sipas ERE-s, rreth 87% e familjeve konsumojnë më pak se 700 kWh në muaj.',
       en: 'The authority that approves electricity tariffs, licenses producers and approves the rules for compensating self-producers’ surplus. For 2026 (Decision no. 322 of 15 December 2025) households pay 8.5 lekë/kWh up to 700 kWh a month; above that threshold the whole month’s consumption is billed at 9.5 lekë/kWh. According to ERE, about 87% of households use less than 700 kWh a month.',
     },
     links: [{ post: 'tarifat-e-energjise-elektrike-2026', sec: 'pragu-700-kwh' }, { route: 'calculator' }],
@@ -381,7 +381,7 @@ export const TERMS: Term[] = [
     id: 'eps', topic: 'insulation',
     term: { sq: 'EPS (polistiren i zgjeruar)', en: 'EPS (expanded polystyrene)' },
     def: {
-      sq: 'Pllakat e bardha ose gri që përdoren më shumë për fasadën. EPS-ja me grafit (gri) izolon rreth 20 % më mirë se e bardha: λ 0,031 kundrejt 0,039 W/(m·K) sipas Austrotherm-it. Klasa e reagimit ndaj zjarrit është E, prandaj mbrohet nga suvaja dhe detajet e sistemit.',
+      sq: 'Pllakat e bardha ose gri që përdoren më shumë për fasadën. EPS-ja me grafit (gri) izolon rreth 20% më mirë se e bardha: λ 0,031 kundrejt 0,039 W/(m·K) sipas Austrotherm-it. Klasa e reagimit ndaj zjarrit është E, prandaj mbrohet nga suvaja dhe detajet e sistemit.',
       en: 'The white or grey boards used most on facades. Graphite EPS (grey) insulates about 20% better than white: λ 0.031 against 0.039 W/(m·K) according to Austrotherm. Its reaction-to-fire class is E, so it is protected by the render and the system’s details.',
     },
     links: [{ product: 'austrotherm-eps-af-plus-100' }, { post: 'izolimi-i-shtepise-eps-xps-apo-lesh-guri', sec: 'eps' }],
@@ -505,7 +505,7 @@ export const TERMS: Term[] = [
     id: 'east-west', topic: 'wiring',
     term: { sq: 'Montim lindje-perëndim në tarracë', en: 'East-west flat-roof mounting' },
     def: {
-      sq: 'Panele me pjerrësi të vogël, në rreshta të kthyer nga lindja dhe nga perëndimi, zakonisht mbi një strukturë me balast. Zënë më pak vend mes rreshtave dhe e shpërndajnë prodhimin në mëngjes e pasdite, por prodhojnë më pak gjatë vitit: në Tiranë rreth 16 % më pak se me pjerrësinë optimale, sipas PVGIS.',
+      sq: 'Panele me pjerrësi të vogël, në rreshta të kthyer nga lindja dhe nga perëndimi, zakonisht mbi një strukturë me balast. Zënë më pak vend mes rreshtave dhe e shpërndajnë prodhimin në mëngjes e pasdite, por prodhojnë më pak gjatë vitit: në Tiranë rreth 16% më pak se me pjerrësinë optimale, sipas PVGIS.',
       en: 'Panels at a low tilt, in rows facing east and west, usually on a ballasted frame. They need less space between rows and spread the output across morning and afternoon, but produce less over the year: in Tirana about 16% less than at the optimal tilt, according to PVGIS.',
     },
     links: [{ post: 'sa-prodhon-paneli-diellor-ne-shqiperi', sec: 'orientimi-dhe-pjerresia' }, { cat: 'mounting-systems' }],

@@ -79,7 +79,7 @@ const en: typeof sq = {
   products: (n) => (n === 1 ? '1 product' : `${n} products`),
   allBrands: 'All brands',
   allPosts: 'All articles',
-  enNote: 'These articles are translated into English. The others are written in Albanian and are listed on the Albanian site map.',
+  enNote: '',
   glossaryText: 'What the technical words on the product sheets, in the guide and in the blog articles mean.',
   glossaryLink: 'Open the glossary',
   seller: 'Seller',

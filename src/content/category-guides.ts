@@ -147,7 +147,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     h2: { sq: 'Si të zgjidhni baterinë', en: 'How to choose a battery' },
     paragraphs: [
       {
-        sq: 'Bateria ia vlen kur panelet prodhojnë gjatë ditës më shumë se sa përdorni dhe energjinë e harxhoni kryesisht në mbrëmje. Sipas Udhëzimit 3/2019, teprica mbi konsumin mujor i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [1]; në mars 2026 kjo metodologji ishte ende në miratim [2]. Prandaj çdo kWh që ruani ju kursen sa një kWh e blerë: rreth 10,2 lekë me TVSH për shumicën e familjeve, duke supozuar se tarifa 8,5 lekë/kWh e ERE-s është pa TVSH (llogaritje jonë [3]).',
+        sq: 'Bateria ia vlen kur panelet prodhojnë gjatë ditës më shumë sesa përdorni dhe energjinë e harxhoni kryesisht në mbrëmje. Sipas Udhëzimit 3/2019, teprica mbi konsumin mujor i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [1]; në mars 2026 kjo metodologji ishte ende në miratim [2]. Prandaj çdo kWh që ruani ju kursen sa një kWh e blerë: rreth 10,2 lekë me TVSH për shumicën e familjeve, duke supozuar se tarifa 8,5 lekë/kWh e ERE-s është pa TVSH (llogaritje jonë [3]).',
         en: 'A battery pays off when the panels make more during the day than you use and you use most of your energy in the evening. Under Instruction 3/2019 the surplus above the month’s consumption goes to the supplier without payment until the price methodology is approved [1]; in March 2026 that methodology was still awaiting approval [2]. So every kWh you store saves you as much as a kWh you would buy: about 10.2 lekë with VAT for most households, assuming ERE’s 8.5 lekë/kWh tariff excludes VAT (our arithmetic [3]).',
       },
       {

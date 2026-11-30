@@ -26,7 +26,7 @@
         },
         {
           "type": "table",
-          "caption": "Fuqia sipas fazave te dy karikues në katalogun tonë, sipas prodhuesve",
+          "caption": "Fuqia sipas fazave e dy karikuesve në katalogun tonë, sipas prodhuesve",
           "head": ["Karikuesi", "Në një fazë (230 V)", "Në tri faza (400 V)"],
           "rows": [
             ["Fronius Wattpilot Flex Home 11", "deri në 3,68 kW [1]", "deri në 11 kW [1]"],
@@ -97,7 +97,7 @@
         {
           "type": "table",
           "caption": "Kosto për 100 km me 19,1 kWh/100 km (llogaritja jonë; supozojmë se çmimet e ERE-s janë pa TVSH)",
-          "head": ["Tarifa e familjes", "Pa TVSH", "Me TVSH 20 %"],
+          "head": ["Tarifa e familjes", "Pa TVSH", "Me TVSH 20%"],
           "rows": [
             ["Deri në 700 kWh në muaj: 8,5 lekë/kWh [3]", "rreth 162 lekë", "rreth 195 lekë"],
             ["Mbi 700 kWh në muaj: 9,5 lekë/kWh [3]", "rreth 181 lekë", "rreth 218 lekë"]

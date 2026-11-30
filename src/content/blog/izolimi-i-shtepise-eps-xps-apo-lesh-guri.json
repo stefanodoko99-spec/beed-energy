@@ -14,7 +14,7 @@
     "lesh guri për fasadë",
     "polistiren me grafit"
   ],
-  "lede": "Për fasadën e një shtëpie, zgjedhja më e zakonshme është EPS-ja (polistireni i zgjeruar), sidomos ajo me grafit, që izolon rreth 20 % më mirë se EPS-ja e bardhë [2]. XPS-ja (polistireni i ekstruduar) i qëndron lagështisë dhe peshës, prandaj përdoret te themelet, te soklat dhe te tarracat [2]. Leshi i gurit izolon pothuajse njësoj, por nuk digjet (klasa A1) dhe e lë murin të marrë frymë [1]. Krahasojini me vlerën λ: sa më e ulët, aq më pak trashësi ju duhet për të njëjtin izolim.",
+  "lede": "Për fasadën e një shtëpie, zgjedhja më e zakonshme është EPS-ja (polistireni i zgjeruar), sidomos ajo me grafit, që izolon rreth 20% më mirë se EPS-ja e bardhë [2]. XPS-ja (polistireni i ekstruduar) i qëndron lagështisë dhe peshës, prandaj përdoret te themelet, te soklat dhe te tarracat [2]. Leshi i gurit izolon pothuajse njësoj, por nuk digjet (klasa A1) dhe e lë murin të marrë frymë [1]. Krahasojini me vlerën λ: sa më e ulët, aq më pak trashësi ju duhet për të njëjtin izolim.",
   "sections": [
     {
       "id": "si-krahasohen",
@@ -47,12 +47,12 @@
       "blocks": [
         {
           "type": "p",
-          "text": "EPS-ja është polistiren i zgjeruar, rreth 98 % ajër sipas Austrotherm-it [2]. Është e lehtë, punohet thjesht dhe është materiali bazë i shumë sistemeve të termoizolimit të fasadës."
+          "text": "EPS-ja është polistiren i zgjeruar, rreth 98% ajër sipas Austrotherm-it [2]. Është e lehtë, punohet thjesht dhe është materiali bazë i shumë sistemeve të termoizolimit të fasadës."
         },
         {
           "type": "ul",
           "items": [
-            "EPS-ja me grafit (gri) izolon rreth 20 % më mirë se EPS-ja e bardhë e njëjtë: λ 0,031 kundrejt 0,039 [2]. Me të njëjtën trashësi fitoni më shumë izolim, ose me më pak trashësi të njëjtin izolim.",
+            "EPS-ja me grafit (gri) izolon rreth 20% më mirë se EPS-ja e bardhë e njëjtë: λ 0,031 kundrejt 0,039 [2]. Me të njëjtën trashësi fitoni më shumë izolim, ose me më pak trashësi të njëjtin izolim.",
             "Në fasadë vendoset si pjesë e një sistemi: ngjitësi, kapëset, rrjeta me fije qelqi dhe suvaja përfundimtare. Për shembull, sistemi Ceresit Ceretherm Aquastatic përdor pllaka EPS sipas EN 13163, ngjitësin, kapëset plastike ose me bërthamë çeliku, rrjetën dhe suvanë silikat-silikoni [3].",
             "Reagimi ndaj zjarrit është klasa E [2]: digjet, prandaj mbrohet nga suvaja dhe detajet e sistemit."
           ]
@@ -70,14 +70,14 @@
       "blocks": [
         {
           "type": "p",
-          "text": "XPS-ja është polistiren i ekstruduar me qeliza të mbyllura, të paktën 95 % sipas Austrotherm-it, prandaj thith shumë pak ujë dhe mban ngarkesa të mëdha: XPS TOP 30 ka rezistencë ndaj shtypjes 300 kPa, rreth 30 ton për m² [2]."
+          "text": "XPS-ja është polistiren i ekstruduar me qeliza të mbyllura, të paktën 95% sipas Austrotherm-it, prandaj thith shumë pak ujë dhe mban ngarkesa të mëdha: XPS TOP 30 ka rezistencë ndaj shtypjes 300 kPa, rreth 30 ton për m² [2]."
         },
         {
           "type": "ul",
           "items": [
             "Austrotherm e rekomandon për pllakën nën themel, anët e themeleve, soklat, mjediset e lagështa, çatitë e sheshta dhe të përmbysura dhe tarracat [2].",
             "Izolon pak më mirë se EPS-ja e bardhë, por jo më mirë se EPS-ja me grafit [2]; zgjidhet për qëndrueshmërinë ndaj ujit dhe peshës, jo për izolimin.",
-            "Për fasadën e mbi tokë, zgjedhja e zakonshme mbetet EPS-ja ose leshi i gurit; XPS-ja përdoret aty ku muri prek tokën ose spërkatet nga uji."
+            "Për fasadën mbi tokë, zgjedhja e zakonshme mbetet EPS-ja ose leshi i gurit; XPS-ja përdoret aty ku muri prek tokën ose spërkatet nga uji."
           ]
         }
       ]
@@ -119,11 +119,11 @@
           "caption": "Shembull për një mur me U = 1,5 W/(m²K) para izolimit (vlerë e supozuar; llogaritja jonë me U = 1 ÷ R gjithsej)",
           "head": ["Shtresa që shtohet", "U pas izolimit, W/(m²K)", "Nxehtësia që humbet përmes murit"],
           "rows": [
-            ["Pa izolim", "1,50", "100 %"],
-            ["5 cm EPS me grafit", "0,44", "rreth 29 %"],
-            ["10 cm EPS e bardhë", "0,31", "rreth 21 %"],
-            ["10 cm EPS me grafit", "0,26", "rreth 17 %"],
-            ["10 cm lesh guri", "0,28", "rreth 19 %"]
+            ["Pa izolim", "1,50", "100%"],
+            ["5 cm EPS me grafit", "0,44", "rreth 29%"],
+            ["10 cm EPS e bardhë", "0,31", "rreth 21%"],
+            ["10 cm EPS me grafit", "0,26", "rreth 17%"],
+            ["10 cm lesh guri", "0,28", "rreth 19%"]
           ]
         },
         {
@@ -149,11 +149,11 @@
     },
     {
       "q": "Sa cm polistiren duhet për fasadën?",
-      "a": "Varet nga muri dhe nga sa doni të kurseni. Në shembullin tonë me një mur me U 1,5, 5 cm EPS me grafit e ulin humbjen e nxehtësisë përmes murit në rreth 29 %, ndërsa 10 cm në rreth 17 % (llogaritja jonë). Projektuesi mund ta llogarisë për murin tuaj."
+      "a": "Varet nga muri dhe nga sa doni të kurseni. Në shembullin tonë me një mur me U 1,5, 5 cm EPS me grafit e ulin humbjen e nxehtësisë përmes murit në rreth 29%, ndërsa 10 cm në rreth 17% (llogaritja jonë). Projektuesi mund ta llogarisë për murin tuaj."
     },
     {
       "q": "Çfarë është EPS-ja me grafit?",
-      "a": "Është polistiren i zgjeruar me grimca grafiti, që i japin ngjyrën gri. Sipas Austrotherm-it izolon rreth 20 % më mirë se EPS-ja e bardhë e njëjtë: λ 0,031 kundrejt 0,039 W/(m·K)."
+      "a": "Është polistiren i zgjeruar me grimca grafiti, që i japin ngjyrën gri. Sipas Austrotherm-it izolon rreth 20% më mirë se EPS-ja e bardhë e njëjtë: λ 0,031 kundrejt 0,039 W/(m·K)."
     }
   ],
   "sources": [

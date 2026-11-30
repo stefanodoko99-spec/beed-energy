@@ -342,13 +342,13 @@ export const renewables: Record<Lang, RenewablesCopy> = {
         tilt: 'Tilt',
         facing: 'Facing',
         yield: 'kWh/kWp a year',
-        vsBest: 'Against the best',
+        vsBest: 'vs. best',
         caption: 'Tirana: the same point, different roofs (PVGIS 5.3, 14% losses).',
       },
       toShop: 'See in the shop',
       readMore: 'Read more in the guide',
       toPackages: 'See the solar packages',
-      toCalculator: 'Work out your plant',
+      toCalculator: 'Size your system',
       read: (date) => `Sources read on ${date}.`,
       sheetTitle: 'What 1 kWp of panels makes in a year',
       tb: { sections: 'Sections', sources: 'Sources', questions: 'Questions', read: 'Read on' },
@@ -379,7 +379,7 @@ export const renewables: Record<Lang, RenewablesCopy> = {
       quote: 'Request an installation quote',
       toGuide: 'How to become a self-producer',
       tb: { yield: 'Yield', tariff: 'Tariff', prices: 'Prices', pricesValue: 'Today’s offers' },
-      planTitle: 'Six plants at one scale',
+      planTitle: 'Six systems drawn to the same scale',
       addAll: 'Add the package to the basket',
       caution: 'Caution',
       missing: 'Missing today',
@@ -397,7 +397,7 @@ export const renewables: Record<Lang, RenewablesCopy> = {
       'solar-panels':
         'Photovoltaic modules with public datasheets. Compare rated power (Wp), efficiency, the temperature coefficient and the price per Wp; the product warranty and the performance warranty are two different things. In Albania 1 kWp of panels makes from 1,358 kWh a year in Kukës to 1,521 kWh in Fier.',
       inverters:
-        'The inverter turns the panels’ current into power for the house and the grid. Choose single or three phase to match your connection, check how many MPPTs it has and how many kWp of panels it accepts, and take a hybrid if you will add a battery.',
+        'The inverter turns the panels’ current into power for the house and the grid. Choose single-phase or three-phase to match your connection, check how many MPPTs it has and how many kWp of panels it accepts, and take a hybrid if you will add a battery.',
       batteries:
         'Lithium batteries to use the panels’ energy in the evening. Compare usable capacity, not nominal, and the price per kWh. High-voltage and 48 V batteries do not replace each other: check that your inverter supports the model.',
       'heat-pumps':

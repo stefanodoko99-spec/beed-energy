@@ -26,13 +26,13 @@ const W = sq
       err: { email: 'Shkruani një adresë emaili të vlefshme.', consent: 'Për t’u regjistruar, shënoni kutinë e pëlqimit.', rate: 'Shumë përpjekje në pak kohë. Provoni përsëri pas disa minutash.' } as Record<string, string>,
     }
   : {
-      h: 'New guides and offers by e-mail',
-      p: 'About one e-mail a month: new articles on solar energy and saving energy, and new packages or offers. No spam.',
-      email: 'Your e-mail',
+      h: 'New guides and offers by email',
+      p: 'About one email a month: new articles on solar energy and saving energy, and new packages or offers. No spam.',
+      email: 'Your email',
       submit: 'Sign up',
       privacy: 'How we use your data',
-      ok: 'Thank you. We have sent you an e-mail: open the link in it to confirm. Without confirmation we will not write to you.',
-      err: { email: 'Enter a valid e-mail address.', consent: 'To sign up, tick the consent box.', rate: 'Too many attempts in a short time. Try again in a few minutes.' } as Record<string, string>,
+      ok: 'Thank you. We have sent you an email: open the link in it to confirm. Without confirmation we will not write to you.',
+      err: { email: 'Enter a valid email address.', consent: 'To sign up, tick the consent box.', rate: 'Too many attempts in a short time. Try again in a few minutes.' } as Record<string, string>,
     };
 const err = state && state !== 'ok' ? W.err[state] ?? null : null;
 const id = `nl-${source.replace(/[^a-z0-9]/g, '-').slice(0, 40)}`;

@@ -56,7 +56,7 @@ export async function render(m: Mail): Promise<Built> {
   const o = origin();
   const links: Row[] = [
     [sq ? 'Privatësia' : 'Privacy', o + href(m.lang, 'privacy')],
-    [sq ? 'Kushtet e blerjes' : 'Terms of sale', o + href(m.lang, 'terms')],
+    [sq ? 'Kushtet e blerjes' : 'Terms of use and purchase', o + href(m.lang, 'terms')],
     [sq ? 'Kontakt' : 'Contact', o + href(m.lang, 'contact')],
   ];
   const legal = `BeeD Consulting sh.p.k. · NIPT M41722050A · ${address}${sq ? ', Shqipëri' : ', Albania'}`;
@@ -127,9 +127,9 @@ const WHY: Record<Lang, { order: string; quote: string; alert: string }> = {
     alert: 'E morët këtë email sepse kërkuat një njoftim për çmimin. Ky është njoftimi i vetëm për këtë kërkesë.',
   },
   en: {
-    order: 'This is a service e-mail about your order on beedenergy.com. Didn’t place this order? Write to us and we will look into it right away.',
-    quote: 'This is a service e-mail about your quote request on beedenergy.com.',
-    alert: 'You received this e-mail because you asked for a price alert. This is the only e-mail for that alert.',
+    order: 'This is a service email about your order on beedenergy.com. Didn’t place this order? Write to us and we will look into it right away.',
+    quote: 'This is a service email about your quote request on beedenergy.com.',
+    alert: 'You received this email because you asked for a price alert. This is the only email for that alert.',
   },
 };
 
@@ -163,7 +163,7 @@ export function tplOrderPlaced(lang: Lang, o: OrderMail, bank: Bank | null): Pro
   const pickup = o.delivery_method === 'pickup';
   const rows: Row[] = [
     [sq ? 'Produktet' : 'Products', lekLong(o.subtotal_all, lang)],
-    [sq ? 'Dërgesa' : 'Delivery', pickup ? (sq ? 'Tërheqje te shitësi' : 'Collect from the seller') : lekLong(o.delivery_all, lang)],
+    [sq ? 'Dërgesa' : 'Delivery', pickup ? (sq ? 'Tërheqje në magazinë' : 'Collect from our warehouse') : lekLong(o.delivery_all, lang)],
     [sq ? 'Pagesa' : 'Payment', PAY[lang][o.payment_method] ?? o.payment_method],
     [sq ? 'Gjithsej me TVSH' : 'Total incl. VAT', lekLong(o.total_all, lang)],
   ];
@@ -210,7 +210,7 @@ export function tplOrderUpdate(lang: Lang, o: OrderMail, ev: OrderEvent, note: s
       }
     : {
         confirmed: { title: 'Your order is confirmed', lead: pickup ? 'We have confirmed your order. We will write when it is ready to collect.' : 'We have confirmed your order and are preparing it. We will write when it ships.', at: 1 },
-        shipped: { title: pickup ? 'Your order is ready to collect' : 'Your order has shipped', lead: pickup ? 'Your order is ready to collect from the seller. We will confirm the warehouse address and hours by phone.' : 'Your order is on its way. The courier usually calls before delivery.', at: 2 },
+        shipped: { title: pickup ? 'Your order is ready to collect' : 'Your order has shipped', lead: pickup ? 'Your order is ready to collect from our warehouse. We will confirm the address and hours by phone.' : 'Your order is on its way. The courier usually calls before delivery.', at: 2 },
         delivered: { title: pickup ? 'Your order was collected' : 'Your order was delivered', lead: 'Thank you for choosing BeeD Energy. How do you like the products? A short review on your order page helps other customers.', at: 3 },
         cancelled: { title: 'Your order was cancelled', lead: 'Your order was cancelled. If you have already paid, we will contact you about the refund.', at: 0, stopped: true },
         timeout: { title: 'Your order was cancelled', lead: 'The card payment was not completed in time, so the order was cancelled automatically. If any amount was taken, we will refund it. You can place a new order whenever you like.', at: 0, stopped: true },
@@ -275,7 +275,7 @@ export function tplNewsletterConfirm(lang: Lang, token: string): Promise<Built> 
     lang, audience: 'customer',
     why: sq
       ? `E morët këtë email sepse dikush e shkroi këtë adresë në formularin e buletinit në beedenergy.com. Nëse nuk ishit ju, mos bëni asgjë: pa konfirmim nuk ju shkruajmë më. Çregjistrohuni: ${stop}`
-      : `You received this e-mail because this address was entered in the newsletter form on beedenergy.com. If it wasn’t you, do nothing: without confirmation we will not write again. Unsubscribe: ${stop}`,
+      : `You received this email because this address was entered in the newsletter form on beedenergy.com. If it wasn’t you, do nothing: without confirmation we will not write again. Unsubscribe: ${stop}`,
     subject: sq ? 'Konfirmoni abonimin te buletini i BeeD Energy' : 'Confirm your BeeD Energy newsletter subscription',
     preheader: sq ? 'Një klikim dhe do të merrni udhëzuesit e rinj dhe ofertat.' : 'One click and you will get our new guides and offers.',
     heading: sq ? 'Konfirmoni adresën tuaj' : 'Confirm your address',
@@ -396,7 +396,7 @@ export function bankPendingExtra(lang: Lang, o: OrderMail): { title: string; row
   return {
     title: sq
       ? 'Të dhënat e llogarisë bankare jua dërgojmë së shpejti, në telefon ose me email. Porosinë e nisim kur të mbërrijë pagesa.'
-      : 'We will send you the bank account details shortly, by phone or e-mail. We ship the order once the payment arrives.',
+      : 'We will send you the bank account details shortly, by phone or email. We ship the order once the payment arrives.',
     rows: [
       [sq ? 'Shuma' : 'Amount', lekLong(o.total_all, lang)],
       [sq ? 'Përshkrimi i transfertës' : 'Transfer reference', o.code],

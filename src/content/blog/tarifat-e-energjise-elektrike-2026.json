@@ -14,7 +14,7 @@
     "fatura e dritave mbi 700 kWh",
     "sa kursen fotovoltaiku"
   ],
-  "lede": "Në vitin 2026, familjet që furnizohen nga Furnizuesi i Shërbimit Universal (FSHU) paguajnë 8,5 lekë/kWh kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh për të gjithë konsumin e muajit kur e kalojnë këtë prag, sipas Vendimit nr. 322 të ERE-s, datë 15.12.2025 [1]. Njoftimi i ERE-s i janarit 2025 i jep këto çmime pa TVSH [3] dhe ne supozojmë se kjo vlen edhe për vitin 2026; me TVSH-në 20 %, ato bëhen 10,2 dhe 11,4 lekë/kWh (llogaritja jonë). Struktura është e njëjtë me atë që hyri në fuqi më 1 shkurt 2025 [2]. Çdo kWh që prodhoni dhe konsumoni vetë ju kursen të paktën këtë çmim, dhe më shumë nëse ju mban nën pragun prej 700 kWh në muaj, ndërsa për tepricën që shkon në rrjet nuk kemi gjetur ende një çmim kompensimi të publikuar.",
+  "lede": "Në vitin 2026, familjet që furnizohen nga Furnizuesi i Shërbimit Universal (FSHU) paguajnë 8,5 lekë/kWh kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh për të gjithë konsumin e muajit kur e kalojnë këtë prag, sipas Vendimit nr. 322 të ERE-s, datë 15.12.2025 [1]. Njoftimi i ERE-s i janarit 2025 i jep këto çmime pa TVSH [3] dhe ne supozojmë se kjo vlen edhe për vitin 2026; me TVSH-në 20%, ato bëhen 10,2 dhe 11,4 lekë/kWh (llogaritja jonë). Struktura është e njëjtë me atë që hyri në fuqi më 1 shkurt 2025 [2]. Çdo kWh që prodhoni dhe konsumoni vetë ju kursen të paktën këtë çmim, dhe më shumë nëse ju mban nën pragun prej 700 kWh në muaj, ndërsa për tepricën që shkon në rrjet nuk kemi gjetur ende një çmim kompensimi të publikuar.",
   "sections": [
     {
       "id": "tarifat-per-familjet-2026",
@@ -26,12 +26,12 @@
         },
         {
           "type": "p",
-          "text": "Tabela më poshtë përmbledh kategoritë kryesore të klientëve të FSHU-së. Kolona me TVSH është llogaritja jonë me normën standarde të TVSH-së prej 20 %."
+          "text": "Tabela më poshtë përmbledh kategoritë kryesore të klientëve të FSHU-së. Kolona me TVSH është llogaritja jonë me normën standarde të TVSH-së prej 20%."
         },
         {
           "type": "table",
           "caption": "Çmimet e FSHU-së për vitin 2026, lekë/kWh (burimi: ERE [1]; kolona me TVSH: llogaritja jonë; për kategoritë jofamiljare supozojmë se çmimet janë pa TVSH (shih shënimin))",
-          "head": ["Kategoria", "Pa TVSH", "Me TVSH 20 %", "Në orët e pikut"],
+          "head": ["Kategoria", "Pa TVSH", "Me TVSH 20%", "Në orët e pikut"],
           "rows": [
             ["Klientë familjarë, deri në 700 kWh në muaj", "8,5", "10,2", "—"],
             ["Klientë familjarë, mbi 700 kWh në muaj (për të gjithë konsumin)", "9,5", "11,4", "—"],
@@ -61,17 +61,17 @@
         },
         {
           "type": "p",
-          "text": "Një shembull (llogaritja jonë, pa TVSH): 750 kWh në muaj kushtojnë 750 × 9,5 = 7 125 lekë, ndërsa 700 kWh kushtojnë 700 × 8,5 = 5 950 lekë. Dallimi është 1 175 lekë për vetëm 50 kWh, pra 23,5 lekë për çdo kWh. Me TVSH-në 20 %, faturat bëhen 8 550 dhe 7 140 lekë, ndërsa dallimi rritet në 1 410 lekë."
+          "text": "Një shembull (llogaritja jonë, pa TVSH): 750 kWh në muaj kushtojnë 750 × 9,5 = 7 125 lekë, ndërsa 700 kWh kushtojnë 700 × 8,5 = 5 950 lekë. Dallimi është 1 175 lekë për vetëm 50 kWh, pra 23,5 lekë për çdo kWh. Me TVSH-në 20%, faturat bëhen 8 550 dhe 7 140 lekë, ndërsa dallimi rritet në 1 410 lekë."
         },
         {
           "type": "note",
           "kind": "fact",
-          "text": "Sipas raportit vjetor të ERE-s për vitin 2025, rreth 87 % e klientëve familjarë konsumojnë më pak se 700 kWh në muaj [4]."
+          "text": "Sipas raportit vjetor të ERE-s për vitin 2025, rreth 87% e klientëve familjarë konsumojnë më pak se 700 kWh në muaj [4]."
         },
         {
           "type": "note",
           "kind": "tip",
-          "text": "Nëse në dimër ose në verë e kaloni shpesh pragun prej 700 kWh, energjia që prodhoni vetë në ato muaj vlen më shumë se tarifa, sepse mund t'ju kthejë nën prag. Konsumin mujor e gjeni në faturat e mëparshme."
+          "text": "Nëse në dimër ose në verë e kaloni shpesh pragun prej 700 kWh, energjia që prodhoni vetë në ato muaj vlen më shumë se tarifa, sepse mund t’ju kthejë nën prag. Konsumin mujor e gjeni në faturat e mëparshme."
         }
       ]
     },
@@ -88,18 +88,18 @@
           "items": [
             "Tarifa e transmetimit (OST): 0,85 lekë/kWh (Vendimi nr. 279, datë 16.12.2024), e vlefshme nga 1 janari 2025 deri më 31 dhjetor 2027.",
             "Tarifa e shpërndarjes në 0,4 kV: 6,42 lekë/kWh; në 20/10/6 kV: 3,99 lekë/kWh; në 35 kV: 1,55 lekë/kWh (Vendimi nr. 312, datë 12.12.2025).",
-            "Tarifa fikse për leximin „zero“ të matësit: 200 lekë në muaj.",
+            "Tarifa fikse për leximin “zero” të matësit: 200 lekë në muaj.",
             "Energjia reaktive: 1,92 lekë/kVArh."
           ]
         },
         {
           "type": "note",
           "kind": "warning",
-          "text": "Tabela e ERE-s i jep tarifat e shpërndarjes, tarifën fikse për leximin „zero“ dhe çmimin e energjisë reaktive (Vendimi nr. 312) si të vlefshme vetëm nga 1 janari deri më 30 prill 2026. Deri më 23 tetor 2026 nuk gjetëm në faqen e tarifave të ERE-s një tabelë më të re, prandaj tarifa e shpërndarjes pas 1 majit 2026 nuk është verifikuar. Nuk kemi verifikuar as se si shfaqen këto tarifa në faturën e një familjeje."
+          "text": "Tabela e ERE-s i jep tarifat e shpërndarjes, tarifën fikse për leximin “zero” dhe çmimin e energjisë reaktive (Vendimi nr. 312) si të vlefshme vetëm nga 1 janari deri më 30 prill 2026. Deri më 23 tetor 2026 nuk gjetëm në faqen e tarifave të ERE-s një tabelë më të re, prandaj tarifa e shpërndarjes pas 1 majit 2026 nuk është verifikuar. Nuk kemi verifikuar as se si shfaqen këto tarifa në faturën e një familjeje."
         },
         {
           "type": "p",
-          "text": "Norma standarde e TVSH-së në Shqipëri është 20 %. Duke supozuar se çmimet e ERE-s për familjet janë pa TVSH, në këtë artikull çdo shifër e japim edhe pa TVSH, edhe me TVSH (llogaritja jonë)."
+          "text": "Norma standarde e TVSH-së në Shqipëri është 20%. Duke supozuar se çmimet e ERE-s për familjet janë pa TVSH, në këtë artikull çdo shifër e japim edhe pa TVSH, edhe me TVSH (llogaritja jonë)."
         }
       ]
     },
@@ -122,7 +122,7 @@
         {
           "type": "note",
           "kind": "warning",
-          "text": "Nuk e kemi verifikuar sa paguanin saktësisht familjet para 1 shkurtit 2025. Edhe raporti vjetor i ERE-s nuk është konsekuent: në një vend e quan çmimin 8,5 lekë/kWh „ulje“, ndërsa në një vend tjetër thotë se ai „mbeti“ i njëjtë [4]."
+          "text": "Nuk e kemi verifikuar sa paguanin saktësisht familjet para 1 shkurtit 2025. Edhe raporti vjetor i ERE-s nuk është konsekuent: në një vend e quan çmimin 8,5 lekë/kWh “ulje”, ndërsa në një vend tjetër thotë se ai “mbeti” i njëjtë [4]."
         },
         {
           "type": "p",
@@ -157,7 +157,7 @@
         {
           "type": "note",
           "kind": "assumption",
-          "text": "Llogaritja supozon se 100 % e energjisë së prodhuar konsumohet në shtëpi, se panelet kanë orientim optimal dhe se bëhet fjalë për vitin e parë të funksionimit. Supozojmë një rënie prodhimi prej rreth 0,5 % në vit (mediana e matjeve sipas Jordan & Kurtz, NREL, 2013) [10], prandaj mesatarja për 25 vjet është afërsisht 94 % e prodhimit të vitit të parë (llogaritja jonë). Kursimi real varet nga sasia e energjisë që përdorni gjatë ditës."
+          "text": "Llogaritja supozon se 100% e energjisë së prodhuar konsumohet në shtëpi, se panelet kanë orientim optimal dhe se bëhet fjalë për vitin e parë të funksionimit. Supozojmë një rënie prodhimi prej rreth 0,5% në vit (mediana e matjeve sipas Jordan & Kurtz, NREL, 2013) [10], prandaj mesatarja për 25 vjet është afërsisht 94% e prodhimit të vitit të parë (llogaritja jonë). Kursimi real varet nga sasia e energjisë që përdorni gjatë ditës."
         },
         {
           "type": "p",
@@ -197,7 +197,7 @@
   "faq": [
     {
       "q": "Sa kushton 1 kWh energji elektrike për familjet në vitin 2026?",
-      "a": "Sipas Vendimit nr. 322 të ERE-s, familjet paguajnë 8,5 lekë/kWh pa TVSH kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh kur e kalojnë këtë prag. Me TVSH-në 20 %, këto çmime bëhen 10,2 dhe 11,4 lekë/kWh."
+      "a": "Sipas Vendimit nr. 322 të ERE-s, familjet paguajnë 8,5 lekë/kWh pa TVSH kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh kur e kalojnë këtë prag. Me TVSH-në 20%, këto çmime bëhen 10,2 dhe 11,4 lekë/kWh."
     },
     {
       "q": "Nëse kaloj 700 kWh në muaj, a paguaj 9,5 lekë vetëm për kWh-të shtesë?",
@@ -234,7 +234,7 @@
       "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
     },
     {
-      "label": "Ligji nr. 24/2023 „Për nxitjen e përdorimit të energjisë nga burimet e rinovueshme“ (përkthim i ERE-s)",
+      "label": "Ligji nr. 24/2023 “Për nxitjen e përdorimit të energjisë nga burimet e rinovueshme” (përkthim i ERE-s)",
       "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
     },
     {
@@ -261,7 +261,7 @@
   "related": [
     { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
     { "label": "Udhëzuesi i energjisë së rinovueshme", "href": "/energji-e-rinovueshme" },
-    { "label": "Cili sistem më duhet", "href": "/cili-sistem" },
+    { "label": "Cili sistem më duhet?", "href": "/cili-sistem" },
     { "label": "Paketat diellore", "href": "/paketa-diellore" }
   ],
   "shopCategories": ["solar-panels", "batteries", "energy-monitoring"]

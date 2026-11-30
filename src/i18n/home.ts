@@ -107,7 +107,7 @@ export const home = {
     poster: ['Produce.', 'Store.', 'Save.'],
     hero: {
       words: ['Produce', 'Store', 'Save'],
-      side: 'Have electricity ready even in a power cut, with the',
+      side: 'Keep the lights on in a power cut, with a battery and the',
       sun: 'sun',
       stageEyebrow: 'The house switches on',
       stageTitle: 'From the sun to the socket, part by part',
@@ -171,7 +171,7 @@ export const home = {
         ['Choose', 'Browse the shop by category, or use the calculator and the questionnaire to find the size of system you need.'],
         ['Compare', 'Put up to 4 products side by side: datasheet specs, price incl. VAT, price per Wp or kWh, and stock.'],
         ['Order', 'Panels, inverter and battery in the same basket. Pay cash on delivery or by bank transfer.'],
-        ['Receive', 'The order is delivered to your city. For a complete system with installation, request a quote and we answer.'],
+        ['Receive', 'The order is delivered to your city. For a complete system with installation, request a quote and we will reply.'],
       ],
       s: [
         ['Apply', 'Companies with a NIPT: solar suppliers and installers, manufacturers and construction companies.'],
@@ -192,7 +192,7 @@ export const home = {
     },
     systemBand: {
       title: 'A complete system, installed.',
-      text: 'Panels, inverter, battery and mounting, all from BeeD. Tell us about your roof and your consumption, and we send you a quote with the full price including VAT.',
+      text: 'Panels, inverter, battery and mounting, all from BeeD. Tell us about your roof and your consumption, and we will send you a quote with the full price including VAT.',
       cta: 'Request a quote',
     },
   },

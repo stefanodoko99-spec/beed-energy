@@ -47,20 +47,20 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Në një sistem on-grid, energjia e paneleve shkon fillimisht te pajisjet që punojnë në shtëpi. Kur panelet prodhojnë më shumë se sa përdorni, teprica kalon në rrjet përmes matësit dypalësh që kërkon Udhëzimi 3/2019 [2]."
+          "text": "Në një sistem on-grid, energjia e paneleve shkon fillimisht te pajisjet që punojnë në shtëpi. Kur panelet prodhojnë më shumë sesa përdorni, teprica kalon në rrjet përmes matësit dypalësh që kërkon Udhëzimi 3/2019 [2]."
         },
         {
           "type": "ul",
           "items": [
             "Përparësia: ka më pak pajisje, prandaj kushton më pak dhe kërkon më pak mirëmbajtje.",
             "Kufizimi: kursen vetëm energjinë që e përdorni në orët kur dielli prodhon. Sipas Udhëzimit 3/2019, teprica mbi konsumin e muajit i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [2]; sipas ERE-s, në mars 2026 kjo metodologji ishte ende në miratim [3].",
-            "Gjatë ndërprerjes: inverteri fiket dhe shtëpia mbetet pa energji, edhe kur bie diell [4]."
+            "Gjatë ndërprerjes: inverteri fiket dhe shtëpia mbetet pa energji, edhe kur ka diell [4]."
           ]
         },
         {
           "type": "note",
           "kind": "tip",
-          "text": "Nëse mendoni të shtoni bateri më vonë, zgjidhni që tani një inverter hibrid ose „gati për bateri”. Kështu nuk ju duhet ta ndërroni inverterin kur të shtoni baterinë."
+          "text": "Nëse mendoni të shtoni bateri më vonë, zgjidhni që tani një inverter hibrid ose “gati për bateri”. Kështu nuk ju duhet ta ndërroni inverterin kur të shtoni baterinë."
         }
       ]
     },
@@ -70,7 +70,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Inverteri hibrid menaxhon njëkohësisht panelet, baterinë dhe rrjetin. Gjatë ditës mbush baterinë me tepricën, në mbrëmje e shkarkon atë në shtëpi dhe vetëm kur bateria bosh merr energji nga rrjeti."
+          "text": "Inverteri hibrid menaxhon njëkohësisht panelet, baterinë dhe rrjetin. Gjatë ditës mbush baterinë me tepricën, në mbrëmje e shkarkon atë në shtëpi dhe merr energji nga rrjeti vetëm kur bateria është bosh."
         },
         {
           "type": "p",
@@ -152,7 +152,7 @@
     },
     {
       "q": "A mund ta kthej më vonë një sistem on-grid në hibrid?",
-      "a": "Po, nëse inverteri është hibrid ose „gati për bateri”: atëherë mjafton të shtoni një bateri të përputhshme. Me një inverter vetëm on-grid, zakonisht duhet një inverter i ri ose një bateri me inverterin e vet."
+      "a": "Po, nëse inverteri është hibrid ose “gati për bateri”: atëherë mjafton të shtoni një bateri të përputhshme. Me një inverter vetëm on-grid, zakonisht duhet një inverter i ri ose një bateri me inverterin e vet."
     },
     {
       "q": "A ia vlen sistemi off-grid për një shtëpi që ka rrjet?",

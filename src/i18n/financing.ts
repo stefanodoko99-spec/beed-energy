@@ -8,7 +8,7 @@ export const GEFF_CHECKED = '2026-11-30';
 
 const sq = {
   title: 'Si ta financoni sistemin diellor ose pompën e nxehtësisë',
-  description: 'Si të paguani një sistem diellor, bateri ose pompë nxehtësie: pagesa në dorëzim, transferta, karta, kreditë bankare dhe çfarë të pyesni bankën.',
+  description: 'Si të paguani një sistem diellor, bateri ose pompë nxehtësie: pagesa në dorëzim, transferta, kreditë bankare dhe çfarë të pyesni bankën.',
   crumb: 'Financimi',
   eyebrow: 'Pagesa dhe financimi',
   h1: 'Si ta financoni',
@@ -17,13 +17,13 @@ const sq = {
   sections: {
     pay: 'Si mund të paguani te ne sot',
     loan: 'Kredi nga banka juaj',
-    green: 'Programe për efiçencën e energjisë',
+    green: 'Programe për efikasitetin e energjisë',
     instal: 'Pagesa me këste',
     math: 'Si ta krahasoni këstin me kursimin',
     next: 'Hapi i radhës',
   },
   pay: {
-    intro: 'Në arkë mund të zgjidhni një nga tre mënyrat e mëposhtme. Për një projekt të madh me instalim, kërkoni më parë ofertë: aty bien dakord edhe për mënyrën dhe afatet e pagesës.',
+    intro: 'Në arkë mund të zgjidhni një nga mënyrat e mëposhtme. Për një projekt të madh me instalim, kërkoni më parë ofertë: aty biem dakord edhe për mënyrën dhe afatet e pagesës.',
     cod: (limit: string) => `Pagesë në dorëzim: paguani në lekë kur merrni porosinë, për porosi deri në ${limit}.`,
     bank: 'Transfertë bankare: për çdo shumë. Pas porosisë merrni të dhënat tona bankare dhe kodin e porosisë që shkruani në përshkrimin e transfertës.',
     card: 'Kartë debiti ose krediti (Visa, Mastercard): paguani në faqen e sigurt të ofruesit të pagesave. Nëse banka juaj ofron pagesë me këste për blerjet me kartë krediti, kushtet i vendos banka, jo ne.',
@@ -71,7 +71,7 @@ type Words = typeof sq;
 
 const en: Words = {
   title: 'How to finance a solar system or a heat pump',
-  description: 'Ways to pay for a solar system, battery or heat pump in Albania: cash on delivery, bank transfer, card, bank loans and what to ask your bank.',
+  description: 'Ways to pay for a solar system, battery or heat pump in Albania: cash on delivery, bank transfer, bank loans and what to ask your bank.',
   crumb: 'Financing',
   eyebrow: 'Payment and financing',
   h1: 'How to finance it',
@@ -86,9 +86,9 @@ const en: Words = {
     next: 'Next step',
   },
   pay: {
-    intro: 'At checkout you can choose one of the three methods below. For a large project with installation, ask for a quote first: the payment method and terms are agreed there too.',
+    intro: 'At checkout you can choose one of the methods below. For a large project with installation, ask for a quote first: the payment method and terms are agreed there too.',
     cod: (limit: string) => `Cash on delivery: pay in lekë when the order arrives, for orders up to ${limit}.`,
-    bank: 'Bank transfer: for any amount. After ordering you get our bank details and the order number to write in the transfer description.',
+    bank: 'Bank transfer: for any amount. After ordering you get our bank details and the order code to write in the transfer description.',
     card: 'Debit or credit card (Visa, Mastercard): pay on the payment provider’s secure page. If your bank offers instalments on credit-card purchases, the bank sets the terms, not us.',
   },
   loan: {
@@ -106,12 +106,12 @@ const en: Words = {
   },
   green: {
     p1: 'The EBRD (European Bank for Reconstruction and Development) runs the GEFF programme, which finances households’ energy-saving investments through partner banks. The programme’s page for Albania explains how to apply and which equipment qualifies.',
-    p2: 'We do not know whether the programme has funds available today or which banks offer it at your branch: check the official page and ask your bank. If you need the equipment to be on the programme’s list, tell us in your quote request and we will check it for the product we propose.',
+    p2: 'We do not know whether the programme has funds available today or which banks near you offer it: check the official page and ask your bank. If you need the equipment to be on the programme’s list, tell us in your quote request and we will check it for the product we propose.',
     link: 'Official GEFF page for Albania',
     checked: (d: string) => `checked on ${d}`,
   },
   instal: {
-    p: 'Today we do not offer instalments as a standard option at checkout. If you are interested for a large project, for example paying in two parts, before and after installation, say so in your quote request: we will tell you whether it is possible for your order and, if it is, the terms will be in the written offer.',
+    p: 'Today we do not offer instalments as a standard option at checkout. If you need a payment plan for a large project, for example paying in two parts, before and after installation, say so in your quote request: we will tell you whether it is possible for your order and, if it is, the terms will be in the written offer.',
   },
   math: {
     intro: 'A loan makes sense when the monthly instalment is close to the monthly saving the system brings. Work out the saving with the solar calculator and compare it with the instalment your bank gives you.',

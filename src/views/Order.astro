@@ -20,10 +20,10 @@ const o = state.order;
 const notFoundTitle = lang === 'sq' ? 'Porosia nuk u gjet' : 'Order not found';
 ---
 {!o ? (
-  <Site lang={lang} title={lang === 'sq' ? 'Porosia nuk u gjet në BeeD Energy' : 'Order not found on BeeD Energy'} description={lang === 'sq' ? 'Lidhja e porosisë nuk është e plotë ose nuk është e saktë. Hapeni lidhjen nga konfirmimi, ose na kontaktoni me kodin e porosisë.' : 'The order link is incomplete or wrong. Open the link from your confirmation, or contact us with the order number.'} alternate={href(other(lang), 'home')} noindex hideTray>
+  <Site lang={lang} title={lang === 'sq' ? 'Porosia nuk u gjet në BeeD Energy' : 'Order not found on BeeD Energy'} description={lang === 'sq' ? 'Lidhja e porosisë nuk është e plotë ose nuk është e saktë. Hapeni lidhjen nga konfirmimi, ose na kontaktoni me kodin e porosisë.' : 'The order link is incomplete or wrong. Open the link from your confirmation, or contact us with the order code.'} alternate={href(other(lang), 'home')} noindex hideTray>
     <div class="wrap sheet-head co-head">
       <h1 class="title title--xl co-title">{notFoundTitle}</h1>
-      <p class="lede">{lang === 'sq' ? 'Lidhja e porosisë nuk është e plotë ose nuk është e saktë. Hapeni lidhjen nga konfirmimi, ose na kontaktoni me kodin e porosisë.' : 'The order link is incomplete or wrong. Open the link from your confirmation, or contact us with the order number.'}</p>
+      <p class="lede">{lang === 'sq' ? 'Lidhja e porosisë nuk është e plotë ose nuk është e saktë. Hapeni lidhjen nga konfirmimi, ose na kontaktoni me kodin e porosisë.' : 'The order link is incomplete or wrong. Open the link from your confirmation, or contact us with the order code.'}</p>
       <p class="row" style="margin-top:1.5rem"><a class="btn" href={href(lang, 'contact')}>{t.order.contactLink}</a><a class="btn btn--ghost" href={href(lang, 'shop')}>{t.order.shop}</a></p>
     </div>
   </Site>

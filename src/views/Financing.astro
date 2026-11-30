@@ -9,6 +9,7 @@ import '../styles/blog.css';
 import { date, href, other, type Lang } from '../lib/i18n';
 import { lekLong } from '../lib/money';
 import { codLimit } from '../lib/checkout-view';
+import { paymentMode } from '../lib/payments';
 import { GEFF_CHECKED, GEFF_URL, tf } from '../i18n/financing';
 import { tp } from '../i18n/pages';
 
@@ -16,6 +17,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = tf(lang);
 const limit = await codLimit();
+// card is listed only when checkout offers it (POK keys set, or the test gateway); evaluated per request
+const cardOn = paymentMode() !== 'off';
 const site = Astro.site?.origin ?? Astro.url.origin;
 
 // the worked example: an annuity at assumed rates, computed here so the figures always match the formula
@@ -76,7 +79,7 @@ const jsonld = [
           <ul>
             <li>{t.pay.cod(lekLong(limit, lang))}</li>
             <li>{t.pay.bank}</li>
-            <li>{t.pay.card}</li>
+            {cardOn && <li>{t.pay.card}</li>}
           </ul>
         </section>
 

@@ -14,7 +14,7 @@ export type Subscriber = { id: number; email: string; lang: string; source: stri
 /** The checkbox wording, stored with each sign-up as the record of what the visitor agreed to. */
 export const CONSENT: Record<Lang, string> = {
   sq: 'Pranoj të marr nga BeeD Energy me email udhëzuesit e rinj dhe ofertat, rreth një herë në muaj. Mund të çregjistrohem në çdo kohë nga lidhja në çdo email.',
-  en: 'I agree to receive new guides and offers from BeeD Energy by e-mail, about once a month. I can unsubscribe at any time from the link in every e-mail.',
+  en: 'I agree to receive new guides and offers from BeeD Energy by email, about once a month. I can unsubscribe at any time from the link in every email.',
 };
 
 const newToken = () => randomBytes(24).toString('base64url');

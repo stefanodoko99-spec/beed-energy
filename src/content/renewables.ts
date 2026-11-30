@@ -274,7 +274,7 @@ export const GUIDE: GuideSection[] = [
     id: 'self-producer',
     n: 2,
     title: { sq: 'Si bëheni vetëprodhues', en: 'Becoming a self-producer' },
-    short: { sq: 'Kush mund, hapat me OSSH-në, teprica dhe pyetjet për instaluesin', en: 'Who may, the steps with the grid operator, surplus, questions for the installer' },
+    short: { sq: 'Kush mund, hapat me OSSH-në, teprica dhe pyetjet për instaluesin', en: 'Who can apply, the steps with the grid operator, surplus, questions for the installer' },
     paragraphs: [
       {
         sq: 'Vetëprodhues është familja, biznesi ose institucioni që prodhon vetë energji nga burime të rinovueshme për nevojat e veta. Ligji 24/2023 (neni 20) u jep vetëprodhuesve të drejtën të prodhojnë, të konsumojnë, të ruajnë dhe të shesin energjinë që u tepron, me një impiant deri në 500 kW.',

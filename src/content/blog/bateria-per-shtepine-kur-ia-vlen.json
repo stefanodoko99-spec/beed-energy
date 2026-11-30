@@ -14,7 +14,7 @@
     "bateri për sistem fotovoltaik",
     "a ia vlen bateria për panele diellore"
   ],
-  "lede": "Një bateri për shtëpinë ia vlen kur panelet prodhojnë gjatë ditës më shumë se sa përdorni dhe energjinë e përdorni kryesisht në mbrëmje e natën. Udhëzimi 3/2019 përcakton se teprica mbi konsumin mujor i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [2]; sipas raportit vjetor të ERE-s, në mars 2026 kjo metodologji ishte ende në miratim [4]. Prandaj çdo kWh që ruani dhe e përdorni më vonë ju kursen sa një kWh e blerë: rreth 10,2 lekë me TVSH për shumicën e familjeve, duke supozuar se çmimi 8,5 lekë/kWh i ERE-s është pa TVSH (llogaritja jonë nga tarifat e ERE-s [1]). Para blerjes, llogaritni sa kWh përdorni pas perëndimit të diellit dhe kontrolloni që bateria të jetë në listën e përputhshmërisë së inverterit tuaj.",
+  "lede": "Një bateri për shtëpinë ia vlen kur panelet prodhojnë gjatë ditës më shumë sesa përdorni dhe energjinë e përdorni kryesisht në mbrëmje e natën. Udhëzimi 3/2019 përcakton se teprica mbi konsumin mujor i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [2]; sipas raportit vjetor të ERE-s, në mars 2026 kjo metodologji ishte ende në miratim [4]. Prandaj çdo kWh që ruani dhe e përdorni më vonë ju kursen sa një kWh e blerë: rreth 10,2 lekë me TVSH për shumicën e familjeve, duke supozuar se çmimi 8,5 lekë/kWh i ERE-s është pa TVSH (llogaritja jonë nga tarifat e ERE-s [1]). Para blerjes, llogaritni sa kWh përdorni pas perëndimit të diellit dhe kontrolloni që bateria të jetë në listën e përputhshmërisë së inverterit tuaj.",
   "sections": [
     {
       "id": "kur-ia-vlen",
@@ -180,7 +180,7 @@
         {
           "type": "ol",
           "items": [
-            "Inverteri është hibrid ose „gati për bateri” dhe çifti me baterinë është në listën e të paktën një prodhuesi, për modelin e saktë dhe jo vetëm për serinë.",
+            "Inverteri është hibrid ose “gati për bateri” dhe çifti me baterinë është në listën e të paktën një prodhuesi, për modelin e saktë dhe jo vetëm për serinë.",
             "Kapaciteti i përdorshëm (kWh) dhe DoD-ja, jo vetëm kapaciteti nominal.",
             "Fuqia e vazhdueshme e karikimit dhe e shkarkimit (kW) për atë çift.",
             "Nëse sistemi ka funksion rezervë gjatë ndërprerjeve, për cilat qarqe dhe me çfarë pajisjesh shtesë.",

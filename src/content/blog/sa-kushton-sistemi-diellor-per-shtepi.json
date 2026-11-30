@@ -16,7 +16,7 @@
     "shlyerja e paneleve diellore",
     "panele diellore me bateri çmimi"
   ],
-  "lede": "Për Shqipërinë nuk kemi gjetur një çmim publik dhe të verifikuar për një sistem diellor të instaluar në shtëpi. Si pikë krahasimi, në Itali një impiant shtëpiak i plotë kushtonte 1 200–1 600 € për kWp në vitin 2024 [4]; me këtë interval, një sistem 3 kWp do të kushtonte rreth 3 600–4 800 € dhe një sistem 5 kWp rreth 6 000–8 000 €, pa bateri (llogaritje jona). Periudha e shlyerjes varet kryesisht nga sasia e energjisë së prodhuar që përdorni vetë: në një ilustrim për Tiranën, me tarifën për familjet prej 10,2 lekë/kWh me TVSH dhe me koston italiane, ajo zgjat rreth 7–10 vjet kur e përdorni gjithë prodhimin, por rreth 16–22 vjet kur përdorni vetëm 45% të tij dhe teprica nuk paguhet (llogaritje jona).",
+  "lede": "Për Shqipërinë nuk kemi gjetur një çmim publik dhe të verifikuar për një sistem diellor të instaluar në shtëpi. Si pikë krahasimi, në Itali një impiant shtëpiak i plotë kushtonte 1 200–1 600 € për kWp në vitin 2024 [4]; me këtë interval, një sistem 3 kWp do të kushtonte rreth 3 600–4 800 € dhe një sistem 5 kWp rreth 6 000–8 000 €, pa bateri (llogaritja jonë). Periudha e shlyerjes varet kryesisht nga sasia e energjisë së prodhuar që përdorni vetë: në një ilustrim për Tiranën, me tarifën për familjet prej 10,2 lekë/kWh me TVSH dhe me koston italiane, ajo zgjat rreth 7–10 vjet kur e përdorni gjithë prodhimin, por rreth 16–22 vjet kur përdorni vetëm 45% të tij dhe teprica nuk paguhet (llogaritja jonë).",
   "sections": [
     {
       "id": "kosto-sipas-madhesise",
@@ -28,7 +28,7 @@
         },
         {
           "type": "table",
-          "caption": "Kosto ilustruese e një sistemi pa bateri dhe prodhimi vjetor në Tiranë (llogaritje jona)",
+          "caption": "Kosto ilustruese e një sistemi pa bateri dhe prodhimi vjetor në Tiranë (llogaritja jonë)",
           "head": [
             "Madhësia",
             "Kostoja me çmimin italian",
@@ -78,7 +78,7 @@
         },
         {
           "type": "p",
-          "text": "Panelet zënë vetëm një pjesë të vogël të çmimit. Në shtator 2026, në platformën europiane të shitjes me shumicë sun.store, panelet bifaciale TOPCon kushtonin mesatarisht 0,114 €/Wp, ndërsa inverterët hibridë 1–20 kW kushtonin 94,66 €/kW [8]. Për një sistem 5 kWp kjo bën rreth 570 € për panelet dhe rreth 473 € për një inverter 5 kW (llogaritje jona). Pjesa tjetër e çmimit shkon për montimin, punën, materialet e tjera dhe kostot e shitjes; për peshën e secilës prej tyre në Shqipëri nuk kemi të dhëna."
+          "text": "Panelet zënë vetëm një pjesë të vogël të çmimit. Në shtator 2026, në platformën europiane të shitjes me shumicë sun.store, panelet dyfaqësore TOPCon kushtonin mesatarisht 0,114 €/Wp, ndërsa inverterët hibridë 1–20 kW kushtonin 94,66 €/kW [8]. Për një sistem 5 kWp kjo bën rreth 570 € për panelet dhe rreth 473 € për një inverter 5 kW (llogaritja jonë). Pjesa tjetër e çmimit shkon për montimin, punën, materialet e tjera dhe kostot e shitjes; për peshën e secilës prej tyre në Shqipëri nuk kemi të dhëna."
         },
         {
           "type": "note",
@@ -105,7 +105,7 @@
         },
         {
           "type": "p",
-          "text": "Për vitin 2026, sipas Vendimit nr. 322 të ERE-s, familjet paguajnë 8,5 lekë/kWh kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh për gjithë konsumin e muajit kur e kalojnë këtë prag [1]. ERE-ja i dha këto çmime “pa TVSH” në janar 2025 [2]; tabela e vitit 2026 i përsërit pa thënë nëse përfshijnë TVSH-në, dhe ne supozojmë të njëjtën bazë. Me TVSH 20% ato bëhen 10,2 dhe 11,4 lekë/kWh (llogaritje jona). Kontrollojeni këtë në një faturë të OSHEE-së."
+          "text": "Për vitin 2026, sipas Vendimit nr. 322 të ERE-s, familjet paguajnë 8,5 lekë/kWh kur konsumojnë deri në 700 kWh në muaj dhe 9,5 lekë/kWh për gjithë konsumin e muajit kur e kalojnë këtë prag [1]. ERE-ja i dha këto çmime “pa TVSH” në janar 2025 [2]; tabela e vitit 2026 i përsërit pa thënë nëse përfshijnë TVSH-në, dhe ne supozojmë të njëjtën bazë. Me TVSH 20% ato bëhen 10,2 dhe 11,4 lekë/kWh (llogaritja jonë). Kontrollojeni këtë në një faturë të OSHEE-së."
         },
         {
           "type": "ol",
@@ -118,7 +118,7 @@
         },
         {
           "type": "p",
-          "text": "Shembull (llogaritje jona): 1 kWp në Tiranë prodhon 1 435,3 kWh në vit [3]. Nëse e përdorni gjithë prodhimin, me 10,2 lekë/kWh kurseni 14 640 lekë, rreth 161,5 € në vit me kursin 90,64 [6]. Me koston italiane prej 1 200–1 600 € për kWp, sistemi shlyhet për rreth 7,4–9,9 vjet. Nëse përdorni vetë vetëm 45% të prodhimit dhe teprica nuk paguhet, kurseni rreth 6 588 lekë (72,7 €) në vit dhe shlyerja zgjat rreth 16,5–22 vjet."
+          "text": "Shembull (llogaritja jonë): 1 kWp në Tiranë prodhon 1 435,3 kWh në vit [3]. Nëse e përdorni gjithë prodhimin, me 10,2 lekë/kWh kurseni 14 640 lekë, rreth 161,5 € në vit me kursin 90,64 [6]. Me koston italiane prej 1 200–1 600 € për kWp, sistemi shlyhet për rreth 7,4–9,9 vjet. Nëse përdorni vetë vetëm 45% të prodhimit dhe teprica nuk paguhet, kurseni rreth 6 588 lekë (72,7 €) në vit dhe shlyerja zgjat rreth 16,5–22 vjet."
         },
         {
           "type": "note",
@@ -128,11 +128,11 @@
         {
           "type": "note",
           "kind": "tip",
-          "text": "Pragu prej 700 kWh në muaj ka rëndësi. Me 750 kWh paguani 7 125 lekë pa TVSH, kurse me 700 kWh paguani 5 950 lekë [1]: 50 kWh më pak kursejnë 1 175 lekë, pra 23,5 lekë për kWh (llogaritje jona). Në muajt kur panelet ju mbajnë nën prag, kursimi është më i madh se tarifa."
+          "text": "Pragu prej 700 kWh në muaj ka rëndësi. Me 750 kWh paguani 7 125 lekë pa TVSH, kurse me 700 kWh paguani 5 950 lekë [1]: 50 kWh më pak kursejnë 1 175 lekë, pra 23,5 lekë për kWh (llogaritja jonë). Në muajt kur panelet ju mbajnë nën prag, kursimi është më i madh se tarifa."
         },
         {
           "type": "p",
-          "text": "Panelet humbasin pak fuqi me kalimin e viteve; mediana e normave të matura në literaturën shkencore është 0,5% në vit [10]. Me këtë normë, prodhimi mesatar gjatë 25 viteve është rreth 94% e prodhimit të vitit të parë (llogaritje jona)."
+          "text": "Panelet humbasin pak fuqi me kalimin e viteve; mediana e normave të matura në literaturën shkencore është 0,5% në vit [10]. Me këtë normë, prodhimi mesatar gjatë 25 viteve është rreth 94% e prodhimit të vitit të parë (llogaritja jonë)."
         }
       ]
     },
@@ -149,10 +149,10 @@
           "items": [
             "Madhësia. Udhëzimi 3/2019 e lidh madhësinë me konsumin vjetor të dy viteve të fundit dhe OSHEE-ja mund ta shkëpusë një impiant të projektuar për të prodhuar më shumë se konsumi vjetor [7]. Për sa kohë teprica nuk paguhet, një sistem më i madh se nevoja juaj nuk sjell kursim shtesë.",
             "Qyteti. 1 kWp prodhon në vit nga 1 358 kWh në Kukës [13] deri në 1 521 kWh në Fier [12]. Shihni shifrat për [Tiranën](/energji-diellore/tirane), [Durrësin](/energji-diellore/durres) dhe qytetet e tjera.",
-            "Çatia. Në Tiranë, panelet e vendosura ngjitur me një çati me pjerrësi 30° prodhojnë rreth 4% më pak se panelet e ajrosura nga pas [14] [15] (llogaritje jona). Në tarracë, panelet me pjerrësi 10°, të kthyera nga lindja dhe nga perëndimi, prodhojnë rreth 16% më pak për kWp se panelet me pjerrësinë më të mirë [3] [16] [17] (llogaritje jona).",
+            "Çatia. Në Tiranë, panelet e vendosura ngjitur me një çati me pjerrësi 30° prodhojnë rreth 4% më pak se panelet e ajrosura nga pas [14][15] (llogaritja jonë). Në tarracë, panelet me pjerrësi 10°, të kthyera nga lindja dhe nga perëndimi, prodhojnë rreth 16% më pak për kWp se panelet me pjerrësinë më të mirë [3][16][17] (llogaritja jonë).",
             "Bateria. E rrit koston, por ju lejon të përdorni në mbrëmje energjinë që përndryshe do t’i kalonte rrjetit. Kalkulatori supozon 80% vetëkonsum me bateri dhe 45% pa bateri; edhe këto janë supozime, jo matje.",
             "Kursi i këmbimit. Çmimet e referencës në këtë artikull janë në euro, prandaj kostoja në lekë ndryshon sipas kursit [6].",
-            "Kategoria e klientit. Një biznes i lidhur në tensionin 0,4 kV paguan 14 lekë/kWh pa TVSH [1] dhe zakonisht e zbret TVSH-në; nëse e përdor vetë gjithë prodhimin, me koston italiane 1 kWp në Tiranë shlyhet për rreth 5,4–7,2 vjet (llogaritje jona)."
+            "Kategoria e klientit. Një biznes i lidhur në tensionin 0,4 kV paguan 14 lekë/kWh pa TVSH [1] dhe zakonisht e zbret TVSH-në; nëse e përdor vetë gjithë prodhimin, me koston italiane 1 kWp në Tiranë shlyhet për rreth 5,4–7,2 vjet (llogaritja jonë)."
           ]
         }
       ]
@@ -185,7 +185,7 @@
   "faq": [
     {
       "q": "Sa kushton një sistem diellor 5 kWp për shtëpi?",
-      "a": "Për Shqipërinë nuk kemi gjetur një çmim publik të verifikuar. Me intervalin italian të vitit 2024, 1 200–1 600 € për kWp, një sistem 5 kWp pa bateri do të kushtonte rreth 6 000–8 000 €, pra rreth 543 800–725 100 lekë me kursin 90,64 lekë për euro (llogaritje jona). Çmimin real e jep një ofertë për çatinë tuaj."
+      "a": "Për Shqipërinë nuk kemi gjetur një çmim publik të verifikuar. Me intervalin italian të vitit 2024, 1 200–1 600 € për kWp, një sistem 5 kWp pa bateri do të kushtonte rreth 6 000–8 000 €, pra rreth 543 800–725 100 lekë me kursin 90,64 lekë për euro (llogaritja jonë). Çmimin real e jep një ofertë për çatinë tuaj."
     },
     {
       "q": "Për sa vite shlyhet një sistem diellor në Shqipëri?",

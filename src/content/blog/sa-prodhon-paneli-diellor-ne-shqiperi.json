@@ -14,7 +14,7 @@
     "orientimi i paneleve diellore"
   ],
   "publishedAt": "2026-11-29",
-  "lede": "Në Shqipëri, një sistem fotovoltaik me fuqi 1 kWp, i vendosur me pjerrësi optimale dhe i kthyer nga jugu, prodhon rreth 1 360 deri në 1 520 kWh energji elektrike në vit, sipas qytetit [1]. Fieri dhe Durrësi kanë prodhimin më të lartë, ndërsa Kukësi dhe Korça më të ulëtin. Në korrik një panel prodhon rreth dy deri në dy herë e gjysmë më shumë se në dhjetor, sipas qytetit (llogaritja jonë nga të dhënat e PVGIS-it). Në Tiranë, një tarracë me panele të kthyera nga lindja dhe nga perëndimi prodhon rreth 16 % më pak se vendosja optimale (llogaritja jonë).",
+  "lede": "Në Shqipëri, një sistem fotovoltaik me fuqi 1 kWp, i vendosur me pjerrësi optimale dhe i kthyer nga jugu, prodhon rreth 1 360 deri në 1 520 kWh energji elektrike në vit, sipas qytetit [1]. Fieri dhe Durrësi kanë prodhimin më të lartë, ndërsa Kukësi dhe Korça më të ulëtin. Në korrik një panel prodhon rreth dy deri në dy herë e gjysmë më shumë se në dhjetor, sipas qytetit (llogaritja jonë nga të dhënat e PVGIS-it). Në Tiranë, një tarracë me panele të kthyera nga lindja dhe nga perëndimi prodhon rreth 16% më pak se vendosja optimale (llogaritja jonë).",
   "sections": [
     {
       "id": "cfare-do-te-thote-kwh-per-kwp",
@@ -30,12 +30,12 @@
         },
         {
           "type": "p",
-          "text": "Shifrat në këtë artikull vijnë nga PVGIS 5.3, mjeti i Qendrës së Përbashkët Kërkimore (JRC) të Komisionit Evropian. U përdorën të dhënat satelitore të rrezatimit për vitet 2005–2023 dhe një humbje totale e sistemit prej 14 % [1]. Sipas manualit të PVGIS-it, këto 14 % përfshijnë humbjet në kabllo, në inverter dhe nga papastërtia mbi panelet [2]."
+          "text": "Shifrat në këtë artikull vijnë nga PVGIS 5.3, mjeti i Qendrës së Përbashkët Kërkimore (JRC) të Komisionit Evropian. U përdorën të dhënat satelitore të rrezatimit për vitet 2005–2023 dhe një humbje totale e sistemit prej 14% [1]. Sipas manualit të PVGIS-it, këto 14% përfshijnë humbjet në kabllo, në inverter dhe nga papastërtia mbi panelet [2]."
         },
         {
           "type": "note",
           "kind": "assumption",
-          "text": "PVGIS-i nuk e merr parasysh plakjen e paneleve. Manuali thotë se prodhimi mesatar gjatë jetës së sistemit është disa për qind më i ulët se në vitet e para [2]. Në literaturë, mediana e degradimit të matur është rreth 0,5 % në vit [4]. Prodhimi i një viti të caktuar ndryshon gjithashtu sipas motit: devijimi standard nga një vit në tjetrin është rreth 52–66 kWh/kWp, pra afërsisht 4 % e prodhimit vjetor (llogaritja jonë) [1]."
+          "text": "PVGIS-i nuk e merr parasysh plakjen e paneleve. Manuali thotë se prodhimi mesatar gjatë jetës së sistemit është disa përqind më i ulët se në vitet e para [2]. Në literaturë, mediana e degradimit të matur është rreth 0,5% në vit [4]. Prodhimi i një viti të caktuar ndryshon gjithashtu sipas motit: devijimi standard nga një vit në tjetrin është rreth 52–66 kWh/kWp, pra afërsisht 4% e prodhimit vjetor (llogaritja jonë) [1]."
         }
       ]
     },
@@ -49,7 +49,7 @@
         },
         {
           "type": "table",
-          "caption": "Prodhimi i 1 kWp me pjerrësi optimale, PVGIS 5.3, humbje 14 % (kWh për kWp) [1]",
+          "caption": "Prodhimi i 1 kWp me pjerrësi optimale, PVGIS 5.3, humbje 14% (kWh për kWp) [1]",
           "head": ["Qyteti", "Në vit", "Dhjetor", "Korrik"],
           "rows": [
             ["Fier", "1 521", "85,7", "166,6"],
@@ -85,26 +85,26 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Në një çati të pjerrët të kthyer nga jugu humbja është e vogël ose zero, ndërsa në një tarracë me panele të kthyera nga lindja dhe nga perëndimi humbet rreth 16 % e prodhimit vjetor. Këto shifra vlejnë për Tiranën, ku u bënë llogaritjet për disa lloje çatish [1]."
+          "text": "Në një çati të pjerrët të kthyer nga jugu humbja është e vogël ose zero, ndërsa në një tarracë me panele të kthyera nga lindja dhe nga perëndimi humbet rreth 16% e prodhimit vjetor. Këto shifra vlejnë për Tiranën, ku u bënë llogaritjet për disa lloje çatish [1]."
         },
         {
           "type": "table",
           "caption": "Tiranë: prodhimi vjetor sipas llojit të çatisë (kWh për kWp) [1]; përqindja kundrejt vendosjes optimale është llogaritje e jona",
           "head": ["Vendosja", "Në vit", "Kundrejt optimales"],
           "rows": [
-            ["Optimale, 36°, pothuajse nga jugu", "1 435", "100 %"],
-            ["Çati e pjerrët 30°, nga jugu, me ajrim nga pas", "1 429", "99,5 %"],
-            ["Çati e pjerrët 30°, nga jugu, panele ngjitur me çatinë", "1 369", "95,4 %"],
-            ["Tarracë 10°, nga jugu", "1 321", "92,1 %"],
-            ["Horizontale, 0°", "1 220", "85,0 %"],
-            ["Tarracë 10°, lindje-perëndim (mesatare)", "1 209", "84,2 %"]
+            ["Optimale, 36°, pothuajse nga jugu", "1 435", "100%"],
+            ["Çati e pjerrët 30°, nga jugu, me ajrim nga pas", "1 429", "99,5%"],
+            ["Çati e pjerrët 30°, nga jugu, panele ngjitur me çatinë", "1 369", "95,4%"],
+            ["Tarracë 10°, nga jugu", "1 321", "92,1%"],
+            ["Horizontale, 0°", "1 220", "85,0%"],
+            ["Tarracë 10°, lindje-perëndim (mesatare)", "1 209", "84,2%"]
           ]
         },
         {
           "type": "ul",
           "items": [
             "Me drejtim nga jugu, pjerrësitë nga 30° deri në 36° japin pothuajse të njëjtin prodhim [1].",
-            "Kur panelet janë ngjitur me çatinë dhe nuk ajrosen nga pas, ato nxehen më shumë dhe prodhojnë më pak. Sipas manualit të PVGIS-it, ato mund të nxehen deri në 15 °C më shumë [2]; në Tiranë kjo do të thotë rreth 4,2 % më pak prodhim (llogaritja jonë) [1].",
+            "Kur panelet janë ngjitur me çatinë dhe nuk ajrosen nga pas, ato nxehen më shumë dhe prodhojnë më pak. Sipas manualit të PVGIS-it, ato mund të nxehen deri në 15 °C më shumë [2]; në Tiranë kjo do të thotë rreth 4,2% më pak prodhim (llogaritja jonë) [1].",
             "Panelet e kthyera nga lindja dhe nga perëndimi prodhojnë më pak gjatë vitit, por e shpërndajnë prodhimin më shumë në mëngjes dhe pasdite."
           ]
         },
@@ -125,7 +125,7 @@
         },
         {
           "type": "p",
-          "text": "Në Tiranë, muajt nga prilli deri në shtator japin rreth 852 kWh nga 1 435 kWh gjithsej në vit, pra rreth 59 % të prodhimit vjetor. Vetëm qershori, korriku dhe gushti japin rreth 32 %, ndërsa dhjetori, janari dhe shkurti rreth 18 % (llogaritja jonë sipas të dhënave mujore të PVGIS-it) [1]."
+          "text": "Në Tiranë, muajt nga prilli deri në shtator japin rreth 852 kWh nga 1 435 kWh gjithsej në vit, pra rreth 59% të prodhimit vjetor. Vetëm qershori, korriku dhe gushti japin rreth 32%, ndërsa dhjetori, janari dhe shkurti rreth 18% (llogaritja jonë sipas të dhënave mujore të PVGIS-it) [1]."
         },
         {
           "type": "ul",
@@ -162,7 +162,7 @@
         {
           "type": "note",
           "kind": "assumption",
-          "text": "Shembull me supozime: një familje që konsumon 300 kWh në muaj, pra 3 600 kWh në vit. Në Tiranë, me pjerrësi optimale, asaj i duhen rreth 3 600 / 1 435 ≈ 2,5 kWp. Me panele 485 W, kjo i përgjigjet rreth 5 panele, gjithsej 2,43 kWp, që prodhojnë rreth 3 480 kWh në vit (llogaritja jonë). Mos e kaloni konsumin vjetor: sipas Udhëzimit nr. 3/2019, OSHEE mund ta shkëpusë një impiant të projektuar për të prodhuar më shumë se konsumi vjetor [3]. Konsumi prej 300 kWh në muaj është vetëm shembull, jo mesatare zyrtare."
+          "text": "Shembull me supozime: një familje që konsumon 300 kWh në muaj, pra 3 600 kWh në vit. Në Tiranë, me pjerrësi optimale, asaj i duhen rreth 3 600 / 1 435 ≈ 2,5 kWp. Me panele 485 W, kjo i përgjigjet rreth 5 paneleve, gjithsej 2,43 kWp, që prodhojnë rreth 3 480 kWh në vit (llogaritja jonë). Mos e kaloni konsumin vjetor: sipas Udhëzimit nr. 3/2019, OSHEE mund ta shkëpusë një impiant të projektuar për të prodhuar më shumë se konsumi vjetor [3]. Konsumi prej 300 kWh në muaj është vetëm shembull, jo mesatare zyrtare."
         },
         {
           "type": "p",
@@ -170,7 +170,7 @@
         },
         {
           "type": "p",
-          "text": "Për një përgjigje më të saktë, provoni [pyetësorin për zgjedhjen e sistemit](/cili-sistem) ose [kërkoni ofertë](/kerko-oferte): instaluesi duhet t'i kontrollojë në vend çatinë, hijet dhe lidhjen me rrjetin."
+          "text": "Për një përgjigje më të saktë, provoni [pyetësorin për zgjedhjen e sistemit](/cili-sistem) ose [kërkoni ofertë](/kerko-oferte): instaluesi duhet t’i kontrollojë në vend çatinë, hijet dhe lidhjen me rrjetin."
         }
       ]
     }
@@ -182,11 +182,11 @@
     },
     {
       "q": "Sa prodhojnë panelet diellore në dimër?",
-      "a": "Në dhjetor, 1 kWp prodhon rreth 64 deri në 86 kWh, sipas qytetit, pra rreth 40 deri në 52 % të prodhimit të korrikut (llogaritja jonë). Në Tiranë, dhjetori, janari dhe shkurti japin së bashku rreth 18 % të prodhimit vjetor."
+      "a": "Në dhjetor, 1 kWp prodhon rreth 64 deri në 86 kWh, sipas qytetit, pra rreth 40 deri në 52% të prodhimit të korrikut (llogaritja jonë). Në Tiranë, dhjetori, janari dhe shkurti japin së bashku rreth 18% të prodhimit vjetor."
     },
     {
       "q": "A prodhojnë panelet në tarracë më pak sesa në një çati të pjerrët?",
-      "a": "Po, nëse vendosen me pjerrësi të vogël. Në Tiranë, panelet 10° nga jugu prodhojnë rreth 92 % të prodhimit optimal, ndërsa panelet 10° lindje-perëndim rreth 84 %."
+      "a": "Po, nëse vendosen me pjerrësi të vogël. Në Tiranë, panelet 10° nga jugu prodhojnë rreth 92% të prodhimit optimal, ndërsa panelet 10° lindje-perëndim rreth 84%."
     },
     {
       "q": "Sa panele diellore duhen për një shtëpi?",

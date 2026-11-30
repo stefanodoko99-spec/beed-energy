@@ -61,7 +61,7 @@
           "head": ["Modeli", "Lloji", "Vlerat e deklaruara", "Gazi ftohës"],
           "rows": [
             ["Daikin Altherma 3 R, 6 kW", "ajër–ujë", "COP 4,85 (A7/W35); SCOP 4,47 dhe klasa A+++ me ujë 35 °C [1]", "R32 [1]"],
-            ["Vaillant aroTHERM plus VWL 75/6", "ajër–ujë", "COP 4,80 (A7/W35) [2]; gama aroTHERM plus deklarohet A+++ me ujë 35 °C [3]; ky model: klasa A++ dhe efikasitet sezonal 133 % me ujë 55 °C në klimë mesatare [15]", "R290 [3]"],
+            ["Vaillant aroTHERM plus VWL 75/6", "ajër–ujë", "COP 4,80 (A7/W35) [2]; gama aroTHERM plus deklarohet A+++ me ujë 35 °C [3]; ky model: klasa A++ dhe efikasitet sezonal 133% me ujë 55 °C në klimë mesatare [15]", "R290 [3]"],
             ["Daikin Perfera FTXM35A", "ajër–ajër (kondicioner)", "SEER 9,25, SCOP 5,20, klasa A+++ [6]", "R32 [6]"],
             ["Gree Pular GWH12AGB-K6DNA1A", "ajër–ajër (kondicioner)", "SEER 6,1 (A++), SCOP 4,0 (A+) [7]", "R32 [7]"]
           ]
@@ -104,7 +104,7 @@
         {
           "type": "note",
           "kind": "assumption",
-          "text": "Shifra 6 000 kWh është vetëm një shembull, jo mesatarja për Shqipërinë. Nevoja e vërtetë varet nga sipërfaqja, izolimi dhe zona ku ndodhet shtëpia, ndërsa SCOP-i i deklaruar nuk garanton të njëjtin rezultat në shtëpinë tuaj. Sipas njoftimit të ERE-s për vitin 2025, tarifat 8,5 dhe 9,5 lekë/kWh janë pa TVSH; për vitin 2026 nuk e kemi konfirmuar, por nëse vlen e njëjta gjë, me TVSH 20 % shifrat e mësipërme rriten rreth 20 % (llogaritja jonë)."
+          "text": "Shifra 6 000 kWh është vetëm një shembull, jo mesatarja për Shqipërinë. Nevoja e vërtetë varet nga sipërfaqja, izolimi dhe zona ku ndodhet shtëpia, ndërsa SCOP-i i deklaruar nuk garanton të njëjtin rezultat në shtëpinë tuaj. Sipas njoftimit të ERE-s për vitin 2025, tarifat 8,5 dhe 9,5 lekë/kWh janë pa TVSH; për vitin 2026 nuk e kemi konfirmuar, por nëse vlen e njëjta gjë, me TVSH 20% shifrat e mësipërme rriten rreth 20% (llogaritja jonë)."
         },
         {
           "type": "note",
@@ -146,7 +146,7 @@
     },
     {
       "id": "cfare-te-kontrolloni",
-      "h2": "Çfarë të kontrolloni para se të blini",
+      "h2": "Çfarë të kontrolloni para se të blini?",
       "blocks": [
         {
           "type": "p",

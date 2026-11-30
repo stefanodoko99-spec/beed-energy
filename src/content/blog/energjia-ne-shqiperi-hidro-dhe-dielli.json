@@ -50,7 +50,7 @@
         },
         {
           "type": "table",
-          "caption": "Prodhimi vendas dhe shkëmbimet me jashtë, në GWh. Burimi: ERE, raporti vjetor 2025, tabela 10 [2]. Kolona „Importi neto“ është llogaritje jona (import minus eksport); një shifër negative do të thotë eksport neto. Për vitin 2025 ERE-ja jep 877 GWh.",
+          "caption": "Prodhimi vendas dhe shkëmbimet me jashtë, në GWh. Burimi: ERE, raporti vjetor 2025, tabela 10 [2]. Kolona “Importi neto” është llogaritja jonë (import minus eksport); një shifër negative do të thotë eksport neto. Për vitin 2025 ERE-ja jep 877 GWh.",
           "head": ["Viti", "Prodhimi vendas", "Importi", "Eksporti", "Importi neto"],
           "rows": [
             ["2017 (i thatë)", "4 174", "3 403", "488", "+2 915"],
@@ -139,7 +139,7 @@
           "type": "ul",
           "items": [
             "Tarifat për vitin 2026: familjet që konsumojnë deri në 700 kWh në muaj paguajnë 8,5 lekë/kWh; mbi këtë kufi, 9,5 lekë/kWh për gjithë konsumin e muajit. Tarifat i miraton ERE-ja me vendim [6].",
-            "Çdo kWh që prodhoni dhe e përdorni në çast është një kWh që nuk e blini nga rrjeti. Për familjet që e kalojnë pak kufirin prej 700 kWh në muaj, prodhimi vetjak mund t'i ndihmojë të qëndrojnë nën këtë kufi, por nuk e kemi verifikuar si e zbaton OSSH-ja kufirin te vetëprodhuesit.",
+            "Çdo kWh që prodhoni dhe e përdorni në çast është një kWh që nuk e blini nga rrjeti. Për familjet që e kalojnë pak kufirin prej 700 kWh në muaj, prodhimi vetjak mund t’i ndihmojë të qëndrojnë nën këtë kufi, por nuk e kemi verifikuar si e zbaton OSSH-ja kufirin te vetëprodhuesit.",
             "Teprica: Udhëzimi 3/2019 (pika 17) e kalonte tepricën mujore te furnizuesi pa pagesë, derisa të miratohej një metodologji çmimi [7]. Sipas pv magazine, rregullat e nxjerra në maj 2026 caktojnë procedurën e kompensimit me faturim neto, por nuk kemi gjetur ende një çmim të publikuar në lekë/kWh për energjinë që i jepni rrjetit; këto rregulla nuk i kemi lexuar vetë [8].",
             "Lidhja me rrjetin: nevojiten një matës dypalësh dhe një matës prodhimi, me shpenzimet e klientit, dhe OSSH-ja përgjigjet brenda 30 ditëve të punës [7]. Nëse rregullat e majit 2026 e kanë ndryshuar këtë procedurë, nuk e kemi verifikuar: pyesni OSSH-në."
           ]
@@ -156,7 +156,7 @@
         {
           "type": "note",
           "kind": "assumption",
-          "text": "Njoftimi i ERE-s i 8 janarit 2025 i jepte çmimet 8,5 dhe 9,5 lekë/kWh „pa TVSH“; tabela e vitit 2026 i përsërit pa e thënë, prandaj supozojmë të njëjtën bazë (me TVSH 20%: 10,2 dhe 11,4 lekë/kWh, llogaritje jonë). Kontrollojeni në një faturë të OSHEE-së. Gjithashtu nuk është e qartë nëse në praktikë bilanci bëhet çdo muaj apo çdo vit: Udhëzimi 3/2019 flet për bilanc mujor, ndërsa Ligji 24/2023 për bilanc vjetor [4][7]."
+          "text": "Njoftimi i ERE-s i 8 janarit 2025 i jepte çmimet 8,5 dhe 9,5 lekë/kWh “pa TVSH”; tabela e vitit 2026 i përsërit pa e thënë, prandaj supozojmë të njëjtën bazë (me TVSH 20%: 10,2 dhe 11,4 lekë/kWh, llogaritja jonë). Kontrollojeni në një faturë të OSHEE-së. Gjithashtu nuk është e qartë nëse në praktikë bilanci bëhet çdo muaj apo çdo vit: Udhëzimi 3/2019 flet për bilanc mujor, ndërsa Ligji 24/2023 për bilanc vjetor [4][7]."
         }
       ]
     },
@@ -182,7 +182,7 @@
   ],
   "faq": [
     {
-      "q": "Sa për qind e energjisë elektrike në Shqipëri vjen nga hidrocentralet?",
+      "q": "Sa përqind e energjisë elektrike në Shqipëri vjen nga hidrocentralet?",
       "a": "Sipas INSTAT-it, në vitin 2025, 86,8% e energjisë elektrike të prodhuar në Shqipëri erdhi nga hidrocentralet dhe 13,2% nga burime të tjera të rinovueshme, kryesisht nga dielli. Në vitin 2024 pesha e hidrocentraleve ishte 93,5%."
     },
     {
