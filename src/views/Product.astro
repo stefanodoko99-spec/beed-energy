@@ -20,6 +20,8 @@ import { ANY_PRICE_TARGET } from '../lib/mail-templates';
 import { worksWith } from '../lib/compat-products';
 import { COMPAT_METHOD } from '../content/battery-compat';
 import { tc } from '../i18n/compat';
+import { brandSlug } from '../lib/brands';
+import { tb } from '../i18n/brands';
 import { attributes, categoryById, offersFor, priceHistory, productCardsByIds, productImages, productSpecs, related } from '../lib/catalog';
 import { readCompare } from '../lib/basket';
 import { date, href, type Lang } from '../lib/i18n';
@@ -84,6 +86,8 @@ const history = await priceHistory(p.id, 90);
 // A line needs two days at least (finding 28): until then only the price alert shows.
 const showHistory = priced && history.length >= 2;
 const rel = await related(p, 4);
+// the brand's own page (/markat/:slug): linked from the title block and under the related products
+const brandHref = brandSlug(p.brand ?? '') ? href(lang, 'brand', { slug: brandSlug(p.brand) }) : null;
 // Verified reviews (lib/reviews.ts): only from delivered orders, shown once approved.
 const reviews = await productReviews(p.id);
 const rv = tx(lang).reviews;
@@ -314,7 +318,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
         </div>
 
         <TitleBlock class="product__tb" items={[
-          { label: P.brand, value: p.brand, noTranslate: true },
+          { label: P.brand, value: p.brand, noTranslate: true, href: brandHref ?? undefined },
           { label: P.model, value: p.model, noTranslate: true },
           { label: P.drawingNo, value: dno },
           { label: P.dims, value: dims.some(Boolean) ? dims.map((v) => (v ? num(v, 0, lang) : '—')).join(' × ') : null },
@@ -486,7 +490,11 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
         <ul class="results results--wide" role="list">
           {rel.map((r) => <li><ProductCard p={r} lang={lang} category={cat.slug_en} unitLabel={unitLabel} attrs={attrs} compared={compared.has(r.id)} /></li>)}
         </ul>
+        {brandHref && <p class="product__brand-more"><a class="link-arrow" href={brandHref}><span>{tb(lang).moreFrom(p.brand)}</span><span class="arrow" aria-hidden="true">→</span></a></p>}
       </section>
+    )}
+    {rel.length === 0 && brandHref && (
+      <p class="wrap product__brand-more"><a class="link-arrow" href={brandHref}><span>{tb(lang).moreFrom(p.brand)}</span><span class="arrow" aria-hidden="true">→</span></a></p>
     )}
 
     <ReadMore lang={lang} categories={[cat.slug_en]} class="wrap product__section" id="product-read-h" />
