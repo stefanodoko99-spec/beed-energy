@@ -58,9 +58,11 @@ export function calcResultsHtml(o: CalcOutput, lang: Lang): string {
     { k: t.yearly, v: `${num(o.annualKwh, 0, lang)} kWh`, n: t.perKwp(num(o.city.yield, 0, lang)) },
     // The share follows the kit (src/lib/solar.ts): "with a battery" only when the kit has one.
     { k: t.selfUse, v: `${pct}%`, n: t.selfUseNote(o.kit.some((k) => k.role === 'battery')) },
-    { k: t.saving, v: o.annualSaving === null ? '—' : lekLong(o.annualSaving, lang), n: o.annualSaving === null ? t.noSaving : t.savingNote, hot: true },
+    // (the tiles are set in Geist Mono, which has a narrow U+202F, so the digit groups go back to it below, to fit two columns)
+    // the money tiles may break only before the currency word ('515 890' / 'lekë'), never inside it
+    { k: t.saving, v: o.annualSaving === null ? '—' : lekLong(o.annualSaving, lang).replace(/\u00a0(?=\p{L}+$)/u, ' '), n: o.annualSaving === null ? t.noSaving : t.savingNote, hot: true },
     { k: t.payback, v: o.paybackYears === null ? '—' : t.years(num(o.paybackYears, 1, lang)), n: t.paybackNote },
-    { k: t.lifetime, v: o.lifetimeSaving === null ? '—' : lekLong(o.lifetimeSaving, lang), n: t.lifetimeNote },
+    { k: t.lifetime, v: o.lifetimeSaving === null ? '—' : lekLong(o.lifetimeSaving, lang).replace(/\u00a0(?=\p{L}+$)/u, ' '), n: t.lifetimeNote },
   ];
 
   let notes = '';
@@ -97,8 +99,8 @@ export function calcResultsHtml(o: CalcOutput, lang: Lang): string {
   }
 
   return `
-  <div class="calc-res__head"><h2 class="title" id="res-h">${esc(t.result)}</h2><p class="eyebrow">${esc(t.forCity(cityName))} · ${num(o.kwhMonth, 0, lang)} kWh / ${lang === 'sq' ? 'muaj' : 'month'}</p></div>
-  <dl class="calc-figs">${figs.map((f) => `<div class="calc-fig${f.hot ? ' is-hot' : ''}"><dt class="eyebrow">${esc(f.k)}</dt><dd class="calc-fig__v">${f.v}</dd><dd class="calc-fig__n">${esc(f.n)}</dd></div>`).join('')}</dl>
+  <div class="calc-res__head"><h2 class="title" id="res-h">${esc(t.result)}</h2><p class="eyebrow">${esc(t.forCity(cityName))} · ${num(o.kwhMonth, 0, lang)} <span class="unit">kWh</span> / ${lang === 'sq' ? 'muaj' : 'month'}</p></div>
+  <dl class="calc-figs">${figs.map((f) => `<div class="calc-fig${f.hot ? ' is-hot' : ''}"><dt class="eyebrow">${esc(f.k)}</dt><dd class="calc-fig__v">${f.v.replace(/\u00a0(?=\d)/g, '\u202f')}</dd><dd class="calc-fig__n">${esc(f.n)}</dd></div>`).join('')}</dl>
   <div class="calc-notes">${notes}</div>
   <section class="calc-chart" aria-labelledby="chart-h"><h3 class="eyebrow" id="chart-h">${esc(t.chart)}</h3>${chart(o, lang)}
     <details class="calc-chart__table"><summary>${esc(t.table)}</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">${esc(t.month)}</th><th scope="col" class="num">${esc(t.produced)}</th><th scope="col" class="num">${esc(t.consumption)}</th></tr></thead><tbody>${rows}</tbody></table></div></details>

@@ -3,7 +3,8 @@
 import type { Lang } from './i18n';
 
 const NBSP = ' ';
-const THIN = ' ';
+// U+00A0, not U+202F: Plus Jakarta Sans has no glyph for the narrow one, so the fallback font drew '14350'
+const THIN = ' ';
 
 export const VAT_RATE = 0.2;
 
