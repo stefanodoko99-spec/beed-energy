@@ -250,6 +250,8 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 /* ---------- numbers: each figure is a dimension line, ticks at both ends, the value written on it ---------- */
 .numbers__wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem var(--gutter); }
 .numbers__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+/* English 'Why now.' at a size that keeps both words on one line in the 4-column head (Albanian is untouched) */
+html[lang="en"] .numbers__head .title--xl { font-size: clamp(2.75rem, 1rem + 5.2vw, 6.5rem); }
 .numbers__list { --dim-in: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); grid-column: 5 / -1; list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(3rem, 2rem + 3vw, 5.5rem); }
 .numbers__item { display: grid; gap: 0.75rem; }
 .dim { position: relative; padding: 0 var(--dim-in) 0.7rem; }
@@ -268,6 +270,8 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 
 /* ---------- calculator teaser ---------- */
 .calc-teaser { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 3rem var(--gutter); align-items: start; }
+/* English 'What would your roof make?' in two lines like its Albanian twin, not three with 'make?' alone */
+html[lang="en"] .calc-teaser .title--xl { font-size: clamp(2.75rem, 1.2rem + 4.4vw, 5.5rem); }
 .calc-teaser__copy { display: grid; gap: 1.25rem; justify-items: start; position: sticky; top: calc(var(--header-h) + 2rem); }
 /* one column (the grid wraps under ~860 px): a sticky copy block would ride over the city table below it */
 @media (max-width: 900px) { .calc-teaser__copy { position: static; } }

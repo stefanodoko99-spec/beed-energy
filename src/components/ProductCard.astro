@@ -8,6 +8,7 @@ import { price, unitPrice } from '../lib/shop-data';
 import { energyCity, energyLine, type EnergyLine } from '../lib/energy-line';
 import { ts } from '../i18n/shop';
 import { singleSeller } from '../lib/trust';
+import { keepUnits } from '../lib/nobreak';
 interface Props {
   p: ProductCard;
   lang: Lang;
@@ -51,7 +52,7 @@ const solo = await singleSeller();
   </div>
   <div class="pcard__body">
     <p class="pcard__brand" translate="no">{p.brand}</p>
-    <H class="pcard__name"><a href={link}>{name}</a></H>
+    <H class="pcard__name"><a href={link}>{keepUnits(name)}</a></H>
     {highlights.length > 0 && (
       <ul class="pcard__specs" role="list">
         {highlights.map((h) => <li class="tag">{h}</li>)}

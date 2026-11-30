@@ -472,7 +472,7 @@ export function formatSpec(a: Attr, v: SpecValue, lang: Lang, en?: string | null
   if (a.type === 'number' && typeof v === 'number') {
     const d = a.decimals ?? (Number.isInteger(v) ? 0 : 1);
     const u = specUnit(a, lang, v);
-    return `${num(v, d, lang)}${u ? ' ' + u : ''}`;
+    return `${num(v, d, lang)}${u ? (u === '%' && lang === 'en' ? u : ' ' + u) : ''}`;
   }
   const text = typeof v !== 'string' ? String(v) : lang === 'sq' ? specTextSq(v) : en || specTextEn(v);
   const u = specUnit(a, lang);

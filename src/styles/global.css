@@ -578,6 +578,7 @@ html[data-motion="off"] .js-reveal, html:not(.js) .js-reveal { opacity: 1 !impor
 .visually-hidden-focusable:not(:focus):not(:focus-within) { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* empty states: a soft white card with a small lemon sun disc on top, never a dashed placeholder box */
 .empty { border: 0; background: var(--card); box-shadow: var(--card-ring); border-radius: var(--radius-l); padding: clamp(2rem, 1rem + 4vw, 4rem); text-align: center; display: grid; gap: 1rem; justify-items: center; }
+.empty .title { text-wrap: balance; }
 .empty::before { content: ''; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: radial-gradient(circle, var(--sun) 0 30%, color-mix(in srgb, var(--sun) 25%, transparent) 31%); }
 
 /* ---------- micro-interactions (2026-10-28) ----------

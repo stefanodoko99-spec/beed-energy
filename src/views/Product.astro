@@ -15,6 +15,7 @@ import TitleBlock from '../components/TitleBlock.astro';
 import CompatPairBlock from '../components/CompatPairBlock.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import { trustInfo } from '../lib/trust';
+import { keepUnits } from '../lib/nobreak';
 import { tt } from '../i18n/trust';
 import { ANY_PRICE_TARGET } from '../lib/mail-templates';
 import { worksWith } from '../lib/compat-products';
@@ -111,8 +112,8 @@ const tBrand = squash(tBrand0) && squash(tModel).startsWith(squash(tBrand0)) ? '
 const prose = /,\s/.test(tModel) || (tModel.match(/(?<=^|\s)[a-zçë]{3,}(?=\s|$)/g) ?? []).length >= 2
   || P.metaTitleShort(tBrand, tModel).length + ' · BeeD Energy'.length > 65;
 const title = prose
-  ? fitTitle([P.metaTitle('', name), P.metaTitlePrice('', name), name])
-  : fitTitle([P.metaTitle(tBrand, tModel), P.metaTitlePrice(tBrand, tModel), P.metaTitleShort(tBrand, tModel), name]);
+  ? fitTitle(priced ? [P.metaTitle('', name), P.metaTitlePrice('', name), name] : [name])
+  : fitTitle(priced ? [P.metaTitle(tBrand, tModel), P.metaTitlePrice(tBrand, tModel), P.metaTitleShort(tBrand, tModel), name] : [P.metaTitleShort(tBrand, tModel), name]);
 const description = fitDesc(P.metaDesc(name, rows.length, lowPrice !== null ? priceLong(lowPrice, lang) : null));
 
 const origin = Astro.url.origin;
@@ -265,7 +266,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
       </figure>
 
       <div class="sheet__info">
-        <h1 id="product-title" class="title product__title">{name}</h1>
+        <h1 id="product-title" class="title product__title">{keepUnits(name)}</h1>
         {summary && <p class="lede product__summary">{summary}</p>}
 
         <div class="buybox" aria-labelledby="buybox-label">

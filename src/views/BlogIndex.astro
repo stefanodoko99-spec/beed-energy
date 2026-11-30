@@ -80,7 +80,7 @@ const jsonld = [
       <a class="bl-hero on-ink" href={postHref(first)} lang={postLang(first)}>
         <img class="bl-hero__img" src={sceneUrl('stage-house-1440.webp')} srcset={`${sceneUrl('stage-house-960.webp')} 960w, ${sceneUrl('stage-house-1440.webp')} 1440w, ${sceneUrl('stage-house-2048.webp')} 2048w`} sizes="(max-width: 900px) 100vw, 60vw" width="1440" height="810" alt="" fetchpriority="high" decoding="async" />
         <span class="bl-hero__body">
-          <span class="bl-meta"><span class="bl-pill bl-pill--sun">{first.tag}</span>{postLang(first) !== lang && <span class="bl-pill">SQ</span>}<span lang={lang}>{T.latest} · {date(`${first.publishedAt}T12:00:00Z`, lang)} · {T.read(minutes(first))}</span></span>
+          <span class="bl-meta"><span class="bl-pill bl-pill--sun">{first.tag}</span>{postLang(first) !== lang && <span class="bl-pill">SQ</span>}<span lang={lang}>{T.latest} · {date(`${first.publishedAt}T12:00:00Z`, lang)} · <span style="white-space:nowrap">{T.read(minutes(first))}</span></span></span>
           <span class="bl-hero__title">{first.title}</span>
           <span class="bl-hero__text">{plain(first.excerpt)}</span>
           <span class="btn bl-hero__cta" lang={lang}>{T.cta} <span class="arrow" aria-hidden="true">→</span></span>

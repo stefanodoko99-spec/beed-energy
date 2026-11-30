@@ -8,3 +8,11 @@ const ACRONYM_CASE = /(?<![A-Za-zËÇëç])([A-ZËÇ]{2,})-([a-zëç]{1,4})(?![A
 
 export const keepAcronyms = (text: string): string =>
   text.replace(ACRONYM_CASE, (_m, word: string, ending: string) => `${word}-${WORD_JOINER}${ending}`);
+
+// A product name from the database has a plain space between a number and its unit ("Trina Vertex N 650 W",
+// "hybrid inverter, 10 kW three-phase"), so a line could end on "650" with "W" on the next one. At render time that
+// space becomes a NO-BREAK SPACE. Only the displayed text uses this: meta, JSON-LD and aria strings keep the name as is.
+const NBSP = String.fromCharCode(0x00a0);
+const NUMBER_UNIT = /(\d)\s+(kWp|kWh|kW|Wp|W|V|Ah|A|mm|kg|lm|K)(?!\p{L})/gu;
+
+export const keepUnits = (text: string): string => text.replace(NUMBER_UNIT, `$1${NBSP}$2`);

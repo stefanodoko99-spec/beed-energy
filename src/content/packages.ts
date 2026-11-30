@@ -126,7 +126,7 @@ export const PACKAGES: SolarPackage[] = [
     id: 'home-5-battery',
     n: 2,
     nominalKwp: 5,
-    name: { sq: 'Shtëpi 5 kWp + bateri', en: 'Home 5 kWp + battery' },
+    name: { sq: 'Shtëpi 5 kWp + bateri', en: 'Home 5 kWp + battery' },
     summary: {
       sq: 'Panele, një inverter hibrid njëfazor dhe një bateri për një familje me rreth 600 kWh në muaj, që përdor shumë energji në mbrëmje.',
       en: 'Panels, a single-phase hybrid inverter and a battery for a household using about 600 kWh a month, much of it in the evening.',
@@ -145,7 +145,7 @@ export const PACKAGES: SolarPackage[] = [
     id: 'home-7-battery-3ph',
     n: 3,
     nominalKwp: 7,
-    name: { sq: 'Shtëpi 7 kWp + bateri, trefazor', en: 'Home 7 kWp + battery, three-phase' },
+    name: { sq: 'Shtëpi 7 kWp + bateri, trefazor', en: 'Home 7 kWp + battery, three-⁠phase' },
     summary: {
       sq: 'Panele, një inverter hibrid trefazor dhe një bateri për një familje me rreth 900 kWh në muaj, mbi kufirin ku e gjithë fatura e muajit llogaritet me 9,5 lekë/kWh.',
       en: 'Panels, a three-phase hybrid inverter and a battery for a household using about 900 kWh a month, above the cliff where the whole month is billed at 9.5 ALL/kWh.',
