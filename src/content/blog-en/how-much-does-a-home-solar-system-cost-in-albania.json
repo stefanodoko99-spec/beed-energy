@@ -24,12 +24,12 @@
       "blocks": [
         {
           "type": "p",
-          "text": "We have not found a published price for home systems in Albania, so the table below uses the Italian range of €1,200–1,600 per kWp [4] and the Bank of Albania’s official rate of 90.64 lekë to the euro on 22.10.2026 [6]. The figures are illustrations, not offers."
+          "text": "We have not found a published price for home systems in Albania, so the table below uses the Italian range of €1,200–1,600 per kWp [4] and the Bank of Albania’s official rate of 90.64 ALL to the euro on 22.10.2026 [6]. The figures are illustrations, not offers."
         },
         {
           "type": "table",
           "caption": "Illustrative cost of a system without a battery and its yearly production in Tirana (our calculation)",
-          "head": ["Size", "Cost at the Italian price", "In lekë", "Yearly production in Tirana", "Yearly use it suits"],
+          "head": ["Size", "Cost at the Italian price", "In ALL", "Yearly production in Tirana", "Yearly use it suits"],
           "rows": [
             ["3 kWp", "€3,600–4,800", "326,300–435,100 ALL", "about 4,306 kWh", "4,200 kWh"],
             ["5 kWp", "€6,000–8,000", "543,800–725,100 ALL", "about 7,177 kWh", "7,000 kWh"],
@@ -179,7 +179,7 @@
   "faq": [
     {
       "q": "How much does a 5 kWp home solar system cost?",
-      "a": "For Albania we have not found a verified public price. On the 2024 Italian range of €1,200–1,600 per kWp, a 5 kWp system without a battery would cost about €6,000–8,000, or about 543,800–725,100 ALL at 90.64 lekë to the euro (our calculation). An offer for your roof gives the real price."
+      "a": "For Albania we have not found a verified public price. On the 2024 Italian range of €1,200–1,600 per kWp, a 5 kWp system without a battery would cost about €6,000–8,000, or about 543,800–725,100 ALL at 90.64 ALL to the euro (our calculation). An offer for your roof gives the real price."
     },
     {
       "q": "How many years does a solar system take to pay back in Albania?",

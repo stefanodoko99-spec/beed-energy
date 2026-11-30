@@ -59,7 +59,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
           id: 'cmimet',
           title: '3. Çmimet',
           list: [
-            'Çmimet shfaqen vetëm në lekë dhe janë përfundimtare: përfshijnë TVSH-në 20% (për shitësit e regjistruar për TVSH).',
+            'Çmimet vendosen dhe paguhen në lekë (ALL) dhe janë përfundimtare: përfshijnë TVSH-në 20% (për shitësit e regjistruar për TVSH). Pamja në euro në krye të faqes është një konvertim i përafërt, vetëm për orientim.',
             'Kostoja e dërgesës shfaqet në shportë, për çdo shitës, para se të porosisni.',
             'Për produktet që shiten me sasi shfaqet edhe çmimi për njësi (për m², kg, Wp ose kWh).',
             'Çmimet sipas sasisë zbatohen automatikisht kur sasia arrin pragun e treguar nga shitësi.',
@@ -293,7 +293,7 @@ export const legal: Record<Lang, { terms: LegalDoc; privacy: LegalDoc; operator:
           id: 'cmimet',
           title: '3. Prices',
           list: [
-            'Prices are shown only in lekë and are final: they include 20% VAT (for VAT-registered sellers).',
+            'Prices are set and charged in lekë (ALL) and are final: they include 20% VAT (for VAT-registered sellers). The euro view in the header is an approximate conversion, for orientation only.',
             'The delivery cost is shown in the basket, per seller, before you order.',
             'Products sold by quantity also show a unit price (per m², kg, Wp or kWh).',
             'Volume prices apply automatically when the quantity reaches the seller’s threshold.',

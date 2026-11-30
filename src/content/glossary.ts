@@ -225,7 +225,7 @@ export const TERMS: Term[] = [
     term: { sq: 'Matja neto, faturimi neto dhe teprica', en: 'Net metering, net billing and surplus' },
     def: {
       sq: 'Teprica është energjia e paneleve që nuk e përdorni dhe nuk e ruani, pra shkon në rrjet. Te matja neto ajo zbritet në kWh nga energjia që merrni; te faturimi neto kompensohet sipas rregullave që miraton ERE-ja. Ligji 24/2023 parashikon faturimin neto, por sipas burimeve që kemi lexuar ende nuk ka një çmim të publikuar në lekë/kWh, ndaj kalkulatori ynë e llogarit tepricën me 0 lekë.',
-      en: 'The surplus is the solar energy you neither use nor store, so it flows into the grid. With net metering it is offset in kWh against the energy you take; with net billing it is compensated under rules approved by ERE. Law 24/2023 provides for net billing, but in the sources we have read no price in lekë/kWh has been published yet, so our calculator values the surplus at 0 lekë.',
+      en: 'The surplus is the solar energy you neither use nor store, so it flows into the grid. With net metering it is offset in kWh against the energy you take; with net billing it is compensated under rules approved by ERE. Law 24/2023 provides for net billing, but in the sources we have read no price in ALL/kWh has been published yet, so our calculator values the surplus at 0 ALL.',
     },
     links: [{ post: 'si-te-beheni-vetprodhues-energjie', sec: 'teprica' }, { post: 'tarifat-e-energjise-elektrike-2026', sec: 'teprica-ne-rrjet' }],
     see: ['self-producer', 'ere', 'payback'],
@@ -246,7 +246,7 @@ export const TERMS: Term[] = [
     term: { sq: 'ERE (Enti Rregullator i Energjisë)', en: 'ERE (Energy Regulatory Authority)' },
     def: {
       sq: 'Autoriteti që miraton tarifat e energjisë elektrike, licencon prodhuesit dhe miraton rregullat për kompensimin e tepricës së vetëprodhuesve. Për vitin 2026 (Vendimi nr. 322, datë 15.12.2025) familjet paguajnë 8,5 lekë/kWh deri në 700 kWh në muaj; kur e kalojnë këtë prag, i gjithë konsumi i muajit paguhet 9,5 lekë/kWh. Sipas ERE-s, rreth 87% e familjeve konsumojnë më pak se 700 kWh në muaj.',
-      en: 'The authority that approves electricity tariffs, licenses producers and approves the rules for compensating self-producers’ surplus. For 2026 (Decision no. 322 of 15 December 2025) households pay 8.5 lekë/kWh up to 700 kWh a month; above that threshold the whole month’s consumption is billed at 9.5 lekë/kWh. According to ERE, about 87% of households use less than 700 kWh a month.',
+      en: 'The authority that approves electricity tariffs, licenses producers and approves the rules for compensating self-producers’ surplus. For 2026 (Decision no. 322 of 15 December 2025) households pay 8.5 ALL/kWh up to 700 kWh a month; above that threshold the whole month’s consumption is billed at 9.5 ALL/kWh. According to ERE, about 87% of households use less than 700 kWh a month.',
     },
     links: [{ post: 'tarifat-e-energjise-elektrike-2026', sec: 'pragu-700-kwh' }, { route: 'calculator' }],
     see: ['net-metering', 'kwh'],
@@ -454,7 +454,7 @@ export const TERMS: Term[] = [
     term: { sq: 'Karikim me 7, 11 apo 22 kW', en: 'Charging at 7, 11 or 22 kW' },
     def: {
       sq: 'Fuqitë e zakonshme të karikimit AC në shtëpi. Me një fazë (230 V, 32 A) arrihen rreth 7,4 kW; 11 dhe 22 kW kërkojnë lidhje trefazore. Makina merr vetëm aq sa lejon karikuesi i saj i brendshëm. Sipas ERE-s, tarifa 22 lekë/kWh vlen për pikat e karikimit mbi 11 kW, jo për karikuesit shtëpiakë deri në 11 kW.',
-      en: 'The usual AC charging powers at home. One phase (230 V, 32 A) gives about 7.4 kW; 11 and 22 kW need a three-phase supply. The car only takes as much as its own on-board charger allows. According to ERE, the 22 lekë/kWh tariff applies to charging points above 11 kW, not to home chargers of up to 11 kW.',
+      en: 'The usual AC charging powers at home. One phase (230 V, 32 A) gives about 7.4 kW; 11 and 22 kW need a three-phase supply. The car only takes as much as its own on-board charger allows. According to ERE, the 22 ALL/kWh tariff applies to charging points above 11 kW, not to home chargers of up to 11 kW.',
     },
     links: [{ post: 'karikues-per-makine-elektrike-ne-shtepi', sec: 'sa-fuqi' }, { product: 'fronius-wattpilot-flex-home-22-c6' }],
     see: ['phases', 'type-2'],

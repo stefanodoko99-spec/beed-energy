@@ -105,7 +105,7 @@ const jsonld = {
         <label for="c-bill">{t.bill}</label>
         <div class="unit-input">
           <input class="input" id="c-bill" name="fatura" inputmode="numeric" autocomplete="off" value={input.bill} aria-describedby={['c-bill-h', errMsg('bill') ? 'c-bill-err' : ''].join(' ').trim()} aria-invalid={errMsg('bill') ? 'true' : undefined} autofocus={firstErr === 'bill' || undefined} />
-          <span class="unit-input__u" aria-hidden="true">{lang === 'sq' ? 'lekë' : 'lekë'}</span>
+          <span class="unit-input__u" aria-hidden="true">{lang === 'sq' ? 'lekë' : 'ALL'}</span>
         </div>
         <p class="hint" id="c-bill-h">{t.billHint}</p>
         {errMsg('bill') && <p class="error" id="c-bill-err">{errMsg('bill')}</p>}

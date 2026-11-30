@@ -409,7 +409,7 @@ export const GUIDE: GuideSection[] = [
         kind: 'assumption',
         text: {
           sq: 'Prandaj në kalkulator energjinë që tepron e llogarisim me 0 lekë. Energjia që përdorni vetë vlen sa tarifa që nuk e paguani më.',
-          en: 'So in the calculator we count surplus energy at 0 lekë. Energy you use yourself is worth the tariff you no longer pay.',
+          en: 'So in the calculator we count surplus energy at 0 ALL. Energy you use yourself is worth the tariff you no longer pay.',
         },
         source: instr('pika 17', 'point 17'),
       },
@@ -485,10 +485,10 @@ export const GUIDE: GuideSection[] = [
         source: ERE_TAR,
       },
       {
-        value: { sq: '23,5 lekë', en: '23.5 lekë' },
+        value: { sq: '23,5 lekë', en: '23.5 ALL/kWh' },
         text: {
           sq: 'kushton secila nga 50 kWh-të që e çojnë një familje nga 700 në 750 kWh: 5 950 lekë bëhen 7 125 lekë, pa TVSH.',
-          en: 'is what each of the 50 kWh that take a household from 700 to 750 kWh costs: 5,950 lekë become 7,125 lekë, excluding VAT.',
+          en: 'is what each of the 50 kWh that take a household from 700 to 750 kWh costs: the bill goes from 5,950 ALL to 7,125 ALL, excluding VAT.',
         },
         source: ERE_TAR,
         computed: true,
@@ -731,7 +731,7 @@ export const GUIDE: GuideSection[] = [
           },
           {
             sq: 'Sa vlen një bateri varet nga çmimi që merrni për tepricën. Derisa ky çmim të njihet, energjia që tepron dhe nuk ruhet e llogarisim me 0 lekë.',
-            en: 'What a battery is worth depends on the price you get for surplus. Until that price is known, we count surplus that is not stored at 0 lekë.',
+            en: 'What a battery is worth depends on the price you get for surplus. Until that price is known, we count surplus that is not stored at 0 ALL.',
           },
         ],
         lists: [
@@ -977,7 +977,7 @@ export const FAQ: Faq[] = [
       },
       {
         sq: 'Në kalkulator tepricën e llogarisim me 0 lekë. Nëse çmimi i tepricës del mbi zero, kursimi do të jetë më i madh.',
-        en: 'In the calculator we count surplus at 0 lekë. If the surplus price turns out above zero, the saving will be larger.',
+        en: 'In the calculator we count surplus at 0 ALL. If the surplus price turns out above zero, the saving will be larger.',
       },
     ],
     sources: [instr('pika 17', 'point 17'), law24('neni 20', 'Art. 20'), PV_MAG],
@@ -999,7 +999,7 @@ export const FAQ: Faq[] = [
     a: [
       {
         sq: 'Nuk kemi gjetur një burim publik për çmimin e një impianti të instaluar në Shqipëri. Si krahasim: në Itali një impiant shtëpie i plotë kushtonte 1,2–1,6 €/W në 2024; në Kosovë, një impiant familjar 5 kW kushtonte rreth 3 000 € në 2025, nga të cilat rreth 1 300 € i paguante shteti.',
-        en: 'We have not found a public source for the installed price of a plant in Albania. For comparison: in Italy a complete home system cost €1.2–1.6 per W in 2024; in Kosovo a 5 kW family system cost about €3,000 in 2025, of which the government paid about €1,300.',
+        en: 'We have not found a public source for the installed price of a plant in Albania. For comparison: in Italy a complete home system cost €1,200–1,600 per kWp in 2024; in Kosovo a 5 kW family system cost about €3,000 in 2025, of which the government paid about €1,300.',
       },
       {
         sq: 'Paketat tona japin çmimin e pajisjeve nga ofertat e sotme të shitësve, pa montimin, kabllot, instalimin dhe lejet. Për çmimin e plotë kërkoni ofertë.',
@@ -1014,7 +1014,7 @@ export const FAQ: Faq[] = [
     a: [
       {
         sq: 'Varet nga sa energji përdorni vetë dhe nga çmimi i impiantit. Një ilustrim me supozime të qarta: 1 kWp në Tiranë, i gjithë prodhimi i përdorur vetë, tarifa e familjes 10,2 lekë/kWh me TVSH, kursi 90,64 lekë për euro dhe çmimi italian 1 200–1 600 € për kWp, shlyhet për rreth 7,4–9,9 vjet. Për një biznes me 14 lekë/kWh, rreth 5,4–7,2 vjet.',
-        en: 'It depends on how much energy you use yourself and on the plant’s price. An illustration with its assumptions in the open: 1 kWp in Tirana, all of its output used on site, the household tariff of 10.2 ALL/kWh with VAT, 90.64 lekë to the euro and the Italian price of €1,200–1,600 per kWp pays back in about 7.4–9.9 years. For a business at 14 ALL/kWh, about 5.4–7.2 years.',
+        en: 'It depends on how much energy you use yourself and on the plant’s price. An illustration with its assumptions in the open: 1 kWp in Tirana, all of its output used on site, the household tariff of 10.2 ALL/kWh with VAT, 90.64 ALL to the euro and the Italian price of €1,200–1,600 per kWp pays back in about 7.4–9.9 years. For a business at 14 ALL/kWh, about 5.4–7.2 years.',
       },
       {
         sq: 'Nëse përdorni vetë vetëm një pjesë dhe teprica llogaritet 0, periudha zgjatet. Kalkulatori e llogarit me konsumin tuaj, qytetin tuaj dhe ofertat e sotme.',

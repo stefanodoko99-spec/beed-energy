@@ -75,7 +75,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
         q: { sq: 'A paguhet energjia që i jap rrjetit?', en: 'Am I paid for the energy I send to the grid?' },
         a: {
           sq: 'Ligji 24/2023 parashikon faturimin neto, me një çmim që e cakton ERE-ja [9], por deri në tetor 2026 nuk gjetëm asnjë çmim të publikuar në lekë/kWh. Prandaj vlera kryesore e paneleve është energjia që e përdorni vetë, dhe kalkulatori ynë e llogarit tepricën me 0 lekë.',
-          en: 'Law 24/2023 provides for net billing, at a price set by ERE [9], but up to October 2026 we found no published price in lekë/kWh. So the panels’ main value is the energy you use yourself, and our calculator counts the surplus at 0 lekë.',
+          en: 'Law 24/2023 provides for net billing, at a price set by ERE [9], but up to October 2026 we found no published price in ALL/kWh. So the panels’ main value is the energy you use yourself, and our calculator counts the surplus at 0 ALL.',
         },
       },
     ],
@@ -148,7 +148,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     paragraphs: [
       {
         sq: 'Bateria ia vlen kur panelet prodhojnë gjatë ditës më shumë sesa përdorni dhe energjinë e harxhoni kryesisht në mbrëmje. Sipas Udhëzimit 3/2019, teprica mbi konsumin mujor i kalon furnizuesit pa kundërshpërblim derisa të miratohet metodologjia e çmimit [1]; në mars 2026 kjo metodologji ishte ende në miratim [2]. Prandaj çdo kWh që ruani ju kursen sa një kWh e blerë: rreth 10,2 lekë me TVSH për shumicën e familjeve, duke supozuar se tarifa 8,5 lekë/kWh e ERE-s është pa TVSH (llogaritje jonë [3]).',
-        en: 'A battery pays off when the panels make more during the day than you use and you use most of your energy in the evening. Under Instruction 3/2019 the surplus above the month’s consumption goes to the supplier without payment until the price methodology is approved [1]; in March 2026 that methodology was still awaiting approval [2]. So every kWh you store saves you as much as a kWh you would buy: about 10.2 lekë with VAT for most households, assuming ERE’s 8.5 lekë/kWh tariff excludes VAT (our arithmetic [3]).',
+        en: 'A battery pays off when the panels make more during the day than you use and you use most of your energy in the evening. Under Instruction 3/2019 the surplus above the month’s consumption goes to the supplier without payment until the price methodology is approved [1]; in March 2026 that methodology was still awaiting approval [2]. So every kWh you store saves you as much as a kWh you would buy: about 10.2 ALL with VAT for most households, assuming ERE’s 8.5 ALL/kWh tariff excludes VAT (our arithmetic [3]).',
       },
       {
         sq: 'Për madhësinë, merrni kWh-të që përdorni nga perëndimi i diellit deri në mëngjes dhe pjesëtojini me thellësinë e shkarkimit (DoD): 6 kWh me DoD 95% kërkojnë rreth 6,3 kWh kapacitet nominal (llogaritje jonë). Krahasoni kapacitetin e përdorshëm, jo atë nominal: Pylontech US5000 ka 4,8 kWh nominale, nga të cilat 4,56 kWh të përdorshme [4].',
@@ -206,7 +206,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       },
       {
         sq: 'Shembull (llogaritje jonë): 6 000 kWh nxehtësi në një sezon kërkojnë rreth 1 342 kWh energji elektrike me SCOP 4,47, kundrejt rreth 6 000 kWh me një ngrohës me rezistencë. Kujdes me pragun e ERE-s: kur konsumi i muajit kalon 700 kWh, e gjithë fatura e muajit llogaritet me 9,5 lekë/kWh në vend të 8,5 [3].',
-        en: 'Example (our arithmetic): 6,000 kWh of heat in a season take about 1,342 kWh of electricity at an SCOP of 4.47, against about 6,000 kWh with a resistance heater. Mind ERE’s threshold: once a month’s consumption passes 700 kWh, the whole month is billed at 9.5 lekë/kWh instead of 8.5 [3].',
+        en: 'Example (our arithmetic): 6,000 kWh of heat in a season take about 1,342 kWh of electricity at an SCOP of 4.47, against about 6,000 kWh with a resistance heater. Mind ERE’s threshold: once a month’s consumption passes 700 kWh, the whole month is billed at 9.5 ALL/kWh instead of 8.5 [3].',
       },
     ],
     faq: [
@@ -254,7 +254,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       },
       {
         sq: 'Calpak deklaron se modeli 160/2.6 jep 2 323 kWh nxehtësi në vit në kushtet e provës për Athinën [2]; me bojler elektrik, me 8,5 lekë/kWh, kjo do të kushtonte rreth 19 700 lekë në vit pa TVSH [3] (llogaritje jonë). Në zonat ku temperatura bie shpesh nën zero, DOE nuk i këshillon sistemet pasive pa mbrojtje nga ngrirja [1]; temperatura mesatare vjetore është 11,3 °C në Korçë dhe 17,3 °C në Vlorë [4][5].',
-        en: 'Calpak declares that the 160/2.6 gives 2,323 kWh of heat a year under the test conditions for Athens [2]; with an electric boiler at 8.5 lekë/kWh that would cost about 19,700 lekë a year without VAT [3] (our arithmetic). Where temperatures often fall below zero, the DOE does not advise passive systems without freeze protection [1]; the mean annual temperature is 11.3 °C in Korçë and 17.3 °C in Vlorë [4][5].',
+        en: 'Calpak declares that the 160/2.6 gives 2,323 kWh of heat a year under the test conditions for Athens [2]; with an electric boiler at 8.5 ALL/kWh that would cost about 19,700 ALL a year without VAT [3] (our arithmetic). Where temperatures often fall below zero, the DOE does not advise passive systems without freeze protection [1]; the mean annual temperature is 11.3 °C in Korçë and 17.3 °C in Vlorë [4][5].',
       },
     ],
     faq: [

@@ -98,7 +98,7 @@ const alternate = href(other(lang), 'quote', {}, { produkt: product?.slug, proje
           <label for="q-budget">{t.budget} <span class="muted small">({f.optional})</span></label>
           <div class="unit-input">
             <input class="input" id="q-budget" name="budget" inputmode="numeric" autocomplete="off" value={v.budget} {...a('budget')} />
-            <span class="unit-input__u" aria-hidden="true">lekë</span>
+            <span class="unit-input__u" aria-hidden="true">{lang === 'sq' ? 'lekë' : 'ALL'}</span>
           </div>
           {err.budget && <p class="error" id="q-budget-err">{err.budget}</p>}
         </div>
