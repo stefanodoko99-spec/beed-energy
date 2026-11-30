@@ -16,8 +16,9 @@ interface Props {
   keep: Record<string, string>; // sort / view params to keep when the form submits
   clearHref: string;
   activeCount: number;
+  hidePrice?: boolean; // no product on this shelf has a price yet (and none is being filtered on): no price or stock filter
 }
-const { lang, action, facets, f, priceLo, priceHi, keep, clearHref, activeCount } = Astro.props;
+const { lang, action, facets, f, priceLo, priceHi, keep, clearHref, activeCount, hidePrice = false } = Astro.props;
 const t = ts(lang);
 const c = t.category;
 const fmt = (v: number, d = 0) => num(v, d, lang);
@@ -31,14 +32,14 @@ const val = (v: number | null) => (v === null ? '' : String(v).replace('.', lang
   </div>
   {Object.entries(keep).map(([k, v]) => <input type="hidden" name={k} value={v} />)}
 
-  <fieldset class="facet">
+  {!hidePrice && <fieldset class="facet">
     <legend class="facet__legend">{c.price}</legend>
     <div class="facet__range">
       <label class="facet__num"><span>{c.min}</span><input class="input" name="min" inputmode="numeric" autocomplete="off" value={val(f.priceMin)} placeholder={priceLo !== null ? fmt(priceLo) : ''} /></label>
       <label class="facet__num"><span>{c.max}</span><input class="input" name="max" inputmode="numeric" autocomplete="off" value={val(f.priceMax)} placeholder={priceHi !== null ? fmt(priceHi) : ''} /></label>
     </div>
     <label class="check"><input type="checkbox" name="stock" value="1" checked={f.inStock} /> <span>{c.inStock}</span></label>
-  </fieldset>
+  </fieldset>}
 
   {facets.map((fc) => {
     const label = fc.attr ? attrLabel(fc.attr, lang) : c.brand;

@@ -14,6 +14,7 @@ import { quote, type CartLineInput, type Quote } from './cart';
 import { randomToken } from './auth';
 import { isPaidAtProvider } from './payments';
 import { orderPaid, orderPlaced, orderStatusChanged, paidAfterCancel } from './mail-events';
+import { bankDetailsMissing } from './mail-events';
 
 export type OrderInput = {
   lines: CartLineInput[];
@@ -131,6 +132,7 @@ export async function createOrder(input: OrderInput): Promise<{ id: number; code
       const results = await batch(writes);
       // a card order is announced once it is paid (markPaid): an abandoned card checkout sends nothing
       if (input.payment !== 'card') orderPlaced(results[orderIdx].id);
+      if (input.payment === 'bank') bankDetailsMissing(results[orderIdx].id); // only sends while no IBAN is set
       return { id: results[orderIdx].id, code, token, quote: q };
     } catch (err) {
       if (!isConstraintError(err)) throw err;

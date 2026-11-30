@@ -175,7 +175,7 @@ export function tplOrderPlaced(lang: Lang, o: OrderMail, bank: Bank | null): Pro
     lead: withName(o.name, sq ? `E morëm porosinë ${o.code}. Do ta kontrollojmë dhe do t’ju shkruajmë për çdo hap kryesor.` : `We have received order ${o.code}. We will check it and e-mail you at each main step.`),
     items: lines(o, lang),
     rows,
-    extra: bankRows ? { title: sq ? 'Pagesa me transfertë: shkruani kodin e porosisë si përshkrim' : 'Bank transfer: write the order code as the reference', rows: bankRows } : undefined,
+    extra: bankRows ? { title: sq ? 'Pagesa me transfertë: shkruani kodin e porosisë si përshkrim' : 'Bank transfer: write the order code as the reference', rows: bankRows } : bankPendingExtra(lang, o),
     button: { label: sq ? 'Shikoni porosinë' : 'View your order', href: o.link },
     small: sq ? 'Lidhja hap porosinë tuaj pa fjalëkalim: mos ia jepni të tjerëve.' : 'The link opens your order without a password: do not share it.',
   });
@@ -354,3 +354,56 @@ export const EMAIL_CATALOGUE: CatalogueEntry[] = [
   { key: 'notice-review', kind: 'shop-notice', to: 'shop', title: ['Njoftim', 'Notice'], when: ['Një blerës lë një vlerësim', 'A buyer leaves a review'], build: () => tplShopNotice({ kind: 'review', product: PANEL('sq'), rating: 5 }) },
   { key: 'notice-refund', kind: 'shop-notice', to: 'shop', title: ['Njoftim', 'Notice'], when: ['Pagesë për një porosi të anuluar', 'A payment for a cancelled order'], build: () => tplShopNotice({ kind: 'refund', o: SAMPLE_ORDER('sq', { payment_method: 'card' }), payRef: 'POK-000000' }) },
 ];
+
+// ---------------------------------------------------------------- bank details not set yet (shop lane, 2026-11-30)
+// While Settings → Bank has no IBAN, a bank-transfer order cannot show account details. The customer's confirmation then
+// says the details follow shortly by phone or e-mail (with the amount and the reference to use), and the shop gets a
+// notice to send them by hand (mail-events.ts bankDetailsMissing()).
+
+/** The confirmation's payment block for a bank-transfer order when no IBAN is set; undefined for any other order. */
+export function bankPendingExtra(lang: Lang, o: OrderMail): { title: string; rows: Row[] } | undefined {
+  if (o.payment_method !== 'bank') return undefined;
+  const sq = lang === 'sq';
+  return {
+    title: sq
+      ? 'Të dhënat e llogarisë bankare jua dërgojmë së shpejti, në telefon ose me email. Porosinë e nisim kur të mbërrijë pagesa.'
+      : 'We will send you the bank account details shortly, by phone or e-mail. We ship the order once the payment arrives.',
+    rows: [
+      [sq ? 'Shuma' : 'Amount', lekLong(o.total_all, lang)],
+      [sq ? 'Përshkrimi i transfertës' : 'Transfer reference', o.code],
+    ],
+  };
+}
+
+/** To the shop: a bank-transfer order came in while no IBAN is set, so someone must send the account details by hand. */
+export function tplShopBankMissing(o: OrderMail): Promise<Built> {
+  return render({
+    lang: 'sq', audience: 'shop',
+    subject: `Mungojnë të dhënat bankare · porosia ${o.code}`,
+    preheader: `${o.name} zgjodhi transfertë bankare për ${lekLong(o.total_all, 'sq')}, por IBAN-i nuk është vendosur.`,
+    heading: 'Dërgojini klientit të dhënat bankare',
+    lead: `${o.name} zgjodhi transfertë bankare për porosinë ${o.code}, por te Cilësimet → Banka nuk ka IBAN. Klientit i thamë se t’i dërgojmë të dhënat së shpejti, në telefon ose me email. Vendoseni IBAN-in që porositë e ardhshme t’i shfaqin vetë.`,
+    rows: [['Telefoni', o.phone ?? '—'], ['Email', o.email ?? '—'], ['Shuma', lekLong(o.total_all, 'sq')], ['Përshkrimi', o.code]],
+    button: { label: 'Hapeni porosinë në panel', href: `${origin()}/admin/orders/${o.id}` },
+  });
+}
+
+// ---------------------------------------------------------------- "tell me when it has a price" (shop lane, 2026-11-30)
+// A product with no price yet offers an alert with no target: it is stored with this target, which any first price
+// reaches, and the e-mail says the product now has a price instead of "the price dropped".
+
+/** The stored target of a "when it has a price" alert (price_alerts.target_all); the form's 9-digit maximum. */
+export const ANY_PRICE_TARGET = 999_999_999;
+
+export function tplPricedNow(lang: Lang, name: string, slug: string, now: number): Promise<Built> {
+  const sq = lang === 'sq';
+  return render({
+    lang, audience: 'customer', why: WHY[lang].alert,
+    subject: sq ? `Tani me çmim: ${name}` : `Now priced: ${name}`,
+    preheader: sq ? `Çmimi: ${lekLong(now, lang)} me TVSH.` : `Price: ${lekLong(now, lang)} incl. VAT.`,
+    heading: sq ? 'Produkti që prisnit ka çmim' : 'The product you were waiting for has a price',
+    lead: sq ? `${name} tani ka çmim në dyqan: ${lekLong(now, lang)} me TVSH.` : `${name} now has a price in the shop: ${lekLong(now, lang)} incl. VAT.`,
+    rows: [[sq ? 'Çmimi sot' : 'Price today', lekLong(now, lang)]],
+    button: { label: sq ? 'Shikoni produktin' : 'View the product', href: origin() + href(lang, 'product', { slug }) },
+  });
+}

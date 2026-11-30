@@ -45,6 +45,10 @@ function init(form: HTMLFormElement, w: { free: string; zone: string; noCity: st
     const set = (k: string, v: string) => document.querySelectorAll(`[data-co="${k}"]`).forEach((n) => (n.textContent = v));
     set('subtotal', money(d.subtotal));
     set('delivery', delivery === 0 ? w.free : money(delivery));
+    // the return-cost line (Checkout.astro, /kushtet#kthimet): never more than this delivery fee
+    const retKind = isPickup ? 'pickup' : delivery === 0 ? 'free' : 'cost';
+    document.querySelectorAll<HTMLElement>('[data-return-kind]').forEach((n) => (n.hidden = n.dataset.returnKind !== retKind));
+    document.querySelectorAll('[data-return-fee]').forEach((n) => (n.textContent = money(delivery)));
     set('total', money(total));
     set('total-toggle', money(total));
     set('vat', money(vatOf(total)));

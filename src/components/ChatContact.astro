@@ -1,0 +1,30 @@
+---
+// "Write to us on WhatsApp or Viber" with the shop's own phone from Settings → Contact (lib/chat.ts via ChatButtons),
+// for /kontakt, /kerko-oferte and the footer's contact card. Nothing at all while no phone is set.
+import ChatButtons from './ChatButtons.astro';
+import { contactSettings } from '../lib/pages-db';
+import { tt } from '../i18n/trust';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; message?: string; heading?: boolean; dark?: boolean; class?: string }
+const { lang, message, heading = true, dark = false, class: cls } = Astro.props;
+const w = tt(lang).chat;
+const phone = (await contactSettings()).phone;
+---
+{phone && (
+  <div class:list={['chatc', { 'chatc--dark': dark }, cls]}>
+    {heading && <p class="chatc__t">{w.title}</p>}
+    {heading && <p class="small chatc__x">{w.text}</p>}
+    <ChatButtons lang={lang} phone={phone} seller="BeeD Energy" message={message ?? w.hello(null)} />
+  </div>
+)}
+
+<style>
+  .chatc { display: grid; gap: 0.5rem; justify-items: start; }
+  .chatc__t { font-weight: 600; }
+  .chatc__x { color: var(--text-2); }
+  .chatc--dark :global(.chat__a--wa svg) { color: #5ad18a; }
+  .chatc--dark :global(.chat__a--viber svg) { color: #b3a8ff; }
+  @media (hover: hover) and (pointer: fine) {
+    .chatc--dark :global(.chat__a:hover) { background: var(--teal-2); border-color: var(--on-teal-2); }
+  }
+</style>

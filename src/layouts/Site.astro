@@ -10,6 +10,7 @@ import Dock from '../components/Dock.astro';
 import Footer from '../components/Footer.astro';
 import Tray from '../components/Tray.astro';
 import Loader from '../components/Loader.astro';
+import WaPill from '../components/WaPill.astro';
 import { cartCount, readCart, readCompare } from '../lib/basket';
 import { categories } from '../lib/catalog';
 import { get } from '../lib/db';
@@ -37,8 +38,9 @@ interface Props {
   bodyClass?: string;
   nativeScroll?: boolean; // form pages (basket, checkout): the browser's own scroll, no smooth-scroll inertia
   categorySlug?: string; // categories.slug_en of the shelf this page belongs to (category and product pages): the header marks its link
+  chatAbout?: string; // what the phone's WhatsApp pill asks about (a product's name and price); else the page's title
 }
-const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, single = false, bareTitle = false, ogType = 'website', image, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug } = Astro.props;
+const { lang, title, description, alternate, current, tone = 'paper', chrome = '#e8ede9', noindex = false, single = false, bareTitle = false, ogType = 'website', image, jsonld = [], loader = false, hideTray = false, bodyClass, nativeScroll = false, categorySlug, chatAbout } = Astro.props;
 // lekë or euros on this page (lib/currency.ts): the browser's scripts format in the same currency as the server
 const display = Astro.locals.display ?? { cur: 'all' as const, rate: 0 };
 // One read of the categories for the whole shell: header links, menu and footer.
@@ -153,6 +155,8 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <Footer lang={lang} cats={cats} hasProjects={hasProjects} />
     <Tray lang={lang} ids={cmp} hide={hideTray} />
     <Dock lang={lang} current={current} cartCount={cartCount(cart)} compareCount={cmp.length} />
+    {/* not on the basket, checkout and order pages (hideTray): there the page's own buttons come first */}
+    {!hideTray && <WaPill lang={lang} about={chatAbout} title={title} url={canonical} />}
     <div class="toasts" aria-live="polite" data-toasts data-msg={JSON.stringify({ added: t.toast.added, view: t.toast.view, error: t.toast.error, compared: t.toast.compared, full: t.tray.full, reset: t.tray.reset, saverOn: t.saver.on, saverOff: t.saver.off, cartHref: lang === 'sq' ? '/shporta' : '/en/cart', compareHref: lang === 'sq' ? '/krahaso' : '/en/compare', srCart1: t.cartCount(1), srCartN: t.cartCount(9999).replace('9999', '{n}'), srCompare1: t.compareCount(1), srCompareN: t.compareCount(9999).replace('9999', '{n}') })}></div>
     <script>
       import '../scripts/site';

@@ -6,10 +6,13 @@ import Site from '../layouts/Site.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import CompatPairBlock from '../components/CompatPairBlock.astro';
 import PvArray from '../components/PvArray.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import { trustInfo } from '../lib/trust';
+import { tt } from '../i18n/trust';
 import '../styles/renewables.css';
 import '../styles/compat.css';
 import { href, other, type Lang } from '../lib/i18n';
-import { lek, num } from '../lib/money';
+import { lek, lekLong, num } from '../lib/money';
 import { allCities, cityName, pvCities } from '../lib/pages-db';
 import { chosenCitySlug } from '../lib/city-pref';
 import { arrayLayout, packageCity, packageLines, panelSizes, pricePackages, type PricedPackage } from '../lib/packages';
@@ -25,6 +28,11 @@ const t = tr(lang);
 const p = t.packages;
 const g = t.guide;
 const c = tc(lang);
+// Who sells the packages, cash on delivery up to the limit (Settings → Delivery), returns: the trust strip, plus the
+// cash on delivery limit explained before checkout (most packages are above it and are paid by bank transfer).
+const trust = await trustInfo();
+const tw = tt(lang);
+const codLimitText = lekLong(trust.codLimit, lang);
 
 // City: ?qyteti= / ?city=, else the remembered one; only the 14 PVGIS cities price, any other falls back to Tirana.
 const asked = await chosenCitySlug(Astro.url, Astro.cookies);
@@ -147,6 +155,10 @@ const jsonld = {
       { label: p.tb.tariff, value: 'ERE 2026' },
       { label: p.tb.prices, value: p.tb.pricesValue },
     ]} />
+    <div class="pk-trust">
+      <p class="small">{tw.cod.packages(codLimitText)}</p>
+      <TrustStrip lang={lang} trust={trust} cod={false} />
+    </div>
   </div>
 
   <section class="wrap pk-grid" aria-label={p.h1}>
@@ -198,6 +210,7 @@ const jsonld = {
                   {lines.map((l) => <><input type="hidden" name="offerId" value={l.offerId} /><input type="hidden" name="qty" value={l.qty} /></>)}
                   <button class="btn btn--block" type="submit">{p.addAll}<span class="visually-hidden">: {d.pkg.name[lang]}</span></button>
                 </form>
+                {d.total > trust.codLimit && <p class="pk__price-note small">{tw.cod.packageOver(codLimitText)}</p>}
               </>
             ) : (
               <div class="rn-note rn-note--unknown">
@@ -293,3 +306,8 @@ const jsonld = {
     import '../scripts/renewables';
   </script>
 </Site>
+
+<style>
+  /* the cash on delivery limit and the trust strip, under the title block, before the six cards */
+  .pk-trust { display: grid; gap: 0.25rem; max-width: 46rem; margin-top: 1.25rem; color: var(--text-2); }
+</style>

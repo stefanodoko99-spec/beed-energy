@@ -1,0 +1,40 @@
+---
+// Phones only: a small WhatsApp pill fixed above the bottom stack (dock, the product action bar, the compare tray:
+// global.css --stack-clear), so it never covers them. The message is pre-filled with the product (name and price) on a
+// product page, else with the page's title and address. The shop's phone from Settings → Contact; nothing without one.
+// No entrance animation; the press feedback is off with reduced motion or energy-saving mode.
+import { chatLinks } from '../lib/chat';
+import { contactSettings } from '../lib/pages-db';
+import { tt } from '../i18n/trust';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; about?: string; title: string; url: string }
+const { lang, about, title, url } = Astro.props;
+const w = tt(lang).chat;
+const phone = (await contactSettings()).phone;
+const links = chatLinks(phone, about ? w.hello(`${about} – ${url}`) : w.page(title, url));
+---
+{links && (
+  <a class="wapill" href={links.wa} rel="noopener" target="_blank" aria-label={w.pillLabel}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.6a7.4 7.4 0 1 1-3.8 13.8l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 0 1 12 4.6Zm-3 3.6c-.2 0-.5 0-.7.3-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-2c-.2-.5-.4-.5-.6-.5H9Z" fill="currentColor"/></svg>
+    <span>{w.pill}</span>
+  </a>
+)}
+
+<style>
+  .wapill { display: none; }
+  @media (max-width: 760px) {
+    .wapill {
+      /* 8 px above the top of the phone's bottom stack (dock + product action bar + compare tray) */
+      position: fixed; z-index: 43; right: var(--gutter); bottom: calc(var(--stack-clear) - 8px);
+      display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.9rem 0 0.75rem;
+      border-radius: var(--pill); background: #fff; color: var(--text); text-decoration: none;
+      font-size: 0.8125rem; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-strong), 0 8px 24px -10px rgb(24 34 31 / 0.45);
+    }
+    .wapill svg { width: 1.25rem; height: 1.25rem; flex: none; color: #1f9d55; }
+    html[data-motion="on"] .wapill { transition: transform var(--dur-press, 100ms) ease-out; }
+    html[data-motion="on"] .wapill:active { transform: scale(0.96); }
+    /* not over the open full-screen menu */
+    html:has(.menu[data-menu]:not([hidden])) .wapill { display: none; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: reduce) { .wapill { transition: none; } }
+</style>

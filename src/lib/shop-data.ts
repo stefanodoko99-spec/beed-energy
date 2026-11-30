@@ -3,6 +3,7 @@
 // filter-URL normalising, drawing numbers and page-title fitting.
 import { all, setting } from './db';
 import { DEFAULT_DELIVERY, type DeliverySettings } from './cart';
+import { parcelDelivery } from './delivery-rule';
 import { unitPriceFor, type Offer } from './catalog';
 import { lek, lekLong, num, displayCurrency } from './money';
 import type { Lang } from './i18n';
@@ -55,7 +56,7 @@ export type OfferRow = Offer & {
   fastest: boolean;
 };
 
-/** One parcel from one seller, as the basket prices it: base fee + zone surcharge, free above the seller's threshold. */
+/** One parcel from one seller, as the basket prices it (delivery-rule.ts): base fee + zone surcharge, free above the offer's own threshold. */
 export async function offerRows(offers: Offer[], city: City | null, basisValue: number | null): Promise<OfferRow[]> {
   const d = await deliverySettings();
   const zone = city?.zone ?? 1;
@@ -65,8 +66,10 @@ export async function offerRows(offers: Offer[], city: City | null, basisValue: 
     const goods = unit * qty;
     const zones = String(o.seller_zones ?? '1,2,3').split(',').map((s) => s.trim());
     const delivers = zones.includes(String(zone));
-    const free = o.free_delivery_over_all !== null && o.free_delivery_over_all !== undefined && goods >= o.free_delivery_over_all;
-    const fee = !delivers ? null : free ? 0 : o.delivery_fee_all + (d.zoneSurcharge[String(zone)] ?? 0);
+    // The same rule the basket uses (delivery-rule.ts), for a parcel holding this offer alone.
+    const rule = parcelDelivery([{ fee: o.delivery_fee_all, freeOver: o.free_delivery_over_all }], goods);
+    const free = rule.free;
+    const fee = !delivers ? null : free ? 0 : rule.base + (d.zoneSurcharge[String(zone)] ?? 0);
     return {
       ...o,
       qty,

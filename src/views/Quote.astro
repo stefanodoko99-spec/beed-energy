@@ -7,6 +7,8 @@ import { href, other, type Lang } from '../lib/i18n';
 import { allCities, productForQuote } from '../lib/pages-db';
 import type { FormResult } from '../lib/pages-forms';
 import { PROJECT_KEYS, tp } from '../i18n/pages';
+import ChatContact from '../components/ChatContact.astro';
+import { tt } from '../i18n/trust';
 
 interface Props { lang: Lang; state: FormResult | null }
 const { lang, state } = Astro.props;
@@ -144,6 +146,8 @@ const alternate = href(other(lang), 'quote', {}, { produkt: product?.slug, proje
       <h2 class="eyebrow" id="qt-side-h">{t.side}</h2>
       <ol class="qt-side__list">{t.sideList.map((s) => <li>{s}</li>)}</ol>
       <p><a class="link-arrow" href={href(lang, 'calculator')}><span>{w.calc.h1}</span> <span class="arrow" aria-hidden="true">→</span></a></p>
+      {/* a price on WhatsApp or Viber is how most people ask in Albania: the same shop phone as the contact page */}
+      <ChatContact lang={lang} message={tt(lang).chat.hello(product ? (lang === 'sq' ? product.name_sq : product.name_en) || `${product.brand} ${product.model}` : null)} />
     </aside>
   </div>
 </Site>

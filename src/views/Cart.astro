@@ -3,6 +3,9 @@
 // (every control is a form post to /api/cart or a GET for the city); scripts update it in place.
 import Site from '../layouts/Site.astro';
 import TitleBlock from '../components/TitleBlock.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import { trustInfo } from '../lib/trust';
+import { tt } from '../i18n/trust';
 import '../styles/checkout.css';
 import { readCart } from '../lib/basket';
 import { quote } from '../lib/cart';
@@ -11,7 +14,7 @@ import { lek, lekLong } from '../lib/money';
 import { tco } from '../i18n/checkout';
 import { tc } from '../i18n/common';
 import { jsonForScript } from '../lib/html';
-import { cities, cityName, cityParam, demoOffers, freeOver, groupBySeller, linePhoto, productName, readCity, sellerInfo } from '../lib/checkout-view';
+import { cities, cityName, cityParam, demoOffers, groupBySeller, linePhoto, productName, readCity, sellerInfo } from '../lib/checkout-view';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -23,7 +26,6 @@ const city = await readCity(Astro.url, allCities, Astro.cookies); // ?qyteti= wi
 const q = await quote(lines, { cityId: city?.id ?? null });
 const groups = groupBySeller(q);
 const sellers = await sellerInfo(groups.map((g) => g.sellerId));
-const thresholds = await freeOver(q.lines.map((l) => l.offerId));
 const demo = await demoOffers(q.lines.map((l) => l.offerId));
 const anyDemo = demo.size > 0;
 // ?shtuar=12 after one product, ?shtuar=12,34,56 after a whole solar package (/api/cart add-many).
@@ -59,6 +61,11 @@ const clientWords = {
   param: cityParam(lang),
   lang,
 };
+// Trust strip and the cash on delivery limit, explained before checkout (Settings → Delivery codLimit).
+const oneSeller = groups.length === 1 ? sellers.get(groups[0].sellerId) : undefined;
+const trust = await trustInfo(oneSeller ? { name: oneSeller.name, verified: oneSeller.verified } : null);
+const tw = tt(lang);
+const codOver = q.total > trust.codLimit;
 const cityName_ = city ? cityName(city, lang) : allCities.find((c) => c.zone === 1) ? cityName(allCities.find((c) => c.zone === 1)!, lang) : '';
 ---
 <Site lang={lang} title={t.cart.title} description={t.cart.description} alternate={alternate} current="cart" noindex hideTray nativeScroll>
@@ -106,7 +113,7 @@ const cityName_ = city ? cityName(city, lang) : allCities.find((c) => c.zone ===
           {groups.map((g, gi) => {
             const s = sellers.get(g.sellerId);
             const p = g.parcel;
-            const over = thresholds.get(g.sellerId);
+            const over = p?.freeOver ?? null; // null: a line in this parcel never ships free (delivery-rule.ts)
             const missing = p && !p.free && over ? over - p.subtotal : 0;
             const sid = `parcel-${g.sellerId}`;
             return (
@@ -242,6 +249,10 @@ const cityName_ = city ? cityName(city, lang) : allCities.find((c) => c.zone ===
             <p class="notice notice--bad small" data-fix hidden={q.ok}><span aria-hidden="true">⚠ </span>{t.cart.fix}</p>
             <a class="btn btn--block" href={checkoutHref} data-go>{t.cart.checkout} <span class="arrow" aria-hidden="true">→</span></a>
             <p class="small muted">{t.cart.methods} {t.sum.allIn}</p>
+            {/* cash on delivery has a ceiling: say so here, not first at the payment step (scripts/cart.ts flips the two) */}
+            <p class="notice small co-codnote" data-cod-note="over" data-cod-limit={trust.codLimit} hidden={!codOver}>{tw.cod.over(lekLong(trust.codLimit, lang))} <a href={href(lang, 'contact')}>{tw.cod.ask}</a>.</p>
+            <p class="small muted co-codnote" data-cod-note="ok" hidden={codOver}>{tw.cod.ok(lekLong(trust.codLimit, lang))}</p>
+            <TrustStrip lang={lang} trust={trust} many={groups.length > 1} cod={false} />
             <a class="link-arrow small" href={href(lang, 'shop')}><span>{t.cart.continue}</span></a>
           </div>
         </aside>

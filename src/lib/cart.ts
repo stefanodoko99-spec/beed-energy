@@ -3,6 +3,7 @@
 import { all, get, setting } from './db';
 import { unitPriceFor } from './catalog';
 import { vatOf } from './money';
+import { parcelDelivery } from './delivery-rule';
 
 export type CartLineInput = { offerId: number; qty: number };
 
@@ -42,7 +43,8 @@ export type QuotedLine = {
   problem: null | 'gone' | 'stock' | 'min' | 'zone';
 };
 
-export type Parcel = { sellerId: number; sellerName: string; subtotal: number; fee: number; free: boolean };
+/** freeOver: the goods total at which this parcel ships free, or null when one of its lines never ships free (delivery-rule.ts). */
+export type Parcel = { sellerId: number; sellerName: string; subtotal: number; fee: number; free: boolean; freeOver: number | null };
 
 export type Quote = {
   lines: QuotedLine[];
@@ -132,23 +134,26 @@ export async function quote(input: CartLineInput[], opts: { cityId?: number | nu
     });
   }
 
-  // One parcel per seller: the seller's highest line fee, plus the zone surcharge, free above the seller's threshold.
+  // One parcel per seller, priced by the one rule in delivery-rule.ts: the highest line fee plus the zone surcharge,
+  // free only when every line has a threshold and the parcel reaches the highest of them.
   const parcels: Parcel[] = [];
+  const parcelLines = new Map<number, QuotedLine[]>();
   for (const line of lines.filter((x) => x.problem !== 'gone')) {
     let p = parcels.find((x) => x.sellerId === line.sellerId);
     if (!p) {
-      p = { sellerId: line.sellerId, sellerName: line.sellerName, subtotal: 0, fee: 0, free: false };
+      p = { sellerId: line.sellerId, sellerName: line.sellerName, subtotal: 0, fee: 0, free: false, freeOver: null };
       parcels.push(p);
+      parcelLines.set(line.sellerId, []);
     }
     p.subtotal += line.lineTotal;
+    parcelLines.get(line.sellerId)!.push(line);
   }
   for (const p of parcels) {
-    const offers = rows.filter((r) => r.sellerId === p.sellerId);
-    const base = Math.max(0, ...offers.map((r) => r.delivery_fee_all ?? 0));
-    const thresholds = offers.map((r) => r.free_delivery_over_all).filter((x) => x !== null && x !== undefined) as number[];
-    const freeOver = thresholds.length ? Math.min(...thresholds) : null;
-    p.free = pickup || (freeOver !== null && p.subtotal >= freeOver);
-    p.fee = p.free ? 0 : base + (delivery.zoneSurcharge[String(zone)] ?? 0);
+    const offers = parcelLines.get(p.sellerId)!.map((l) => rows.find((r) => r.offerId === l.offerId)!);
+    const rule = parcelDelivery(offers.map((r) => ({ fee: r.delivery_fee_all, freeOver: r.free_delivery_over_all })), p.subtotal);
+    p.freeOver = rule.freeOver;
+    p.free = pickup || rule.free;
+    p.fee = p.free ? 0 : rule.base + (delivery.zoneSurcharge[String(zone)] ?? 0);
   }
 
   const valid = lines.filter((x) => x.problem === null);

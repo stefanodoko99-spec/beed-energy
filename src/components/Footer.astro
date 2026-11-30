@@ -12,6 +12,7 @@ import { contactSettings } from '../lib/pages-db';
 import { all } from '../lib/db';
 import { tx } from '../i18n/extras';
 import CurrencySwitch from './CurrencySwitch.astro';
+import ChatContact from './ChatContact.astro';
 interface Props { lang: Lang; cats: Category[]; hasProjects?: boolean; }
 const { lang, cats, hasProjects = false } = Astro.props;
 const t = tc(lang);
@@ -127,6 +128,7 @@ const solarCities = await all<{ slug: string; name_sq: string; name_en: string }
       {contact.email && <a class="fcontact__line" href={`mailto:${contact.email}`}>{contact.email}</a>}
       {contact.phone && <a class="fcontact__line" href={`tel:${tel}`}>{contact.phone}</a>}
       {contact.address && <p class="small mono">{contact.address}</p>}
+      <ChatContact lang={lang} heading={false} dark />
       <a class="btn btn--s" href={href(lang, 'contact')}>{t.nav.contact} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>

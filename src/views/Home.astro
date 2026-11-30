@@ -21,6 +21,7 @@ import { all, get } from '../lib/db';
 import { href, type Lang } from '../lib/i18n';
 import { lek, num } from '../lib/money';
 import { th } from '../i18n/home';
+import { singleSeller } from '../lib/trust';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -100,6 +101,7 @@ for (const r of faceRows) if (!faces.has(r.category_id)) faces.set(r.category_id
 const cities = await all<{ slug: string; name_sq: string; name_en: string; pv_yield: number }>('SELECT slug, name_sq, name_en, pv_yield FROM cities WHERE pv_yield IS NOT NULL ORDER BY pv_yield DESC');
 const tirana = cities.find((c) => c.slug === 'tirane') ?? cities[0];
 const featured = await featuredProducts(8);
+const soloSeller = await singleSeller(); // one active seller: a featured card shows its price, not "nga" (lib/trust.ts)
 const catOf = new Map(cats.map((c) => [c.id, c]));
 const energy = await energyLines(featured, (id) => catOf.get(id)?.slug_en, { url: Astro.url, cookies: Astro.cookies, locals: Astro.locals }, lang);
 const manifestoWords = t.manifesto.split(' ');
@@ -417,7 +419,7 @@ const jsonld = [
                 <h3 class="pcard__name"><a href={href(lang, 'product', { slug: p.slug })}>{lang === 'sq' ? p.name_sq : p.name_en}</a></h3>
                 {e && <p class="pcard__energy" title={e.title}><span>{e.text}</span><span class="visually-hidden"> ({e.title})</span></p>}
                 <div class="pcard__foot">
-                  <span class="price">{p.min_price ? `${t.from} ${lek(p.min_price, lang)}` : t.noOffers}</span>
+                  <span class="price">{p.min_price ? `${soloSeller ? '' : `${t.from} `}${lek(p.min_price, lang)}` : t.noOffers}</span>
                 </div>
               </div>
             </li>

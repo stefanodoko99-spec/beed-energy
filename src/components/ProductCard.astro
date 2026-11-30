@@ -7,6 +7,7 @@ import { href, type Lang } from '../lib/i18n';
 import { price, unitPrice } from '../lib/shop-data';
 import { energyCity, energyLine, type EnergyLine } from '../lib/energy-line';
 import { ts } from '../i18n/shop';
+import { singleSeller } from '../lib/trust';
 interface Props {
   p: ProductCard;
   lang: Lang;
@@ -41,6 +42,8 @@ const highlights = attrs
   .map((a) => chipText(a, p.specs[a.key]));
 const link = href(lang, 'product', { slug: p.slug });
 const hasOffers = p.offer_count > 0 && p.min_price !== null;
+// One active seller (BeeD Energy): the card shows the price, not "nga … · 1 ofertë" (lib/trust.ts, cached).
+const solo = await singleSeller();
 ---
 <article class="pcard" data-pcard>
   <div class="pcard__fig">
@@ -59,10 +62,10 @@ const hasOffers = p.offer_count > 0 && p.min_price !== null;
       <div class="pcard__price">
         {hasOffers ? (
           <>
-            <p class="price"><span class="pcard__from">{t.from}</span> {price(p.min_price!, lang)}{p.compare_at && p.compare_at > p.min_price! && <s class="was"><span class="visually-hidden">{lang === 'sq' ? 'Më parë' : 'Was'} </span>{price(p.compare_at, lang)}</s>}</p>
+            <p class="price">{!solo && <><span class="pcard__from">{t.from}</span> </>}{price(p.min_price!, lang)}{p.compare_at && p.compare_at > p.min_price! && <s class="was"><span class="visually-hidden">{lang === 'sq' ? 'Më parë' : 'Was'} </span>{price(p.compare_at, lang)}</s>}</p>
             {p.unit_price !== null && unitLabel && <p class="unit-price">{unitPrice(p.unit_price, unitLabel, lang)}</p>}
             <p class="pcard__meta">
-              <span>{t.offers(p.offer_count)}</span>
+              {!solo && <span>{t.offers(p.offer_count)}</span>}
               <span class:list={['pcard__stock', { 'is-out': p.total_stock <= 0 }]}>
                 <span class="dot" aria-hidden="true"></span>{p.total_stock > 0 ? (p.fastest_days !== null ? t.lead(p.fastest_days) : t.inStock) : t.outOfStock}
               </span>

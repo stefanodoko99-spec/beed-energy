@@ -6,7 +6,7 @@ import { lek, lekLong } from '../lib/money';
 import { rememberCity } from './city';
 
 type Line = { offerId: number; slug: string; qty: number; unitPrice: number; listPrice: number; lineTotal: number; stock: number; minQty: number; problem: null | 'gone' | 'stock' | 'min' | 'zone' };
-type Parcel = { sellerId: number; subtotal: number; fee: number; free: boolean };
+type Parcel = { sellerId: number; subtotal: number; fee: number; free: boolean; freeOver?: number | null };
 type Summary = { count: number; subtotal: number; delivery: number; total: number; vat: number; ok: boolean; lines: Line[]; parcels: Parcel[] };
 
 const root = document.querySelector<HTMLElement>('[data-basket-root]');
@@ -211,7 +211,8 @@ function init(root: HTMLElement, w: Record<string, string>) {
       const f = sec.querySelector('[data-parcel-fee]');
       if (f) f.textContent = fee(p.fee);
       const freeEl = sec.querySelector<HTMLElement>('[data-parcel-free]');
-      const over = Number(sec.dataset.freeOver);
+      // the parcel's threshold changes when a line is removed, so the server's figure wins over the drawn one
+      const over = p.freeOver !== undefined ? Number(p.freeOver ?? 0) : Number(sec.dataset.freeOver);
       const missing = !p.free && over ? over - p.subtotal : 0;
       if (freeEl) {
         freeEl.hidden = !(missing > 0);
@@ -227,6 +228,14 @@ function init(root: HTMLElement, w: Record<string, string>) {
     set('[data-tb="items"]', String(d.count));
     set('[data-tb="parcels"]', String(d.parcels.length));
     set('[data-tb="total"]', long(d.total));
+    // cash on delivery limit (Cart.astro): the "over the limit" note shows instead of the plain one above it
+    const over = document.querySelector<HTMLElement>('[data-cod-note="over"]');
+    const ok = document.querySelector<HTMLElement>('[data-cod-note="ok"]');
+    const limit = Number(over?.dataset.codLimit);
+    if (over && ok && Number.isFinite(limit) && limit > 0) {
+      over.hidden = !(d.total > limit);
+      ok.hidden = d.total > limit;
+    }
     const fix = document.querySelector<HTMLElement>('[data-fix]');
     if (fix) fix.hidden = d.ok;
     setHeaderCount(d.count);

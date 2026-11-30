@@ -9,6 +9,7 @@ import { all, get, run } from './db';
 import { alreadySent, notify, send, shopAddress, validAddress } from './mail';
 import { href } from './i18n';
 import { bankDetails } from './checkout-view';
+import { ANY_PRICE_TARGET, tplPricedNow, tplShopBankMissing } from './mail-templates';
 import { L, eventForStatus, origin, type OrderEvent, type OrderMail, type QuoteMail, tplAlertDue, tplOrderPlaced, tplOrderUpdate, tplQuoteAnswer, tplShopNotice, tplShopOrder, tplTest } from './mail-templates';
 
 // ---------------------------------------------------------------- orders
@@ -171,7 +172,9 @@ export function sendDueAlerts(productId?: number) {
       const claimed = await run("UPDATE price_alerts SET notified_at = datetime('now') WHERE id = ? AND notified_at IS NULL", a.id);
       if (claimed.changes !== 1) continue;
       const l = L(a.lang);
-      const status = await send({ to: a.email, ...(await tplAlertDue(l, l === 'sq' ? a.name_sq : a.name_en, a.slug, a.now_all, a.target_all)), kind: 'alert-due', ref: `alert:${a.id}` });
+      const name = l === 'sq' ? a.name_sq : a.name_en;
+      const built = a.target_all >= ANY_PRICE_TARGET ? await tplPricedNow(l, name, a.slug, a.now_all) : await tplAlertDue(l, name, a.slug, a.now_all, a.target_all);
+      const status = await send({ to: a.email, ...built, kind: 'alert-due', ref: `alert:${a.id}` });
       if (status !== 'sent') await run('UPDATE price_alerts SET notified_at = NULL WHERE id = ?', a.id); // try again next time
     }
   });
@@ -182,4 +185,20 @@ export function sendDueAlerts(productId?: number) {
 /** The "send a test e-mail" button in Admin → E-mails. Awaited, so the page can say whether it worked. */
 export async function sendTest(to: string): Promise<'sent' | 'failed' | 'skipped'> {
   return await send({ to, ...(await tplTest()), kind: 'test' });
+}
+
+// ---------------------------------------------------------------- bank details missing (shop lane, 2026-11-30)
+
+/** A bank-transfer order while Settings → Bank has no IBAN: tell the shop to send the account details by hand. Once per
+ *  order; nothing when an IBAN is set or the order is paid another way. */
+export function bankDetailsMissing(orderId: number) {
+  notify(async () => {
+    if (await bankDetails()) return;
+    const d = await orderData(orderId);
+    if (!d || d.o.payment_method !== 'bank') return;
+    const shop = await shopAddress();
+    const ref = `bank-missing:order:${d.o.id}`;
+    if (!shop || (await alreadySent('shop-notice', ref))) return;
+    await send({ to: shop, ...(await tplShopBankMissing({ ...d.o, city: d.cityShop })), kind: 'shop-notice', ref, replyTo: validAddress(d.o.email) ? d.o.email : undefined });
+  });
 }

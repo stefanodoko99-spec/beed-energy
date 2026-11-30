@@ -7,6 +7,7 @@ import { href, other, type Lang } from '../lib/i18n';
 import { contactSettings } from '../lib/pages-db';
 import type { FormResult } from '../lib/pages-forms';
 import { TOPIC_KEYS, tp } from '../i18n/pages';
+import ChatContact from '../components/ChatContact.astro';
 
 interface Props { lang: Lang; state: FormResult | null }
 const { lang, state } = Astro.props;
@@ -108,6 +109,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'ContactPage', name:
         {c.address && <div><dt>{t.address}</dt><dd>{c.address}</dd></div>}
         {hours && <div><dt>{t.hours}</dt><dd>{hours}</dd></div>}
       </dl>
+      <ChatContact lang={lang} />
       <h2 class="eyebrow">{t.company}</h2>
       <p class="mono small">{t.companyLine}</p>
     </aside>

@@ -11,6 +11,10 @@ import PriceHistory from '../components/PriceHistory.astro';
 import SpecSheet from '../components/SpecSheet.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import CompatPairBlock from '../components/CompatPairBlock.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import { trustInfo } from '../lib/trust';
+import { tt } from '../i18n/trust';
+import { ANY_PRICE_TARGET } from '../lib/mail-templates';
 import { worksWith } from '../lib/compat-products';
 import { COMPAT_METHOD } from '../content/battery-compat';
 import { tc } from '../i18n/compat';
@@ -58,6 +62,16 @@ const prices = rows.map((r) => r.price_all);
 const lowPrice = prices.length ? Math.min(...prices) : null;
 const highPrice = prices.length ? Math.max(...prices) : null;
 const sellerCount = new Set(rows.map((r) => r.seller_id)).size;
+// Minimum quantity (finding 3): the buy box and the phone bar add bestOffer.qty pieces, so they say so, with the total.
+const w = tt(lang);
+const minN = bestOffer?.qty ?? 1;
+const minGoods = bestOffer ? bestOffer.goods : null;
+const addLabel = bestOffer && minN > 1 ? w.qty.add(minN, price(minGoods!, lang)) : sellerCount > 1 ? P.addBest : P.addSolo;
+// Trust strip under the button: the offer's seller, the cash on delivery limit, returns, the maker's warranty.
+const trustSeller = bestOffer ?? rows[0] ?? null;
+const trust = await trustInfo(trustSeller ? { name: trustSeller.seller_name, verified: !!trustSeller.seller_verified } : null);
+// No price yet (finding 6): no price history, the alert asks only for an e-mail and fires when the first price appears.
+const priced = lowPrice !== null;
 const anyDemo = rows.some((r) => r.isDemo);
 const history = await priceHistory(p.id, 90);
 const rel = await related(p, 4);
@@ -133,7 +147,7 @@ const works = await worksWith(p.slug);
 const cw = tc(lang);
 const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0');
 ---
-<Site lang={lang} title={title} description={description} alternate={altPath} current="category" categorySlug={cat.slug_en} image={photos[0] ? { src: photos[0].path, alt: altOf(photos[0]), width: photos[0].width, height: photos[0].height } : undefined} jsonld={jsonld} bodyClass="has-actionbar">
+<Site lang={lang} title={title} description={description} alternate={altPath} current="category" categorySlug={cat.slug_en} image={photos[0] ? { src: photos[0].path, alt: altOf(photos[0]), width: photos[0].width, height: photos[0].height } : undefined} jsonld={jsonld} bodyClass="has-actionbar" chatAbout={priced ? `${name} (${price(bestOffer?.price_all ?? lowPrice!, lang)})` : name}>
   <article class="product" data-product data-slug={p.slug}>
     <header class="wrap product__crumbs">
       <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'} class="crumbs">
@@ -173,6 +187,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
             <>
               <p id="buybox-label" class="eyebrow">{bestOffer ? (sellerCount > 1 ? P.bestOffer : P.priceSolo) : P.lowest}</p>
               <p class="price price--big buybox__price">{price(bestOffer?.price_all ?? lowPrice, lang)}</p>
+              {bestOffer && minN > 1 && <p class="small buybox__min"><strong>{w.qty.min(minN)}</strong> · <span class="mono">{priceLong(minGoods!, lang)}</span></p>}
               <p class="buybox__meta small">
                 <span>{t.vatIncl}</span>
                 {sellerCount > 1 && <span>{t.offersFromSellers(rows.length, sellerCount)}</span>}
@@ -189,19 +204,21 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
                   <form method="post" action="/api/cart" data-cart-form>
                     <input type="hidden" name="offerId" value={bestOffer.id} />
                     <input type="hidden" name="qty" value={bestOffer.qty} />
-                    <button class="btn" type="submit">{sellerCount > 1 ? P.addBest : P.addSolo}{sellerCount > 1 && <span class="visually-hidden"> ({bestOffer.seller_name})</span>}</button>
+                    <button class="btn" type="submit">{addLabel}{sellerCount > 1 && <span class="visually-hidden"> ({bestOffer.seller_name})</span>}</button>
                   </form>
                 ) : (
                   <a class="btn" href={quoteHref}>{t.requestQuote}</a>
                 )}
                 <a class="link-arrow" href="#ofertat"><span>{sellerCount > 1 ? P.seeOffers : P.seeSolo}</span><span class="arrow" aria-hidden="true">↓</span></a>
               </div>
+              <TrustStrip lang={lang} trust={trust} warrantyYears={p.warranty_years} />
             </>
           ) : (
             <>
               <p id="buybox-label" class="eyebrow">{t.noOffers}</p>
               <p class="small">{P.noOffersText}</p>
               <div class="buybox__actions"><a class="btn" href={quoteHref}>{t.requestQuote} <span class="arrow" aria-hidden="true">→</span></a></div>
+              <TrustStrip lang={lang} trust={trust} warrantyYears={p.warranty_years} />
             </>
           )}
           <form class="buybox__compare" method="post" action="/api/compare" data-compare-form>
@@ -239,7 +256,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
       </div>
       {rows.length ? (
         <>
-          <OffersTable lang={lang} rows={rows} cities={cityList} city={city} cityParam={CITY[lang]} action={path} unitLabel={unitLabel} productName={name} slug={p.slug} />
+          <OffersTable lang={lang} rows={rows} cities={cityList} city={city} cityParam={CITY[lang]} action={path} unitLabel={unitLabel} productName={name} slug={p.slug} productUrl={origin + path} />
           {anyDemo && <p class="small muted product__demo">{t.sampleNote}</p>}
         </>
       ) : (
@@ -310,23 +327,25 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
       </section>
     )}
 
-    <section class="wrap product__section product__duo" aria-label={`${P.history} · ${P.alert}`}>
-      <div>
-        <div class="section-head">
-          <p class="key section-head__key" aria-hidden="true">{key(3)}</p>
-          <h2 class="title section-head__title">{P.history}</h2>
+    <section class:list={['wrap product__section', { product__duo: priced }]} aria-label={priced ? `${P.history} · ${P.alert}` : w.noPrice.alert}>
+      {priced && (
+        <div>
+          <div class="section-head">
+            <p class="key section-head__key" aria-hidden="true">{key(3)}</p>
+            <h2 class="title section-head__title">{P.history}</h2>
+          </div>
+          <p class="small muted">{P.historyIntro}</p>
+          <PriceHistory lang={lang} points={history} />
         </div>
-        <p class="small muted">{P.historyIntro}</p>
-        <PriceHistory lang={lang} points={history} />
-      </div>
+      )}
       <div id="njoftim" tabindex="-1">
         <div class="section-head">
-          <p class="key section-head__key" aria-hidden="true">{key(4)}</p>
-          <h2 class="title section-head__title">{P.alert}</h2>
+          <p class="key section-head__key" aria-hidden="true">{key(priced ? 4 : 3)}</p>
+          <h2 class="title section-head__title">{priced ? P.alert : w.noPrice.alert}</h2>
         </div>
-        <p class="small muted">{P.alertIntro}</p>
+        <p class="small muted">{priced ? P.alertIntro : w.noPrice.intro}</p>
         {alertOk ? (
-          <p class="notice notice--ok" role="status" data-autofocus>{P.alertOk(flash?.target ? priceLong(Number(flash.target), lang) : '')}</p>
+          <p class="notice notice--ok" role="status" data-autofocus>{!priced || Number(flash?.target) >= ANY_PRICE_TARGET ? w.noPrice.ok : P.alertOk(flash?.target ? priceLong(Number(flash.target), lang) : '')}</p>
         ) : (
           <form class="alert-form" method="post" action="/api/price-alert" novalidate data-first-error={firstErr ?? undefined}>
             {errs.size > 0 && <p class="form-errors" role="alert">{errs.has('rate') ? P.errRate : P.alertErrors}</p>}
@@ -339,14 +358,19 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
                 aria-invalid={errs.has('email') ? 'true' : undefined} aria-describedby={errs.has('email') ? 'alert-email-err' : undefined} />
               {errs.has('email') && <p class="error" id="alert-email-err">{P.errEmail}</p>}
             </div>
-            <div class="field">
-              <label for="alert-target">{P.target}</label>
-              <input class="input mono" id="alert-target" name="target" inputmode="numeric" autocomplete="off" required value={flash?.target ?? ''}
-                aria-invalid={errs.has('target') ? 'true' : undefined} aria-describedby={`alert-target-hint${errs.has('target') ? ' alert-target-err' : ''}`} />
-              <p class="hint" id="alert-target-hint">{lowPrice !== null ? P.targetHint(priceLong(lowPrice, lang)) : P.historyEmpty}</p>
-              {errs.has('target') && <p class="error" id="alert-target-err">{P.errTarget}</p>}
-            </div>
-            <button class="btn" type="submit">{P.alertSubmit}</button>
+            {priced ? (
+              <div class="field">
+                <label for="alert-target">{P.target}</label>
+                <input class="input mono" id="alert-target" name="target" inputmode="numeric" autocomplete="off" required value={flash?.target ?? ''}
+                  aria-invalid={errs.has('target') ? 'true' : undefined} aria-describedby={`alert-target-hint${errs.has('target') ? ' alert-target-err' : ''}`} />
+                <p class="hint" id="alert-target-hint">{P.targetHint(priceLong(lowPrice!, lang))}</p>
+                {errs.has('target') && <p class="error" id="alert-target-err">{P.errTarget}</p>}
+              </div>
+            ) : (
+              /* any first price reaches this target, so the alert fires when the product gets one (mail: tplPricedNow) */
+              <input type="hidden" name="target" value={ANY_PRICE_TARGET} />
+            )}
+            <button class="btn" type="submit">{priced ? P.alertSubmit : w.noPrice.submit}</button>
             <p class="small muted">{P.alertPrivacy}</p>
           </form>
         )}
@@ -373,7 +397,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
     {rel.length > 0 && (
       <section class="wrap product__section" aria-labelledby="related-title">
         <div class="section-head">
-          <p class="key section-head__key" aria-hidden="true">{key(5)}</p>
+          <p class="key section-head__key" aria-hidden="true">{key(priced ? 5 : 4)}</p>
           <h2 id="related-title" class="title section-head__title">{P.related}</h2>
         </div>
         <ul class="results results--wide" role="list">
@@ -384,15 +408,24 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
 
     <div class="actionbar" data-actionbar>
       <div class="actionbar__price">
-        {lowPrice !== null ? <><span class="small muted">{P.barFrom}</span> <span class="price">{price(bestOffer?.price_all ?? lowPrice, lang)}</span></> : <span class="small">{t.noOffers}</span>}
+        {bestOffer && minN > 1
+          ? <><span class="small muted">{w.qty.barPrice(minN)}</span> <span class="price">{price(minGoods!, lang)}</span></>
+          : priced
+            ? <>{sellerCount > 1 && <span class="small muted">{P.barFrom}</span>} <span class="price">{price(bestOffer?.price_all ?? lowPrice!, lang)}</span></>
+            : <span class="small">{t.noOffers}</span>}
       </div>
-      <a class="btn btn--ghost btn--s actionbar__btn" href={quoteHref} aria-label={t.requestQuote}><span class="actionbar__t">{P.barQuote}</span></a>
-      {bestOffer && (
-        <form class="actionbar__form" method="post" action="/api/cart" data-cart-form>
-          <input type="hidden" name="offerId" value={bestOffer.id} />
-          <input type="hidden" name="qty" value={bestOffer.qty} />
-          <button class="btn btn--s actionbar__btn" type="submit" aria-label={sellerCount > 1 ? P.addBest : P.addSolo}><span class="actionbar__t">{P.barAdd}</span></button>
-        </form>
+      {bestOffer ? (
+        <>
+          <a class="btn btn--ghost btn--s actionbar__btn" href={quoteHref} aria-label={t.requestQuote}><span class="actionbar__t">{P.barQuote}</span></a>
+          <form class="actionbar__form" method="post" action="/api/cart" data-cart-form>
+            <input type="hidden" name="offerId" value={bestOffer.id} />
+            <input type="hidden" name="qty" value={bestOffer.qty} />
+            <button class="btn btn--s actionbar__btn" type="submit" aria-label={addLabel}><span class="actionbar__t">{minN > 1 ? w.qty.bar(minN) : P.barAdd}</span></button>
+          </form>
+        </>
+      ) : (
+        /* nothing to add: the request for a quote is the one strong action */
+        <a class="btn btn--s actionbar__btn" href={quoteHref}><span class="actionbar__t">{w.noPrice.quote}</span> <span class="arrow" aria-hidden="true">→</span></a>
       )}
     </div>
   </article>

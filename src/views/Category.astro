@@ -13,6 +13,7 @@ import { num } from '../lib/money';
 import { GUIDE_PART, SIBLING_GROUPS, categoryHref, categoryName, displayGroup } from '../lib/energy-nav';
 import { energyLines } from '../lib/energy-line';
 import { ts } from '../i18n/shop';
+import { singleSeller } from '../lib/trust';
 import { tc } from '../i18n/common';
 import { CATEGORY_INTRO_SOURCES, tr, type EnergyCategory } from '../i18n/renewables';
 import '../styles/shop.css';
@@ -106,7 +107,9 @@ if (isList) keep[VIEW[lang][0]] = VIEW[lang][1];
 const title = fitTitle([c.metaTitle(name), name]);
 const fullDesc = c.metaDesc(name, cards.length, intro);
 const description = fullDesc.length <= 160 ? fullDesc : fitDesc(c.metaDesc(name, cards.length, '').trim());
-const sortKeys = Object.keys(c.sort);
+// One active seller: "most offers" sorts nothing (every product has one offer), so it is not offered (lib/trust.ts).
+const solo = await singleSeller();
+const sortKeys = Object.keys(c.sort).filter((k) => !(solo && k === 'offers'));
 const filtered = chips.length > 0;
 // Facet-filtered and paged URLs are variants of one listing: keep them out of the index.
 const noindex = filtered || page > 1 || params.has('sort');
@@ -138,8 +141,9 @@ const jsonld = [
         { label: lang === 'sq' ? 'Fleta' : 'Sheet', value: String(index).padStart(2, '0') },
         groupName && { label: lang === 'sq' ? 'Grupi' : 'Group', value: groupName },
         { label: lang === 'sq' ? 'Produkte' : 'Products', value: cards.length },
-        { label: lang === 'sq' ? 'Oferta' : 'Offers', value: offerTotal },
-        { label: t.from, value: priceLo !== null ? price(priceLo, lang) : null },
+        // the offer count only says something on a marketplace with offers: not with one seller, not on a shelf with none
+        !solo && offerTotal > 0 && { label: lang === 'sq' ? 'Oferta' : 'Offers', value: offerTotal },
+        priceLo !== null && { label: t.from, value: price(priceLo, lang) },
         unitLabel && { label: lang === 'sq' ? 'Njësia' : 'Unit', value: unitLabel },
       ]} />
       {siblings.length > 1 && family && (
@@ -180,7 +184,7 @@ const jsonld = [
     ) : (
       <div class="wrap listing">
         <div class="listing__side" data-facets-panel>
-          <Facets lang={lang} action={base} facets={facets} f={f} priceLo={priceLo} priceHi={priceHi} keep={keep} clearHref={clearHref} activeCount={chips.length} />
+          <Facets lang={lang} action={base} facets={facets} f={f} priceLo={priceLo} priceHi={priceHi} hidePrice={priceLo === null && f.priceMin === null && f.priceMax === null} keep={keep} clearHref={clearHref} activeCount={chips.length} />
         </div>
         <section class="listing__main" aria-labelledby="results-title">
           <div class="toolbar">

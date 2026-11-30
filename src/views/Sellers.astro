@@ -47,7 +47,7 @@ const jsonld = {
     <p class="lede pg-lede">{t.lede}</p>
   </header>
 
-  <div class="wrap sl">
+  <div class="wrap sl" style={all.length > 1 ? undefined : 'grid-template-columns: minmax(0, 1fr)'}>
     <div class="sl__main">
       <nav class="chips" aria-label={t.filter}>
         <a class="chip" href={href(lang, 'sellers')} aria-current={!kind ? 'page' : undefined}>{t.all} <span class="mono">{all.length}</span></a>
@@ -83,10 +83,13 @@ const jsonld = {
       )}
       <p class="sl__cta"><a class="link-arrow" href={href(lang, 'sell')}><span>{t.sellCta}</span> <span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
-    <aside class="sl__map" aria-labelledby="sl-map-h">
-      <h2 class="eyebrow" id="sl-map-h">{t.mapTitle}</h2>
-      <AlbaniaMap lang={lang} id="sellers-map" title={t.mapTitle} desc={t.mapDesc} labels={labels} highlight={Object.keys(perCity)} />
-      <p class="small muted">{t.mapDesc}</p>
-    </aside>
+    {/* "Where the sellers are" says nothing with one seller (one dot): the map shows from the second active seller on */}
+    {all.length > 1 && (
+      <aside class="sl__map" aria-labelledby="sl-map-h">
+        <h2 class="eyebrow" id="sl-map-h">{t.mapTitle}</h2>
+        <AlbaniaMap lang={lang} id="sellers-map" title={t.mapTitle} desc={t.mapDesc} labels={labels} highlight={Object.keys(perCity)} />
+        <p class="small muted">{t.mapDesc}</p>
+      </aside>
+    )}
   </div>
 </Site>

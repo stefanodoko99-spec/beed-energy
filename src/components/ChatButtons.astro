@@ -1,13 +1,18 @@
 ---
 // WhatsApp · Viber · call for a seller, when the seller has a phone number (lib/chat.ts). The WhatsApp message
-// is pre-filled with the seller's name and, on a product, the product.
+// is pre-filled with the seller's name and, on a product, the product, its price and its address. When the seller is
+// BeeD Energy itself (the shop), the greeting does not name the brand twice: "Përshëndetje, jam i interesuar për: …".
+// `message` replaces the whole text (contact page, footer, the phone's WhatsApp pill).
 import { chatLinks } from '../lib/chat';
 import { tx } from '../i18n/extras';
+import { tt } from '../i18n/trust';
 import type { Lang } from '../lib/i18n';
-interface Props { lang: Lang; phone: string | null | undefined; seller: string; what?: string; compact?: boolean }
-const { lang, phone, seller, what, compact = false } = Astro.props;
+interface Props { lang: Lang; phone: string | null | undefined; seller: string; what?: string; price?: string; url?: string; message?: string; compact?: boolean }
+const { lang, phone, seller, what, price, url, message, compact = false } = Astro.props;
 const c = tx(lang).chat;
-const links = chatLinks(phone, c.hello(seller, what));
+const about = what ? `${what}${price ? ` (${price})` : ''}${url ? ` – ${url}` : ''}` : undefined;
+const isShop = /^beed\b/i.test(seller.trim());
+const links = chatLinks(phone, message ?? (isShop ? tt(lang).chat.hello(about ?? null) : c.hello(seller, about)));
 ---
 {links && (
   <p class:list={['chat', { 'chat--compact': compact }]}>

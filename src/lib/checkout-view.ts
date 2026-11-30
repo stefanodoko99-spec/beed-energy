@@ -1,6 +1,6 @@
 // Read helpers for the basket, checkout and order pages (T4). Pricing itself stays in cart.ts → await quote();
 // this file only adds what the pages show around it: cities, seller details per parcel, drawings,
-// the free-delivery threshold, bank details and the order's parcels.
+// bank details and the order's parcels.
 import { all, get, setting } from './db';
 import { photoHtml } from './photo';
 import type { Quote, QuotedLine } from './cart';
@@ -36,17 +36,6 @@ export async function sellerInfo(ids: number[]): Promise<Map<number, SellerInfo>
     ...ids,
   );
   return new Map(rows.map((r) => [r.id, { id: r.id, slug: r.slug, name: r.name, verified: !!r.verified, isDemo: !!r.is_demo, city_sq: r.city_sq, city_en: r.city_en }]));
-}
-
-/** Lowest free-delivery threshold per seller among the offers in the basket (same rule as await quote()). */
-export async function freeOver(offerIds: number[]): Promise<Map<number, number>> {
-  if (!offerIds.length) return new Map();
-  const rows = await all<{ seller_id: number; t: number }>(
-    `SELECT seller_id, MIN(free_delivery_over_all) AS t FROM offers
-      WHERE id IN (${offerIds.map(() => '?').join(',')}) AND free_delivery_over_all IS NOT NULL GROUP BY seller_id`,
-    ...offerIds,
-  );
-  return new Map(rows.map((r) => [r.seller_id, r.t]));
 }
 
 /** Whether any offer in the basket is a seeded sample (is_demo = 1). */

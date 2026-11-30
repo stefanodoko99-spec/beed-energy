@@ -1,0 +1,50 @@
+---
+// The trust strip under an add-to-basket button (product, basket, packages): who sells and ships it (with the
+// "verified" tag when the seller is verified), cash on delivery up to the limit in Settings → Delivery, the 14-day
+// withdrawal right (linked to /kushtet#kthimet) and, on a product, the maker's warranty when the catalogue knows it.
+// Every value comes from the caller's database reads (lib/trust.ts); nothing here is a fixed number.
+import { href, type Lang } from '../lib/i18n';
+import { lekLong } from '../lib/money';
+import { tt } from '../i18n/trust';
+import type { Trust } from '../lib/trust';
+// cod={false} where the page already explains the cash on delivery limit next to the strip (basket, packages)
+interface Props { lang: Lang; trust: Trust; warrantyYears?: number | null; many?: boolean; cod?: boolean; class?: string }
+const { lang, trust, warrantyYears = null, many = false, cod = true, class: cls } = Astro.props;
+const w = tt(lang).strip;
+const terms = href(lang, 'terms');
+---
+<ul class:list={['trust', cls]} role="list" aria-label={w.label}>
+  {(trust.seller || many) && (
+    <li class="trust__i">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Zm9-2.3L5.6 8.4 12 11.6l6.4-3.2L12 5.2Zm-7 4.9v5.2l6 3v-5.2l-6-3Zm8 8.2 6-3v-5.2l-6 3v5.2Z" fill="currentColor"/></svg>
+      <span>{many || !trust.seller ? w.soldByMany : w.soldBy(trust.seller.name)}{!many && trust.seller?.verified && <> <span class="tag tag--ok trust__tag"><span aria-hidden="true">✓</span> {w.verified}</span></>}</span>
+    </li>
+  )}
+  {cod && trust.codLimit > 0 && (
+    <li class="trust__i">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2V6Zm2 2v8h16V8H4Zm8 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM5 9.5h2v1.5H5V9.5Zm12 3.5h2v1.5h-2V13Z" fill="currentColor"/></svg>
+      <a href={`${terms}#pagesat`}>{w.cod(lekLong(trust.codLimit, lang))}</a>
+    </li>
+  )}
+  <li class="trust__i">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.4 5H2.5l3.2-3.6L8.9 9H6.8A6 6 0 1 0 12 6V4Zm-1 4h2v4.6l3 1.8-1 1.7-4-2.4V8Z" fill="currentColor"/></svg>
+    <a href={`${terms}#kthimet`}>{w.returns}</a>
+  </li>
+  {warrantyYears && warrantyYears > 0 ? (
+    <li class="trust__i">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 2.1 6 2.3V11c0 3.9-2.5 7.4-6 8.9-3.5-1.5-6-5-6-8.9V6.4l6-2.3Zm-1.2 10.6-2.6-2.6 1.4-1.4 1.2 1.2 3.8-3.8 1.4 1.4-5.2 5.2Z" fill="currentColor"/></svg>
+      <a href={`${terms}#garancia`}>{w.warranty(warrantyYears)}</a>
+    </li>
+  ) : null}
+</ul>
+
+<style>
+  .trust { display: grid; gap: 0.45rem; margin: 0.35rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 0.8125rem; line-height: 1.4; color: var(--text-2); }
+  .trust__i { display: flex; align-items: flex-start; gap: 0.55rem; }
+  .trust__i svg { flex: none; width: 1.05rem; height: 1.05rem; margin-top: 0.05rem; color: var(--teal); }
+  .trust__i a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+  .trust__tag { margin-left: 0.15rem; vertical-align: 0.05em; }
+  @media (hover: hover) and (pointer: fine) {
+    .trust__i a:hover { color: var(--text); text-decoration-color: currentColor; }
+  }
+</style>

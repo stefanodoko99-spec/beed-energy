@@ -8,6 +8,7 @@ import { href, other, type Lang } from '../lib/i18n';
 import { lek, lekLong } from '../lib/money';
 import { paymentMode } from '../lib/payments';
 import { tco } from '../i18n/checkout';
+import { tt } from '../i18n/trust';
 import { jsonForScript } from '../lib/html';
 import { cities, cityName, cityParam, codLimit, demoOffers, groupBySeller, pickupAvailable, productName, seenKey, sellerInfo } from '../lib/checkout-view';
 import type { CheckoutState } from '../lib/checkout-flow';
@@ -30,6 +31,10 @@ const pickupOn = await pickupAvailable(); // settings → delivery → pickup fr
 const alternate = href(other(lang), 'checkout', {}, city ? { [cityParam(other(lang))]: city.slug } : undefined);
 // Lines carry the short tag form (12 400 L); parcel fees, totals and sentences the long one (12 400 lekë).
 const fee = (n: number) => (n === 0 ? t.sum.free : lekLong(n, lang));
+// Who pays a return, as /kushtet#kthimet states it: the buyer, never more than this order's delivery fee (free when the
+// delivery is free or the order is collected). scripts/checkout.ts switches the three when the city or method changes.
+const tw = tt(lang);
+const retKind = v.delivery === 'pickup' ? 'pickup' : q.delivery === 0 ? 'free' : 'cost';
 
 type Key = keyof CheckoutValues;
 const ORDER: Key[] = ['customerType', 'name', 'phone', 'email', 'company', 'nipt', 'city', 'address', 'delivery', 'payment', 'terms'];
@@ -286,6 +291,11 @@ const clientWords = {
             <p class="small muted">{t.sum.allIn} <span>{t.sum.delivery}: <span data-co="delivery">{fee(q.delivery)}</span>.</span></p>
             <ul class="co-legal small" role="list">
               <li>{t.co.legal.withdrawal} <a href={`${href(lang, 'terms')}#kthimet`}>{t.co.legal.withdrawalLink}</a></li>
+              <li data-return>
+                <span data-return-kind="cost" hidden={retKind !== 'cost'}>{tw.returnCost[0]}<span data-return-fee>{lekLong(q.delivery, lang)}</span>{tw.returnCost[1]}</span>
+                <span data-return-kind="free" hidden={retKind !== 'free'}>{tw.returnFree}</span>
+                <span data-return-kind="pickup" hidden={retKind !== 'pickup'}>{tw.returnPickup}</span>
+              </li>
               <li>{t.co.legal.delivery}</li>
               <li>{t.co.legal.guarantee}</li>
             </ul>
