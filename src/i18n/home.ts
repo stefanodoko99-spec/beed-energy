@@ -118,7 +118,7 @@ export const home = {
       cardCta: 'See the panels',
       packages: 'Solar packages',
       packagesText: 'Panels, inverter and battery, ready for your roof.',
-      packagesCta: 'See the packages',
+      packagesCta: 'See packages',
       battery: 'Battery storage',
       batteryCta: 'See the batteries',
       calc: 'How much does your roof make?',

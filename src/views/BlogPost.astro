@@ -113,7 +113,7 @@ const jsonld = [
       </nav>
       <p class="bl-meta"><span class="bl-pill bl-pill--sun">{post.tag}</span><time datetime={post.publishedAt}>{published}</time><span>{mins} {W.read}</span>{pair && <a class="bl-pill" href={postHref(pair)} hreflang={postLang(pair)} lang={postLang(pair)}>{W.other}</a>}</p>
       <h1 class="bp-title" id="bp-h1">{post.title}</h1>
-      <p class="bp-lede"><T text={post.lede} n={n} /></p>
+      <p class="bp-lede"><T text={post.lede} n={n} lang={lang} /></p>
     </header>
 
     <div class="wrap bp-layout">
@@ -132,25 +132,25 @@ const jsonld = [
             <h2 id={`${sec.id}-h`}>{sec.h2}</h2>
             {sec.blocks.map((b) =>
               b.type === 'p' ? (
-                <p><T text={b.text} n={n} /></p>
+                <p><T text={b.text} n={n} lang={lang} /></p>
               ) : b.type === 'ul' || b.type === 'ol' ? (
                 b.type === 'ul' ? (
-                  <ul>{b.items.map((it) => <li><T text={it} n={n} /></li>)}</ul>
+                  <ul>{b.items.map((it) => <li><T text={it} n={n} lang={lang} /></li>)}</ul>
                 ) : (
-                  <ol>{b.items.map((it) => <li><T text={it} n={n} /></li>)}</ol>
+                  <ol>{b.items.map((it) => <li><T text={it} n={n} lang={lang} /></li>)}</ol>
                 )
               ) : b.type === 'table' ? (
                 <div class="bp-table" role="region" aria-label={b.caption ?? sec.h2} tabindex="0">
                   <table>
                     {b.caption && <caption>{plain(b.caption)}</caption>}
                     <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-                    <tbody>{b.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{plain(c)}</th> : <td><T text={c} n={n} /></td>)}</tr>)}</tbody>
+                    <tbody>{b.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{plain(c)}</th> : <td><T text={c} n={n} lang={lang} /></td>)}</tr>)}</tbody>
                   </table>
                 </div>
               ) : b.type === 'note' ? (
                 <aside class={`bp-note bp-note--${b.kind}`}>
                   <p class="bp-note__kind mono">{NOTE[b.kind] ?? W.noteDefault}</p>
-                  <p><T text={b.text} n={n} /></p>
+                  <p><T text={b.text} n={n} lang={lang} /></p>
                 </aside>
               ) : null,
             )}
@@ -163,7 +163,7 @@ const jsonld = [
             {post.faq.map((f) => (
               <details>
                 <summary>{f.q}</summary>
-                <p><T text={f.a} n={n} /></p>
+                <p><T text={f.a} n={n} lang={lang} /></p>
               </details>
             ))}
           </section>

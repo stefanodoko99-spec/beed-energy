@@ -73,7 +73,7 @@ const en: typeof sq = {
     home: 'Home', shop: 'Shop', guide: 'Renewable energy guide', blog: 'Blog', about: 'About', contact: 'Contact',
     sell: 'Sell with us', quote: 'Request a quote', sellers: 'Sellers', installers: 'Installers', projects: 'Projects',
     terms: 'Terms of use', privacy: 'Privacy',
-    calculator: 'Solar calculator', quiz: 'Which system do you need?', builder: 'Build your system', packages: 'Solar packages', financing: 'Financing',
+    calculator: 'Solar calculator', quiz: 'Which system do I need?', builder: 'Build your system', packages: 'Solar packages', financing: 'Financing',
   },
   groups: { energy: 'Renewable energy', build: 'Efficiency and building' },
   products: (n) => (n === 1 ? '1 product' : `${n} products`),

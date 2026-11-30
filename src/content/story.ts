@@ -76,7 +76,7 @@ export const LAYERS: Layer[] = [
     id: 'inverter',
     n: 2,
     name: { sq: 'Inverteri', en: 'The inverter' },
-    short: { sq: 'Inverterë të lidhur me rrjetin dhe hibridë, njëfazorë dhe trefazorë', en: 'Grid-tied and hybrid inverters, single and three phase' },
+    short: { sq: 'Inverterë të lidhur me rrjetin dhe hibridë, njëfazorë dhe trefazorë', en: 'Grid-tied and hybrid inverters, single- and three-phase' },
     parts: ['inverter'],
     categories: ['inverters'],
     facts: [
@@ -107,7 +107,7 @@ export const LAYERS: Layer[] = [
     categories: ['batteries'],
     facts: [
       {
-        value: { sq: '0 lekë', en: '0 lekë' },
+        value: { sq: '0 lekë', en: '0 ALL' },
         text: {
           sq: 'është vlera që i japim energjisë që tepron mbi konsumin e muajit. Udhëzimi 3/2019 (pika 17) e kalonte tepricën te furnizuesi pa pagesë; për rregullat e faturimit neto (net billing) të majit 2026 nuk kemi gjetur ende një çmim të publikuar. Energjia që përdorni vetë vlen sa tarifa.',
           en: 'is the value we give to power left over beyond the month’s use. Instruction 3/2019 (point 17) passed the surplus to the supplier unpaid; for the net-billing rules of May 2026 we have not yet found a published price. Power you use yourself is worth the tariff.',

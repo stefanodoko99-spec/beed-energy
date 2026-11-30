@@ -310,7 +310,7 @@ export const renewables: Record<Lang, RenewablesCopy> = {
       packages: 'Packages',
       guide: 'Guide',
       calculator: 'Calculator',
-      efficiencyBuild: 'Efficiency & building',
+      efficiencyBuild: 'Efficiency and building',
     },
     guide: {
       title: 'Renewable energy in Albania: a buyer’s guide',
@@ -351,7 +351,7 @@ export const renewables: Record<Lang, RenewablesCopy> = {
       toCalculator: 'Size your system',
       read: (date) => `Sources read on ${date}.`,
       sheetTitle: 'What 1 kWp of panels makes in a year',
-      tb: { sections: 'Sections', sources: 'Sources', questions: 'Questions', read: 'Read on' },
+      tb: { sections: 'Sections', sources: 'Sources', questions: 'Questions', read: 'Sources checked' },
       shelf: (n, from) => `${n} ${n === 1 ? 'product' : 'products'}${from ? `, from ${from}` : ''}`,
     },
     packages: {
@@ -374,7 +374,7 @@ export const renewables: Record<Lang, RenewablesCopy> = {
       lines: { panel: 'Panels', inverter: 'Inverter', battery: 'Battery', extra: 'Heat pump' },
       overSize: 'At Instruction 3/2019’s 1,400 kWh/kWp this size exceeds the yearly use; the grid operator may ask for a smaller plant.',
       batteryCheck: 'At least one maker lists this inverter and battery pair as compatible and no maker excludes it; who lists it is under “Checked pair”. The installer still sets the firmware, the communication link and the settings, and confirms the equipment list.',
-      assumptions: 'Assumptions: PVGIS yield for the city; each plant is sized for 90% of the package’s yearly use (80% for the business packages). The calculator works out the saving and the payback, with ERE’s 2026 tariffs and surplus fed to the grid at 0 lekë.',
+      assumptions: 'Assumptions: PVGIS yield for the city; each plant is sized for 90% of the package’s yearly use (80% for the business packages). The calculator works out the saving and the payback, with ERE’s 2026 tariffs and surplus fed to the grid at 0 ALL.',
       toCalculator: 'Change the consumption in the calculator',
       quote: 'Request an installation quote',
       toGuide: 'How to become a self-producer',

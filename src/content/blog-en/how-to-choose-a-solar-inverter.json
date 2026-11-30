@@ -15,7 +15,7 @@
     "inverter for solar panels",
     "MPPT inverter"
   ],
-  "lede": "You choose an inverter in three steps: the type (on-grid or hybrid, depending on whether you want a battery now or later), the phases (single-phase or three-phase, depending on the house’s connection) and the power, relative to the power of the panels. Makers allow more panels than the inverter’s rated power: Huawei recommends up to 15,000 Wp of panels for the SUN2000-10KTL-M1’s 10,000 W output [1], while the Deye SUN-10K-SG04LP3-EU accepts up to 15,000 W of panels for 10,000 W [2]. Our system builder accepts a panel/inverter ratio from 0.75 to 1.4.",
+  "lede": "You choose an inverter in three steps: the type (on-grid or hybrid, depending on whether you want a battery now or later), the phases (single-phase or three-phase, depending on the house’s connection) and the power, relative to the power of the panels. Makers allow more panels than the inverter’s rated power: Huawei recommends up to 15,000 Wp of panels for the SUN2000-10KTL-M1’s 10,000 W output [1], while the Deye SUN-10K-SG04LP3-EU accepts up to 15,000 Wp of panels for 10,000 W [2]. Our system builder accepts a panel/inverter ratio from 0.75 to 1.4.",
   "sections": [
     {
       "id": "what-it-does",
@@ -93,7 +93,7 @@
         },
         {
           "type": "p",
-          "text": "Why are more panels allowed than the inverter’s power? Panels reach their rated power only under specific conditions; most of the time they produce less. So makers allow a surplus of panels: Huawei recommends up to 15,000 Wp for the 10 kW inverter [1], while Deye accepts up to 15,000 W of panels for the 10 kW model [2]. At the best summer middays the inverter caps production slightly; the loss is usually small compared with the gain in the other hours."
+          "text": "Why are more panels allowed than the inverter’s power? Panels reach their rated power only under specific conditions; most of the time they produce less. So makers allow a surplus of panels: Huawei recommends up to 15,000 Wp for the 10 kW inverter [1], while Deye accepts up to 15,000 Wp of panels for the 10 kW model [2]. At the best summer middays the inverter caps production slightly; the loss is usually small compared with the gain in the other hours."
         },
         {
           "type": "note",
@@ -157,7 +157,7 @@
     },
     {
       "q": "Can I install more panels than the inverter’s power?",
-      "a": "Yes, within the maker’s limit. Huawei recommends up to 15,000 Wp of panels for the SUN2000-10KTL-M1 inverter with 10,000 W output, and Deye accepts up to 15,000 W for the SUN-10K-SG04LP3-EU."
+      "a": "Yes, within the maker’s limit. Huawei recommends up to 15,000 Wp of panels for the SUN2000-10KTL-M1 inverter with 10,000 W output, and Deye accepts up to 15,000 Wp for the SUN-10K-SG04LP3-EU."
     },
     {
       "q": "Hybrid or on-grid inverter?",

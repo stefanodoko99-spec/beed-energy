@@ -269,12 +269,12 @@ export const shop = {
       metaDesc: 'Solar panels, inverters, batteries, heat pumps and EV chargers in Albania, plus insulation and building materials. VAT-inclusive prices and delivery.',
       eyebrow: 'Sheet 01 · Catalogue',
       h1: 'Shop',
-      lede: 'Every product has its own technical sheet, its price incl. VAT, its stock and delivery to your city.',
+      lede: 'Every product has its own datasheet, its price incl. VAT, its stock and delivery to your city.',
       groups: {
         energy: { title: 'Renewable energy', text: 'Make energy from the sun, store it, and use it for heating, hot water and your car.' },
         efficiency: { title: 'Energy efficiency', text: 'The energy you don’t lose: inverter air conditioners, insulation, windows and LED lighting.' },
         build: { title: 'Building', text: 'Cement, blocks, rebar, adhesives and waterproofing for the site.' },
-        'efficiency-build': { title: 'Efficiency & building', text: 'The energy you don’t lose and what the building site needs: inverter air conditioners, insulation, windows, LED lighting, cement and masonry.' },
+        'efficiency-build': { title: 'Efficiency and building', text: 'The energy you don’t lose and what the building site needs: inverter air conditioners, insulation, windows, LED lighting, cement and masonry.' },
       } as Record<string, { title: string; text: string }>,
       emptyCat: 'no offers yet',
       featured: 'Products with the most offers',
@@ -285,7 +285,7 @@ export const shop = {
     category: {
       metaTitle: (name: string) => `${name}: prices in Albania`,
       metaDesc: (name: string, n: number, intro: string) =>
-        `${name} in Albania: ${enProducts(n)} with technical sheets, prices in lekë and a price per unit. ${intro}`,
+        `${name} in Albania: ${enProducts(n)} with datasheets, prices in lekë and a price per unit. ${intro}`,
       eyebrow: (i: number) => `Sheet ${String(i).padStart(2, '0')} · Category`,
       filters: 'Filters',
       openFilters: (n: number) => (n ? `Filters (${n})` : 'Filters'),
@@ -320,7 +320,7 @@ export const shop = {
       page: (p: number, n: number) => `Page ${p} of ${n}`,
       prev: 'Previous',
       next: 'Next',
-      unitNote: (label: string) => `Price per unit (${label}) = lowest price ÷ the value from the technical sheet.`,
+      unitNote: (label: string) => `Price per unit (${label}) = lowest price ÷ the value from the datasheet.`,
     },
 
     card: {
@@ -335,9 +335,9 @@ export const shop = {
       metaTitlePrice: (brand: string, model: string) => `${[brand, model].filter(Boolean).join(' ')}: price`,
       metaDesc: (name: string, _offers: number, price: string | null) =>
         price
-          ? `${name}: from ${price} incl. VAT at BeeD Energy. Technical sheet, dimensions and delivery to your city.`
-          : `${name}: technical sheet, dimensions and specifications. Request a quote and we will send you the price.`,
-      sheet: 'Technical sheet',
+          ? `${name}: from ${price} incl. VAT. Datasheet, dimensions and delivery to your city.`
+          : `${name}: datasheet and specifications. Request a quote and we will send you the price.`,
+      sheet: 'Datasheet',
       drawingNo: 'Drawing no.',
       brand: 'Brand',
       model: 'Model',
