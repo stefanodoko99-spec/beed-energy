@@ -46,7 +46,9 @@
 .catgroup__title { font-size: var(--step-4); }
 .compare__energy { margin-top: 0.45rem; font-size: 0.75rem; text-transform: none; letter-spacing: 0; white-space: normal; }
 .catgroup__links { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: -0.35rem; }
-.catlist { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr)); column-gap: var(--gutter); }
+/* flex, not auto-fill grid: the last row stretches to the full width instead of leaving empty cells (2026-11-30) */
+.catlist { list-style: none; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--gutter); }
+.catlist > li { flex: 1 1 26rem; min-width: 0; }
 .catrow {
   display: grid; grid-template-columns: 2.25rem 4.5rem minmax(0, 1fr) auto; grid-template-areas: 'key fig name arrow' 'key fig meta arrow';
   align-items: center; column-gap: 1rem; row-gap: 0.15rem; min-height: 5.5rem; padding-block: 0.75rem;
@@ -130,6 +132,67 @@
 .results { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16.5rem, 100%), 1fr)); gap: var(--gutter); }
 .results--wide { grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
 .results > li { display: grid; min-width: 0; }
+
+/* Product grids pick their column count from the number of cards, so a computer never shows a full row and then one
+   or two cards (2026-11-30): 4 columns where the list is at least 1000 px wide (from 860 px when 4 fill the rows
+   better, e.g. 8 cards), 3 when that fills the rows better (6, 9, 13-15 ... cards), all 5 in one row from 1250 px, and 4 cards as 2 + 2 below 1000 px. The list's parent is
+   the size container. */
+:where(*):has(> .results:not(.results--list)) { container-type: inline-size; }
+@container (min-width: 740px) and (max-width: 999.98px) {
+  .results:not(.results--list):has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 860px) and (max-width: 999.98px) {
+  .results:not(.results--list):has(> li:nth-child(7):last-child),
+    .results:not(.results--list):has(> li:nth-child(8):last-child),
+    .results:not(.results--list):has(> li:nth-child(10):last-child),
+    .results:not(.results--list):has(> li:nth-child(11):last-child),
+    .results:not(.results--list):has(> li:nth-child(12):last-child),
+    .results:not(.results--list):has(> li:nth-child(16):last-child),
+    .results:not(.results--list):has(> li:nth-child(19):last-child),
+    .results:not(.results--list):has(> li:nth-child(20):last-child),
+    .results:not(.results--list):has(> li:nth-child(22):last-child),
+    .results:not(.results--list):has(> li:nth-child(23):last-child),
+    .results:not(.results--list):has(> li:nth-child(24):last-child),
+    .results:not(.results--list):has(> li:nth-child(28):last-child),
+    .results:not(.results--list):has(> li:nth-child(31):last-child),
+    .results:not(.results--list):has(> li:nth-child(32):last-child),
+    .results:not(.results--list):has(> li:nth-child(34):last-child),
+    .results:not(.results--list):has(> li:nth-child(35):last-child),
+    .results:not(.results--list):has(> li:nth-child(36):last-child),
+    .results:not(.results--list):has(> li:nth-child(40):last-child),
+    .results:not(.results--list):has(> li:nth-child(43):last-child),
+    .results:not(.results--list):has(> li:nth-child(44):last-child),
+    .results:not(.results--list):has(> li:nth-child(46):last-child),
+    .results:not(.results--list):has(> li:nth-child(47):last-child),
+    .results:not(.results--list):has(> li:nth-child(48):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 1000px) {
+  .results:not(.results--list) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .results:not(.results--list):has(> li:nth-child(5):last-child),
+    .results:not(.results--list):has(> li:nth-child(6):last-child),
+    .results:not(.results--list):has(> li:nth-child(9):last-child),
+    .results:not(.results--list):has(> li:nth-child(13):last-child),
+    .results:not(.results--list):has(> li:nth-child(14):last-child),
+    .results:not(.results--list):has(> li:nth-child(15):last-child),
+    .results:not(.results--list):has(> li:nth-child(17):last-child),
+    .results:not(.results--list):has(> li:nth-child(18):last-child),
+    .results:not(.results--list):has(> li:nth-child(21):last-child),
+    .results:not(.results--list):has(> li:nth-child(25):last-child),
+    .results:not(.results--list):has(> li:nth-child(26):last-child),
+    .results:not(.results--list):has(> li:nth-child(27):last-child),
+    .results:not(.results--list):has(> li:nth-child(29):last-child),
+    .results:not(.results--list):has(> li:nth-child(30):last-child),
+    .results:not(.results--list):has(> li:nth-child(33):last-child),
+    .results:not(.results--list):has(> li:nth-child(37):last-child),
+    .results:not(.results--list):has(> li:nth-child(38):last-child),
+    .results:not(.results--list):has(> li:nth-child(39):last-child),
+    .results:not(.results--list):has(> li:nth-child(41):last-child),
+    .results:not(.results--list):has(> li:nth-child(42):last-child),
+    .results:not(.results--list):has(> li:nth-child(45):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 1250px) {
+  .results:not(.results--list):has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 /* phones: two cards to a row, like the shopping apps people know; the list view stays one per row */
 @media (max-width: 600px) { .results:not(.results--list) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; } }
 .results--list { grid-template-columns: minmax(0, 1fr); gap: 0; }

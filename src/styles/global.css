@@ -448,7 +448,10 @@ body::before { content: ''; position: fixed; z-index: 49; inset: 0 0 auto; heigh
 /* the shop at a glance */
 .fshop { display: grid; gap: 1.5rem; }
 .fshop__group { display: grid; gap: 0.8rem; }
-.fshop__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr)); gap: 0.6rem; }
+/* flex, not auto-fill grid: the last row stretches to the full width instead of leaving empty cells (2026-11-30) */
+.fshop__grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.fshop__grid > li { flex: 1 1 15.5rem; min-width: 0; }
+@media (min-width: 1000px) { .fshop__grid > li { flex-basis: calc(25% - 0.6rem); } }
 .fcat { position: relative; display: grid; gap: 0.3rem; min-height: 5.25rem; padding: 0.95rem 2.75rem 0.95rem 1.1rem; border-radius: var(--radius-m); background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px var(--line-on-teal); transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 .fcat__name { font-weight: 500; font-size: 1.0625rem; letter-spacing: -0.01em; word-spacing: 0.06em; line-height: 1.2; }
 .fcat__meta { font-size: 0.75rem; color: var(--on-teal-2); }
@@ -459,7 +462,10 @@ body::before { content: ''; position: fixed; z-index: 49; inset: 0 0 auto; heigh
 }
 
 /* the three free tools: lemon, sage and white, like the hero's cards */
-.ftools__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 0.75rem; }
+/* flex, not auto-fill grid: the last row stretches to the full width instead of leaving empty cells (2026-11-30) */
+.ftools__grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ftools__grid > li { flex: 1 1 18rem; min-width: 0; }
+@media (min-width: 1000px) { .ftools__grid > li { flex-basis: calc(33.333% - 0.75rem); } }
 .ftool a { position: relative; display: grid; align-content: start; gap: 0.6rem; min-height: 12.5rem; height: 100%; padding: clamp(1.25rem, 1rem + 1vw, 2rem); border-radius: var(--radius-xl); overflow: hidden; transition: transform var(--dur-slow) var(--ease-settle); }
 .ftool--packages a { background: var(--sun); color: var(--text) !important; }
 .ftool--guide a { background: var(--slate-3); color: #fff; }
@@ -506,7 +512,7 @@ body::before { content: ''; position: fixed; z-index: 49; inset: 0 0 auto; heigh
 @media (max-width: 760px) { .site-footer { padding-bottom: calc(2rem + var(--stack-clear)); } .fhero__stats { position: static; justify-self: start; margin-top: 1.25rem; } } /* its last row stays clear of the dock, action bar and tray */
 /* phones: the shop in two columns of small tiles and short tool cards, so the footer stays a page, not a scroll */
 @media (max-width: 560px) {
-  .fshop__grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .fshop__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .fcat { min-height: 0; align-content: start; padding: 0.8rem 0.85rem 0.85rem; border-radius: var(--radius-m); }
   .fcat__name { font-size: 0.9375rem; }
   .fcat__meta { font-size: 0.6875rem; }

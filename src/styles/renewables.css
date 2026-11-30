@@ -187,7 +187,9 @@
 .gd-list--guidance .gd-bullets li::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--teal); }
 
 /* facts: the number stamped in Geist Mono, the sentence beside it, the source under it */
-.gd-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0 var(--gutter); }
+/* flex, not auto-fill grid: the last row stretches to the full width instead of leaving empty cells (2026-11-30) */
+.gd-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--gutter); }
+.gd-facts > li { flex: 1 1 17rem; min-width: 0; }
 .gd-fact { display: grid; align-content: start; gap: 0.65rem; padding: 1.1rem 0 1.75rem; border-top: 1px solid var(--line-strong); min-width: 0; }
 .gd-fact__value { width: fit-content; max-width: 100%; margin: 0; padding: 0.2em 0.45em 0.14em; border: 1.5px solid var(--teal); border-radius: var(--radius-s); font-size: clamp(1.45rem, 1.05rem + 1.3vw, 2.25rem); line-height: 1; letter-spacing: -0.03em; word-spacing: 0.1em; font-weight: 500; color: var(--teal); overflow-wrap: anywhere; }
 .gd-fact__text { font-size: 0.9375rem; line-height: 1.45; }

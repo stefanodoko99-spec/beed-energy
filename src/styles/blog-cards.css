@@ -6,8 +6,9 @@
 .bl-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 0.15rem 0.7rem; border-radius: var(--pill); background: var(--teal-tint); color: var(--text); font-family: var(--font-text); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.01em; }
 .bl-pill--sun { background: var(--sun); color: var(--teal-deep); }
 .bl-list { padding-bottom: var(--section-gap); display: grid; gap: 1rem; }
-.bl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0.75rem; }
-.bl-grid > li { display: grid; }
+/* flex, not auto-fill grid: the last row stretches to the full width instead of leaving empty cells (2026-11-30) */
+.bl-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.bl-grid > li { display: grid; flex: 1 1 20rem; min-width: 0; }
 .bl-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.75rem; padding: 1.4rem; border-radius: var(--radius-l); background: var(--card); box-shadow: var(--card-ring); color: var(--text); text-decoration: none; border: 0; }
 .bl-card__title { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
 .bl-card__text { color: var(--text-2); line-height: 1.5; }

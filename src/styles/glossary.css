@@ -22,7 +22,9 @@
 .gl-topic__head p { margin: 0; }
 .gl-topic__top { margin: 0; }
 
-.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr)); gap: 1rem; }
+/* flex, not auto-fill grid: the last row of term cards stretches to the full width (2026-11-30) */
+.gl-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+.gl-grid > * { flex: 1 1 26rem; min-width: 0; }
 .gl-term { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.1rem, 0.9rem + 1vw, 1.6rem); border-radius: var(--radius-m); background: var(--card); border: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 0.75rem); }
 .gl-term:target, .gl-term:has(.gl-anchor:target) { box-shadow: 0 0 0 3px var(--sun), 0 0 0 4px var(--teal); }
 .gl-anchor { position: absolute; top: 0; scroll-margin-top: calc(var(--header-h) + 0.75rem); }
