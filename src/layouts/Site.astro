@@ -18,9 +18,8 @@ import { tc } from '../i18n/common';
 import { jsonForScript } from '../lib/html';
 import { contactSettings, openingHoursSpec } from '../lib/pages-db';
 import { MOTION_SCRIPT, LOADER_SCRIPT, SPECULATION } from '../lib/csp';
-// the two first-paint fonts, preloaded at the same hashed /_astro/ address tokens.css loads them from (immutable cache)
+// the first-paint font, preloaded at the same hashed /_astro/ address tokens.css loads them from (immutable cache)
 import jakartaFont from '../assets/fonts/plus-jakarta-latin.v1.woff2?url';
-import monoFont from '../assets/fonts/geist-mono-latin.v1.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -143,7 +142,7 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={jakartaFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
+    {/* Geist Mono is not preloaded (2026-11-30): it only sets small labels, which swap in without a jump */}
     <style is:inline>@view-transition { navigation: auto; }</style>
     {/* Internal links are fetched on hover or press (Chromium): the response time overlaps the hand's movement. Prefetch
         only, never prerender (that would spend the home loader's once-per-session flag and run basket scripts); never
@@ -156,7 +155,8 @@ const bVerify = process.env.BING_SITE_VERIFICATION?.trim();
     <slot name="head" />
   </head>
   <body class={bodyClass} data-lang={lang} data-no-tray={hideTray ? '' : undefined}>
-    {loader && <Loader lang={lang} />}
+    {/* the intro's template ships only until the beed_intro session cookie says it has had its turn (lib/csp.ts) */}
+    {loader && !Astro.cookies.has('beed_intro') && <Loader lang={lang} />}
     <a class="skip-link" href="#main">{t.skip}</a>
     <Header lang={lang} alternate={alternate} current={current} categorySlug={categorySlug} cats={cats} cartCount={cartCount(cart)} compareCount={cmp.length} tone={tone} />
     <Menu lang={lang} cats={cats} hasProjects={hasProjects} hasInstallers={hasInstallers} />

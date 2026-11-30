@@ -1,10 +1,11 @@
 ---
-import '../styles/loader.css';
 // Brand loader (2026-11-01, "make it like a solar panel farm with a sun and energy is being generated"): a solar
 // farm at dusk. The sun rises over the hills, the three rows of panels light up one by one as its light reaches
 // them, energy runs along the cables to the counter, which climbs to 100 %; the sun flares and the curtain lifts.
-// Home page only, once per session, skippable, hard time-out in site.ts. Whether it plays is decided in <head>
-// before the first paint (LOADER_SCRIPT in src/lib/csp.ts); `hidden` keeps it away without scripts.
+// 2026-11-30 (performance audit): a 0.8 s sting on CSS alone (loader.css), no GSAP. It ships inside a <template>,
+// only on the first home view of a browser session (Site.astro leaves it out once the beed_intro cookie is set), and
+// LOADER_SCRIPT (src/lib/csp.ts) stamps it onto the page only when the hero is not painted 300 ms in: on a fast load
+// nobody waits for it.
 import { type Lang } from '../lib/i18n';
 import { tc } from '../i18n/common';
 import Logo from './Logo.astro';
@@ -40,10 +41,14 @@ const flows = rows.flatMap((r) => [
   `M${r.x0 + r.span - r.w / 2} ${r.bus} H400`,
 ]);
 const trunk = `M400 ${rows[0].bus} V460`;
+// the panels catch the light from the sun's side (it rises on the right): each one's turn, right to left over all rows
+const order = rows.flatMap((r) => r.panels.map((p) => p.x)).sort((a, b) => b - a);
+const turn = (x: number) => order.indexOf(x);
+const dec = Astro.props.lang === 'en' ? '.' : ',';
 const rays = Array.from({ length: 12 }, (_, i) => i * 30);
 ---
-<div class="loader" data-loader hidden aria-hidden="true">
-  <button class="btn btn--ghost loader__skip" type="button" data-loader-skip>{t.loader.skip}</button>
+<template data-loader-tpl>
+<div class="loader" data-loader aria-hidden="true">
   <div class="loader__stage">
     <svg class="loader__farm" viewBox="0 0 800 460" aria-hidden="true" focusable="false">
       <defs>
@@ -93,7 +98,7 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
       </g>
       <g data-loader-panels>
         {rows.map((r) => r.panels.map((p) => (
-          <g class="loader__panel" data-x={p.x.toFixed(0)}>
+          <g class="loader__panel" style={`--i:${turn(p.x)}`}>
             <line class="loader__post" x1={p.post.x} y1={p.post.y1} x2={p.post.x} y2={p.post.y2} />
             <polygon class="loader__glass" points={p.outline} />
             <polygon class="loader__lit" points={p.outline} />
@@ -103,9 +108,10 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
       </g>
     </svg>
     <div class="loader__read">
-      <p class="loader__pct"><span data-loader-pct>0</span><b>%</b></p>
-      <p class="loader__kwh"><span aria-hidden="true">⚡</span> <span data-loader-kwh>0,0</span> kWh</p>
+      <p class="loader__pct"><span class="loader__n"></span><b>%</b></p>
+      <p class="loader__kwh"><span aria-hidden="true">⚡</span> <span class="loader__n" data-dec={dec}></span> kWh</p>
     </div>
   </div>
   <div class="loader__meta"><span>{t.loader.loading}</span><Logo height={18} /></div>
 </div>
+</template>

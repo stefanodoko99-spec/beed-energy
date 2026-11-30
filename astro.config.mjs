@@ -25,7 +25,9 @@ export default defineConfig({
     // Small stylesheets (under 6 KB) go into the page instead of costing a render-blocking request (inlineStylesheets
     // 'auto' asks this function); scripts and every other asset stay external, so the CSP's script-src needs no
     // hashes for bundled code (style-src already allows inline styles).
-    build: { assetsInlineLimit: (file, content) => (file.endsWith('.css') ? content.length < 6 * 1024 : false) },
+    // The home page's own stylesheet goes in too (2026-11-30 performance audit): the home is the most visited first
+    // view and its headline is the LCP, so one render-blocking request fewer there is worth ~10 KB compressed in its HTML.
+    build: { assetsInlineLimit: (file, content) => (file.endsWith('.css') ? content.length < 6 * 1024 || /(^|\/)Home\.[^/]*\.css$/.test(file) : false) },
     server: { watch: { ignored: ['**/research/**', '**/data/**', '**/tools/**', '**/.probes/**'] } },
   },
 });

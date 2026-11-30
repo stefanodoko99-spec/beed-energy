@@ -12,15 +12,19 @@ export const MOTION_SCRIPT =
   "d.setAttribute('data-motion',off?'off':'on')})();";
 
 /**
- * On the page with the intro (home): decides before the first paint whether it plays, so the page is never
- * seen first and covered a moment later. Once per session, never with motion off or when the address
- * points into the page. Runs after MOTION_SCRIPT; src/scripts/home.ts plays it when <html data-preloader="on">.
- * html.preloaded stays for the whole page view, so the hero's entrance can wait for the loader without jumping.
+ * On the page with the intro (home), since the 2026-11-30 performance audit: the intro is a 0.8 s CSS sting
+ * (components/Loader.astro, styles/loader.css) that plays only where it hides a slow start. Once per browser
+ * session (the beed_intro session cookie, which also tells Site.astro to stop sending its template), never with
+ * motion off or when the address points into the page, and only when the hero photo has not painted 300 ms in;
+ * on a fast load nobody waits for it. html.loader-run holds the hero's entrance (home.css) until the curtain lifts.
  */
 export const LOADER_SCRIPT =
-  "(function(){var d=document.documentElement,s=false;if(d.getAttribute('data-motion')==='off'||location.hash)return;" +
-  "try{s=sessionStorage.getItem('beed-loader')==='1';sessionStorage.setItem('beed-loader','1')}catch(e){}" +
-  "if(!s){d.setAttribute('data-preloader','on');d.classList.add('preloaded','loader-run');setTimeout(function(){d.classList.remove('loader-run')},3400)}})();";
+  "(function(){var d=document.documentElement,c=document.cookie.indexOf('beed_intro=1')>-1;" +
+  "document.cookie='beed_intro=1;path=/;SameSite=Lax';if(c||d.getAttribute('data-motion')==='off'||location.hash)return;" +
+  "setTimeout(function(){var t=document.querySelector('template[data-loader-tpl]'),h=document.querySelector('.vhero__img');" +
+  "if(!t||!document.body||(h&&h.complete&&h.naturalWidth))return;document.body.prepend(t.content.cloneNode(true));" +
+  "var l=document.body.firstElementChild;d.classList.add('loader-run');" +
+  "setTimeout(function(){d.classList.remove('loader-run')},550);setTimeout(function(){l.remove()},850)},300)})();";
 
 const sha = (s: string) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
 /** Speculation rules for every public page (Site.astro): prefetch internal links on hover or press, never prerender. */

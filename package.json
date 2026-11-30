@@ -14,6 +14,7 @@
     "admin:password": "node scripts/admin-password.mjs",
     "check": "astro check",
     "indexnow": "node scripts/indexnow.mjs",
+    "media:variants": "node scripts/media-variants.mjs",
     "start": "node ./dist/server/entry.mjs"
   },
   "dependencies": {

@@ -4,65 +4,19 @@
 // product tag; on a phone a tap brings the card up under the picture, and the spots pulse one after another with a
 // "tap a number" hint until the first tap. The picture never changes. Without scripts every chapter is a card.
 // The rest: the manifesto inks in and the "why now" dimension lines draw as they scroll in (motion.ts, GSAP).
-import { gsap, ScrollTrigger, motionOn, onMotionChange, getLenis, reveals } from './motion';
+// Since the 2026-11-30 performance audit GSAP (about 50 KB compressed) is not part of the first load: the stage, the
+// city counter and the loops run on motion-state.ts alone, and motion.ts is fetched once the page is idle, or at the
+// reader's first scroll if that comes sooner. The loader is CSS alone (components/Loader.astro, lib/csp.ts).
+import { motionOn, onMotionChange, getLenis } from './motion-state';
 
-const root = document.documentElement;
-
-// ---------- loader: home only, once per session, about 1.9 s, hard time-out 2.6 s ----------
-// Whether it plays was decided in <head> before the first paint (LOADER_SCRIPT, src/lib/csp.ts), which
-// already shows the cover; this only animates it and takes it away.
-const loader = document.querySelector<HTMLElement>('[data-loader]');
-if (loader && root.getAttribute('data-preloader') === 'on') runLoader(loader);
-function runLoader(el: HTMLElement) {
-  el.hidden = false;
-  el.removeAttribute('aria-hidden');
-  root.style.overflow = 'hidden';
-  // overflow:hidden does not stop Lenis: the wheel would scroll the page under the cover
-  getLenis()?.stop();
-  // the panels catch the light from the sun's side (it rises on the right) across all three rows
-  const panels = [...el.querySelectorAll<SVGGElement>('[data-loader-panels] .loader__panel')].sort((a, b) => Number(b.dataset.x) - Number(a.dataset.x));
-  const pct = el.querySelector<HTMLElement>('[data-loader-pct]');
-  const kwh = el.querySelector<HTMLElement>('[data-loader-kwh]');
-  const kwhFmt = new Intl.NumberFormat(root.lang === 'en' ? 'en-GB' : 'sq-AL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const counter = { v: 0 };
-  let lit = 0;
-  const generate = () => {
-    if (pct) pct.textContent = String(Math.round(counter.v));
-    // a day of a 10 kWp roof near Tirana, about 42 kWh, made while the bar fills
-    if (kwh) kwh.textContent = kwhFmt.format((counter.v / 100) * 42);
-    const n = Math.min(panels.length, Math.ceil((counter.v / 100) * panels.length - 1e-6));
-    while (lit < n) panels[lit++].classList.add('is-on');
-  };
-  const tl = gsap.timeline({ onComplete: finish });
-  // about 1.9 s in all: the sun is up and the farm making energy for 1.3 s, the sun flares, then a 0.35 s curtain.
-  // The hero's entrance is held (html.loader-run, home.css) until the curtain starts, not on a fixed timer.
-  tl.to(counter, { v: 100, duration: 1.3, ease: 'power1.inOut', onUpdate: generate }, 0.1);
-  tl.add(() => el.classList.add('is-full'), 1.4);
-  // any scrolling that happened before this script ran is undone while the cover is still closed
-  tl.add(() => {
-    if (window.scrollY) window.scrollTo(0, 0);
-  }, 1.59);
-  tl.add(() => root.classList.remove('loader-run'), 1.6);
-  tl.to(el, { clipPath: 'inset(0 0 100% 0)', duration: 0.35, ease: 'power3.inOut' }, 1.6);
-  const timeout = setTimeout(finish, 2600);
-  const skip = el.querySelector<HTMLButtonElement>('[data-loader-skip]');
-  skip?.addEventListener('click', finish);
-  skip?.focus(); // the first Tab must reach Skip, not the page behind the cover
-  function finish() {
-    clearTimeout(timeout);
-    tl.kill();
-    el.hidden = true;
-    el.setAttribute('aria-hidden', 'true');
-    root.removeAttribute('data-preloader');
-    root.classList.remove('loader-run');
-    root.style.overflow = '';
-    getLenis()?.start();
-    document.dispatchEvent(new Event('beed:loaded'));
-    ScrollTrigger.refresh();
-  }
+type Motion = typeof import('./motion');
+let M: Motion | null = null;
+let gsapLoad: Promise<Motion | null> | null = null;
+/** motion.ts, fetched once; null when the fetch fails (offline): the page then simply stays still. */
+function loadGsap(): Promise<Motion | null> {
+  gsapLoad ??= import('./motion').then((m) => (M = m)).catch(() => null);
+  return gsapLoad;
 }
-
-reveals();
 
 const stage = document.querySelector<HTMLElement>('[data-stage]');
 const chapters = [...document.querySelectorAll<HTMLElement>('.chapters [data-chapter]')];
@@ -74,7 +28,7 @@ const wideScreen = matchMedia('(min-width: 1100px)'); // the card beside the hou
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
 let current = 0;
-let triggers: ScrollTrigger[] = [];
+let triggers: { kill(): void }[] = [];
 
 // ---------- the stage: one chapter at a time, picked on the house ----------
 stage?.classList.add('is-picker');
@@ -98,7 +52,7 @@ function pick(n: number, bring = false) {
   const ch = chapters.find((c) => Number(c.dataset.chapter) === n);
   if (caption) caption.textContent = ch ? `${String(n).padStart(2, '0')} · ${ch.querySelector('h2')?.textContent ?? ''}` : '';
   const card = ch?.querySelector<HTMLElement>('.chapter__card');
-  if (card && changed && motionOn()) gsap.fromTo(card, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+  if (card && changed && motionOn() && M) M.gsap.fromTo(card, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
   // under the picture (phones), bring the card up if it is below the screen's edge; beside it (computers), it is in view
   if (card && bring && !wideScreen.matches) {
     const r = card.getBoundingClientRect();
@@ -156,7 +110,7 @@ const restoreValues = () => dimValues.forEach((v) => (v.textContent = v.dataset.
 
 /** Counts every number in a figure ("21 → 631 MW", "3 375 GWh", "45,4%") up from zero once, in the page's own
  *  grouping and decimals; the server's text comes back at the end, so the figure never drifts from the render. */
-function countUp(el: HTMLElement, tl: gsap.core.Timeline, at: number) {
+function countUp(el: HTMLElement, tl: ReturnType<Motion['gsap']['timeline']>, at: number) {
   const orig = el.dataset.text ?? el.textContent ?? '';
   const decSep = document.documentElement.lang === 'en' ? '.' : ',';
   const parts = orig.split(/(\d[\d\s\u00a0.,]*\d|\d)/);
@@ -192,6 +146,8 @@ function countUp(el: HTMLElement, tl: gsap.core.Timeline, at: number) {
 }
 
 function build() {
+  if (!M) return;
+  const { gsap, ScrollTrigger } = M;
   triggers.forEach((t) => t.kill());
   triggers = [];
   restoreValues();
@@ -249,12 +205,32 @@ if (final) {
       return;
     }
     const from = { v: Number(out.textContent?.replace(/\D/g, '') || 0) };
-    gsap.to(from, { v: y, duration: 0.6, ease: 'power2.out', onUpdate: () => (out.textContent = fmt(from.v)) });
+    if (!M) {
+      out.textContent = fmt(y);
+      return;
+    }
+    M.gsap.to(from, { v: y, duration: 0.6, ease: 'power2.out', onUpdate: () => (out.textContent = fmt(from.v)) });
   });
 }
 
-build();
 onMotionChange(() => build());
+// GSAP after the first paint: when the browser is idle, or at the first scroll (the reveals and dimension lines wait
+// below the first screen, so they are ready before the reader gets there)
+let started = false;
+function startGsap() {
+  if (started) return;
+  started = true;
+  removeEventListener('scroll', startGsap);
+  void loadGsap().then((m) => {
+    if (!m) return;
+    m.reveals();
+    build();
+  });
+}
+addEventListener('scroll', startGsap, { passive: true, once: true });
+const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200));
+if (document.readyState === 'complete') idle(startGsap);
+else addEventListener('load', () => idle(startGsap), { once: true });
 
 // The hero's floating volt marks and pings and the stage's hotspot pings loop forever: they pause while off screen,
 // so a phone's GPU can rest once the reader has scrolled past (home.css .is-off).

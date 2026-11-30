@@ -194,6 +194,9 @@ document.querySelectorAll<HTMLAnchorElement>('[data-gallery-thumb]').forEach((a)
   a.addEventListener('click', (e) => {
     if (!mainPhoto || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    // the stored photo's own srcset (lib/photo.ts), or none: a srcset left over would keep the old photo
+    if (a.dataset.srcset) mainPhoto.srcset = a.dataset.srcset;
+    else mainPhoto.removeAttribute('srcset');
     mainPhoto.src = a.href;
     mainPhoto.alt = a.dataset.alt ?? '';
     if (a.dataset.w && a.dataset.h) {

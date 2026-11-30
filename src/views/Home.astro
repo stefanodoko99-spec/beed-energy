@@ -5,12 +5,14 @@
 // steps; the latest articles; the band for a complete installed system. Paper and slate bands alternate so no two slate bands touch.
 import Site from '../layouts/Site.astro';
 import '../styles/home.css';
+import '../styles/loader.css';
 import { LAYERS, NUMBERS, type Fact, type Part } from '../content/story';
 import { FRAME, HOUSE_WIDTHS, SPOTS, sceneSrcset, shotOf } from '../lib/stage-scenes';
 import { sceneSet, sceneUrl } from '../lib/scenes';
 import { ts } from '../i18n/stage';
 import { categories, featuredProducts } from '../lib/catalog';
 import ProductPhoto from '../components/ProductPhoto.astro';
+import { mediaSrcset } from '../lib/photo';
 import VoltMark from '../components/VoltMark.astro';
 import HomeTeasers from '../components/HomeTeasers.astro';
 import '../styles/blog-cards.css';
@@ -237,7 +239,7 @@ const jsonld = [
           {g.cats.map((c) => (
             <li>
               <a class="shelf" href={catHref(c)}>
-                <span class="shelf__img">{c.cover ? <img src={c.cover} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span class="shelf__ph" aria-hidden="true">{(lang === 'sq' ? c.name_sq : c.name_en).slice(0, 1)}</span>}</span>
+                <span class="shelf__img">{c.cover ? <img src={c.cover} srcset={mediaSrcset(c.cover) || undefined} sizes="(max-width: 600px) 45vw, 64px" alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span class="shelf__ph" aria-hidden="true">{(lang === 'sq' ? c.name_sq : c.name_en).slice(0, 1)}</span>}</span>
                 <span class="shelf__name">{lang === 'sq' ? c.name_sq : c.name_en}</span>
                 <span class="shelf__meta mono">{t.shelves.products(Number(c.product_count) || 0)}{c.min_price ? <> · <span class="shelf__from">{t.shelves.from} {lek(c.min_price, lang)}</span></> : ''}</span>
               </a>
@@ -297,7 +299,7 @@ const jsonld = [
                 <span class="cine__tag-head"><span class="cine__tag-n mono">{pad(l.n)} / {total}</span>{' '}<span class="cine__tag-cat">{shelves.map((c) => (lang === 'sq' ? c.name_sq : c.name_en)).join(' + ')}</span></span>{' '}
                 {face && (
                   <span class="cine__tag-pick">
-                    <span class="cine__tag-fig"><ProductPhoto src={face.image} brand={face.brand} model={face.model} /></span>
+                    <span class="cine__tag-fig"><ProductPhoto src={face.image} brand={face.brand} model={face.model} sizes="120px" /></span>
                     <span class="cine__tag-name"><b>{face.brand}</b> {face.model.split(' (')[0]}</span>
                   </span>
                 )}{' '}
