@@ -1,6 +1,7 @@
-// Albanian for free-text spec values that the datasheets give in English (product_specs.value_text holds one
-// language). Codes such as IP65, A+++, R32, EN 197-1 or B500C read the same in both languages and are left out.
-// New products: add their English values here, or type the Albanian in the admin's spec form.
+// Albanian for free-text spec values that the datasheets give in English. Since migrations/0009 product_specs keeps
+// both languages (value_text Albanian, value_text_en English, both typed in the admin's spec form); this map is the
+// fallback for a database still holding the research files' English in value_text. Codes such as IP65, A+++, R32,
+// EN 197-1 or B500C read the same in both languages and are left out.
 export const SPEC_TEXT_SQ: Record<string, string> = {
   'Class 1 (EN 62053-21) / Class B (EN 50470-3)': 'Klasa 1 (EN 62053-21) / Klasa B (EN 50470-3)',
   'Class B (active energy), ±1%': 'Klasa B (energji aktive), ±1%',
@@ -43,4 +44,12 @@ export const SPEC_TEXT_SQ: Record<string, string> = {
 
 export function specTextSq(v: string): string {
   return SPEC_TEXT_SQ[v] ?? v;
+}
+
+// The other way round, for an English page whose spec row has no value_text_en yet (product_specs, migrations/0009):
+// a value stored in this file's Albanian reads in English. Anything else is shown as stored.
+const SPEC_TEXT_EN: Record<string, string> = Object.fromEntries(Object.entries(SPEC_TEXT_SQ).map(([en, sq]) => [sq, en]));
+
+export function specTextEn(v: string): string {
+  return SPEC_TEXT_EN[v] ?? v;
 }

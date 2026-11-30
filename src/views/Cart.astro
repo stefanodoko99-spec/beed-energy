@@ -6,6 +6,7 @@ import TitleBlock from '../components/TitleBlock.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import { trustInfo } from '../lib/trust';
 import { tt } from '../i18n/trust';
+import { unitWords } from '../i18n/units';
 import '../styles/checkout.css';
 import { readCart } from '../lib/basket';
 import { quote } from '../lib/cart';
@@ -145,6 +146,7 @@ const cityName_ = city ? cityName(city, lang) : allCities.find((c) => c.zone ===
                           <p class="bline__unit">
                             <span class="muted small">{t.cart.unitPrice}</span>{' '}
                             <span class="price" data-unit>{lek(l.unitPrice, lang)}</span>
+                            {l.saleUnit !== 'cope' && <span class="muted small">{unitWords(lang, l.saleUnit).per}</span>}
                             <s class="price muted small" data-list hidden={!tier}><span class="visually-hidden">{t.cart.listPrice}: </span>{lek(l.listPrice, lang)}</s>
                             <span class="tag" data-tier hidden={!tier}>{t.cart.tier}</span>
                           </p>

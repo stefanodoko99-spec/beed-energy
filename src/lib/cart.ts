@@ -30,6 +30,8 @@ export type QuotedLine = {
   sellerName: string;
   sellerSlug: string;
   qty: number;
+  /** products.sale_unit: the qty counts pieces, metres, bags… (i18n/units.ts) */
+  saleUnit: string;
   unitPrice: number;
   listPrice: number;
   lineTotal: number;
@@ -79,7 +81,7 @@ export async function quote(input: CartLineInput[], opts: { cityId?: number | nu
   const rows = ids.length
     ? await all<any>(
         `SELECT o.id AS offerId, o.price_all, o.stock_qty, o.lead_days, o.min_qty, o.delivery_fee_all, o.free_delivery_over_all, o.active,
-                p.id AS productId, p.slug, p.name_sq, p.name_en, p.brand, p.model, p.category_id, p.status,
+                p.id AS productId, p.slug, p.name_sq, p.name_en, p.brand, p.model, p.category_id, p.status, p.sale_unit,
                 p.width_mm, p.height_mm, p.depth_mm, (SELECT path FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.sort, pi.id LIMIT 1) AS image,
                 s.id AS sellerId, s.name AS sellerName, s.slug AS sellerSlug, s.commission_pct, s.status AS sellerStatus, s.delivery_zones
            FROM offers o JOIN products p ON p.id = o.product_id JOIN sellers s ON s.id = o.seller_id
@@ -120,6 +122,7 @@ export async function quote(input: CartLineInput[], opts: { cityId?: number | nu
       sellerName: r.sellerName,
       sellerSlug: r.sellerSlug,
       qty: l.qty,
+      saleUnit: r.sale_unit ?? 'cope',
       unitPrice,
       listPrice: r.price_all,
       lineTotal: unitPrice * l.qty,

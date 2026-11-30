@@ -29,7 +29,7 @@ const name = lang === 'sq' ? p.name_sq : p.name_en;
 const H = level;
 // A chip is read without its label, so a figure with no unit gets a word: "8 000 cikle", "Trefazor", "SEER 6,1".
 const chipText = (a: Attr, v: SpecValue) => {
-  const s = formatSpec(a, v, lang);
+  const s = formatSpec(a, v, lang, p.specs_en?.[a.key]);
   if (a.type !== 'number' || a.unit || typeof v !== 'number') return s;
   if (a.key === 'cycle_life') return t.chip.cycles(s);
   if (a.key === 'phases') return t.chip.phases(v, s);

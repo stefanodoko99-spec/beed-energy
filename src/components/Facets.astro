@@ -6,6 +6,7 @@ import { attrLabel } from '../lib/catalog';
 import { num } from '../lib/money';
 import type { Lang } from '../lib/i18n';
 import { ts } from '../i18n/shop';
+import { specUnit } from '../i18n/units';
 interface Props {
   lang: Lang;
   action: string;
@@ -43,7 +44,8 @@ const val = (v: number | null) => (v === null ? '' : String(v).replace('.', lang
 
   {facets.map((fc) => {
     const label = fc.attr ? attrLabel(fc.attr, lang) : c.brand;
-    const unit = fc.attr?.unit ? ` (${fc.attr.unit})` : '';
+    const u = fc.attr ? specUnit(fc.attr, lang) : '';
+    const unit = u ? ` (${u})` : '';
     if (fc.range) {
       const d = fc.attr?.decimals ?? 0;
       if (fc.range.lo === fc.range.hi) return null;
@@ -54,7 +56,7 @@ const val = (v: number | null) => (v === null ? '' : String(v).replace('.', lang
             <label class="facet__num"><span>{c.min}</span><input class="input" id={id(fc.key + '_min')} name={`${fc.key}_min`} inputmode="decimal" autocomplete="off" value={val(fc.range.min)} placeholder={fmt(fc.range.lo, d)} /></label>
             <label class="facet__num"><span>{c.max}</span><input class="input" id={id(fc.key + '_max')} name={`${fc.key}_max`} inputmode="decimal" autocomplete="off" value={val(fc.range.max)} placeholder={fmt(fc.range.hi, d)} /></label>
           </div>
-          <p class="facet__hint">{c.rangeHint(fmt(fc.range.lo, d), fmt(fc.range.hi, d))}{fc.attr?.unit ? ` ${fc.attr.unit}` : ''}</p>
+          <p class="facet__hint">{c.rangeHint(fmt(fc.range.lo, d), fmt(fc.range.hi, d))}{u ? ` ${u}` : ''}</p>
         </fieldset>
       );
     }

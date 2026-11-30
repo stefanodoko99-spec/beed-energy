@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard.astro';
 import Facets from '../components/Facets.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import { applyFilters, attributes, attrLabel, categories, formatSpec, productsInCategory, readFilters, type Category } from '../lib/catalog';
+import { specUnit } from '../i18n/units';
 import { readCompare } from '../lib/basket';
 import { href, type Lang } from '../lib/i18n';
 import { fitDesc, fitTitle, normaliseParams, price } from '../lib/shop-data';
@@ -93,11 +94,11 @@ if (f.priceMin !== null || f.priceMax !== null)
 if (f.inStock) chips.push({ label: c.inStock, href: url({ stock: null }) });
 for (const [k, r] of Object.entries(f.ranges)) {
   const a = attrs.find((x) => x.key === k)!;
-  chips.push({ label: `${attrLabel(a, lang)}: ${r.min !== null ? num(r.min, a.decimals, lang) : '…'} – ${r.max !== null ? num(r.max, a.decimals, lang) : '…'}${a.unit ? ' ' + a.unit : ''}`, href: url({ [`${k}_min`]: null, [`${k}_max`]: null }) });
+  chips.push({ label: `${attrLabel(a, lang)}: ${r.min !== null ? num(r.min, a.decimals, lang) : '…'} – ${r.max !== null ? num(r.max, a.decimals, lang) : '…'}${specUnit(a, lang) ? ' ' + specUnit(a, lang) : ''}`, href: url({ [`${k}_min`]: null, [`${k}_max`]: null }) });
 }
 for (const [k, vs] of Object.entries(f.sets)) {
   const a = attrs.find((x) => x.key === k)!;
-  for (const v of vs) chips.push({ label: `${attrLabel(a, lang)}: ${formatSpec(a, a.type === 'bool' ? v === '1' : v, lang)}`, href: without(k, v) });
+  for (const v of vs) chips.push({ label: `${attrLabel(a, lang)}: ${formatSpec(a, a.type === 'bool' ? v === '1' : v, lang, cards.find((p) => String(p.specs[k]) === v)?.specs_en[k])}`, href: without(k, v) });
 }
 const clearHref = url({ ...Object.fromEntries([...params.keys()].filter((k) => k !== 'sort').map((k) => [k, null])) });
 

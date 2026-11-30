@@ -71,7 +71,7 @@ if (items.length) {
   for (const a of attrs) {
     const vals = items.map((p) => ({ id: p.id, v: p.specs[a.key] ?? null }));
     if (vals.every((x) => x.v === null || x.v === '')) continue;
-    rows.push(mk(a.key, attrLabel(a, lang), vals.map((x) => ({ id: x.id, text: formatSpec(a, x.v, lang), v: String(x.v) })), bestOf(a, vals)));
+    rows.push(mk(a.key, attrLabel(a, lang), vals.map((x) => ({ id: x.id, text: formatSpec(a, x.v, lang, items.find((p) => p.id === x.id)?.specs_en?.[a.key]), v: String(x.v) })), bestOf(a, vals)));
   }
   if (items.some((p) => p.width_mm || p.height_mm))
     rows.push(mk('dims', C.rows.dims, items.map((p) => { const s = [p.width_mm, p.height_mm, p.depth_mm].map((v) => (v ? num(v, 0, lang) : '—')).join(' × '); return { id: p.id, text: s, v: s }; }), new Set()));

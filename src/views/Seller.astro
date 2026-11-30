@@ -8,6 +8,7 @@ import { href, other, date, type Lang } from '../lib/i18n';
 import { lek, num } from '../lib/money';
 import { allCities, sellerOffers, zones, type SellerRow } from '../lib/pages-db';
 import { tp } from '../i18n/pages';
+import { unitWords } from '../i18n/units';
 
 interface Props { lang: Lang; seller: SellerRow }
 const { lang, seller: s } = Astro.props;
@@ -96,7 +97,7 @@ const v = (x: string | null) => x || t.missing;
                   <th scope="row"><a href={href(lang, 'product', { slug: o.slug })}><span class="sd__brand">{o.brand}</span> {o.model}</a></th>
                   <td><a class="muted" href={href(lang, 'category', { slug: lang === 'sq' ? o.cat_slug_sq : o.cat_slug_en })}>{lang === 'sq' ? o.cat_sq : o.cat_en}</a></td>
                   <td class="num price">{lek(o.price_all, lang)}{o.compare_at_all && o.compare_at_all > o.price_all ? <s>{lek(o.compare_at_all, lang)}</s> : null}</td>
-                  <td class="num mono">{o.stock_qty > 0 ? t.inStock(o.stock_qty) : <span class="tag tag--warn">{t.out}</span>}</td>
+                  <td class="num mono">{o.stock_qty > 0 ? unitWords(lang, o.sale_unit).qty(o.stock_qty) : <span class="tag tag--warn">{t.out}</span>}</td>
                   <td class="num mono">{t.lead(o.lead_days)}</td>
                 </tr>
               ))}

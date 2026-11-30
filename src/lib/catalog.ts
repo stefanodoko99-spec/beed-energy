@@ -5,7 +5,8 @@
 import { all, get } from './db';
 import type { Lang } from './i18n';
 import { num } from './money';
-import { specTextSq } from '../i18n/spec-values';
+import { specTextEn, specTextSq } from '../i18n/spec-values';
+import { specUnit } from '../i18n/units';
 
 export type Option = { value: string; sq: string; en: string };
 export type Attr = {
@@ -15,6 +16,8 @@ export type Attr = {
   label_sq: string;
   label_en: string;
   unit: string;
+  /** the unit on /en pages ('years' for 'vjet'); empty = the same as unit (migrations/0009) */
+  unit_en?: string;
   type: 'number' | 'text' | 'enum' | 'bool';
   options: Option[];
   filterable: boolean;
@@ -73,6 +76,8 @@ export type ProductCard = {
   promoted: number;
   image: string | null;
   specs: Record<string, SpecValue>;
+  /** English of the text specs (product_specs.value_text_en), keyed like specs; missing = show the Albanian */
+  specs_en: Record<string, string>;
   unit_price: number | null;
 };
 
@@ -118,19 +123,26 @@ export async function attributes(categoryId: number): Promise<Attr[]> {
   return (await all('SELECT * FROM spec_attributes WHERE category_id = ? ORDER BY sort, id', categoryId)).map(toAttr);
 }
 
-async function specsFor(productIds: number[]): Promise<Map<number, Record<string, SpecValue>>> {
-  const out = new Map<number, Record<string, SpecValue>>();
+type SpecMaps = { vals: Map<number, Record<string, SpecValue>>; en: Map<number, Record<string, string>> };
+
+async function specsFor(productIds: number[]): Promise<SpecMaps> {
+  const out: SpecMaps = { vals: new Map(), en: new Map() };
   if (!productIds.length) return out;
-  const rows = await all<{ product_id: number; key: string; type: string; value_num: number | null; value_text: string | null }>(
-    `SELECT ps.product_id, a.key, a.type, ps.value_num, ps.value_text
+  const rows = await all<{ product_id: number; key: string; type: string; value_num: number | null; value_text: string | null; value_text_en: string | null }>(
+    `SELECT ps.product_id, a.key, a.type, ps.value_num, ps.value_text, ps.value_text_en
        FROM product_specs ps JOIN spec_attributes a ON a.id = ps.attribute_id
       WHERE ps.product_id IN (${productIds.map(() => '?').join(',')})`,
     ...productIds,
   );
   for (const r of rows) {
-    const m = out.get(r.product_id) ?? {};
+    const m = out.vals.get(r.product_id) ?? {};
     m[r.key] = r.type === 'number' ? r.value_num : r.type === 'bool' ? r.value_num === 1 : r.value_text;
-    out.set(r.product_id, m);
+    out.vals.set(r.product_id, m);
+    if (r.value_text_en) {
+      const e = out.en.get(r.product_id) ?? {};
+      e[r.key] = r.value_text_en;
+      out.en.set(r.product_id, e);
+    }
   }
   return out;
 }
@@ -150,14 +162,15 @@ const CARD_SQL = `
     LEFT JOIN offers o ON o.product_id = p.id AND o.active = 1
            AND o.seller_id IN (SELECT id FROM sellers WHERE status = 'active')`;
 
-async function withSpecs(rows: Omit<ProductCard, 'specs' | 'unit_price'>[], unitBasis: (catId: number) => string | null): Promise<ProductCard[]> {
+async function withSpecs(rows: Omit<ProductCard, 'specs' | 'specs_en' | 'unit_price'>[], unitBasis: (catId: number) => string | null): Promise<ProductCard[]> {
   const specs = await specsFor(rows.map((r) => r.id));
   return rows.map((r) => {
-    const s = specs.get(r.id) ?? {};
+    const s = specs.vals.get(r.id) ?? {};
+    const specs_en = specs.en.get(r.id) ?? {};
     const basis = unitBasis(r.category_id);
     const v = basis ? s[basis] : null;
     const unit_price = basis && typeof v === 'number' && v > 0 && r.min_price ? r.min_price / v : null;
-    return { ...r, specs: s, unit_price };
+    return { ...r, specs: s, specs_en, unit_price };
   });
 }
 
@@ -323,7 +336,8 @@ export function applyFilters(cards: ProductCard[], f: FilterState, attrs: Attr[]
         key: a.key,
         values: seen.map((v) => {
           const opt = a.options.find((o) => o.value === v);
-          const lbl = a.type === 'bool' ? (v === '1' ? ['Po', 'Yes'] : ['Jo', 'No']) : [opt?.sq ?? specTextSq(v), opt?.en ?? v];
+          const en = cards.find((c) => valueKey(c.specs[a.key] ?? null) === v && c.specs_en[a.key])?.specs_en[a.key];
+          const lbl = a.type === 'bool' ? (v === '1' ? ['Po', 'Yes'] : ['Jo', 'No']) : [opt?.sq ?? specTextSq(v), opt?.en ?? en ?? specTextEn(v)];
           return {
             value: v,
             label_sq: lbl[0],
@@ -375,8 +389,12 @@ export async function productBySlug(slug: string) {
 
 export async function productSpecs(productId: number, categoryId: number) {
   const attrs = await attributes(categoryId);
-  const vals = (await specsFor([productId])).get(productId) ?? {};
-  return attrs.map((a) => ({ attr: a, value: vals[a.key] ?? null })).filter((x) => x.value !== null && x.value !== '');
+  const maps = await specsFor([productId]);
+  const vals = maps.vals.get(productId) ?? {};
+  const en = maps.en.get(productId) ?? {};
+  return attrs
+    .map((a) => ({ attr: a, value: vals[a.key] ?? null, en: en[a.key] ?? null }))
+    .filter((x) => x.value !== null && x.value !== '');
 }
 
 export async function productImages(productId: number) {
@@ -439,7 +457,12 @@ export function attrLabel(a: Pick<Attr, 'label_sq' | 'label_en'>, lang: Lang) {
   return lang === 'sq' ? a.label_sq : a.label_en;
 }
 
-export function formatSpec(a: Attr, v: SpecValue, lang: Lang): string {
+/**
+ * A spec value as text in the page's language. Text values: value_text is the Albanian, `en` the English
+ * (product_specs.value_text_en); without it the English page falls back to the Albanian. A value still stored in
+ * English (a database seeded from the research files) reads in Albanian through spec-values.ts.
+ */
+export function formatSpec(a: Attr, v: SpecValue, lang: Lang, en?: string | null): string {
   if (v === null || v === undefined || v === '') return '—';
   if (a.type === 'bool') return v ? (lang === 'sq' ? 'Po' : 'Yes') : lang === 'sq' ? 'Jo' : 'No';
   if (a.type === 'enum') {
@@ -448,10 +471,12 @@ export function formatSpec(a: Attr, v: SpecValue, lang: Lang): string {
   }
   if (a.type === 'number' && typeof v === 'number') {
     const d = a.decimals ?? (Number.isInteger(v) ? 0 : 1);
-    return `${num(v, d, lang)}${a.unit ? ' ' + a.unit : ''}`;
+    const u = specUnit(a, lang, v);
+    return `${num(v, d, lang)}${u ? ' ' + u : ''}`;
   }
-  const text = lang === 'sq' && typeof v === 'string' ? specTextSq(v) : String(v);
-  return `${text}${a.unit && a.type !== 'text' ? ' ' + a.unit : ''}`;
+  const text = typeof v !== 'string' ? String(v) : lang === 'sq' ? specTextSq(v) : en || specTextEn(v);
+  const u = specUnit(a, lang);
+  return `${text}${u && a.type !== 'text' ? ' ' + u : ''}`;
 }
 
 /** For comparison tables: which product ids hold the best value of a comparable numeric attribute. */

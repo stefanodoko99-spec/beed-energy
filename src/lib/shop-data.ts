@@ -145,12 +145,20 @@ export function parseSources(json: string | null | undefined): Source[] {
     .filter(Boolean) as Source[];
 }
 
-/** First candidate whose full title (with " · BeeD Energy") fits 25–65 characters; else the shortest, cut. */
+/**
+ * First candidate whose full title (with " · BeeD Energy") fits 25–65 characters; else the shortest, cut at the last
+ * whole word that fits (never mid-word: "…solar water heate…"), without a dangling comma, colon or open bracket.
+ */
 export function fitTitle(candidates: string[]): string {
   const suffix = ' · BeeD Energy'.length;
   for (const c of candidates) if (c.length + suffix <= 65 && c.length + suffix >= 25) return c;
   const s = [...candidates].sort((a, b) => a.length - b.length)[0] ?? '';
-  return s.length + suffix > 65 ? s.slice(0, 65 - suffix - 1).trimEnd() + '…' : s;
+  if (s.length + suffix <= 65) return s;
+  const room = 65 - suffix - 1; // the ellipsis takes one
+  const cut = s.slice(0, room + 1);
+  const end = cut.lastIndexOf(' ');
+  const words = (end > room / 2 ? cut.slice(0, end) : s.slice(0, room)).replace(/[\s,;:·–—(/-]+$/u, '');
+  return words + '…';
 }
 
 /** Clamp a meta description to 160 characters on a word boundary. */

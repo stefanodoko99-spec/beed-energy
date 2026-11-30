@@ -7,7 +7,7 @@ import type { Lang } from '../lib/i18n';
 import { ts } from '../i18n/shop';
 interface Props {
   lang: Lang;
-  specs: { attr: Attr; value: SpecValue }[];
+  specs: { attr: Attr; value: SpecValue; en?: string | null }[];
   w: number | null; h: number | null; d: number | null;
   weight: number | null;
   warranty: number | null;
@@ -22,8 +22,8 @@ if (weight) body.push([t.weight, `${num(weight, weight < 10 ? 1 : 0, lang)} kg`]
 // Warranty is shown here only when the template has no warranty attribute of its own.
 if (warranty && !specs.some((s) => /warranty/.test(s.attr.key))) body.push([t.warranty, t.years(num(warranty, 0, lang))]);
 const groups = [
-  { title: t.specGroups.key, rows: key.map((s) => [attrLabel(s.attr, lang), formatSpec(s.attr, s.value, lang)] as [string, string]) },
-  { title: t.specGroups.other, rows: rest.map((s) => [attrLabel(s.attr, lang), formatSpec(s.attr, s.value, lang)] as [string, string]) },
+  { title: t.specGroups.key, rows: key.map((s) => [attrLabel(s.attr, lang), formatSpec(s.attr, s.value, lang, s.en)] as [string, string]) },
+  { title: t.specGroups.other, rows: rest.map((s) => [attrLabel(s.attr, lang), formatSpec(s.attr, s.value, lang, s.en)] as [string, string]) },
   { title: t.specGroups.body, rows: body },
 ].filter((g) => g.rows.length);
 ---

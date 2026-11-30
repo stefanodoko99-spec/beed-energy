@@ -88,12 +88,13 @@ export type SellerOffer = {
   lead_days: number;
   min_qty: number;
   is_demo: number;
+  sale_unit: string; // i18n/units.ts
 };
 
 export async function sellerOffers(sellerId: number): Promise<SellerOffer[]> {
   return await all<SellerOffer>(
     `SELECT o.id AS offer_id, p.slug, p.brand, p.model, p.name_sq, p.name_en, c.name_sq AS cat_sq, c.name_en AS cat_en,
-            c.slug_sq AS cat_slug_sq, c.slug_en AS cat_slug_en, o.price_all, o.compare_at_all, o.stock_qty, o.lead_days, o.min_qty, o.is_demo
+            c.slug_sq AS cat_slug_sq, c.slug_en AS cat_slug_en, o.price_all, o.compare_at_all, o.stock_qty, o.lead_days, o.min_qty, o.is_demo, p.sale_unit
        FROM offers o JOIN products p ON p.id = o.product_id JOIN categories c ON c.id = p.category_id
       WHERE o.seller_id = ? AND o.active = 1 AND p.status = 'published'
       ORDER BY c.sort, p.brand, p.model`,

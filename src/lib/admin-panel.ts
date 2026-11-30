@@ -257,6 +257,15 @@ export async function allCategories() {
   );
 }
 
+/** English of the product's text specs (product_specs.value_text_en), keyed by attribute key. */
+export async function productSpecValuesEn(productId: number): Promise<Record<string, string>> {
+  const rows = await all<{ key: string; value_text_en: string | null }>(
+    `SELECT a.key, ps.value_text_en FROM product_specs ps JOIN spec_attributes a ON a.id = ps.attribute_id WHERE ps.product_id = ? AND a.type = 'text'`,
+    productId,
+  );
+  return Object.fromEntries(rows.map((r) => [r.key, r.value_text_en ?? '']));
+}
+
 export async function productSpecValues(productId: number): Promise<Record<string, string>> {
   const rows = await all<{ key: string; type: string; value_num: number | null; value_text: string | null }>(
     `SELECT a.key, a.type, ps.value_num, ps.value_text FROM product_specs ps JOIN spec_attributes a ON a.id = ps.attribute_id WHERE ps.product_id = ?`,

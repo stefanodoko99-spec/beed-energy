@@ -4,6 +4,7 @@ import { all, audit, auditStmt, batch, get, run, setting, stmt, type Stmt } from
 import type { User } from './auth';
 import type { Attr } from './catalog';
 import { quoteAnswered, sendDueAlerts } from './mail-events';
+import { saleUnit } from '../i18n/units';
 
 export class Forbidden extends Error {}
 
@@ -246,15 +247,17 @@ export type ProductInput = {
   status: 'draft' | 'published' | 'archived';
   featured: boolean;
   specs: Record<string, string>; // raw form values keyed by attribute key
+  specs_en?: Record<string, string>; // English of the text specs, keyed by attribute key (empty = the Albanian is shown)
+  sale_unit?: string; // i18n/units.ts SALE_UNITS; anything else is a piece
 };
 
 export type FieldErrors = Record<string, string>;
 
 /** Validates spec values against the category template; returns parsed values or errors keyed spec.<key>. */
-export async function parseSpecs(categoryId: number, raw: Record<string, string>, lang: 'sq' | 'en') {
+export async function parseSpecs(categoryId: number, raw: Record<string, string>, lang: 'sq' | 'en', rawEn: Record<string, string> = {}) {
   const attrs = await all<any>('SELECT * FROM spec_attributes WHERE category_id = ? ORDER BY sort', categoryId);
   const errors: FieldErrors = {};
-  const values: { attribute_id: number; value_num: number | null; value_text: string | null }[] = [];
+  const values: { attribute_id: number; value_num: number | null; value_text: string | null; value_text_en?: string | null }[] = [];
   for (const a of attrs) {
     const v = (raw[a.key] ?? '').trim();
     if (!v) {
@@ -271,7 +274,7 @@ export async function parseSpecs(categoryId: number, raw: Record<string, string>
       const opts: { value: string }[] = JSON.parse(a.options_json || '[]');
       if (opts.length && !opts.some((o) => o.value === v)) errors[`spec.${a.key}`] = lang === 'sq' ? 'Zgjidhni një nga vlerat e listës.' : 'Choose one of the listed values.';
       else values.push({ attribute_id: a.id, value_num: null, value_text: v });
-    } else values.push({ attribute_id: a.id, value_num: null, value_text: v.slice(0, 300) });
+    } else values.push({ attribute_id: a.id, value_num: null, value_text: v.slice(0, 300), value_text_en: (rawEn[a.key] ?? '').trim().slice(0, 300) || null });
   }
   return { values, errors };
 }
@@ -290,9 +293,10 @@ export async function saveProduct(u: User, id: number | null, p: ProductInput, l
   if (clash) errors.slug = m ? 'Ky adresë përdoret nga një produkt tjetër.' : 'Another product already uses this address.';
   if (!await get('SELECT id FROM categories WHERE id = ?', p.category_id)) errors.category_id = m ? 'Zgjidhni kategorinë.' : 'Choose a category.';
   if (p.datasheet_url && !/^https?:\/\//.test(p.datasheet_url)) errors.datasheet_url = m ? 'Lidhja duhet të fillojë me https://' : 'The link must start with https://';
-  const specs = await parseSpecs(p.category_id, p.specs, lang);
+  const specs = await parseSpecs(p.category_id, p.specs, lang, p.specs_en);
   Object.assign(errors, specs.errors);
   if (Object.keys(errors).length) return { errors };
+  const unit = saleUnit(p.sale_unit);
 
   const cols = [p.slug, p.category_id, p.brand, p.model, p.name_sq, p.name_en, p.summary_sq, p.summary_en, p.body_sq, p.body_en, p.width_mm, p.height_mm, p.depth_mm, p.weight_kg, p.warranty_years, p.datasheet_url, p.status, p.featured ? 1 : 0] as const;
   const writes: Stmt[] = [];
@@ -305,8 +309,9 @@ export async function saveProduct(u: User, id: number | null, p: ProductInput, l
     writes.push(
       stmt(
         `UPDATE products SET slug = ?, category_id = ?, brand = ?, model = ?, name_sq = ?, name_en = ?, summary_sq = ?, summary_en = ?, body_sq = ?, body_en = ?,
-                width_mm = ?, height_mm = ?, depth_mm = ?, weight_kg = ?, warranty_years = ?, datasheet_url = ?, status = ?, featured = ?, updated_at = datetime('now') WHERE id = ?`,
+                width_mm = ?, height_mm = ?, depth_mm = ?, weight_kg = ?, warranty_years = ?, datasheet_url = ?, status = ?, featured = ?, sale_unit = ?, updated_at = datetime('now') WHERE id = ?`,
         ...cols,
+        unit,
         id,
       ),
     );
@@ -314,15 +319,16 @@ export async function saveProduct(u: User, id: number | null, p: ProductInput, l
   } else {
     writes.push(
       stmt(
-        `INSERT INTO products (slug, category_id, brand, model, name_sq, name_en, summary_sq, summary_en, body_sq, body_en, width_mm, height_mm, depth_mm, weight_kg, warranty_years, datasheet_url, status, featured)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO products (slug, category_id, brand, model, name_sq, name_en, summary_sq, summary_en, body_sq, body_en, width_mm, height_mm, depth_mm, weight_kg, warranty_years, datasheet_url, status, featured, sale_unit)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         ...cols,
+        unit,
       ),
     );
   }
   const insertIdx = id ? -1 : 0;
   for (const v of specs.values) {
-    writes.push(stmt(`INSERT INTO product_specs (product_id, attribute_id, value_num, value_text) VALUES (${parent}, ?, ?, ?)`, parentArg, v.attribute_id, v.value_num, v.value_text));
+    writes.push(stmt(`INSERT INTO product_specs (product_id, attribute_id, value_num, value_text, value_text_en) VALUES (${parent}, ?, ?, ?, ?)`, parentArg, v.attribute_id, v.value_num, v.value_text, v.value_text_en ?? null));
   }
   const results = await batch(writes);
   const pid = id ?? results[insertIdx].id;

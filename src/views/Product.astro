@@ -21,7 +21,9 @@ import { tc } from '../i18n/compat';
 import { attributes, categoryById, offersFor, priceHistory, productCardsByIds, productImages, productSpecs, related } from '../lib/catalog';
 import { readCompare } from '../lib/basket';
 import { date, href, type Lang } from '../lib/i18n';
-import { cities as allCities, drawingNo, fitDesc, fitTitle, offerRows, parseSources, price, priceLong, unitPrice } from '../lib/shop-data';
+import { cities as allCities, deliverySettings, drawingNo, fitDesc, fitTitle, offerRows, parseSources, price, priceLong, unitPrice } from '../lib/shop-data';
+import { parcelDelivery } from '../lib/delivery-rule';
+import { UNIT_CODE, saleUnit, unitWords } from '../i18n/units';
 import { num } from '../lib/money';
 import { chosenCitySlug } from '../lib/city-pref';
 import { ts } from '../i18n/shop';
@@ -64,9 +66,12 @@ const highPrice = prices.length ? Math.max(...prices) : null;
 const sellerCount = new Set(rows.map((r) => r.seller_id)).size;
 // Minimum quantity (finding 3): the buy box and the phone bar add bestOffer.qty pieces, so they say so, with the total.
 const w = tt(lang);
+// The unit the product is sold in (finding 25): "50 m", "10 thasë"; a piece unless the admin set another.
+const unit = saleUnit(p.sale_unit);
+const uw = unitWords(lang, unit);
 const minN = bestOffer?.qty ?? 1;
 const minGoods = bestOffer ? bestOffer.goods : null;
-const addLabel = bestOffer && minN > 1 ? w.qty.add(minN, price(minGoods!, lang)) : sellerCount > 1 ? P.addBest : P.addSolo;
+const addLabel = bestOffer && minN > 1 ? w.qty.add(uw.qty(minN), price(minGoods!, lang)) : sellerCount > 1 ? P.addBest : P.addSolo;
 // Trust strip under the button: the offer's seller, the cash on delivery limit, returns, the maker's warranty.
 const trustSeller = bestOffer ?? rows[0] ?? null;
 const trust = await trustInfo(trustSeller ? { name: trustSeller.seller_name, verified: !!trustSeller.seller_verified } : null);
@@ -74,6 +79,8 @@ const trust = await trustInfo(trustSeller ? { name: trustSeller.seller_name, ver
 const priced = lowPrice !== null;
 const anyDemo = rows.some((r) => r.isDemo);
 const history = await priceHistory(p.id, 90);
+// A line needs two days at least (finding 28): until then only the price alert shows.
+const showHistory = priced && history.length >= 2;
 const rel = await related(p, 4);
 // Verified reviews (lib/reviews.ts): only from delivered orders, shown once approved.
 const reviews = await productReviews(p.id);
@@ -86,43 +93,116 @@ const path = href(lang, 'product', { slug: p.slug });
 const altPath = href(other, 'product', { slug: p.slug }) + (city ? `?${CITY[other]}=${city.slug}` : '');
 
 // Do not repeat the brand when the model already starts with it ("AIKO AIKO-A475…"); the ": çmimi" / ": price"
-// candidate keeps sq and en titles different when the long form does not fit.
+// candidate keeps sq and en titles different when the long form does not fit. Asides in brackets or after a dash
+// ("(TITAN Group)", "(650 W bin)", "— K2 Dome 6 System") stay out of the title. A model written as words in one
+// language ("B500C ribbed bar Ø12, 12 m", "…, artikulli 2003620") gives way to the page's own name (finding 21).
 const squash = (v: string) => v.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
-const tBrand = squash(p.brand) && squash(p.model).startsWith(squash(p.brand)) ? '' : p.brand;
-const title = fitTitle([P.metaTitle(tBrand, p.model), P.metaTitlePrice(tBrand, p.model), P.metaTitleShort(tBrand, p.model), name]);
+const bare = (v: string) => v.replace(/\s*\([^)]*\)/g, '').split(/\s+[—–]\s+/)[0].replace(/\s+/g, ' ').trim() || v;
+const tModel = bare(p.model);
+const tBrand0 = bare(p.brand);
+const tBrand = squash(tBrand0) && squash(tModel).startsWith(squash(tBrand0)) ? '' : tBrand0;
+// A code too long for any brand + model title also gives way: the name, cut at a word, reads better than half a code.
+const prose = /,\s/.test(tModel) || (tModel.match(/(?<=^|\s)[a-zçë]{3,}(?=\s|$)/g) ?? []).length >= 2
+  || P.metaTitleShort(tBrand, tModel).length + ' · BeeD Energy'.length > 65;
+const title = prose
+  ? fitTitle([P.metaTitle('', name), P.metaTitlePrice('', name), name])
+  : fitTitle([P.metaTitle(tBrand, tModel), P.metaTitlePrice(tBrand, tModel), P.metaTitleShort(tBrand, tModel), name]);
 const description = fitDesc(P.metaDesc(name, rows.length, lowPrice !== null ? priceLong(lowPrice, lang) : null));
 
 const origin = Astro.url.origin;
-const jsonld: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name,
-    description: summary || undefined,
-    brand: { '@type': 'Brand', name: p.brand },
-    model: p.model,
-    mpn: p.model,
-    sku: dno,
-    category: catName,
+const orgId = `${Astro.site?.origin ?? origin}/#org`;
+const IN_STOCK = 'https://schema.org/InStock';
+const OUT_OF_STOCK = 'https://schema.org/OutOfStock';
+// Structured data (findings 14 and 23). One seller: a plain Offer with its delivery and the return rule of /kushtet.
+// Several sellers: an AggregateOffer. No offer and no review: not a Product at all (Google requires offers, review or
+// aggregateRating), just the WebPage, and the product stays out of sitemap.xml until it has a price.
+const rating = reviews.count && reviews.avg
+  ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: Math.round(reviews.avg * 10) / 10, reviewCount: reviews.count, bestRating: 5, worstRating: 1 } }
+  : null;
+async function singleOffer(o: (typeof rows)[number]) {
+  // Delivery as the basket charges it (delivery-rule.ts): the parcel's base fee plus the zone surcharge, nothing when
+  // the offer ships free at its minimum quantity. Zones are city groups, not regions, so the rate is a range over Albania.
+  const d = await deliverySettings();
+  const rule = parcelDelivery([{ fee: o.delivery_fee_all, freeOver: o.free_delivery_over_all }], o.goods);
+  const zones = String(o.seller_zones ?? '1,2,3').split(',').map((z) => z.trim()).filter(Boolean);
+  const fees = zones.map((z) => (rule.free ? 0 : rule.base + (d.zoneSurcharge[z] ?? 0)));
+  const lo = fees.length ? Math.min(...fees) : null;
+  const hi = fees.length ? Math.max(...fees) : null;
+  const code = UNIT_CODE[unit];
+  return {
+    '@type': 'Offer',
     url: origin + path,
-    ...(photos.length ? { image: photos.map((ph) => origin + ph.path) } : {}),
-    ...(p.weight_kg ? { weight: { '@type': 'QuantitativeValue', value: p.weight_kg, unitCode: 'KGM' } } : {}),
-    // only real, approved reviews from delivered orders
-    ...(reviews.count && reviews.avg ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: Math.round(reviews.avg * 10) / 10, reviewCount: reviews.count, bestRating: 5, worstRating: 1 } } : {}),
-    ...(rows.length && lowPrice !== null
+    price: o.price_all,
+    priceCurrency: 'ALL',
+    availability: o.stock_qty > 0 ? IN_STOCK : OUT_OF_STOCK,
+    seller: { '@id': orgId },
+    ...(code ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: o.price_all, priceCurrency: 'ALL', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: code } } } : {}),
+    ...(o.min_qty > 1 ? { eligibleQuantity: { '@type': 'QuantitativeValue', minValue: o.min_qty, unitCode: code ?? 'C62' } } : {}),
+    ...(lo !== null && hi !== null
       ? {
-          offers: {
-            '@type': 'AggregateOffer',
-            priceCurrency: 'ALL',
-            lowPrice,
-            highPrice,
-            offerCount: rows.length,
-            availability: live.length ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-            seller: { '@id': `${Astro.site?.origin ?? origin}/#org` },
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'AL' },
+            shippingRate: lo === hi
+              ? { '@type': 'MonetaryAmount', value: lo, currency: 'ALL' }
+              : { '@type': 'MonetaryAmount', minValue: lo, maxValue: hi, currency: 'ALL' },
           },
         }
       : {}),
-  },
+    // /kushtet#kthimet: 14 days to withdraw; the buyer pays the return, never more than the order's delivery fee
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'AL',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 14,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+      merchantReturnLink: origin + href(lang, 'terms') + '#kthimet',
+    },
+  };
+}
+const offersLd = !rows.length || lowPrice === null
+  ? null
+  : rows.length === 1
+    ? await singleOffer(rows[0])
+    : {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'ALL',
+        lowPrice,
+        highPrice,
+        offerCount: rows.length,
+        availability: live.length ? IN_STOCK : OUT_OF_STOCK,
+        seller: { '@id': orgId },
+      };
+const mainLd: Record<string, unknown> = offersLd || rating
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name,
+      description: summary || undefined,
+      brand: { '@type': 'Brand', name: p.brand },
+      model: p.model,
+      mpn: p.model,
+      sku: dno,
+      category: catName,
+      url: origin + path,
+      ...(photos.length ? { image: photos.map((ph) => origin + ph.path) } : {}),
+      ...(p.weight_kg ? { weight: { '@type': 'QuantitativeValue', value: p.weight_kg, unitCode: 'KGM' } } : {}),
+      // only real, approved reviews from delivered orders
+      ...(rating ?? {}),
+      ...(offersLd ? { offers: offersLd } : {}),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name,
+      description: summary || undefined,
+      url: origin + path,
+      inLanguage: lang,
+      ...(photos.length ? { primaryImageOfPage: { '@type': 'ImageObject', url: origin + photos[0].path } } : {}),
+    };
+const jsonld: Record<string, unknown>[] = [
+  mainLd,
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -187,8 +267,9 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
             <>
               <p id="buybox-label" class="eyebrow">{bestOffer ? (sellerCount > 1 ? P.bestOffer : P.priceSolo) : P.lowest}</p>
               <p class="price price--big buybox__price">{price(bestOffer?.price_all ?? lowPrice, lang)}</p>
-              {bestOffer && minN > 1 && <p class="small buybox__min"><strong>{w.qty.min(minN)}</strong> · <span class="mono">{priceLong(minGoods!, lang)}</span></p>}
+              {bestOffer && minN > 1 && <p class="small buybox__min"><strong>{w.qty.min(uw.qty(minN))}</strong> · <span class="mono">{priceLong(minGoods!, lang)}</span></p>}
               <p class="buybox__meta small">
+                {unit !== 'cope' && <span>{uw.per}</span>}
                 <span>{t.vatIncl}</span>
                 {sellerCount > 1 && <span>{t.offersFromSellers(rows.length, sellerCount)}</span>}
                 {bestOffer && card?.unit_price && unitLabel && typeof basis === 'number' && <span class="mono">{unitPrice(bestOffer.price_all / basis, unitLabel, lang)}</span>}
@@ -256,7 +337,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
       </div>
       {rows.length ? (
         <>
-          <OffersTable lang={lang} rows={rows} cities={cityList} city={city} cityParam={CITY[lang]} action={path} unitLabel={unitLabel} productName={name} slug={p.slug} productUrl={origin + path} />
+          <OffersTable lang={lang} rows={rows} cities={cityList} city={city} cityParam={CITY[lang]} action={path} unitLabel={unitLabel} productName={name} slug={p.slug} productUrl={origin + path} saleUnit={unit} />
           {anyDemo && <p class="small muted product__demo">{t.sampleNote}</p>}
         </>
       ) : (
@@ -327,8 +408,8 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
       </section>
     )}
 
-    <section class:list={['wrap product__section', { product__duo: priced }]} aria-label={priced ? `${P.history} · ${P.alert}` : w.noPrice.alert}>
-      {priced && (
+    <section class:list={['wrap product__section', { product__duo: showHistory }]} aria-label={showHistory ? `${P.history} · ${P.alert}` : priced ? P.alert : w.noPrice.alert}>
+      {showHistory && (
         <div>
           <div class="section-head">
             <p class="key section-head__key" aria-hidden="true">{key(3)}</p>
@@ -340,7 +421,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
       )}
       <div id="njoftim" tabindex="-1">
         <div class="section-head">
-          <p class="key section-head__key" aria-hidden="true">{key(priced ? 4 : 3)}</p>
+          <p class="key section-head__key" aria-hidden="true">{key(showHistory ? 4 : 3)}</p>
           <h2 class="title section-head__title">{priced ? P.alert : w.noPrice.alert}</h2>
         </div>
         <p class="small muted">{priced ? P.alertIntro : w.noPrice.intro}</p>
@@ -397,7 +478,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
     {rel.length > 0 && (
       <section class="wrap product__section" aria-labelledby="related-title">
         <div class="section-head">
-          <p class="key section-head__key" aria-hidden="true">{key(priced ? 5 : 4)}</p>
+          <p class="key section-head__key" aria-hidden="true">{key(showHistory ? 5 : 4)}</p>
           <h2 id="related-title" class="title section-head__title">{P.related}</h2>
         </div>
         <ul class="results results--wide" role="list">
@@ -409,7 +490,7 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
     <div class="actionbar" data-actionbar>
       <div class="actionbar__price">
         {bestOffer && minN > 1
-          ? <><span class="small muted">{w.qty.barPrice(minN)}</span> <span class="price">{price(minGoods!, lang)}</span></>
+          ? <><span class="small muted">{w.qty.barPrice(uw.qty(minN))}</span> <span class="price">{price(minGoods!, lang)}</span></>
           : priced
             ? <>{sellerCount > 1 && <span class="small muted">{P.barFrom}</span>} <span class="price">{price(bestOffer?.price_all ?? lowPrice!, lang)}</span></>
             : <span class="small">{t.noOffers}</span>}

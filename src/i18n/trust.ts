@@ -6,8 +6,6 @@ import type { Lang } from '../lib/i18n';
 
 const sqYears = (n: number) => (n === 1 ? '1 vit' : `${n} vjet`);
 const enYears = (n: number) => (n === 1 ? '1 year' : `${n} years`);
-const sqPcs = (n: number) => (n === 1 ? '1 copë' : `${n} copë`);
-const enPcs = (n: number) => (n === 1 ? '1 pc' : `${n} pcs`);
 
 export const trust = {
   sq: {
@@ -29,10 +27,11 @@ export const trust = {
       packageOver: (limit: string) => `Mbi ${limit}: paguhet me transfertë bankare.`,
     },
     qty: {
-      add: (n: number, total: string) => `Shto ${sqPcs(n)} · ${total}`,
+      // q: the quantity with its sale unit, "10 copë" / "50 m" (i18n/units.ts)
+      add: (q: string, total: string) => `Shto ${q} · ${total}`,
       bar: (n: number) => `Shto ${n}`,
-      barPrice: (n: number) => sqPcs(n),
-      min: (n: number) => `Sasia minimale: ${n} copë`,
+      barPrice: (q: string) => q,
+      min: (q: string) => `Sasia minimale: ${q}`,
       per: (unit: string) => `${unit} për copë`,
     },
     noPrice: {
@@ -75,10 +74,10 @@ export const trust = {
       packageOver: (limit: string) => `Over ${limit}: paid by bank transfer.`,
     },
     qty: {
-      add: (n: number, total: string) => `Add ${enPcs(n)} · ${total}`,
+      add: (q: string, total: string) => `Add ${q} · ${total}`,
       bar: (n: number) => `Add ${n}`,
-      barPrice: (n: number) => enPcs(n),
-      min: (n: number) => `Minimum quantity: ${n} pcs`,
+      barPrice: (q: string) => q,
+      min: (q: string) => `Minimum quantity: ${q}`,
       per: (unit: string) => `${unit} per piece`,
     },
     noPrice: {

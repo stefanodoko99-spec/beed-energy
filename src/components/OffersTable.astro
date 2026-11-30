@@ -9,6 +9,7 @@ import { price, unitPrice, type City, type OfferRow } from '../lib/shop-data';
 import { num } from '../lib/money';
 import { ts } from '../i18n/shop';
 import { tt as trustWords } from '../i18n/trust';
+import { tu, unitWords } from '../i18n/units';
 interface Props {
   lang: Lang;
   rows: OfferRow[];
@@ -20,8 +21,11 @@ interface Props {
   productName: string;
   slug: string;
   productUrl?: string; // the product's full address, for the pre-filled WhatsApp message
+  saleUnit?: string; // products.sale_unit: quantities read "50 m", "10 thasë" (i18n/units.ts)
 }
-const { lang, rows, cities, city, cityParam, action, unitLabel, productName, slug, productUrl } = Astro.props;
+const { lang, rows, cities, city, cityParam, action, unitLabel, productName, slug, productUrl, saleUnit } = Astro.props;
+const U = tu(lang);
+const q = unitWords(lang, saleUnit).qty;
 const t = ts(lang).product;
 const tt = ts(lang);
 const C = t.cols;
@@ -93,13 +97,14 @@ const multi = new Set(rows.map((r) => r.seller_id)).size > 1;
             {hasUnit && <td role="cell" class="num" data-label={C.unit}>{r.perUnit !== null && unitLabel ? <span class="unit-price">{unitPrice(r.perUnit, unitLabel, lang)}</span> : '—'}</td>}
             {hasTiers && (
               <td role="cell" data-label={C.tiers}>
-                {r.tiers.length ? <ul class="offer__tiers" role="list">{r.tiers.map((x) => <li>{t.tier(x.min_qty, price(x.price_all, lang))}</li>)}</ul> : t.noTiers}
+                {r.tiers.length ? <ul class="offer__tiers" role="list">{r.tiers.map((x) => <li>{U.tier(q(x.min_qty), price(x.price_all, lang))}</li>)}</ul> : t.noTiers}
               </td>
             )}
             <td role="cell" data-label={C.stock}>
-              <p class:list={['offer__stock', { 'is-out': out }]}><span class="dot" aria-hidden="true"></span>{out ? tt.outOfStock : t.stockN(r.stock_qty)}</p>
-              <p class="offer__meta">{tt.lead(r.lead_days)}</p>
-              {r.min_qty > 1 && <p class="offer__meta">{t.minQty(r.min_qty)}</p>}
+              <p class:list={['offer__stock', { 'is-out': out }]}><span class="dot" aria-hidden="true"></span>{out ? tt.outOfStock : U.stockN(q(r.stock_qty))}</p>
+              {/* out of stock: no delivery promise, it comes to order (finding 25) */}
+              <p class="offer__meta">{out ? U.toOrder : tt.lead(r.lead_days)}</p>
+              {r.min_qty > 1 && <p class="offer__meta">{U.min(q(r.min_qty))}</p>}
               {!!r.installation_available && <p class="offer__meta">{t.installation}</p>}
               {!multi && <p class="offer__meta">{t.updated(date(r.updated_at, lang))}</p>}
               {!multi && <ChatButtons lang={lang} phone={r.seller_phone} seller={r.seller_name} what={productName} price={price(r.price_all, lang)} url={productUrl} compact />}
@@ -109,7 +114,7 @@ const multi = new Set(rows.map((r) => r.seller_id)).size > 1;
               {r.fee !== null && r.fee > 0 && r.free_delivery_over_all && <p class="offer__meta">{t.freeOver(price(r.free_delivery_over_all, lang))}</p>}
             </td>
             <td role="cell" class="num offer__total" data-label={C.total}>
-              {r.total !== null ? <><span class="price">{price(r.total, lang)}</span><p class="offer__meta">{t.forQty(r.qty)}</p></> : '—'}
+              {r.total !== null ? <><span class="price">{price(r.total, lang)}</span><p class="offer__meta">{U.forQty(q(r.qty))}</p></> : '—'}
             </td>
             <td role="cell" class="offer__buy">
               {out ? (

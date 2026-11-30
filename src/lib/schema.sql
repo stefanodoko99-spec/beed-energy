@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS spec_attributes (
   label_sq TEXT NOT NULL,
   label_en TEXT NOT NULL,
   unit TEXT NOT NULL DEFAULT '',
+  unit_en TEXT NOT NULL DEFAULT '',                  -- the unit on /en pages when it differs ('vjet' → 'years'); empty = same
   type TEXT NOT NULL DEFAULT 'number' CHECK (type IN ('number', 'text', 'enum', 'bool')),
   options_json TEXT NOT NULL DEFAULT '[]',            -- enum options [{value, sq, en}]
   filterable INTEGER NOT NULL DEFAULT 0,
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS products (
   reference_price_source TEXT,
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published', 'archived')),
   featured INTEGER NOT NULL DEFAULT 0,
+  sale_unit TEXT NOT NULL DEFAULT 'cope' CHECK (sale_unit IN ('cope', 'm', 'thes', 'pako', 'shufer', 'm2')), -- src/i18n/units.ts
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -77,7 +79,8 @@ CREATE TABLE IF NOT EXISTS product_specs (
   product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   attribute_id INTEGER NOT NULL REFERENCES spec_attributes(id) ON DELETE CASCADE,
   value_num REAL,
-  value_text TEXT,
+  value_text TEXT,                                    -- Albanian (and the filter key)
+  value_text_en TEXT,                                 -- English; empty = the Albanian is shown
   PRIMARY KEY (product_id, attribute_id)
 );
 

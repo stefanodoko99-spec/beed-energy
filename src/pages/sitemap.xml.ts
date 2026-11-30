@@ -1,6 +1,6 @@
 // /sitemap.xml: every indexable public page in both languages, each with its hreflang alternates (xhtml:link).
-// Static pages, the four renewable-energy routes among them, then active categories, published products and active
-// sellers. Absolute URLs on the request's origin (or PUBLIC_ORIGIN when it is set, as the canonical tags in
+// Static pages, the four renewable-energy routes among them, then active categories, published products that have an
+// offer, and active sellers. Absolute URLs on the request's origin (or PUBLIC_ORIGIN when it is set, as the canonical tags in
 // Site.astro do, so the two never disagree). Left out: basket, checkout, compare, search, orders, quote threads,
 // /admin, /api and /dev (robots.txt.ts).
 import type { APIRoute } from 'astro';
@@ -20,7 +20,13 @@ export const GET: APIRoute = async ({ url, site }) => {
   const origin = site?.origin ?? url.origin;
   const [cats, products, sellers, projects] = await Promise.all([
     all<{ slug_sq: string; slug_en: string }>('SELECT slug_sq, slug_en FROM categories WHERE active = 1 ORDER BY sort, id'),
-    all<{ slug: string; updated_at: string | null }>("SELECT slug, updated_at FROM products WHERE status = 'published' ORDER BY id"),
+    // only products with an offer to buy (finding 23): a page with no price is not a product listing yet
+    all<{ slug: string; updated_at: string | null }>(
+      `SELECT p.slug, p.updated_at FROM products p
+        WHERE p.status = 'published'
+          AND EXISTS (SELECT 1 FROM offers o JOIN sellers s ON s.id = o.seller_id WHERE o.product_id = p.id AND o.active = 1 AND s.status = 'active')
+        ORDER BY p.id`,
+    ),
     all<{ slug: string }>("SELECT slug FROM sellers WHERE status = 'active' ORDER BY id"),
     all<{ id: number }>("SELECT id FROM projects WHERE status = 'published' AND consent = 1 LIMIT 1"),
   ]);

@@ -196,6 +196,12 @@ try {
   console.log(`Products: ${added} written, ${kept} kept as edited, from ${files.join(', ') || 'no research files yet'}${FORCE ? ' (--force)' : ''}`);
 
   if (DEMO) seedDemo();
+  // Every live offer starts its price history at today's price (as migrations/0010 does), so the product page has a
+  // first point; the admin adds the next one when the price changes. Offers with history (the demo ones) keep theirs.
+  const started = q(`INSERT INTO price_history (offer_id, price_all)
+                     SELECT o.id, o.price_all FROM offers o
+                      WHERE o.active = 1 AND NOT EXISTS (SELECT 1 FROM price_history h WHERE h.offer_id = o.id)`).run().changes;
+  if (started) console.log(`Price history: a starting price for ${started} offers`);
   console.log(`Rows: ${stats.added} added, ${stats.kept} categories kept, ${stats.updated} overwritten, ${stats.skipped} skipped`);
   db.exec('COMMIT');
 } catch (e) {

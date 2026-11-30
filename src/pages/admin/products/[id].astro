@@ -7,7 +7,8 @@ import Admin from '../../../layouts/Admin.astro';
 import Field from '../_parts/Field.astro';
 import Errors from '../_parts/Errors.astro';
 import St from '../_parts/St.astro';
-import { adminCtx, allCategories, fbool, fnum, fstr, idParam, offersForProductAdmin, productSpecValues, type Errors as Errs, forbiddenPage } from '../../../lib/admin-panel';
+import { adminCtx, allCategories, fbool, fnum, fstr, idParam, offersForProductAdmin, productSpecValues, productSpecValuesEn, type Errors as Errs, forbiddenPage } from '../../../lib/admin-panel';
+import { SALE_UNITS, saleUnit, tu, unitWords } from '../../../i18n/units';
 import { Forbidden, addProductImages, isAdmin, removeProductImage, saveProduct, setMainProductImage, type PhotoResult, type ProductInput } from '../../../lib/admin';
 import { attributes, productImages } from '../../../lib/catalog';
 import { csrfOk } from '../../../lib/auth';
@@ -31,6 +32,9 @@ const v: Record<string, string> = Object.fromEntries(FIELDS.map((k) => [k, exist
 if (!existing) v.status = 'draft';
 let featured = !!existing?.featured;
 let specs: Record<string, string> = existing ? await productSpecValues(existing.id) : {};
+let specsEn: Record<string, string> = existing ? await productSpecValuesEn(existing.id) : {};
+let unit = saleUnit(existing?.sale_unit);
+const U = tu(lang).admin;
 let catId: number | null = Number(url.searchParams.get('category')) || existing?.category_id || null;
 let errors: Errs = {};
 let unsaved = false;
@@ -70,6 +74,9 @@ if (Astro.request.method === 'POST') {
       const vals = f.getAll(key).map(String);
       specs[key.slice(5)] = (vals[vals.length - 1] ?? '').trim();
     }
+    specsEn = {};
+    for (const key of [...f.keys()].filter((k) => k.startsWith('specen.'))) specsEn[key.slice(7)] = String(f.get(key) ?? '').trim();
+    unit = saleUnit(f.get('sale_unit'));
     if (op === 'recat') {
       unsaved = true;
     } else {
@@ -87,6 +94,7 @@ if (Astro.request.method === 'POST') {
           summary_sq: v.summary_sq, summary_en: v.summary_en, body_sq: v.body_sq, body_en: v.body_en,
           width_mm: nums.width_mm, height_mm: nums.height_mm, depth_mm: nums.depth_mm, weight_kg: nums.weight_kg, warranty_years: nums.warranty_years,
           datasheet_url: v.datasheet_url || null, status: v.status as ProductInput['status'], featured, specs,
+          specs_en: specsEn, sale_unit: unit,
         };
         try {
           const r = await saveProduct(user, id, input, lang);
@@ -183,6 +191,13 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
         <Field name="depth_mm" label={t.product.depth} value={v.depth_mm} error={errors.depth_mm} suffix="mm" inputmode="decimal" num data={{ dim: 'd' }} />
         <Field name="weight_kg" label={t.product.weight} value={v.weight_kg} error={errors.weight_kg} suffix="kg" inputmode="decimal" num />
         <Field name="warranty_years" label={t.product.warranty} value={v.warranty_years} error={errors.warranty_years} suffix={t.product.years} inputmode="decimal" num />
+        <div class="field">
+          <label for="f-sale_unit">{U.saleUnit}</label>
+          <select class="select" id="f-sale_unit" name="sale_unit" aria-describedby="f-sale_unit-h">
+            {SALE_UNITS.map((u) => <option value={u} selected={u === unit}>{unitWords(lang, u).name}</option>)}
+          </select>
+          <p class="hint" id="f-sale_unit-h">{U.saleUnitHint}</p>
+        </div>
         <Field name="datasheet_url" label={t.product.datasheet} value={v.datasheet_url} error={errors.datasheet_url} type="url" inputmode="url" spellcheck={false} placeholder="https://" class="span-all" />
       </fieldset>
 
@@ -202,7 +217,12 @@ const action = existing ? `/admin/products/${existing.id}` : '/admin/products/ne
               if (a.type === 'number') {
                 return <Field name={name} label={label} value={val === '' ? '' : val.replace('.', lang === 'sq' ? ',' : '.')} error={err} suffix={a.unit || undefined} inputmode="decimal" num required={a.required} reqLabel={t.product.req} />;
               }
-              if (a.type === 'text') return <Field name={name} label={label} value={val} error={err} required={a.required} reqLabel={t.product.req} maxlength={300} />;
+              if (a.type === 'text') return (
+                <>
+                  <Field name={name} label={label} value={val} error={err} required={a.required} reqLabel={t.product.req} maxlength={300} />
+                  <Field name={`specen.${a.key}`} label={U.specEn(lang === 'sq' ? a.label_sq : a.label_en)} value={specsEn[a.key] ?? ''} hint={U.specEnHint} maxlength={300} />
+                </>
+              );
               if (a.type === 'enum') {
                 return (
                   <div class="field">
