@@ -48,6 +48,7 @@ export const trust = {
     offersIntroSolo: 'Çmimi për sasinë minimale, dërgesa në qytetin tuaj dhe totali.',
     chat: {
       title: 'Na shkruani në WhatsApp ose Viber',
+      titleNoWa: 'Na shkruani në Viber ose na telefononi',
       text: 'Pyetni për një çmim, një produkt ose një porosi. Ju përgjigjemi në ditët e punës.',
       pill: 'Na shkruani',
       pillLabel: 'Na shkruani në WhatsApp',
@@ -93,6 +94,7 @@ export const trust = {
     offersIntroSolo: 'The price for the minimum quantity, delivery to your city and the total.',
     chat: {
       title: 'Write to us on WhatsApp or Viber',
+      titleNoWa: 'Write to us on Viber or call us',
       text: 'Ask about a price, a product or an order. We reply on working days.',
       pill: 'Write to us',
       pillLabel: 'Write to us on WhatsApp',

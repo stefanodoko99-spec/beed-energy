@@ -10,8 +10,13 @@ export function intlDigits(phone: string | null | undefined): string | null {
   return /^\d{9,15}$/.test(d) ? d : null;
 }
 
-export function chatLinks(phone: string | null | undefined, text: string): { wa: string; viber: string; tel: string } | null {
+/** WhatsApp on the shop's number. Off since 2026-11-30 (the owner: the WhatsApp account is not active yet): no WhatsApp
+ *  button, no floating WhatsApp pill on phones, and the contact card names only Viber and the phone. Set to true to bring
+ *  all of them back. */
+export const WHATSAPP_ACTIVE = false;
+
+export function chatLinks(phone: string | null | undefined, text: string): { wa: string | null; viber: string; tel: string } | null {
   const d = intlDigits(phone);
   if (!d) return null;
-  return { wa: `https://wa.me/${d}?text=${encodeURIComponent(text)}`, viber: `viber://chat?number=%2B${d}`, tel: `tel:+${d}` };
+  return { wa: WHATSAPP_ACTIVE ? `https://wa.me/${d}?text=${encodeURIComponent(text)}` : null, viber: `viber://chat?number=%2B${d}`, tel: `tel:+${d}` };
 }

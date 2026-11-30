@@ -2,6 +2,7 @@
 // "Write to us on WhatsApp or Viber" with the shop's own phone from Settings → Contact (lib/chat.ts via ChatButtons),
 // for /kontakt, /kerko-oferte and the footer's contact card. Nothing at all while no phone is set.
 import ChatButtons from './ChatButtons.astro';
+import { WHATSAPP_ACTIVE } from '../lib/chat';
 import { contactSettings } from '../lib/pages-db';
 import { tt } from '../i18n/trust';
 import type { Lang } from '../lib/i18n';
@@ -12,7 +13,7 @@ const phone = (await contactSettings()).phone;
 ---
 {phone && (
   <div class:list={['chatc', { 'chatc--dark': dark }, cls]}>
-    {heading && <p class="chatc__t">{w.title}</p>}
+    {heading && <p class="chatc__t">{WHATSAPP_ACTIVE ? w.title : w.titleNoWa}</p>}
     {heading && <p class="small chatc__x">{w.text}</p>}
     <ChatButtons lang={lang} phone={phone} seller="BeeD Energy" message={message ?? w.hello(null)} />
   </div>
