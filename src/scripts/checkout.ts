@@ -89,7 +89,7 @@ function init(form: HTMLFormElement, w: { free: string; zone: string; noCity: st
         cod.checked = false;
         form.querySelector<HTMLInputElement>('input[name="payment"][value="bank"]')!.checked = true;
         // say so: the payment method changed without the buyer touching it (WCAG 3.2.2)
-        toast(codOff?.textContent ?? '');
+        toast(codOff?.querySelector('[data-cod-off-text]')?.textContent ?? codOff?.textContent ?? '');
       }
     }
   }

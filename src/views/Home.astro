@@ -5,15 +5,18 @@
 // steps; the latest articles; the band for a complete installed system. Paper and slate bands alternate so no two slate bands touch.
 import Site from '../layouts/Site.astro';
 import '../styles/home.css';
+import '../styles/loader.css';
 import { LAYERS, NUMBERS, type Fact, type Part } from '../content/story';
 import { FRAME, HOUSE_WIDTHS, SPOTS, sceneSrcset, shotOf } from '../lib/stage-scenes';
+import { sceneSet, sceneUrl } from '../lib/scenes';
 import { ts } from '../i18n/stage';
 import { categories, featuredProducts } from '../lib/catalog';
 import ProductPhoto from '../components/ProductPhoto.astro';
+import { mediaSrcset } from '../lib/photo';
 import VoltMark from '../components/VoltMark.astro';
 import HomeTeasers from '../components/HomeTeasers.astro';
 import '../styles/blog-cards.css';
-import { POSTS, minutes, plain } from '../lib/blog';
+import { minutes, plain, postHref, postLang, postsFor } from '../lib/blog';
 import { energyLines } from '../lib/energy-line';
 import { groupCategories } from '../lib/energy-nav';
 import { keepAcronyms } from '../lib/nobreak';
@@ -111,9 +114,9 @@ const panelsCat = bySlug.get('solar-panels');
 const batteriesCat = bySlug.get('batteries');
 const catHref = (c: Cat) => href(lang, 'category', { slug: lang === 'sq' ? c.slug_sq : c.slug_en });
 const yieldTxt = tirana ? num(tirana.pv_yield, 0, lang) : '';
-const scene = (name: string) => [960, 1440, 2048].map((w) => `/scenes/${name}-${w}.webp ${w}w`).join(', ');
+const scene = (name: string) => sceneSet(name, [960, 1440, 2048]);
 
-const latestPosts = POSTS.slice(0, 3);
+const latestPosts = postsFor(lang).slice(0, 3);
 const shelfGroups = groupCategories(cats.filter((c) => Number(c.product_count) > 0));
 const jsonld = [
   {
@@ -133,15 +136,15 @@ const jsonld = [
 <Site lang={lang} title={t.title} description={t.description} alternate={href(other, 'home')} current="home" chrome="#33423e" loader jsonld={jsonld}>
   {/* The hero (after the glowing-house reference): the house at dusk fills the whole first screen under three words
       and two volt marks, two leader tags on the house, a glass card and the claim; three cards follow just below the
-      picture. Images: public/scenes/ (ASSETS.md). */}
+      picture. Images: src/assets/scenes/ (ASSETS.md). */}
   <section class="vhero" data-vhero aria-labelledby="vhero-title">
     <div class="vhero__scene" aria-hidden="true">
       <div class="vhero__frame" data-vhero-frame>
         {/* phones held upright get the house photographed upright (hero-house-tall, 1152 × 2048): the 16:9 photo was
             blown up 2.2 times to cover them. The leader tags only show on wide screens, which keep the 16:9 frame. */}
         <picture>
-          <source media="(max-aspect-ratio: 4/5) and (max-width: 900px)" srcset="/scenes/hero-house-tall-720.webp 720w, /scenes/hero-house-tall-864.webp 864w, /scenes/hero-house-tall-1152.webp 1152w" sizes="max(100vw, 56.25lvh)" width="1152" height="2048" />
-          <img class="vhero__img" src="/scenes/hero-house-1440.webp" srcset={scene('hero-house')} sizes="max(100vw, 178svh)" width="2048" height="1152" alt="" fetchpriority="high" decoding="async" />
+          <source media="(max-aspect-ratio: 4/5) and (max-width: 900px)" srcset={`${sceneUrl('hero-house-tall-720.webp')} 720w, ${sceneUrl('hero-house-tall-864.webp')} 864w, ${sceneUrl('hero-house-tall-1152.webp')} 1152w`} sizes="max(100vw, 56.25lvh)" width="1152" height="2048" />
+          <img class="vhero__img" src={sceneUrl('hero-house-1440.webp')} srcset={scene('hero-house')} sizes="max(100vw, 178svh)" width="2048" height="1152" alt="" fetchpriority="high" decoding="async" />
         </picture>
         {/* leader lines in the photo's own coordinates (1600 × 900 = the frame), from a point on the house to its tag */}
         <svg class="vhero__leads" viewBox="0 0 1600 900">
@@ -197,7 +200,7 @@ const jsonld = [
           <span class="vcard__title">{t.hero.packages}</span>
           <span class="vcard__text">{t.hero.packagesText}</span>
           <span class="vcard__cta">{t.hero.packagesCta}</span>
-          <img class="vcard__img" src="/scenes/dusk-house-960.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
+          <img class="vcard__img" src={sceneUrl('dusk-house-960.webp')} width="960" height="540" alt="" loading="lazy" decoding="async" />
         </a>
       </li>
       <li class="vcard vcard--b" data-reveal data-reveal-delay="0.06">
@@ -205,8 +208,8 @@ const jsonld = [
           <span class="vcard__title">{t.hero.battery}</span>{' '}
           {batteriesCat && <span class="vcard__meta mono">{t.products(batteriesCat.product_count ?? 0)}{batteriesCat.min_price ? ` · ${t.from} ${lek(batteriesCat.min_price, lang)}` : ''}</span>}
           <picture>
-            <source media="(max-width: 900px)" srcset="/scenes/battery-grass-wide-768.webp 768w" sizes="90vw" width="768" height="296" />
-            <img class="vcard__img" src="/scenes/battery-grass-1024.webp" srcset="/scenes/battery-grass-640.webp 640w, /scenes/battery-grass-1024.webp 1024w, /scenes/battery-grass-1536.webp 1536w" sizes="33vw" width="1024" height="1024" alt="" loading="lazy" decoding="async" />
+            <source media="(max-width: 900px)" srcset={`${sceneUrl('battery-grass-wide-768.webp')} 768w`} sizes="90vw" width="768" height="296" />
+            <img class="vcard__img" src={sceneUrl('battery-grass-1024.webp')} srcset={`${sceneUrl('battery-grass-640.webp')} 640w, ${sceneUrl('battery-grass-1024.webp')} 1024w, ${sceneUrl('battery-grass-1536.webp')} 1536w`} sizes="33vw" width="1024" height="1024" alt="" loading="lazy" decoding="async" />
           </picture>
         </a>
       </li>
@@ -238,7 +241,7 @@ const jsonld = [
           {g.cats.map((c) => (
             <li>
               <a class="shelf" href={catHref(c)}>
-                <span class="shelf__img">{c.cover ? <img src={c.cover} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span class="shelf__ph" aria-hidden="true">{(lang === 'sq' ? c.name_sq : c.name_en).slice(0, 1)}</span>}</span>
+                <span class="shelf__img">{c.cover ? <img src={c.cover} srcset={mediaSrcset(c.cover) || undefined} sizes="(max-width: 600px) 45vw, 64px" alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span class="shelf__ph" aria-hidden="true">{(lang === 'sq' ? c.name_sq : c.name_en).slice(0, 1)}</span>}</span>
                 <span class="shelf__name">{lang === 'sq' ? c.name_sq : c.name_en}</span>
                 <span class="shelf__meta mono">{t.shelves.products(Number(c.product_count) || 0)}{c.min_price ? <> · <span class="shelf__from">{t.shelves.from} {lek(c.min_price, lang)}</span></> : ''}</span>
               </a>
@@ -265,11 +268,11 @@ const jsonld = [
     {/* The house (2026-11-29, "make it click showing or hover showing"): the hero's dusk house, standing still, with a
         numbered spot on each piece of equipment. Pointing at a spot (hover or click on a computer, a tap on a phone)
         shows its chapter beside the picture, or under it on a phone; the picture itself never changes. Without
-        scripts every chapter is a card under the picture. Images: public/scenes/ (ASSETS.md). */}
+        scripts every chapter is a card under the picture. Images: src/assets/scenes/ (ASSETS.md). */}
     <div class="cine on-ink" data-cine>
       <figure class="cine__view" data-view>
         <div class="cine__frame" data-frame>
-          <img class="cine__house" src="/scenes/stage-house-1440.webp" srcset={sceneSrcset('stage-house', HOUSE_WIDTHS)} sizes="(max-width: 900px) 152vw, 100vw" width="2048" height="1152" alt={t.drawingAlt} loading="lazy" decoding="async" />
+          <img class="cine__house" src={sceneUrl('stage-house-1440.webp')} srcset={sceneSrcset('stage-house', HOUSE_WIDTHS)} sizes="(max-width: 900px) 152vw, 100vw" width="2048" height="1152" alt={t.drawingAlt} loading="lazy" decoding="async" />
           <ol class="cine__spots" aria-label={t.layers}>
             {LAYERS.map((l, i) => {
               const id = shotFor.get(l.n);
@@ -298,7 +301,7 @@ const jsonld = [
                 <span class="cine__tag-head"><span class="cine__tag-n mono">{pad(l.n)} / {total}</span>{' '}<span class="cine__tag-cat">{shelves.map((c) => (lang === 'sq' ? c.name_sq : c.name_en)).join(' + ')}</span></span>{' '}
                 {face && (
                   <span class="cine__tag-pick">
-                    <span class="cine__tag-fig"><ProductPhoto src={face.image} brand={face.brand} model={face.model} /></span>
+                    <span class="cine__tag-fig"><ProductPhoto src={face.image} brand={face.brand} model={face.model} sizes="120px" /></span>
                     <span class="cine__tag-name"><b>{face.brand}</b> {face.model.split(' (')[0]}</span>
                   </span>
                 )}{' '}
@@ -505,11 +508,11 @@ const jsonld = [
         <h2 class="title home-blog__title" id="home-blog-h">{lang === 'sq' ? 'Nga blogu' : 'From the blog'}</h2>
         <a class="btn btn--ghost" href={href(lang, 'blog')}>{lang === 'sq' ? 'Të gjithë artikujt' : 'All articles'} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
-      {lang === 'en' && <p class="bl-note"><span class="bl-pill">SQ</span> The articles are written in Albanian.</p>}
+      {latestPosts.some((p) => postLang(p) !== lang) && <p class="bl-note"><span class="bl-pill">SQ</span> Some articles are written in Albanian.</p>}
       <ul class="bl-grid" role="list">
         {latestPosts.map((p) => (
           <li>
-            <a class="bl-card" href={href(lang, 'blogPost', { slug: p.slug })} lang="sq">
+            <a class="bl-card" href={postHref(p)} lang={postLang(p)}>
               <span class="bl-meta"><span class="bl-pill">{p.tag}</span><span lang={lang}>{minutes(p)} {lang === 'sq' ? 'min lexim' : 'min read'}</span></span>
               <span class="bl-card__title">{p.title}</span>
               <span class="bl-card__text">{plain(p.excerpt)}</span>

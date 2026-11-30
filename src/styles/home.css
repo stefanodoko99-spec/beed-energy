@@ -10,7 +10,7 @@
 .stage__stats { color: var(--ink-2); }
 @media (max-width: 900px) { .stage__intro { grid-template-columns: minmax(0, 1fr); padding-bottom: 1.5rem; } }
 
-/* ---------- the house (public/scenes/stage-house-*, ASSETS.md) ----------
+/* ---------- the house (src/assets/scenes/stage-house-*, ASSETS.md) ----------
    The hero's dusk house, standing still, with a numbered spot on each piece of equipment (2026-11-29: the scroll film
    and its close-ups went, "I want the exact same image"). With scripts (home.ts, .is-picker) a spot shows its chapter:
    beside the house on wide screens, under it on phones; the picture never changes. Without scripts every chapter is a
@@ -277,9 +277,9 @@ html.js[data-motion="on"] .manifesto__text .w { opacity: clamp(0.16, calc(var(--
 
 /* ---------- seller band ---------- */
 .sell-band { padding-block: var(--section-gap); position: relative; isolation: isolate; overflow: hidden; }
-/* the dusk house behind the seller band, darkened so the type stays the hero (public/scenes/, ASSETS.md) */
-.sell-band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(28 37 34 / 0.92) 0%, rgb(28 37 34 / 0.7) 45%, rgb(28 37 34 / 0.35) 100%), url('/scenes/dusk-house-1440.webp') center 40% / cover no-repeat; }
-@media (min-width: 1600px) { .sell-band::before { background-image: linear-gradient(90deg, rgb(28 37 34 / 0.92) 0%, rgb(28 37 34 / 0.7) 45%, rgb(28 37 34 / 0.35) 100%), url('/scenes/dusk-house-2048.webp'); } }
+/* the dusk house behind the seller band, darkened so the type stays the hero (src/assets/scenes/, ASSETS.md) */
+.sell-band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(28 37 34 / 0.92) 0%, rgb(28 37 34 / 0.7) 45%, rgb(28 37 34 / 0.35) 100%), url('../assets/scenes/dusk-house-1440.webp') center 40% / cover no-repeat; }
+@media (min-width: 1600px) { .sell-band::before { background-image: linear-gradient(90deg, rgb(28 37 34 / 0.92) 0%, rgb(28 37 34 / 0.7) 45%, rgb(28 37 34 / 0.35) 100%), url('../assets/scenes/dusk-house-2048.webp'); } }
 .sell-band__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2rem, 1rem + 3vw, 3.5rem) var(--gutter); }
 /* the longest word ("SHQIPËRINË.") must fit the line: full width, fitted size, and room above the Ë */
 .sell-band .sell-band__title { grid-column: 1 / -1; color: var(--paper); font-size: min(var(--step-display), 15vw); line-height: 0.98; }

@@ -5,11 +5,15 @@ import Site from '../layouts/Site.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Facets from '../components/Facets.astro';
 import TitleBlock from '../components/TitleBlock.astro';
+import CategoryGuide from '../components/CategoryGuide.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { CATEGORY_GUIDES } from '../content/category-guides';
+import { plain } from '../lib/blog';
 import { applyFilters, attributes, attrLabel, categories, formatSpec, productsInCategory, readFilters, type Category } from '../lib/catalog';
 import { specUnit } from '../i18n/units';
 import { readCompare } from '../lib/basket';
 import { href, type Lang } from '../lib/i18n';
-import { fitDesc, fitTitle, normaliseParams, price } from '../lib/shop-data';
+import { fitDesc, fitTitle, normaliseParams, price, priceLong } from '../lib/shop-data';
 import { num } from '../lib/money';
 import { GUIDE_PART, SIBLING_GROUPS, categoryHref, categoryName, displayGroup } from '../lib/energy-nav';
 import { energyLines } from '../lib/energy-line';
@@ -113,9 +117,23 @@ const solo = await singleSeller();
 const sortKeys = Object.keys(c.sort).filter((k) => !(solo && k === 'offers'));
 const filtered = chips.length > 0;
 // Facet-filtered and paged URLs are variants of one listing: keep them out of the index.
-const noindex = filtered || page > 1 || params.has('sort');
+// A shelf with no priced offer yet (only "no offer yet" cards) is thin: noindex until something is on sale (sitemap.xml.ts
+// leaves it out by the same rule).
+const noindex = filtered || page > 1 || params.has('sort') || offerTotal === 0;
 
-const jsonld = [
+// The shelf's buying guide and FAQ (content/category-guides.ts), on the five main energy shelves. A FAQ marked `price`
+// starts with the shelf's live price range, from the same offers as the title block.
+const guide = CATEGORY_GUIDES[cat.slug_en] ?? null;
+const priceLine = (() => {
+  if (priceLo === null || priceHi === null) return '';
+  const lo = priceLong(priceLo, lang);
+  const hi = priceLong(priceHi, lang);
+  if (lang === 'sq') return priceLo === priceHi ? `Në dyqanin tonë, produktet e kësaj kategorie kushtojnë sot ${lo} për copë, me TVSH. ` : `Në dyqanin tonë, produktet e kësaj kategorie kushtojnë sot nga ${lo} deri në ${hi} për copë, me TVSH. `;
+  return priceLo === priceHi ? `In our shop, products on this shelf cost ${lo} per unit today, VAT included. ` : `In our shop, products on this shelf cost from ${lo} to ${hi} per unit today, VAT included. `;
+})();
+const guideFaq = guide ? guide.faq.map((f) => ({ q: f.q[lang], a: (f.price ? priceLine : '') + f.a[lang] })) : [];
+
+const jsonld: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -126,6 +144,24 @@ const jsonld = [
     ],
   },
 ];
+// The products on this page of the listing, in the order shown (the indexable, unfiltered first page).
+if (shown.length > 0) {
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: shown.length,
+    itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: (page - 1) * PER_PAGE + i + 1, url: Astro.url.origin + href(lang, 'product', { slug: p.slug }), name: lang === 'sq' ? p.name_sq : p.name_en })),
+  });
+}
+if (guideFaq.length > 0) {
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: guideFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  });
+}
 ---
 <Site lang={lang} title={title} description={description} alternate={url({}, { l: other })} current="category" categorySlug={cat.slug_en} jsonld={jsonld} noindex={noindex}>
   <div class="shop" data-category-page>
@@ -247,6 +283,8 @@ const jsonld = [
         </section>
       </div>
     )}
+    {guide && <CategoryGuide lang={lang} guide={guide} faq={guideFaq} />}
+    <ReadMore lang={lang} categories={[cat.slug_en]} class="wrap" />
   </div>
 </Site>
 

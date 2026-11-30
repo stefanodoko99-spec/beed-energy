@@ -1,0 +1,227 @@
+{
+  "slug": "how-much-does-a-home-solar-system-cost-in-albania",
+  "translationOf": "sa-kushton-sistemi-diellor-per-shtepi",
+  "title": "How much does a home solar system cost in Albania in 2026",
+  "description": "Illustrative cost of a home solar system by size, what the price should include and how the payback is worked out with ERE’s 2026 tariffs.",
+  "excerpt": "What a 3, 5 or 10 kWp solar system costs, what the price should include and how many years it takes to pay back with ERE’s 2026 tariffs, with every assumption explained.",
+  "tag": "Cost",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "solar system cost Albania",
+    "solar panels price Albania",
+    "how much does solar cost",
+    "home solar panels price",
+    "5 kW solar system price",
+    "photovoltaic system cost",
+    "solar panel payback",
+    "solar panels with battery price"
+  ],
+  "lede": "For Albania we have not found a public, verified price for a solar system installed on a house. As a point of comparison, in Italy a complete home system cost €1,200–1,600 per kWp in 2024 [4]; on that range, a 3 kWp system would cost about €3,600–4,800 and a 5 kWp system about €6,000–8,000, without a battery (our calculation). The payback period depends mostly on how much of the energy produced you use yourself: in an illustration for Tirana, with the household tariff of 10.2 ALL/kWh including VAT and the Italian cost, it takes about 7–10 years when you use all of the production, but about 16–22 years when you use only 45% of it and the surplus is not paid for (our calculation).",
+  "sections": [
+    {
+      "id": "cost-by-size",
+      "h2": "What does a solar system cost by size?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We have not found a published price for home systems in Albania, so the table below uses the Italian range of €1,200–1,600 per kWp [4] and the Bank of Albania’s official rate of 90.64 lekë to the euro on 22.10.2026 [6]. The figures are illustrations, not offers."
+        },
+        {
+          "type": "table",
+          "caption": "Illustrative cost of a system without a battery and its yearly production in Tirana (our calculation)",
+          "head": ["Size", "Cost at the Italian price", "In lekë", "Yearly production in Tirana", "Yearly use it suits"],
+          "rows": [
+            ["3 kWp", "€3,600–4,800", "326,300–435,100 ALL", "about 4,306 kWh", "4,200 kWh"],
+            ["5 kWp", "€6,000–8,000", "543,800–725,100 ALL", "about 7,177 kWh", "7,000 kWh"],
+            ["10 kWp", "€12,000–16,000", "1,087,700–1,450,200 ALL", "about 14,353 kWh", "14,000 kWh"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The production comes from PVGIS for central Tirana: 1,435 kWh per kWp a year at the best tilt [3]. The last column applies the rule of Instruction 3/2019, which sizes the system by yearly consumption at 1,400 kWh per kWp [7]. For example, a household using 350 kWh a month, or 4,200 kWh a year, suits a 3 kWp system."
+        },
+        {
+          "type": "p",
+          "text": "For comparison with the region: in Kosovo, according to Prishtina Insight, a 5 kW household system cost about €3,000 in 2025, of which the government paid about €1,300. An installer there mentioned about €6,000 for a 7 kW grid-connected system and up to €12,000 for a hybrid system with a battery [5]."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The Italian range is from 2024 and comes from another market. We do not know how close it is to what installers in Albania quote today; only an offer for your own roof gives the real price."
+        }
+      ]
+    },
+    {
+      "id": "what-the-price-includes",
+      "h2": "What does the price of a system include?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A complete price should include the equipment, the mounting, the labour and the paperwork. When you compare offers, check that every one of these items is included."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The solar panels, which set the system’s power in kWp.",
+            "The inverter: grid-connected (on-grid) or hybrid, if you want a battery now or later.",
+            "The mounting structure for a pitched roof or a flat terrace.",
+            "Solar cables, MC4 connectors, the DC isolator and the protection devices.",
+            "The design, installation, meters, permits and the application to the distribution operator (OSSH).",
+            "The battery, as a separate item, if you choose one."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The panels make up only a small part of the price. In September 2026, on the European wholesale platform sun.store, bifacial TOPCon panels cost €0.114/Wp on average, while 1–20 kW hybrid inverters cost €94.66/kW [8]. For a 5 kWp system that comes to about €570 for the panels and about €473 for a 5 kW inverter (our calculation). The rest of the price goes to mounting, labour, other materials and the cost of selling; we have no data on the share of each in Albania."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "These are average wholesale prices for businesses, and the article does not say whether they include VAT [8]. They are not customer prices. The comparison with the 2024 Italian range shows only the order of magnitude."
+        },
+        {
+          "type": "p",
+          "text": "For the battery we have no installed price for Albania. BloombergNEF reported an average 2025 price of $70/kWh for stationary storage battery packs [9], but that is the price of the pack, not of a home battery installed with its inverter and labour."
+        },
+        {
+          "type": "p",
+          "text": "In BeeD Energy’s [solar packages](/en/solar-packages) you see the equipment price from our live offers, without mounting, cables, installation and permits. For the full price, [request a quote](/en/request-a-quote). To spread the cost, see [how to finance it](/en/financing)."
+        }
+      ]
+    },
+    {
+      "id": "how-payback-is-worked-out",
+      "h2": "How is the payback period worked out with ERE’s tariffs?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The payback period is the cost of the system divided by the yearly saving. The yearly saving is the energy you use yourself, multiplied by the price you would otherwise pay for it to the Universal Service Supplier (FSHU)."
+        },
+        {
+          "type": "p",
+          "text": "For 2026, under ERE Decision no. 322, households pay 8.5 ALL/kWh when they use up to 700 kWh a month and 9.5 ALL/kWh for the whole month’s consumption when they go over that threshold [1]. ERE gave these prices “without VAT” in January 2025 [2]; the 2026 table repeats them without saying whether they include VAT, and we assume the same basis. With 20% VAT they become 10.2 and 11.4 ALL/kWh (our calculation). Check this on an OSHEE bill."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Find the yearly production: power in kWp × production per kWp in your city (1,435 kWh in Tirana) [3].",
+            "Estimate how much of it you use yourself, in the hours when the panels produce.",
+            "Multiply that share by your tariff including VAT.",
+            "Divide the cost of the system by the yearly saving."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example (our calculation): 1 kWp in Tirana produces 1,435.3 kWh a year [3]. If you use all of it, at 10.2 ALL/kWh you save 14,640 ALL, about €161.5 a year at the rate of 90.64 [6]. At the Italian cost of €1,200–1,600 per kWp, the system pays back in about 7.4–9.9 years. If you use only 45% of the production yourself and the surplus is not paid for, you save about 6,588 ALL (€72.7) a year and the payback takes about 16.5–22 years."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "45% is the assumption our calculator uses for a system without a battery, not a measurement. The price of the energy you feed into the grid is not known yet: pv magazine writes that the May 2026 rules set compensation through net billing [11], but we have not found a published price in ALL/kWh. So we count the surplus at 0 ALL."
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "The 700 kWh monthly threshold matters. At 750 kWh you pay 7,125 ALL without VAT, while at 700 kWh you pay 5,950 ALL [1]: 50 kWh less saves 1,175 ALL, or 23.5 ALL per kWh (our calculation). In the months when the panels keep you under the threshold, the saving is bigger than the tariff."
+        },
+        {
+          "type": "p",
+          "text": "Panels lose a little power over the years; the median of the rates measured in the scientific literature is 0.5% a year [10]. At that rate, the average production over 25 years is about 94% of the first year’s (our calculation)."
+        }
+      ]
+    },
+    {
+      "id": "what-changes-cost-and-saving",
+      "h2": "What changes the cost and the saving?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The cost depends mostly on the size of the system and on the battery. The saving depends on the city, the roof and how much of the energy you use yourself."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Size. Instruction 3/2019 ties the size to the yearly consumption of the last two years, and OSHEE may disconnect a system designed to produce more than the yearly consumption [7]. As long as the surplus is not paid for, a system bigger than you need brings no extra saving.",
+            "City. 1 kWp produces from 1,358 kWh a year in Kukës [13] to 1,521 kWh in Fier [12]. See the figures for [Tirana](/en/solar-energy/tirane), [Durrës](/en/solar-energy/durres) and the other cities.",
+            "Roof. In Tirana, panels mounted flush on a 30° pitched roof produce about 4% less than panels ventilated from behind [14] [15] (our calculation). On a flat terrace, panels at a 10° tilt facing east and west produce about 16% less per kWp than panels at the best tilt [3] [16] [17] (our calculation).",
+            "Battery. It raises the cost, but lets you use in the evening the energy that would otherwise go to the grid. The calculator assumes 80% self-consumption with a battery and 45% without; these too are assumptions, not measurements.",
+            "Exchange rate. The reference prices in this article are in euros, so the cost in lekë moves with the rate [6].",
+            "Customer category. A business connected at 0.4 kV pays 14 ALL/kWh without VAT [1] and usually deducts VAT; if it uses all of the production itself, at the Italian cost 1 kWp in Tirana pays back in about 5.4–7.2 years (our calculation)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-compare-an-offer",
+      "h2": "How do you compare an offer?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask for the offer to state the size in kWp clearly, every piece of equipment with its model, and what the price includes. Then compare the price per kWp, not only the total."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "How the installer sized the system: from your consumption over the last two years, and with how many kWh per kWp for your city and roof.",
+            "Whether the mounting structure, cables, DC isolator, protection devices, meters, design, permits and the OSSH application are included.",
+            "Which warranties are given in writing for the panels, the inverter, the battery and the installation work.",
+            "Whether the battery works with the inverter, if the offer includes one or if you want to add it later.",
+            "Who maintains the system and how you will follow its production."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "With the [solar calculator](/en/solar-calculator) you can work out the payback for your own consumption, city and roof. On the [installers](/en/installers) page you find whom to ask for an offer, and the [renewable energy guide](/en/renewable-energy) has the steps to become a self-producer."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does a 5 kWp home solar system cost?",
+      "a": "For Albania we have not found a verified public price. On the 2024 Italian range of €1,200–1,600 per kWp, a 5 kWp system without a battery would cost about €6,000–8,000, or about 543,800–725,100 ALL at 90.64 lekë to the euro (our calculation). An offer for your roof gives the real price."
+    },
+    {
+      "q": "How many years does a solar system take to pay back in Albania?",
+      "a": "In an illustration with 1 kWp in Tirana, the household tariff of 10.2 ALL/kWh including VAT and the Italian price, the payback takes about 7.4–9.9 years when you use all of the production yourself. If you use only 45% of it and the surplus is not paid for, it takes about 16.5–22 years."
+    },
+    {
+      "q": "How big should the system be for my house?",
+      "a": "Instruction 3/2019 sizes the system by the yearly consumption of the last two years, at 1,400 kWh per kWp. For example, 350 kWh a month, or 4,200 kWh a year, suits a 3 kWp system."
+    },
+    {
+      "q": "Is the energy I feed into the grid paid for?",
+      "a": "Law 24/2023 provides for net billing and, according to pv magazine, the May 2026 rules set the compensation procedure, but we have not yet found a published price in ALL/kWh. So in our calculations the surplus is worth 0 ALL."
+    },
+    {
+      "q": "Is a battery included in these prices?",
+      "a": "No, the illustrative prices in this article are without a battery. A battery must be compatible with the inverter (usually a hybrid inverter) and is added as a separate item in the offer; we have no source for its installed price in Albania."
+    }
+  ],
+  "sources": [
+    { "label": "ERE, tariffs for 2026 (Decision 322/2025)", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "ERE, notice of the board meeting, 08.01.2025", "url": "https://ere.gov.al/media/files/2025/01/09/Njoftim_Mbledhje_Bordi_nr._02_dt._08.01.2025.pdf" },
+    { "label": "PVGIS 5.3, JRC (Tirana, best tilt)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json" },
+    { "label": "IEA PVPS, national survey report of Italy 2024", "url": "https://iea-pvps.org/national_survey/nsr-italy-2024/" },
+    { "label": "Prishtina Insight, 21.07.2025", "url": "https://prishtinainsight.com/kosovo-households-and-businesses-turn-to-solar-energy-to-reduce-costs-mag/" },
+    { "label": "Bank of Albania, official exchange rate on 22.10.2026", "url": "https://www.bankofalbania.org/Tregjet/Kursi_zyrtar_i_kembimit/" },
+    { "label": "Ministry of Infrastructure and Energy, Instruction 3/2019", "url": "https://web.archive.org/web/20250420015647/https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "PV Tech, European module and inverter prices, September 2026", "url": "https://www.pv-tech.org/european-pv-module-prices-ease-out-in-september/" },
+    { "label": "BloombergNEF, battery pack prices, 09.12.2025", "url": "https://about.bnef.com/insights/clean-energy/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/" },
+    { "label": "Jordan & Kurtz, NREL, 2013 (panel degradation)", "url": "https://www.osti.gov/biblio/1045052" },
+    { "label": "pv magazine, 27.08.2026", "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/" },
+    { "label": "PVGIS 5.3, JRC (Fier)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=40.725&lon=19.55722&peakpower=1&loss=14&optimalangles=1&outputformat=json" },
+    { "label": "PVGIS 5.3, JRC (Kukës)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=42.083&lon=20.417&peakpower=1&loss=14&optimalangles=1&outputformat=json" },
+    { "label": "PVGIS 5.3, JRC (Tirana, 30° south, ventilated panels)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=30&aspect=0&outputformat=json" },
+    { "label": "PVGIS 5.3, JRC (Tirana, 30° south, roof-integrated panels)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=30&aspect=0&mountingplace=building&outputformat=json" },
+    { "label": "PVGIS 5.3, JRC (Tirana, 10° east)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=10&aspect=-90&outputformat=json" },
+    { "label": "PVGIS 5.3, JRC (Tirana, 10° west)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&angle=10&aspect=90&outputformat=json" }
+  ],
+  "related": [
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Solar packages", "href": "/en/solar-packages" },
+    { "label": "How to finance it", "href": "/en/financing" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["solar-panels", "inverters", "batteries"]
+}

@@ -1,0 +1,170 @@
+{
+  "slug": "izolimi-i-shtepise-eps-xps-apo-lesh-guri",
+  "title": "Izolimi i shtëpisë: EPS, XPS apo lesh guri",
+  "description": "Si të zgjidhni mes polistirenit të zgjeruar (EPS), polistirenit të ekstruduar (XPS) dhe leshit të gurit për fasadën, themelet dhe tarracën, me vlerat λ të prodhuesve dhe sa trashësi ju duhet.",
+  "excerpt": "EPS-ja është zgjidhja më e zakonshme për fasadën, XPS-ja për pjesët që lagen ose mbajnë peshë, si themelet dhe tarraca, ndërsa leshi i gurit për fasadat ku kërkohet material jo i djegshëm. Ja si t’i krahasoni.",
+  "tag": "Izolim",
+  "publishedAt": "2026-11-26",
+  "keywords": [
+    "izolimi i shtëpisë",
+    "polistiren apo lesh guri",
+    "EPS apo XPS",
+    "termoizolim fasade",
+    "sa cm polistiren për fasadë",
+    "lesh guri për fasadë",
+    "polistiren me grafit"
+  ],
+  "lede": "Për fasadën e një shtëpie, zgjedhja më e zakonshme është EPS-ja (polistireni i zgjeruar), sidomos ajo me grafit, që izolon rreth 20 % më mirë se EPS-ja e bardhë [2]. XPS-ja (polistireni i ekstruduar) i qëndron lagështisë dhe peshës, prandaj përdoret te themelet, te soklat dhe te tarracat [2]. Leshi i gurit izolon pothuajse njësoj, por nuk digjet (klasa A1) dhe e lë murin të marrë frymë [1]. Krahasojini me vlerën λ: sa më e ulët, aq më pak trashësi ju duhet për të njëjtin izolim.",
+  "sections": [
+    {
+      "id": "si-krahasohen",
+      "h2": "Si krahasohen materialet izoluese?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Shifra kryesore është përçueshmëria termike λ (lambda), në W/(m·K): sa më e ulët, aq më mirë izolon materiali. Rezistenca termike e një shtrese është R = trashësia në metra ÷ λ; sa më e lartë R, aq më pak nxehtësi kalon."
+        },
+        {
+          "type": "table",
+          "caption": "Katër materiale sipas fletëve teknike të prodhuesve; R për 10 cm është llogaritja jonë, përveç leshit të gurit, ku e jep prodhuesi",
+          "head": ["Materiali", "λ, W/(m·K)", "Reagimi ndaj zjarrit", "R për 10 cm, m²K/W"],
+          "rows": [
+            ["EPS e bardhë për fasadë (Austrotherm EPS AF)", "0,039 [2]", "E [2]", "2,56"],
+            ["EPS me grafit për fasadë (Austrotherm EPS AF PLUS)", "0,031 [2]", "E [2]", "3,23"],
+            ["XPS (Austrotherm XPS TOP 30)", "0,032–0,036, sipas trashësisë; 0,034 për 10 cm [2]", "E [2]", "2,94"],
+            ["Lesh guri për fasadë (ROCKWOOL Frontrock MAX Plus)", "0,035 [1]", "A1, jo i djegshëm [1]", "2,85 [1]"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Për të njëjtin izolim si 10 cm lesh guri (R 2,85), ju duhen rreth 11 cm EPS e bardhë, rreth 9 cm EPS me grafit ose rreth 10 cm XPS (llogaritja jonë me vlerat e tabelës)."
+        }
+      ]
+    },
+    {
+      "id": "eps",
+      "h2": "EPS: zgjidhja më e zakonshme për fasadën",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "EPS-ja është polistiren i zgjeruar, rreth 98 % ajër sipas Austrotherm-it [2]. Është e lehtë, punohet thjesht dhe është materiali bazë i shumë sistemeve të termoizolimit të fasadës."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "EPS-ja me grafit (gri) izolon rreth 20 % më mirë se EPS-ja e bardhë e njëjtë: λ 0,031 kundrejt 0,039 [2]. Me të njëjtën trashësi fitoni më shumë izolim, ose me më pak trashësi të njëjtin izolim.",
+            "Në fasadë vendoset si pjesë e një sistemi: ngjitësi, kapëset, rrjeta me fije qelqi dhe suvaja përfundimtare. Për shembull, sistemi Ceresit Ceretherm Aquastatic përdor pllaka EPS sipas EN 13163, ngjitësin, kapëset plastike ose me bërthamë çeliku, rrjetën dhe suvanë silikat-silikoni [3].",
+            "Reagimi ndaj zjarrit është klasa E [2]: digjet, prandaj mbrohet nga suvaja dhe detajet e sistemit."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Mos i përzieni materialet e prodhuesve të ndryshëm në një fasadë. Ngjitësi, rrjeta dhe suvaja duhet të jenë të të njëjtit sistem të certifikuar, që garancia dhe vetitë e sistemit të vlejnë."
+        }
+      ]
+    },
+    {
+      "id": "xps",
+      "h2": "XPS: për themelet, soklat dhe tarracat",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "XPS-ja është polistiren i ekstruduar me qeliza të mbyllura, të paktën 95 % sipas Austrotherm-it, prandaj thith shumë pak ujë dhe mban ngarkesa të mëdha: XPS TOP 30 ka rezistencë ndaj shtypjes 300 kPa, rreth 30 ton për m² [2]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Austrotherm e rekomandon për pllakën nën themel, anët e themeleve, soklat, mjediset e lagështa, çatitë e sheshta dhe të përmbysura dhe tarracat [2].",
+            "Izolon pak më mirë se EPS-ja e bardhë, por jo më mirë se EPS-ja me grafit [2]; zgjidhet për qëndrueshmërinë ndaj ujit dhe peshës, jo për izolimin.",
+            "Për fasadën e mbi tokë, zgjedhja e zakonshme mbetet EPS-ja ose leshi i gurit; XPS-ja përdoret aty ku muri prek tokën ose spërkatet nga uji."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesh-guri",
+      "h2": "Leshi i gurit: kur ka rëndësi zjarri dhe zhurma",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Leshi i gurit është fibër minerale. Sipas fletës teknike të ROCKWOOL-it në shqip, Frontrock MAX Plus ka klasën A1 të reagimit ndaj zjarrit, pikë shkrirjeje mbi 1 000 °C dhe përshkueshmëri ndaj avullit μ = 1 [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Nuk digjet, prandaj zgjidhet shpesh për ndërtesat e larta dhe për fasadat ku projektuesi kërkon material jo të djegshëm.",
+            "E lë avullin të kalojë, gjë që ndihmon muret ku ka rrezik lagështie nga brenda.",
+            "Përmirëson edhe izolimin akustik të murit, sipas ROCKWOOL-it [1].",
+            "Pllaka ka dy shtresa (136 dhe 70 kg/m³); shtresa më e fortë, e shënuar, duhet të jetë gjithmonë nga jashtë [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Rregullat për sigurinë nga zjarri të fasadave varen nga lartësia dhe lloji i ndërtesës. Para se të zgjidhni materialin për një pallat ose një ndërtesë të lartë, pyesni projektuesin se çfarë klase kërkohet."
+        }
+      ]
+    },
+    {
+      "id": "sa-trashesi",
+      "h2": "Sa trashësi ju duhet?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trashësia varet nga muri që keni dhe nga sa doni të kurseni. Shembulli më poshtë tregon pse edhe 5 cm bëjnë dallim, por 10 cm bëjnë më shumë."
+        },
+        {
+          "type": "table",
+          "caption": "Shembull për një mur me U = 1,5 W/(m²K) para izolimit (vlerë e supozuar; llogaritja jonë me U = 1 ÷ R gjithsej)",
+          "head": ["Shtresa që shtohet", "U pas izolimit, W/(m²K)", "Nxehtësia që humbet përmes murit"],
+          "rows": [
+            ["Pa izolim", "1,50", "100 %"],
+            ["5 cm EPS me grafit", "0,44", "rreth 29 %"],
+            ["10 cm EPS e bardhë", "0,31", "rreth 21 %"],
+            ["10 cm EPS me grafit", "0,26", "rreth 17 %"],
+            ["10 cm lesh guri", "0,28", "rreth 19 %"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "Vlera U = 1,5 W/(m²K) për murin pa izolim është zgjedhur vetëm për shembull; muri juaj mund të jetë ndryshe. Llogaritja nuk përfshin urat termike (shtyllat, trarët, rreth dritareve), ku humbet shumë nxehtësi nëse nuk izolohen edhe ato."
+        },
+        {
+          "type": "p",
+          "text": "Izolimi e ul nevojën për ngrohje dhe ftohje, prandaj ka më shumë kuptim të bëhet para se të zgjidhni madhësinë e një [pompe nxehtësie](/blog/pompa-e-nxehtesise-si-funksionon) ose të një kondicioneri. Materialet i gjeni te [izolimi termik](/dyqani/izolim-termik), për shembull [ROCKWOOL Frontrock MAX Plus](/produkt/rockwool-frontrock-max-plus-100) dhe [Austrotherm EPS AF PLUS](/produkt/austrotherm-eps-af-plus-100). Për sasitë dhe çmimin për shtëpinë tuaj, [kërkoni ofertë](/kerko-oferte)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Cili izolon më mirë: polistireni apo leshi i gurit?",
+      "a": "Me vlerat e prodhuesve, EPS-ja me grafit (λ 0,031) izolon pak më mirë se leshi i gurit për fasadë (λ 0,035), ndërsa EPS-ja e bardhë (λ 0,039) pak më keq. Dallimi i madh nuk është te izolimi, por te zjarri: leshi i gurit është A1, jo i djegshëm, ndërsa EPS-ja është klasa E."
+    },
+    {
+      "q": "Ku përdoret XPS-ja dhe ku EPS-ja?",
+      "a": "XPS-ja thith pak ujë dhe mban peshë, prandaj përdoret te themelet, soklat, tarracat dhe çatitë e sheshta. EPS-ja është zgjidhja e zakonshme për fasadën mbi tokë."
+    },
+    {
+      "q": "Sa cm polistiren duhet për fasadën?",
+      "a": "Varet nga muri dhe nga sa doni të kurseni. Në shembullin tonë me një mur me U 1,5, 5 cm EPS me grafit e ulin humbjen e nxehtësisë përmes murit në rreth 29 %, ndërsa 10 cm në rreth 17 % (llogaritja jonë). Projektuesi mund ta llogarisë për murin tuaj."
+    },
+    {
+      "q": "Çfarë është EPS-ja me grafit?",
+      "a": "Është polistiren i zgjeruar me grimca grafiti, që i japin ngjyrën gri. Sipas Austrotherm-it izolon rreth 20 % më mirë se EPS-ja e bardhë e njëjtë: λ 0,031 kundrejt 0,039 W/(m·K)."
+    }
+  ],
+  "sources": [
+    { "label": "ROCKWOOL Frontrock MAX Plus, skeda teknike në shqip (2025-04)", "url": "https://brandportal.rockwool.com/public-assets/8748580/frontrock-max-plus-alb.pdf" },
+    { "label": "Austrotherm, katalogu i produkteve 2026 (Serbi)", "url": "https://www.austrotherm.rs/fileadmin/user_upload/RS/Download/Katalozi/Katalog_proizvoda_A5_2026_20260811.pdf" },
+    { "label": "Ceresit Shqipëri, sistemi Ceretherm Aquastatic", "url": "https://www.ceresit.al/zgjidhje-sistemore/sistemet-per-termoizolim/ceretherm-aquastatic.html" }
+  ],
+  "related": [
+    { "label": "Izolimi termik në dyqan", "href": "/dyqani/izolim-termik" },
+    { "label": "Pompa e nxehtësisë", "href": "/blog/pompa-e-nxehtesise-si-funksionon" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
+  ],
+  "shopCategories": ["insulation", "windows", "heat-pumps"]
+}

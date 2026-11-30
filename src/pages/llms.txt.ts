@@ -7,7 +7,7 @@ import { all } from '../lib/db';
 import { categories } from '../lib/catalog';
 import { href, type RouteKey } from '../lib/i18n';
 import { FAQ } from '../content/renewables';
-import { POSTS, plain } from '../lib/blog';
+import { POSTS, POSTS_EN, plain } from '../lib/blog';
 
 const PAGES: [RouteKey, string][] = [
   ['shop', 'Shop: every product by category, with prices in lekë (ALL)'],
@@ -34,6 +34,8 @@ export const GET: APIRoute = async ({ url, site }) => {
     all<{ slug: string; name_en: string; pv_yield: number }>('SELECT slug, name_en, pv_yield FROM cities WHERE pv_yield IS NOT NULL ORDER BY sort'),
   ]);
   const products = cats.reduce((n, c) => n + (c.product_count ?? 0), 0);
+  // the installer finder is listed only once it lists someone (the same rule as its noindex and the sitemap)
+  const hasInstallers = (await all("SELECT 1 FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') LIMIT 1")).length > 0;
   const L: string[] = [
     '# BeeD Energy',
     '',
@@ -46,7 +48,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     '',
     '## Main pages',
     '',
-    ...PAGES.map(([k, d]) => `- [${d.split(':')[0]}](${o}${href('en', k)}): ${d}. Albanian: ${o}${href('sq', k)}`),
+    ...PAGES.filter(([k]) => k !== 'installers' || hasInstallers).map(([k, d]) => `- [${d.split(':')[0]}](${o}${href('en', k)}): ${d}. Albanian: ${o}${href('sq', k)}`),
     '',
     '## Shop categories',
     '',
@@ -63,6 +65,10 @@ export const GET: APIRoute = async ({ url, site }) => {
     `Answers from the renewable-energy guide (${o}${href('en', 'guide')}#faq), each with its sources on that page.`,
     '',
     ...FAQ.flatMap((f) => [`### ${f.q.en}`, '', ...f.a.map((a) => a.en), '', `Sources: ${f.sources.map((s) => s.url).join(', ')}`, '']),
+    '## Blog articles in English',
+    '',
+    ...POSTS_EN.map((p) => `- [${p.title}](${o}${href('en', 'blogPost', { slug: p.slug })}) (${p.publishedAt}): ${plain(p.description)}`),
+    '',
     '## Blog articles (in Albanian)',
     '',
     ...POSTS.map((p) => `- [${p.title}](${o}${href('sq', 'blogPost', { slug: p.slug })}) (${p.publishedAt}): ${plain(p.description)}`),

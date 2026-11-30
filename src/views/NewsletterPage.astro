@@ -1,0 +1,77 @@
+---
+// /buletini, /en/newsletter: where the newsletter's e-mail links land (lib/newsletter.ts). ?t=<token>&a=confirm shows
+// a button that confirms, ?a=stop one that unsubscribes: the change happens only on the button's POST, so a mail
+// program that opens links to scan them never confirms or unsubscribes anyone by itself. noindex.
+import Site from '../layouts/Site.astro';
+import '../styles/pages.css';
+import { href, other, type Lang } from '../lib/i18n';
+import { confirmToken, unsubscribeToken, validToken } from '../lib/newsletter';
+import { tp } from '../i18n/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const sq = lang === 'sq';
+const W = sq
+  ? {
+      title: 'Buletini', h1: 'Buletini i BeeD Energy',
+      lede: 'Rreth një email në muaj me udhëzuesit e rinj dhe ofertat. Regjistrohuni nga fundi i çdo artikulli të blogut ose nën rezultatin e kalkulatorit.',
+      askConfirm: 'Shtypni butonin për ta konfirmuar abonimin.', confirm: 'Konfirmoni abonimin',
+      askStop: 'Shtypni butonin dhe nuk do t’ju dërgojmë më emaile nga buletini.', stop: 'Çregjistrohuni',
+      confirmed: 'Abonimi u konfirmua. Faleminderit! Mund të çregjistroheni në çdo kohë nga lidhja në fund të çdo emaili.',
+      stopped: 'U çregjistruat. Nuk do t’ju dërgojmë më emaile nga buletini.',
+      bad: 'Kjo lidhje nuk vlen më. Nëse doni të regjistroheni përsëri, përdorni formularin në fund të një artikulli.',
+      blog: 'Te blogu', crumbs: 'Gjurma',
+    }
+  : {
+      title: 'Newsletter', h1: 'BeeD Energy newsletter',
+      lede: 'About one e-mail a month with new guides and offers. Sign up at the end of any blog article or under the calculator’s result.',
+      askConfirm: 'Press the button to confirm your subscription.', confirm: 'Confirm subscription',
+      askStop: 'Press the button and we will send you no more newsletter e-mails.', stop: 'Unsubscribe',
+      confirmed: 'Your subscription is confirmed. Thank you! You can unsubscribe at any time from the link at the end of every e-mail.',
+      stopped: 'You are unsubscribed. We will send you no more newsletter e-mails.',
+      bad: 'This link is no longer valid. To sign up again, use the form at the end of an article.',
+      blog: 'To the blog', crumbs: 'Breadcrumb',
+    };
+
+let token = Astro.url.searchParams.get('t');
+let action = Astro.url.searchParams.get('a') === 'stop' ? 'stop' : Astro.url.searchParams.get('a') === 'confirm' ? 'confirm' : null;
+let result: 'confirmed' | 'stopped' | 'bad' | null = null;
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData().catch(() => null);
+  token = String(f?.get('t') ?? '');
+  action = f?.get('a') === 'stop' ? 'stop' : 'confirm';
+  if (!validToken(token)) result = 'bad';
+  else if (action === 'stop') result = (await unsubscribeToken(token)) ? 'stopped' : 'bad';
+  else result = (await confirmToken(token)) ? 'confirmed' : 'bad';
+} else if (action && !validToken(token)) result = 'bad';
+---
+<Site lang={lang} title={W.title} description={W.lede} alternate={href(other(lang), 'newsletter')} noindex>
+  <header class="wrap sheet-head pg-head">
+    <nav aria-label={W.crumbs}>
+      <ol class="crumbs"><li><a href={href(lang, 'home')}>{tp(lang).crumbsHome}</a></li><li aria-current="page">{W.title}</li></ol>
+    </nav>
+    <h1 class="title title--xl pg-title">{W.h1}</h1>
+    <p class="lede pg-lede">{W.lede}</p>
+  </header>
+  <section class="wrap section" aria-label={W.title}>
+    <div class="nlp">
+      {result ? (
+        <p class:list={['notice', result === 'bad' ? 'notice--bad' : 'notice--ok']} role="status">{W[result]}</p>
+      ) : action && token ? (
+        <form method="post" action={href(lang, 'newsletter')} class="nlp__form">
+          <input type="hidden" name="t" value={token} />
+          <input type="hidden" name="a" value={action} />
+          <p>{action === 'stop' ? W.askStop : W.askConfirm}</p>
+          <button class:list={['btn', { 'btn--ghost': action === 'stop' }]} type="submit">{action === 'stop' ? W.stop : W.confirm}</button>
+        </form>
+      ) : null}
+      <p><a class="link-arrow" href={href(lang, 'blog')}><span>{W.blog}</span><span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .nlp { display: grid; gap: 1.25rem; max-width: 40rem; }
+  .nlp__form { display: grid; gap: 0.9rem; justify-items: start; }
+  .nlp p { margin: 0; }
+</style>

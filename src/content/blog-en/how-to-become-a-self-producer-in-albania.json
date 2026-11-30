@@ -1,0 +1,234 @@
+{
+  "slug": "how-to-become-a-self-producer-in-albania",
+  "translationOf": "si-te-beheni-vetprodhues-energjie",
+  "title": "How to become an energy self-producer in Albania: the permit, the OSSH and the surplus",
+  "description": "How to become an energy self-producer in Albania: Law 24/2023, the municipality permit, the documents for the distribution operator (OSSH), the deadlines and what happens to the surplus.",
+  "excerpt": "The steps, documents and deadlines for becoming a self-producer with solar panels in Albania, and what is and is not yet known about the price of the energy you feed into the grid.",
+  "tag": "Rules",
+  "keywords": [
+    "how to become a self-producer Albania",
+    "self-producer permit Albania",
+    "rooftop solar permit Albania",
+    "net metering Albania",
+    "selling solar energy to OSHEE",
+    "documents for a self-producer PV system",
+    "law 24/2023 self-producer",
+    "solar surplus price Albania"
+  ],
+  "publishedAt": "2026-11-29",
+  "lede": "To become an energy self-producer in Albania you need three things: a solar system sized to your yearly consumption, the municipality’s permit for works by prior declaration, and the approval of the distribution operator (OSSH), which answers within 30 working days [2]. Law 24/2023 allows systems of up to 500 kW and provides for net billing of the energy you feed into the grid [1]. Up to 23 October 2026, when we read the sources, we found no published price in ALL/kWh for that surplus, so the main value of the system is the energy you use yourself.",
+  "sections": [
+    {
+      "id": "who-can-become-a-self-producer",
+      "h2": "Who can become a self-producer?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A household, a business or an institution that produces energy from renewable sources for its own needs can become a self-producer. Law 24/2023 “On the promotion of the use of energy from renewable sources” gives self-producers the right to produce, consume, store and sell their surplus energy, with a system of up to 500 kW (Article 20) [1]."
+        },
+        {
+          "type": "p",
+          "text": "The practical grid-connection procedure is still set by Instruction no. 3 of 20.6.2019 of the Ministry of Infrastructure and Energy. Under it, a household or a small or medium enterprise may install up to 500 kWp of solar panels on its own building [2]. The instruction was issued under the old law (7/2017), but stays in force until the new secondary acts are adopted (Law 24/2023, Article 31) [1]."
+        },
+        {
+          "type": "p",
+          "text": "The law also allows self-producers in the same building, including a block of flats, to act together and share the energy among themselves (Article 20, point 8) [1]."
+        }
+      ]
+    },
+    {
+      "id": "how-big-can-your-system-be",
+      "h2": "How big can your system be?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As big as your yearly consumption needs, not as big as the legal limit allows. The ceiling is 500 kW; the size is set by your consumption over the last two years or by an energy audit [2]."
+        },
+        {
+          "type": "p",
+          "text": "Instruction 3/2019 counts 1,400 kWh a year for every kWp, the same for every part of the country (points 4 and 6). The OSSH may disconnect a system designed to produce more than the customer’s yearly consumption (point 15) [2]."
+        },
+        {
+          "type": "table",
+          "caption": "Our calculation with the formula of Instruction 3/2019: yearly consumption divided by 1,400 kWh/kWp",
+          "head": ["Monthly use", "Yearly use", "Approximate size"],
+          "rows": [
+            ["250 kWh", "3,000 kWh", "2.1 kWp"],
+            ["350 kWh", "4,200 kWh", "3 kWp"],
+            ["500 kWh", "6,000 kWh", "4.3 kWp"],
+            ["700 kWh", "8,400 kWh", "6 kWp"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Real production varies by city. According to PVGIS, at the optimal tilt 1 kWp produces from 1,358 kWh a year in Kukës to 1,521 kWh in Fier, and 1,435 kWh in Tirana [9]. To estimate the production in your city, use the [solar calculator](/en/solar-calculator)."
+        }
+      ]
+    },
+    {
+      "id": "steps-and-documents",
+      "h2": "What are the steps and documents?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The procedure has six steps, from the consumption bills to fitting the two meters. The steps are based on Instruction 3/2019 and on the list of documents OSHEE published in November 2023 [2][3]."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Collect the bills for the last two years, because yearly consumption is the basis for sizing. Instead of them you can submit an energy audit [2].",
+            "A licensed designer draws up the design and the technical report. OSHEE’s list asks for the design engineer’s licence, which must include point 10C for design and NP-10 for execution [3].",
+            "Get the municipality’s permit for works by prior declaration, under Council of Ministers Decision 408/2015. The system is installed on your own building [2].",
+            "Submit the request to the OSSH with the documents: the declaration of average yearly consumption or the audit, the design, the proposal for the bidirectional meter, the technical report, the inverter and production-meter data, the designer’s licence, the municipality permit, your identity card and the number of your existing contract. You must have no unpaid bills [3].",
+            "Wait for the OSSH’s answer, which must come within 30 working days [2].",
+            "After approval, install the system within 6 months. A smart bidirectional meter is fitted at your expense at the grid connection point; a production meter is also fitted after the inverter [2]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "According to pv magazine, rules issued in May 2026 set the connection and compensation procedure for self-producers with net billing [6]. We have not read these rules, so we do not know whether they changed the steps or documents above. Ask the OSSH which procedure it follows today."
+        }
+      ]
+    },
+    {
+      "id": "deadlines",
+      "h2": "How long does the procedure take?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Instruction 3/2019 gives the OSSH 30 working days to answer, and you 6 months to install after approval [2]. The other deadlines are in the table below."
+        },
+        {
+          "type": "table",
+          "caption": "Deadlines under Instruction 3/2019",
+          "head": ["Step", "Deadline", "Who acts"],
+          "rows": [
+            ["Answer to the request", "30 working days", "The OSSH"],
+            ["Notice of missing documents", "5 days", "The OSSH"],
+            ["Supplying the missing documents", "10 days", "You"],
+            ["Installation after approval", "6 months", "You and the installer"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "We have not verified the municipality’s deadline for the prior declaration, nor whether the May 2026 rules changed the deadlines in the table. Ask your municipality and the OSSH before you plan the works."
+        }
+      ]
+    },
+    {
+      "id": "surplus",
+      "h2": "What happens to the surplus energy?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "According to the sources we have read, there is still no published price in ALL/kWh for a self-producer’s surplus. The rules have changed several times, so it is worth knowing all of them."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Instruction 3/2019 nets the balance every month. Energy above the month’s consumption was to be sold to the Universal Service Supplier (FSHU) once the price methodology was approved; until then, under point 17, the surplus goes to the FSHU without compensation [2].",
+            "Law 24/2023 moves to net billing: ERE sets the price of the energy delivered to the grid, and it must reflect that energy’s market value (Article 20). Article 20 applies from 1 January 2024 [1].",
+            "The law’s transitional provision (Article 30, point 9) provided, until 1 January 2024, net metering with a yearly balance for each metering point [1]. Instruction 3/2019, which stays in force until the new acts are adopted, speaks of a monthly balance. We have not verified which balance is applied in practice today.",
+            "ERE’s page for self-producers says the surplus is compensated under the rules approved by ERE, but publishes no price [5]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "The price of 10 ALL/kWh that ERE set for 2026 (Decision 324, 15.12.2025) applies to existing priority producers, not to self-producers with rooftop panels [7]."
+        },
+        {
+          "type": "p",
+          "text": "For a household, every kWh you use yourself saves you the FSHU tariff: 8.5 ALL/kWh up to 700 kWh a month and 9.5 ALL/kWh above that limit, for the whole month’s amount [7]. In its January 2025 notice, ERE gave these prices without VAT [8]; the 2026 table does not say, so we assume the same applies. With 20% VAT they would be 10.2 and 11.4 ALL/kWh (our calculation)."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "In the [solar calculator](/en/solar-calculator) we count the surplus at 0 ALL until a price is published. If the price turns out above zero, your saving will be bigger."
+        }
+      ]
+    },
+    {
+      "id": "status-2025-2026",
+      "h2": "What changed in 2025–2026 and what is still unknown?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The number of self-producers is growing fast: in 2025 the OSSH approved 1,135 of 1,261 applicants, 27.96% more than in 2024, and their number reached 3,551, according to ERE’s Annual Report 2025 [4]. In the same report ERE also mentions 1,139 newly connected self-producers, a small inconsistency."
+        },
+        {
+          "type": "table",
+          "caption": "Self-producers at the end of 2025 by category (ERE, Annual Report 2025)",
+          "head": ["Category", "Self-producers"],
+          "rows": [
+            ["Non-household", "2,377"],
+            ["Household", "1,089"],
+            ["Public institutions", "69"],
+            ["Non-budget institutions", "16"],
+            ["Total", "3,551"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The Council of Ministers’ draft decision on the price methodology, with a ceiling and a floor price for self-producers, was sent for comments on 19 December 2025. In March 2026 it was at the final approval stage; once approved, ERE will set the price [4].",
+            "According to pv magazine, the May 2026 rules set the connection and compensation procedure with net billing [6].",
+            "According to the same source, Law 59/2026 on the electricity sector came into force in July 2026 and recognises “active customers”, who produce, consume, store and sell energy [6]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Not yet verified by us: whether the price methodology was approved after March 2026 and what the surplus price is; whether the balance is now monthly or yearly; whether the May 2026 rules changed the documents and deadlines; how Law 59/2026 affects self-producers. Put these questions in writing to the OSSH and your installer before you sign a contract."
+        },
+        {
+          "type": "p",
+          "text": "If you are planning a system, at BeeD Energy you can [request a quote](/en/request-a-quote) or find [installers](/en/installers). Answers to other questions about solar energy are in the [renewable energy guide](/en/renewable-energy#faq)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a permit for rooftop solar panels?",
+      "a": "Yes. Under Instruction 3/2019, a self-producer’s system is a work by prior declaration (Decision 408/2015), so you need the municipality’s permit, and the OSSH must approve you as a self-producer. The OSSH answers within 30 working days and, after approval, you have 6 months to install."
+    },
+    {
+      "q": "How big can a self-producer’s system be?",
+      "a": "Law 24/2023 allows up to 500 kW, but the size is set by your yearly consumption over the last two years, at 1,400 kWh per kWp under Instruction 3/2019. For example, 4,200 kWh a year corresponds to about 3 kWp (our calculation)."
+    },
+    {
+      "q": "How much am I paid for the energy I feed into the grid?",
+      "a": "Up to October 2026 we found no published price in ALL/kWh for self-producers’ surplus. Instruction 3/2019 passed the monthly surplus to the FSHU without compensation, while Law 24/2023 provides for net billing at a price set by ERE."
+    },
+    {
+      "q": "Which documents does the OSSH ask for a self-producer system?",
+      "a": "According to OSHEE’s list (November 2023): the request, the declaration of average yearly consumption or the audit, the design and technical report, the proposal for the bidirectional meter, the inverter and production-meter data, the designer’s licence, the municipality permit, your identity card and the contract number. You must also have no unpaid bills."
+    },
+    {
+      "q": "How many energy self-producers are there in Albania?",
+      "a": "According to ERE’s Annual Report 2025, there were 3,551 self-producers at the end of 2025, of which 1,089 were households. In 2025 alone, the OSSH approved 1,135 of 1,261 applicants."
+    }
+  ],
+  "sources": [
+    { "label": "Law 24/2023 on the promotion of the use of energy from renewable sources (ERE’s translation)", "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf" },
+    { "label": "Ministry of Infrastructure and Energy, Instruction no. 3 of 20.6.2019", "url": "https://web.archive.org/web/20250420015647/https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "OSHEE, documents for a self-producer PV system (2023)", "url": "https://oshee.al/wp-content/uploads/2023/11/Dokumentacion-per-impiant-PV-vetprodhues.pdf" },
+    { "label": "ERE, Annual Report 2025", "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf" },
+    { "label": "ERE, page for self-producers", "url": "https://ere.gov.al/sq/eficence/veteprodhuesi" },
+    { "label": "pv magazine, 27.8.2026", "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/" },
+    { "label": "ERE, tariffs for 2026 (Decisions 322/2025 and 324/2025)", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "ERE, notice of the board meeting, 8.1.2025", "url": "https://ere.gov.al/media/files/2025/01/09/Njoftim_Mbledhje_Bordi_nr._02_dt._08.01.2025.pdf" },
+    { "label": "European Commission (JRC), PVGIS", "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/" }
+  ],
+  "related": [
+    { "label": "Renewable energy guide", "href": "/en/renewable-energy" },
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Installers", "href": "/en/installers" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["solar-panels", "inverters"]
+}

@@ -1,0 +1,248 @@
+{
+  "slug": "home-battery-for-solar-when-is-it-worth-it",
+  "translationOf": "bateria-per-shtepine-kur-ia-vlen",
+  "title": "A battery for solar panels: when it is worth it and how to choose one",
+  "description": "When a home battery is worth it in Albania, how to size it in kWh, why LFP, and how to check that it works with your inverter.",
+  "excerpt": "A battery is worth it when your panels leave a surplus during the day and you use most of your energy in the evening. Here is how to size it in kWh and how to check that it works with your inverter.",
+  "tag": "Batteries",
+  "publishedAt": "2026-11-29",
+  "keywords": [
+    "battery for solar panels",
+    "home lithium battery",
+    "how many kWh battery do I need",
+    "LiFePO4 battery",
+    "hybrid inverter with battery",
+    "battery for a PV system",
+    "is a solar battery worth it"
+  ],
+  "lede": "A home battery is worth it when your panels produce more than you use during the day and you use most of your energy in the evening and at night. Instruction 3/2019 provides that the surplus above the monthly consumption goes to the supplier without compensation until the price methodology is approved [2]; according to ERE’s annual report, in March 2026 that methodology was still being approved [4]. So every kWh you store and use later saves you as much as a kWh bought: about 10.2 ALL including VAT for most households, assuming ERE’s price of 8.5 ALL/kWh is without VAT (our calculation from ERE’s tariffs [1]). Before buying, work out how many kWh you use after sunset and check that the battery is on your inverter’s compatibility list.",
+  "sections": [
+    {
+      "id": "when-is-it-worth-it",
+      "h2": "When is a home battery worth it?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A battery is worth most when you have a surplus during the day and a high consumption in the evening, because, under the latest rules we have found, the surplus you do not store is not paid for. When you use the stored energy in the evening, you do not buy that kWh from the grid."
+        },
+        {
+          "type": "p",
+          "text": "Instruction 3/2019 provides that, until the purchase-price methodology is approved, the surplus above the monthly consumption goes to the Universal Service Supplier without compensation [2]. Law 24/2023 provides for net billing, at a price set by ERE [3]. According to ERE’s annual report, in March 2026 the draft decision on this methodology was still in the final approval process [4]."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "According to ERE, in March 2026 the methodology was still being approved [4]. A pv magazine article (August 2026) writes that rules for compensating self-producers with net billing were issued in May 2026, but we have not verified this in the official documents, nor how many ALL/kWh the surplus is paid. If the surplus starts being paid for, the benefit of a battery shrinks. Until then, the calculator counts the energy that is left over and not stored at 0 ALL."
+        },
+        {
+          "type": "p",
+          "text": "How much you save for each kWh depends on the tariff. For households, ERE sets 8.5 ALL/kWh up to 700 kWh a month and 9.5 ALL/kWh for the whole month’s consumption when 700 kWh is exceeded [1]. The 2026 table does not say whether these prices include VAT; in January 2025 ERE gave the same prices without VAT. If the basis is the same, with 20% VAT they become 10.2 and 11.4 ALL/kWh (our calculation). Households have no peak-hour price, while businesses connected at 0.4 kV pay 16.1 ALL/kWh at peak hours instead of 14 ALL/kWh [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A battery makes more sense when you are away from home during the day and use most of your energy in the evening.",
+            "It makes sense when your panels leave a surplus almost every day.",
+            "It makes sense when your monthly consumption is close to 700 kWh: with ERE’s tariffs, 750 kWh cost 7,125 ALL without VAT (8,550 with VAT), while 700 kWh cost 5,950 ALL without VAT (7,140 with VAT), because the higher price applies to the whole month (our calculation [1]).",
+            "It makes sense when you need power during outages, provided the system has a backup function (see the section below)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "It makes less sense when you use most of your energy during the day or when the system is small and rarely leaves you a surplus."
+        }
+      ]
+    },
+    {
+      "id": "outages",
+      "h2": "Does the battery supply you during a power cut?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Not always. The battery supplies you during an outage only if the inverter and the installation are designed for the backup function."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The Huawei LUNA2000-7-S1, with one battery module and the Huawei SUN2000-10KTL-M1 inverter, works only when connected to the grid. Backup needs at least two modules [9] and Huawei’s BackupBox-B1 [16].",
+            "With the Fronius Primo GEN24 5.0 Plus, the PV Point function gives up to 3 kW on one phase during an outage. Full backup needs extra switching equipment, with rules that vary from country to country [10]."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ask the installer which circuits in the house will stay powered and how many kW the system can deliver at the same time. The continuous discharge power (kW) tells you how many appliances the battery can run at once."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "We have not found official statistics on the frequency and duration of power cuts in Albania, so we give no figures here. If outages are your main reason for buying, ask for the offer to describe the backup function clearly."
+        }
+      ]
+    },
+    {
+      "id": "how-many-kwh",
+      "h2": "How many kWh of battery do you need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start from the energy you use from sunset to morning, not from the whole day’s consumption, and divide it by the battery’s depth of discharge (DoD). That gives you the nominal capacity you need."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Look on your bills at how many kWh you use a month and divide by the number of days.",
+            "Estimate how many of them you use in the evening and at night (lighting, cooking, television, heating or cooling).",
+            "Divide that figure by the battery’s DoD: nominal kWh ≈ evening and night kWh ÷ DoD (our calculation).",
+            "Check that the panels leave enough surplus during the day to fill the battery: a battery bigger than your daily surplus rarely fills up."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example (our calculation): if you use 6 kWh in the evening and at night, with a 95% DoD battery you need about 6 ÷ 0.95 ≈ 6.3 kWh nominal. The Pylontech US5000 has 4.8 kWh nominal and a 95% DoD, so 4.56 kWh usable [5]. One module is not enough, while two modules give 9.12 kWh usable."
+        },
+        {
+          "type": "table",
+          "caption": "Some home batteries according to their makers’ data",
+          "head": ["Battery", "Voltage", "Capacity"],
+          "rows": [
+            ["Pylontech US5000", "low, 48 V nominal", "4.8 kWh, of which 4.56 kWh usable [5]"],
+            ["Dyness PowerBox G3", "low, 51.2 V nominal [7]", "10.24 kWh per module [7]"],
+            ["BYD Battery-Box Premium HVS 10.2", "high, 409.6 V nominal [6]", "10.24 kWh [6]"],
+            ["Huawei LUNA2000-7-S1", "high: 350–560 V in single-phase systems, 600–980 V in three-phase systems [8]", "6.9 kWh usable per module [8]"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The [solar calculator](/en/solar-calculator) presets the battery at 1 kWh for every kWp of panels and assumes you use 45% of the production yourself without a battery and 80% with one. These are engineering assumptions, not measurements, and the result is an estimate, not an offer."
+        }
+      ]
+    },
+    {
+      "id": "why-lfp",
+      "h2": "Why LFP batteries?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LFP (lithium iron phosphate, LiFePO4) is the chemistry of all six home batteries in our catalogue, according to their makers’ data. For you, more than the name of the chemistry, what matters is the cycle life, the depth of discharge and the written warranty."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Pylontech US5000: 6,000 cycles according to the datasheet [5], while the product page on Pylontech’s website says 8,000. When two documents from the same maker disagree, rely on the lower figure and on the warranty.",
+            "Fronius Reserva: over 6,000 tested charge cycles, according to Fronius [11].",
+            "BYD Battery-Box Premium HVS 10.2: the datasheet does not give the number of cycles, but gives a 10-year warranty [6]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "When the datasheet does not give the cycles or the DoD, ask for the written warranty: how many years it lasts, what it covers and who handles claims in Albania."
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "h2": "Why must the inverter and the battery match?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A battery works only with a hybrid inverter that accepts its voltage and communicates with its battery management system (BMS). The same voltage is not enough: only the makers’ compatibility lists show which pairs work together."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Low voltage (48 V): the Deye SUN-10K-SG04LP3-EU accepts 40–60 V batteries [12], so a high-voltage battery does not connect to it.",
+            "High voltage: Fronius excludes the BYD HVS 10.2 with the Primo GEN24 5.0 Plus [15]. As we read it, the reason is that the battery’s voltage goes up to 480 V [6], above the 455 V limit Fronius gives for the inverter. With this inverter the BYD HVM 11.0 [15] or the Fronius Reserva 6.3 [10] are allowed.",
+            "Closed lists: Huawei allows only its own LUNA2000-S0 and S1 batteries with the SUN2000-10KTL-M1 [16], while Growatt allows only its own ARK-XH battery with the MOD 10KTL3-XH [17].",
+            "Communication: Deye lists the SUN-10K-SG04LP3-EU with the US5000, over CAN and with code 00 for lithium batteries [13], while Pylontech lists the US5000 with the SG04LP3 series, over CAN [14].",
+            "Power: Deye accepts up to 210 A from the battery [12], while one US5000 gives up to 100 A continuous current [5]; full power needs at least three modules (our calculation)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On 27 October 2026 we checked 36 inverter–battery pairs in the documents of eight makers: 10 turned out compatible, 24 incompatible, and for 2 no maker says either yes or no. The calculator and the packages pair a battery with an inverter only when at least one maker lists the pair and none excludes it."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Fronius ties battery availability to certification in each country, and its documents do not mention Albania [10][15], so confirm with the distributor. Even when the pair is on the list, the installer must install the right firmware, set up the communication link and make the settings."
+        }
+      ]
+    },
+    {
+      "id": "before-you-buy",
+      "h2": "What should you check before you buy?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask for the offer to state the points below clearly; if any is missing, ask before you pay."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "The inverter is hybrid or “battery-ready”, and the pair with the battery is on at least one maker’s list, for the exact model and not only the series.",
+            "The usable capacity (kWh) and the DoD, not only the nominal capacity.",
+            "The continuous charge and discharge power (kW) for that pair.",
+            "Whether the system has a backup function during outages, for which circuits and with what extra equipment.",
+            "The meter at the grid connection point, when the maker requires one, for example the Fronius Smart Meter in Fronius systems [10].",
+            "Modularity: how far you can extend it later and whether new modules can be combined with old ones (with Huawei, S0/E0 modules do not combine with S1/E1 [9]).",
+            "The written warranties for the battery, the inverter and the installation work, and who handles claims."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you are not sure what system you need, fill in the [questionnaire](/en/which-system) or [build your system](/en/build-your-system) step by step. In BeeD Energy’s [battery category](/en/shop/batteries), each battery’s page shows which inverters it works with; for an exact price for your house, [request a quote](/en/request-a-quote)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a battery worth it if the panels’ surplus is not paid for?",
+      "a": "Yes, that is exactly when it makes most sense: under Instruction 3/2019, the surplus above the monthly consumption goes to the supplier without compensation until the price methodology is approved; in March 2026 that methodology was still being approved, and we have not verified whether it has been approved since. Every kWh you store and use in the evening saves you as much as a kWh bought, about 10.2 ALL including VAT for households using up to 700 kWh a month, assuming ERE’s price is without VAT (our calculation)."
+    },
+    {
+      "q": "How many kWh of battery do I need for my house?",
+      "a": "Take the kWh you use from sunset to morning and divide by the battery’s depth of discharge. For example, 6 kWh with a 95% DoD needs about 6.3 kWh of nominal capacity (our calculation)."
+    },
+    {
+      "q": "Does every battery work with every inverter?",
+      "a": "No. The battery must have the voltage the hybrid inverter accepts (48 V or high voltage) and the pair must be on at least one maker’s compatibility list. Some makers, such as Huawei and Growatt, allow only their own batteries."
+    },
+    {
+      "q": "Does the battery supply me when the grid goes down?",
+      "a": "Only if the system is built with a backup function. For example, the Huawei LUNA2000-7-S1 with one module works only when connected to the grid, while backup needs at least two modules and the BackupBox-B1."
+    },
+    {
+      "q": "What is an LFP battery?",
+      "a": "LFP means lithium iron phosphate (LiFePO4), the chemistry of all six home batteries in our catalogue. Before buying, compare the cycles, the depth of discharge and the written warranty."
+    }
+  ],
+  "sources": [
+    { "label": "ERE, electricity tariffs and prices for 2026", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "Instruction no. 3 of 20.6.2019 on self-producers (ERE)", "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "Law no. 24/2023 on renewable sources (ERE’s translation)", "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf" },
+    { "label": "ERE, Annual Report 2025", "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf" },
+    { "label": "Pylontech US5000, datasheet", "url": "https://en.pylontech.com.cn/profile/upload/2026/06/23/US%205000%20Spec_1782186290116.pdf" },
+    { "label": "BYD Battery-Box Premium HVS, datasheet", "url": "https://bydbatterybox.com/uploads/downloads/BCU2.0_BBOX_HVS_Datasheet_EN_V1.0_250328-67ee42d4ced21.pdf" },
+    { "label": "Dyness PowerBox G3, user manual V4.0", "url": "https://www.dyness.com/Public/Uploads/uploadfile/files/20260920/PowerboxG3UserManualEN20260918.pdf" },
+    { "label": "Huawei LUNA2000-S1, datasheet", "url": "https://solar.huawei.com/dam/asset/view/36414e3c762a4e508d6fde579866c4c0.pdf" },
+    { "label": "Huawei LUNA2000-S1, user manual", "url": "https://solar.huawei.com/dam/asset/view/7fa828aede004fb1b1658929a49d6242.pdf" },
+    { "label": "Fronius, energy storage with Fronius Reserva", "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Solution%20Sheets/SE_SOLS_Batterystorage_Fronius_Reserva_EN.pdf" },
+    { "label": "Fronius Reserva, datasheet", "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Reserva_EN_web.pdf" },
+    { "label": "Deye SUN-5-12K-SG04LP3, datasheet", "url": "https://www.deyeinverter.com/deyeinverter/2024/10/21/datasheet_sun-5-12k-sg04lp3_241021_en.pdf" },
+    { "label": "Deye, approved battery list DY-LV48-0128", "url": "https://www.deyeinverter.com/deyeinverter/2026/09/07/DeyeApprovedBatterylistDY-LV48-0128.pdf" },
+    { "label": "Pylontech, inverter compatibility list, version 2.46", "url": "https://en.pylontech.com.cn/profile/upload/2026/07/17/Compatibility%20List%20of%20Pylontech%20Low%20Voltage%20ESS%20and%20Inverters%20Ver.2.46_1784254097873.pdf" },
+    { "label": "Fronius, energy storage with BYD Battery-Box HVS/HVM", "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Solution%20Sheets/SE_SOLS_Batterystorage_byd_EN.pdf" },
+    { "label": "Huawei SUN2000-10KTL-M1, technical specifications", "url": "https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/" },
+    { "label": "Growatt MOD 3-10KTL3-XH, user manual", "url": "https://en.growatt.com/upload/file/MOD_3-10KTL3-XH_User_Manual_EN_202405.pdf" }
+  ],
+  "related": [
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Build your system", "href": "/en/build-your-system" },
+    { "label": "Renewable energy FAQ", "href": "/en/renewable-energy#faq" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["batteries", "inverters", "energy-monitoring"]
+}

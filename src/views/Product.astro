@@ -4,7 +4,9 @@
 import { productReviews } from '../lib/reviews';
 import { tx } from '../i18n/extras';
 import Site from '../layouts/Site.astro';
+import ReadMore from '../components/ReadMore.astro';
 import ProductPhoto from '../components/ProductPhoto.astro';
+import { mediaSrcset } from '../lib/photo';
 import ProductCard from '../components/ProductCard.astro';
 import OffersTable from '../components/OffersTable.astro';
 import PriceHistory from '../components/PriceHistory.astro';
@@ -243,14 +245,14 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
     <section class="wrap sheet" aria-labelledby="product-title">
       <figure class="sheet__drawing gallery" data-fan-source>
         <div class="sheet__paper gallery__main">
-          <ProductPhoto src={photos[0]?.path} alt={photos[0] ? altOf(photos[0]) : name} brand={p.brand} model={p.model} width={photos[0]?.width} height={photos[0]?.height} eager />
+          <ProductPhoto src={photos[0]?.path} alt={photos[0] ? altOf(photos[0]) : name} brand={p.brand} model={p.model} width={photos[0]?.width} height={photos[0]?.height} sizes="(min-width: 1000px) 56vw, 92vw" eager />
         </div>
         {photos.length > 1 && (
           <ul class="gallery__thumbs" role="list" aria-label={lang === 'sq' ? 'Fotot e produktit' : 'Product photos'}>
             {photos.map((ph, i) => (
               <li>
-                <a class="gallery__thumb" href={ph.path} data-gallery-thumb data-alt={altOf(ph)} data-w={ph.width ?? ''} data-h={ph.height ?? ''} aria-current={i === 0 ? 'true' : undefined}>
-                  <img src={ph.path} alt={`${lang === 'sq' ? 'Foto' : 'Photo'} ${i + 1}`} loading="lazy" decoding="async" />
+                <a class="gallery__thumb" href={ph.path} data-gallery-thumb data-alt={altOf(ph)} data-w={ph.width ?? ''} data-h={ph.height ?? ''} data-srcset={ph.width ? mediaSrcset(ph.path, ph.width) : ''} aria-current={i === 0 ? 'true' : undefined}>
+                  <img src={ph.path} srcset={mediaSrcset(ph.path) || undefined} sizes="96px" alt={`${lang === 'sq' ? 'Foto' : 'Photo'} ${i + 1}`} loading="lazy" decoding="async" />
                 </a>
               </li>
             ))}
@@ -486,6 +488,8 @@ const key = (n: number) => String(n + (works && n >= 3 ? 1 : 0)).padStart(2, '0'
         </ul>
       </section>
     )}
+
+    <ReadMore lang={lang} categories={[cat.slug_en]} class="wrap product__section" id="product-read-h" />
 
     <div class="actionbar" data-actionbar>
       <div class="actionbar__price">

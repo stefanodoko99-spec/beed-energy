@@ -1,0 +1,113 @@
+---
+// Newsletter sign-ups (lib/newsletter.ts, audit #44): confirmed, waiting for confirmation, unsubscribed. Nothing is
+// sent from here: "Export CSV" hands the owner the confirmed list (or the list shown) for their own sends, each with
+// the date and the wording they agreed to. Removing an address deletes the row (a request to be forgotten).
+import Admin from '../../layouts/Admin.astro';
+import { adminCtx, withQuery, forbiddenPage } from '../../lib/admin-panel';
+import { isAdmin } from '../../lib/admin';
+import { csrfOk } from '../../lib/auth';
+import { all, audit, run } from '../../lib/db';
+import { date, href } from '../../lib/i18n';
+import type { Subscriber } from '../../lib/newsletter';
+import { origin as mailOrigin } from '../../lib/mail-templates';
+
+const c = adminCtx(Astro);
+if ('redirect' in c) return Astro.redirect(c.redirect, 303);
+const { lang, t, user, url, flash } = c;
+if (!isAdmin(user)) return forbiddenPage(Astro);
+const sq = lang === 'sq';
+const w = sq
+  ? {
+      title: 'Buletini',
+      lede: 'Vizitorët që kërkuan udhëzuesit e rinj dhe ofertat me email, nga fundi i një artikulli ose nën rezultatin e kalkulatorit. Një adresë bëhet “E konfirmuar” vetëm pasi personi hap lidhjen në emailin e konfirmimit. Faqja nuk dërgon asnjë buletin vetë: shkarkoni listën CSV dhe dërgojeni nga posta juaj, me lidhjen e çregjistrimit të secilit.',
+      confirmed: 'Të konfirmuara', pending: 'Pa konfirmuar', unsubscribed: 'Të çregjistruara',
+      email: 'Emaili', source: 'Nga', since: 'Data', csv: 'Shkarko CSV', empty: 'Asnjë adresë këtu.',
+      del: 'Fshi', delConfirm: 'Ta fshij këtë adresë përgjithmonë nga lista?', calc: 'Kalkulatori', blog: 'Artikulli',
+      csvNote: 'CSV përmban lidhjen personale të çregjistrimit për çdo adresë: vendoseni në çdo email që dërgoni.',
+    }
+  : {
+      title: 'Newsletter',
+      lede: 'Visitors who asked for new guides and offers by e-mail, from the end of an article or under the calculator’s result. An address becomes “Confirmed” only after the person opens the link in the confirmation e-mail. The site sends no newsletter by itself: download the CSV list and send from your own mailbox, with each person’s unsubscribe link.',
+      confirmed: 'Confirmed', pending: 'Not confirmed', unsubscribed: 'Unsubscribed',
+      email: 'E-mail', source: 'From', since: 'Date', csv: 'Download CSV', empty: 'No addresses here.',
+      del: 'Delete', delConfirm: 'Delete this address from the list for good?', calc: 'Calculator', blog: 'Article',
+      csvNote: 'The CSV includes each address’s personal unsubscribe link: put it in every e-mail you send.',
+    };
+const stateQ = url.searchParams.get('state') ?? 'confirmed';
+const state = (['confirmed', 'pending', 'unsubscribed'] as const).find((s) => s === stateQ) ?? 'confirmed';
+
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  if (csrfOk(user, f)) {
+    const id = Number(f.get('id'));
+    if (Number.isInteger(id) && id > 0) {
+      await run('DELETE FROM newsletter_subscribers WHERE id = ?', id);
+      await audit(user.id, 'newsletter.delete', 'newsletter_subscriber', id);
+      return Astro.redirect(withQuery('/admin/newsletter', { state, ok: 'subscriberDeleted' }), 303);
+    }
+  }
+  return Astro.redirect(withQuery('/admin/newsletter', { state }), 303);
+}
+
+const rows = await all<Subscriber>('SELECT * FROM newsletter_subscribers WHERE status = ? ORDER BY created_at DESC LIMIT 5000', state);
+const countRows = await all<{ status: string; n: number }>('SELECT status, COUNT(*) AS n FROM newsletter_subscribers GROUP BY status');
+const counts: Record<string, number> = { confirmed: 0, pending: 0, unsubscribed: 0 };
+for (const r of countRows) counts[r.status] = r.n;
+const origin = mailOrigin(); // the public address the e-mails use (PUBLIC_ORIGIN), never the internal host
+const stopLink = (r: Subscriber) => `${origin}${href(r.lang === 'en' ? 'en' : 'sq', 'newsletter')}?t=${encodeURIComponent(r.token)}&a=stop`;
+
+if (url.searchParams.get('format') === 'csv') {
+  // spreadsheet-safe: every field quoted, and a leading = + - @ neutralised so a cell is never read as a formula
+  const cell = (v: unknown) => {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const head = ['email', 'lang', 'status', 'source', 'signed_up_utc', 'confirmed_utc', 'unsubscribed_utc', 'unsubscribe_link', 'consent_text'];
+  const lines = [head.join(','), ...rows.map((r) => [r.email, r.lang, r.status, r.source, r.created_at, r.confirmed_at, r.unsubscribed_at, r.status === 'unsubscribed' ? '' : stopLink(r), r.consent_text].map(cell).join(','))];
+  await audit(user.id, 'newsletter.export', 'newsletter_subscriber', undefined, `${state}:${rows.length}`);
+  return new Response('﻿' + lines.join('\r\n') + '\r\n', {
+    headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': `attachment; filename="beed-newsletter-${state}-${new Date().toISOString().slice(0, 10)}.csv"`,
+      'cache-control': 'no-store',
+    },
+  });
+}
+const sourceLabel = (s: string | null) => (s === 'calculator' ? w.calc : s?.startsWith('blog:') ? `${w.blog}: ${s.slice(5)}` : '—');
+---
+<Admin lang={lang} t={t} user={user} url={url} title={w.title} section="newsletter" flash={flash} sheet={[[w.confirmed, counts.confirmed], [w.pending, counts.pending]]}>
+  <p class="adm-lede">{w.lede}</p>
+  <nav class="chips" aria-label={t.common.filterByStatus}>
+    {(['confirmed', 'pending', 'unsubscribed'] as const).map((s) => <a href={`/admin/newsletter?state=${s}`} aria-current={state === s ? 'true' : undefined}>{w[s]}<span class="n">{counts[s]}</span></a>)}
+  </nav>
+  {rows.length > 0 && (
+    <div class="row">
+      <a class="btn btn--s" href={withQuery('/admin/newsletter', { state, format: 'csv' })} download>{w.csv}</a>
+      <p class="sub">{w.csvNote}</p>
+    </div>
+  )}
+  {rows.length === 0 ? <p class="adm-empty">{w.empty}</p> : (
+    <div class="table-scroll">
+      <table class="table adm-table">
+        <thead><tr><th scope="col">{w.email}</th><th scope="col">{w.source}</th><th scope="col">{w.since}</th><th scope="col"><span class="visually-hidden">{t.common.actions}</span></th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row"><span class="strong">{r.email}</span><span class="sub">{String(r.lang).toUpperCase()}</span></th>
+              <td>{sourceLabel(r.source)}</td>
+              <td class="mono">{date((state === 'unsubscribed' ? r.unsubscribed_at : state === 'confirmed' ? r.confirmed_at : null) ?? r.created_at, lang, true)}</td>
+              <td>
+                <form method="post" action={withQuery('/admin/newsletter', { state })}>
+                  <input type="hidden" name="_csrf" value={user.csrf} />
+                  <input type="hidden" name="id" value={r.id} />
+                  <button class="btn btn--s btn--ghost" type="submit" data-confirm={w.delConfirm}>{w.del}</button>
+                </form>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</Admin>

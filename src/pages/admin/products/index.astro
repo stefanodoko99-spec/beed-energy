@@ -80,7 +80,7 @@ const totalAll = cats.reduce((s: number, x: any) => s + x.products, 0);
         <tbody>
           {rows.map((p: any) => (
             <tr>
-              <td class="adm-thumb-cell"><div class="adm-thumb" aria-hidden="true"><ProductPhoto src={p.image} brand={p.brand} model={p.model} /></div></td>
+              <td class="adm-thumb-cell"><div class="adm-thumb" aria-hidden="true"><ProductPhoto src={p.image} brand={p.brand} model={p.model} sizes="56px" /></div></td>
               <th scope="row" style="font-weight: 400">
                 {admin ? <a class="rowlink" href={`/admin/products/${p.id}`} translate="no">{p.brand} {p.model}</a> : <span class="strong" translate="no">{p.brand} {p.model}</span>}
                 <span class="sub">{lang === 'sq' ? p.name_sq : p.name_en}</span>

@@ -7,6 +7,9 @@ import { checkedOn, keyConditions, listedByText, sourceLinkHtml } from './compat
 import { tp } from '../i18n/pages';
 import { tc } from '../i18n/compat';
 
+// The tariffs article in the page's language (src/content/blog and blog-en; slugs typed here so the browser script does
+// not bundle the blog).
+const tariffPost = (lang: Lang) => href(lang, 'blogPost', { slug: lang === 'sq' ? 'tarifat-e-energjise-elektrike-2026' : 'albania-electricity-tariffs-2026' });
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 function chart(o: CalcOutput, lang: Lang): string {
@@ -64,7 +67,7 @@ export function calcResultsHtml(o: CalcOutput, lang: Lang): string {
   if (o.fromBill) notes += `<p>${esc(t.fromBill(num(o.kwhMonth, 0, lang)))}</p>`;
   if (o.billClamped && tr) notes += `<p>${esc(t.billGap(num(tr.gapLo, 0, lang), num(tr.gapHi, 0, lang)))}</p>`;
   if (o.input.kind === 'household' && tr) {
-    notes += `<p>${esc(t.cliff(num(tr.threshold, 0, lang), num(tr.low, 1, lang), num(tr.high, 1, lang)))}${o.crossesCliff ? ' <strong>' + esc(t.cliffCross(num(tr.threshold, 0, lang))) + '</strong>' : ''}</p>`;
+    notes += `<p>${esc(t.cliff(num(tr.threshold, 0, lang), num(tr.low, 1, lang), num(tr.high, 1, lang)))}${o.crossesCliff ? ' <strong>' + esc(t.cliffCross(num(tr.threshold, 0, lang))) + '</strong>' : ''} <a href="${tariffPost(lang)}">${lang === 'sq' ? 'Tarifat e energjisë për vitin 2026, të shpjeguara' : 'The 2026 electricity tariffs explained'}</a></p>`;
   } else if (tr?.business) {
     notes += `<p>${esc(t.bizTariff(num(tr.business, 0, lang)))}</p>`;
   }

@@ -1,7 +1,9 @@
 // The blog (/blog, 2026-11-29: "add blog with details in albanian with correct grammar"): articles in Albanian, one
 // JSON file each in src/content/blog/, written from the sourced research in research/ (the same base as the guide),
-// fact-checked against it and proofread. English readers get the list with an English note (/en/blog); the articles
-// themselves exist in Albanian only, so their pages carry no English hreflang.
+// fact-checked against it and proofread. The most commercial articles also exist in English (2026-11-30, audit #42):
+// one JSON file each in src/content/blog-en/, with "translationOf" naming the Albanian slug and the same sources. Those
+// pairs carry hreflang both ways and are served at /en/blog/<english-slug>; the rest stay Albanian only, so on the
+// English site they are linked at /blog/<slug> with an SQ pill.
 // Inline syntax in any text: [label](/path) for an internal link, [n] for the article's n-th source.
 
 export type Block =
@@ -25,7 +27,11 @@ export type Post = {
   shopCategories: string[];
   publishedAt: string;
   updatedAt?: string;
+  /** English translations only: the slug of the Albanian original. */
+  translationOf?: string;
 };
+
+import { href, type Lang } from './i18n';
 
 const files = import.meta.glob<Post>('../content/blog/*.json', { eager: true, import: 'default' });
 
@@ -35,6 +41,27 @@ const rank = (slug: string) => (ORDER.includes(slug) ? ORDER.indexOf(slug) : ORD
 /** Every article, newest first, then in ORDER, then by title. */
 export const POSTS: Post[] = Object.values(files).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || rank(a.slug) - rank(b.slug) || a.title.localeCompare(b.title, 'sq'));
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);
+
+const enFiles = import.meta.glob<Post>('../content/blog-en/*.json', { eager: true, import: 'default' });
+/** The English translations, in the order of their Albanian originals. */
+export const POSTS_EN: Post[] = Object.values(enFiles)
+  .filter((p) => p.translationOf && postBySlug(p.translationOf))
+  .sort((a, b) => POSTS.findIndex((p) => p.slug === a.translationOf) - POSTS.findIndex((p) => p.slug === b.translationOf));
+export const enPostBySlug = (slug: string) => POSTS_EN.find((p) => p.slug === slug);
+/** The language an article is written in. */
+export const postLang = (p: Post): Lang => (p.translationOf ? 'en' : 'sq');
+/** The English version of an Albanian article, when there is one. */
+export const englishOf = (sqSlug: string) => POSTS_EN.find((p) => p.translationOf === sqSlug);
+/** The article as a reader of this language should get it: the English version on the English site when it exists. */
+export const localPost = (lang: Lang, p: Post): Post => (lang === 'en' && !p.translationOf ? englishOf(p.slug) ?? p : p);
+/** The article's own address (an English article under /en/blog, an Albanian one under /blog). */
+export const postHref = (p: Post) => href(postLang(p), 'blogPost', { slug: p.slug });
+/** Every article for one site: on the English site the English ones first, then the Albanian-only ones. */
+export function postsFor(lang: Lang): Post[] {
+  if (lang === 'sq') return POSTS;
+  const local = POSTS.map((p) => localPost('en', p));
+  return [...local.filter((p) => p.translationOf), ...local.filter((p) => !p.translationOf)];
+}
 
 export type Seg = { t: 'text'; v: string } | { t: 'link'; v: string; href: string } | { t: 'cite'; n: number };
 /** Splits a text into plain text, internal links and source markers. Only site paths become links; a marker past the

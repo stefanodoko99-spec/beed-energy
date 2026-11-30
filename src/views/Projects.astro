@@ -2,6 +2,7 @@
 // Completed projects: real installations by BeeD and its partners (admin/projects), shown only when published and
 // the owner agreed to the photo and the figures. Until the first one exists, an honest empty page.
 import Site from '../layouts/Site.astro';
+import { mediaSrcset } from '../lib/photo';
 import '../styles/pages.css';
 import { all } from '../lib/db';
 import { href, other, type Lang } from '../lib/i18n';
@@ -42,7 +43,7 @@ const rows = await all<any>(
           const city = lang === 'sq' ? p.city_sq : p.city_en;
           return (
             <li class="pj__card">
-              {p.image && <img class="pj__img" src={p.image} alt="" loading="lazy" decoding="async" />}
+              {p.image && <img class="pj__img" src={p.image} srcset={mediaSrcset(p.image) || undefined} sizes="(max-width: 700px) 100vw, 480px" alt="" loading="lazy" decoding="async" />}
               <div class="pj__body">
                 <p class="mono small muted">{[t.kinds[p.kind], city, p.year].filter(Boolean).join(' · ')}</p>
                 <h2 class="pj__title">{title}</h2>

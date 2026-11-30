@@ -1,0 +1,173 @@
+{
+  "slug": "karikues-per-makine-elektrike-ne-shtepi",
+  "title": "Karikues për makinë elektrike në shtëpi: çfarë duhet të dini",
+  "description": "Si të zgjidhni një karikues për makinën elektrike në shtëpi: 7, 11 apo 22 kW, njëfazor apo trefazor, mbrojtjet, sa kushton një karikim me tarifat e ERE-s dhe si ta karikoni me panele diellore.",
+  "excerpt": "Sa fuqi ju duhet nga karikuesi i shtëpisë, pse lidhja njëfazore ose trefazore e ndryshon zgjedhjen, sa kushtojnë 100 km me tarifat e vitit 2026 dhe si ta karikoni makinën me tepricën e paneleve.",
+  "tag": "Karikim",
+  "publishedAt": "2026-11-23",
+  "keywords": [
+    "karikues për makinë elektrike",
+    "karikues makine elektrike në shtëpi",
+    "wallbox për makinë elektrike",
+    "karikues 11 kW apo 22 kW",
+    "sa kushton karikimi i makinës elektrike",
+    "karikim me panele diellore",
+    "karikues trefazor"
+  ],
+  "lede": "Për shumicën e shtëpive mjafton një karikues muri (wallbox) 7 ose 11 kW: fuqia që merrni varet nga lidhja e shtëpisë, sepse në një fazë një karikues 22 kW jep deri në 7,36 kW dhe një karikues 11 kW deri në 3,68 kW [1]. Me tarifën e ERE-s për familjet, 8,5 lekë/kWh pa TVSH deri në 700 kWh në muaj [3], dhe me konsumin mesatar prej 19,1 kWh për 100 km sipas EV Database [5], 100 km kushtojnë rreth 195 lekë me TVSH (llogaritja jonë). Karikuesit shtëpiakë deri në 11 kW paguajnë çmimin e zakonshëm të klientit [4]. Kur keni panele, një karikues që ndjek tepricën e diellit e karikon makinën me energjinë që përndryshe do t’i kalonte rrjetit pa pagesë.",
+  "sections": [
+    {
+      "id": "sa-fuqi",
+      "h2": "Sa fuqi ju duhet: 7, 11 apo 22 kW?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Fuqia që merr makina varet nga tri gjëra: karikuesi, lidhja e shtëpisë me rrjetin (një ose tri faza) dhe karikuesi i brendshëm i makinës. Vendos më i dobëti nga të tre."
+        },
+        {
+          "type": "table",
+          "caption": "Fuqia sipas fazave te dy karikues në katalogun tonë, sipas prodhuesve",
+          "head": ["Karikuesi", "Në një fazë (230 V)", "Në tri faza (400 V)"],
+          "rows": [
+            ["Fronius Wattpilot Flex Home 11", "deri në 3,68 kW [1]", "deri në 11 kW [1]"],
+            ["Fronius Wattpilot Flex Home 22", "deri në 7,36 kW [1]", "deri në 22 kW [1]"],
+            ["Deye SUN-EVSE22K01-EU-AC", "7 kW [2]", "22 kW [2]"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa kilometra shton një orë karikim (llogaritja jonë me 19,1 kWh për 100 km [5], pa humbjet gjatë karikimit): me 3,68 kW rreth 19 km, me 7,36 kW rreth 38 km, me 11 kW rreth 58 km dhe me 22 kW rreth 115 km. Për një makinë që karikohet gjatë natës, edhe 7 kW mjaftojnë zakonisht për udhëtimet e përditshme."
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Shumë makina pranojnë me rrymë alternative (AC) më pak se 22 kW. Kontrolloni në specifikimet e makinës fuqinë e karikuesit të brendshëm para se të paguani për një karikues më të fuqishëm."
+        }
+      ]
+    },
+    {
+      "id": "lidhja-e-shtepise",
+      "h2": "Lidhja e shtëpisë: njëfazore apo trefazore?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Para se të zgjidhni karikuesin, shikoni në kontratën me OSHEE-në ose pyesni elektricistin nëse shtëpia ka furnizim njëfazor apo trefazor dhe sa fuqi lejon lidhja. Në një shtëpi njëfazore, karikuesi trefazor punon vetëm në një fazë dhe jep fuqinë më të ulët të tabelës."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Fuqia e karikuesit shtohet te pajisjet e tjera që punojnë njëkohësisht (pompa e nxehtësisë, furra, bojleri). Kërkoni që elektricisti të kontrollojë nëse lidhja e mban.",
+            "Wattpilot Flex ka balancim dinamik të ngarkesës, që e përshtat fuqinë e karikimit, por për të i duhet lidhje interneti [1].",
+            "Rryma e karikuesit mund të kufizohet në cilësime: te Wattpilot Flex Home 22, nga 6 deri në 32 A [1]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbrojtjet",
+      "h2": "Çfarë mbrojtjesh duhet të ketë?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Një karikues i mirë ka mbrojtje nga rrjedhjet e rrymës, përfshirë rrjedhjet me rrymë të vazhduar (DC), dhe instalohet në një linjë më vete, me siguresat e veta."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Fronius Wattpilot Flex ka të integruar zbulimin e rrjedhjeve 20 mA AC dhe 6 mA DC; prodhuesi kërkon edhe një ndërprerës diferencial dhe një siguresë automatike para karikuesit, sipas standardit të instalimit të vendit [1].",
+            "Deye SUN-EVSE22K01-EU-AC ka mbrojtje nga rrjedhjet e tipit B dhe nga rrjedhjet 6 mA DC [2].",
+            "Të dy kanë mbrojtje IP66, prandaj mund të montohen edhe jashtë [1][2]. Fronius shënon se nën diellin e drejtpërdrejtë fuqia mund të kufizohet nga nxehtësia [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Instalimi i një karikuesi 11 ose 22 kW është punë për një elektricist të licencuar: seksioni i kabllos, mbrojtjet dhe lidhja duhen llogaritur për shtëpinë tuaj. Mos e lidhni në një prizë të zakonshme."
+        }
+      ]
+    },
+    {
+      "id": "sa-kushton",
+      "h2": "Sa kushton një karikim në shtëpi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Karikimi në shtëpi paguhet me tarifën e zakonshme të shtëpisë. Sipas ERE-s, tarifa e veçantë 22 lekë/kWh, e vendosur nga 1 nëntori 2025, vlen për pikat e karikimit mbi 11 kW të lidhura në 0,4 kV; karikuesit shtëpiakë deri në 11 kW paguajnë çmimin e kategorisë së klientit [4]."
+        },
+        {
+          "type": "table",
+          "caption": "Kosto për 100 km me 19,1 kWh/100 km (llogaritja jonë; supozojmë se çmimet e ERE-s janë pa TVSH)",
+          "head": ["Tarifa e familjes", "Pa TVSH", "Me TVSH 20 %"],
+          "rows": [
+            ["Deri në 700 kWh në muaj: 8,5 lekë/kWh [3]", "rreth 162 lekë", "rreth 195 lekë"],
+            ["Mbi 700 kWh në muaj: 9,5 lekë/kWh [3]", "rreth 181 lekë", "rreth 218 lekë"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kujdes nga pragu prej 700 kWh. Kur e kalon, i gjithë konsumi i muajit faturohet me 9,5 lekë/kWh [3]. Shembull (llogaritja jonë): me 15 000 km në vit, makina harxhon rreth 2 865 kWh, pra rreth 239 kWh në muaj. Nëse shtëpia konsumon tashmë 500 kWh në muaj, me makinën kalon pragun dhe gjithë fatura shtrenjtohet."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "19,1 kWh për 100 km është mesatarja e konsumit real të makinave elektrike sipas EV Database; modelet më efikase harxhojnë rreth 13 kWh dhe më të rëndat rreth 29 kWh për 100 km [5]. Në llogaritje nuk kemi përfshirë humbjet gjatë karikimit; konsumi i makinës suaj është në specifikimet e saj."
+        }
+      ]
+    },
+    {
+      "id": "me-panele",
+      "h2": "Si ta karikoni makinën me panele diellore?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Një karikues që ndjek tepricën e paneleve e rrit ose e ul fuqinë e karikimit sipas diellit. Wattpilot Flex karikon me tepricën nga 1,38 kW deri në 11 ose 22 kW dhe kalon vetë nga një në tri faza; për këtë i duhen pajisje shtesë, që prodhuesi i përshkruan në udhëzimet e përdorimit [1]. Deye SUN-EVSE22K01-EU-AC ka një mënyrë karikimi vetëm me diell dhe karikim me orar [2]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ka më shumë kuptim kur makina është në shtëpi gjatë ditës, për shembull në fundjavë ose kur punoni nga shtëpia.",
+            "Sa panele i duhen makinës (llogaritja jonë): 2 865 kWh në vit ÷ 1 435 kWh për kWp në Tiranë [6] ≈ 2 kWp. Por kjo energji duhet të prodhohet në orët kur makina është e lidhur, ose të ruhet në një bateri.",
+            "Për sa kohë teprica që shkon në rrjet nuk paguhet, çdo kWh e paneleve që hyn në makinë kursen një kWh të blerë."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Karikuesit e katalogut i gjeni te [karikuesit për makina elektrike](/dyqani/karikues-makinash), për shembull [Fronius Wattpilot Flex Home 22](/produkt/fronius-wattpilot-flex-home-22-c6). Për të llogaritur sa panele ju duhen për shtëpinë dhe makinën, përdorni [kalkulatorin diellor](/kalkulatori-diellor) dhe shtojini konsumit mujor kWh-të e makinës; për një ofertë me instalim, [kërkoni ofertë](/kerko-oferte)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "A mund ta karikoj makinën elektrike në një prizë të zakonshme?",
+      "a": "Shumë makina vijnë me një kabllo për prizë shtëpiake, por karikimi është i ngadaltë dhe priza dhe instalimi duhet ta mbajnë rrymën për orë të tëra. Për karikim të përditshëm, një karikues muri i instaluar nga një elektricist është zgjidhja më e sigurt."
+    },
+    {
+      "q": "Karikues 11 kW apo 22 kW?",
+      "a": "Varet nga lidhja e shtëpisë dhe nga makina. Në një fazë, karikuesi 22 kW jep deri në 7,36 kW dhe ai 11 kW deri në 3,68 kW. Në tri faza, 22 kW ka kuptim vetëm nëse makina i pranon 22 kW me AC; shumë makina pranojnë më pak."
+    },
+    {
+      "q": "Sa kushton të karikosh makinën elektrike në shtëpi në Shqipëri?",
+      "a": "Me tarifën e familjeve prej 8,5 lekë/kWh pa TVSH deri në 700 kWh në muaj dhe me 19,1 kWh për 100 km, 100 km kushtojnë rreth 162 lekë pa TVSH ose rreth 195 lekë me TVSH (llogaritja jonë). Mbi pragun prej 700 kWh, rreth 218 lekë me TVSH."
+    },
+    {
+      "q": "A paguaj tarifën 22 lekë/kWh për karikuesin në shtëpi?",
+      "a": "Jo. Sipas ERE-s, tarifa 22 lekë/kWh vlen për pikat e karikimit mbi 11 kW në 0,4 kV. Karikuesit shtëpiakë deri në 11 kW paguajnë çmimin e kategorisë së klientit."
+    }
+  ],
+  "sources": [
+    { "label": "Fronius Wattpilot Flex, fleta teknike", "url": "https://www.fronius.com/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_Flex_EN.pdf" },
+    { "label": "Deye Smart EV Charger SUN-EVSE11K/22K01-EU-AC, fleta teknike", "url": "https://hqcdn.hqsmartcloud.com/deyeinverter/2026/08/21/BDatasheetSmartEVCharger20260821en.pdf" },
+    { "label": "ERE, tarifat dhe çmimet e energjisë elektrike për vitin 2026", "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf" },
+    { "label": "ERE, Raporti vjetor 2025", "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf" },
+    { "label": "EV Database, konsumi i energjisë i makinave elektrike", "url": "https://ev-database.org/cheatsheet/energy-consumption-electric-car" },
+    { "label": "PVGIS 5.3, JRC (Tiranë, pjerrësia më e mirë)", "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.32833&lon=19.81806&peakpower=1&loss=14&optimalangles=1&outputformat=json" }
+  ],
+  "related": [
+    { "label": "Karikuesit për makina elektrike", "href": "/dyqani/karikues-makinash" },
+    { "label": "Kalkulatori diellor", "href": "/kalkulatori-diellor" },
+    { "label": "Tarifat e energjisë 2026", "href": "/blog/tarifat-e-energjise-elektrike-2026" },
+    { "label": "Kërkoni ofertë", "href": "/kerko-oferte" }
+  ],
+  "shopCategories": ["ev-chargers", "solar-panels", "energy-monitoring"]
+}

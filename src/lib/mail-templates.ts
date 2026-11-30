@@ -263,6 +263,30 @@ export function tplAlertDue(lang: Lang, name: string, slug: string, now: number,
   });
 }
 
+// ---------------------------------------------------------------- newsletter confirmation (customer, 2026-11-30)
+
+/** The double opt-in link for the newsletter (lib/newsletter.ts), with the unsubscribe link in the footer line. */
+export function tplNewsletterConfirm(lang: Lang, token: string): Promise<Built> {
+  const sq = lang === 'sq';
+  const base = origin() + href(lang, 'newsletter');
+  const confirm = `${base}?t=${encodeURIComponent(token)}&a=confirm`;
+  const stop = `${base}?t=${encodeURIComponent(token)}&a=stop`;
+  return render({
+    lang, audience: 'customer',
+    why: sq
+      ? `E morët këtë email sepse dikush e shkroi këtë adresë në formularin e buletinit në beedenergy.com. Nëse nuk ishit ju, mos bëni asgjë: pa konfirmim nuk ju shkruajmë më. Çregjistrohuni: ${stop}`
+      : `You received this e-mail because this address was entered in the newsletter form on beedenergy.com. If it wasn’t you, do nothing: without confirmation we will not write again. Unsubscribe: ${stop}`,
+    subject: sq ? 'Konfirmoni abonimin te buletini i BeeD Energy' : 'Confirm your BeeD Energy newsletter subscription',
+    preheader: sq ? 'Një klikim dhe do të merrni udhëzuesit e rinj dhe ofertat.' : 'One click and you will get our new guides and offers.',
+    heading: sq ? 'Konfirmoni adresën tuaj' : 'Confirm your address',
+    lead: sq
+      ? 'Faleminderit që u regjistruat. Shtypni butonin për ta konfirmuar abonimin: do t’ju shkruajmë rreth një herë në muaj me udhëzuesit e rinj dhe ofertat.'
+      : 'Thank you for signing up. Press the button to confirm: we will write about once a month with new guides and offers.',
+    button: { label: sq ? 'Konfirmoni abonimin' : 'Confirm subscription', href: confirm },
+    small: sq ? 'Lidhja vlen derisa ta përdorni. Mund të çregjistroheni në çdo kohë nga lidhja në fund të çdo emaili.' : 'The link works until you use it. You can unsubscribe at any time from the link at the end of every e-mail.',
+  });
+}
+
 // ---------------------------------------------------------------- 5. new order (shop)
 
 export function tplShopOrder(o: OrderMail): Promise<Built> {
@@ -332,7 +356,7 @@ const SAMPLE_QUOTE = (lang: Lang): QuoteMail => ({ id: 0, code: 'RFQ-2611-00007'
 const SAMPLE_BANK: Bank = { beneficiary: 'BeeD Consulting sh.p.k.', bank: 'Banka e shembullit', iban: 'AL00 0000 0000 0000 0000 0000 0000', swift: 'XXXXALTR' };
 const PANEL = (lang: Lang) => (lang === 'sq' ? 'Panel diellor Jinko Tiger Neo 3.0, 670 W' : 'Jinko Tiger Neo 3.0 solar panel, 670 W');
 
-/** The six kinds, each with its variants (the order update has one per change). */
+/** The seven kinds (the newsletter confirmation since 2026-11-30), each with its variants (the order update has one per change). */
 export type CatalogueEntry = { key: string; kind: string; to: 'customer' | 'shop'; title: [string, string]; when: [string, string]; build: (lang: Lang) => Promise<Built> };
 const upd = (ev: OrderEvent, when: [string, string], extra: Partial<OrderMail> = {}, note: (l: Lang) => string | null = () => null): CatalogueEntry => ({
   key: `order-update-${ev}${extra.delivery_method === 'pickup' ? '-pickup' : ''}`, kind: 'order-update', to: 'customer', title: ['Përditësim i porosisë', 'Order update'], when,
@@ -350,6 +374,7 @@ export const EMAIL_CATALOGUE: CatalogueEntry[] = [
   upd('refund', ['Kur paguhet një porosi tashmë e anuluar', 'When a cancelled order is paid'], { payment_method: 'card' }),
   { key: 'quote-answer', kind: 'quote-answer', to: 'customer', title: ['Përgjigje për ofertën', 'Quote answer'], when: ['Kur i përgjigjeni një kërkese për ofertë', 'When you answer a quote request'], build: (l) => tplQuoteAnswer(l, SAMPLE_QUOTE(l), l === 'sq' ? 'Për çatinë tuaj ju sugjerojmë 6 kWp panele dhe një bateri 10 kWh. Çmimi përfshin instalimin.' : 'For your roof we suggest 6 kWp of panels and a 10 kWh battery. The price includes installation.', 850_000) },
   { key: 'alert-due', kind: 'alert-due', to: 'customer', title: ['Çmimi ra', 'Price drop'], when: ['Automatikisht, kur ulni çmimin deri te shuma që priste klienti', 'Automatically, when you lower the price to the customer’s target'], build: (l) => tplAlertDue(l, PANEL(l), 'jinko-tiger-neo-3-670', 10_900, 11_000, `${origin()}/api/price-alert/cancel?id=0&sig=shembull${l === 'en' ? '&l=en' : ''}`) },
+  { key: 'newsletter-confirm', kind: 'newsletter-confirm', to: 'customer', title: ['Konfirmimi i buletinit', 'Newsletter confirmation'], when: ['Kur dikush regjistrohet te buletini (nga një artikull ose kalkulatori)', 'When someone signs up for the newsletter (from an article or the calculator)'], build: (l) => tplNewsletterConfirm(l, 'shembull-shembull-shembull') },
   { key: 'shop-order', kind: 'shop-order', to: 'shop', title: ['Porosi e re', 'New order'], when: ['Për çdo porosi të re', 'For every new order'], build: () => tplShopOrder(SAMPLE_ORDER('sq', { notes: 'Ju lutem më telefononi para dërgesës.' })) },
   { key: 'notice-quote', kind: 'shop-notice', to: 'shop', title: ['Njoftim', 'Notice'], when: ['Kërkesë e re për ofertë', 'New quote request'], build: () => tplShopNotice({ kind: 'quote', q: SAMPLE_QUOTE('sq') }) },
   { key: 'notice-quote-reply', kind: 'shop-notice', to: 'shop', title: ['Njoftim', 'Notice'], when: ['Klienti u përgjigj te një kërkesë', 'The customer replied on a request'], build: () => tplShopNotice({ kind: 'quote-reply', q: SAMPLE_QUOTE('sq'), body: 'Faleminderit. A mund ta instaloni në fillim të dhjetorit?' }) },

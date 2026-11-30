@@ -254,7 +254,7 @@ const clientWords = {
                 <span>
                   <strong>{t.method.cod}</strong>
                   <span class="hint small muted">{t.co.codHint}</span>
-                  <span class="hint small co-codoff" id="cod-off" data-cod-off hidden={q.codAllowed}>{t.co.codOff(lekLong(limit, lang))}</span>
+                  <span class="hint small co-codoff" id="cod-off" data-cod-off hidden={q.codAllowed}><span data-cod-off-text>{t.co.codOff(lekLong(limit, lang))}</span> <a href={href(lang, 'financing')}>{t.co.financeLink}</a></span>
                 </span>
               </label>
               <label class="choice">

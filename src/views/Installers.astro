@@ -29,10 +29,12 @@ const pick = Number(Astro.url.searchParams.get('instalues') ?? state?.values.sel
 const v: Record<string, string> = { seller: pick ? String(pick) : '', city: city?.slug ?? 'tirane', name: '', phone: '', email: '', details: '', ...(state?.values ?? {}) };
 const err = state?.errors ?? {};
 const allInstallers = await all<{ id: number; name: string }>("SELECT id, name FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') ORDER BY name");
+// No installer listed yet: the page is only the visit form, so it stays out of the index (and the sitemap) until one is.
+const noindex = allInstallers.length === 0;
 const cityName = (c: { name_sq: string; name_en: string }) => (lang === 'sq' ? c.name_sq : c.name_en);
 const cParam = lang === 'sq' ? 'qyteti' : 'city';
 ---
-<Site lang={lang} title={t.title} description={t.description} alternate={href(other(lang), 'installers')}>
+<Site lang={lang} title={t.title} description={t.description} alternate={href(other(lang), 'installers')} noindex={noindex}>
   <header class="wrap sheet-head pg-head">
     <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'}>
       <ol class="crumbs"><li><a href={href(lang, 'home')}>{w.crumbsHome}</a></li><li aria-current="page">{t.h1}</li></ol>

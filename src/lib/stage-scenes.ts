@@ -1,7 +1,8 @@
-// The home stage (public/scenes/stage-house-*.webp, ASSETS.md "Stage scenes"): the hero's dusk house with its energy
+// The home stage (src/assets/scenes/stage-house-*.webp, ASSETS.md "Stage scenes"): the hero's dusk house with its energy
 // equipment, standing still, with a numbered spot on each piece. Shared by Home.astro (markup) and scripts/home.ts.
 // 2026-11-29: the scroll film with its close-ups was replaced by this one picture ("I want the exact same image").
 import type { Part } from '../content/story';
+import { sceneSet } from './scenes';
 
 export type ShotId = 'pv' | 'inverter' | 'battery' | 'heatpump' | 'ev' | 'meter' | 'envelope';
 
@@ -26,4 +27,4 @@ export const SPOTS: Record<ShotId, [number, number]> = {
 const OF_PART: Record<Part, ShotId> = { pv: 'pv', inverter: 'inverter', battery: 'battery', heatpump: 'heatpump', swh: 'heatpump', ev: 'ev', meter: 'meter', envelope: 'envelope' };
 export const shotOf = (parts: readonly Part[]): ShotId | null => (parts.length ? OF_PART[parts[0]] : null);
 
-export const sceneSrcset = (name: string, widths: number[]) => widths.map((w) => `/scenes/${name}-${w}.webp ${w}w`).join(', ');
+export const sceneSrcset = (name: string, widths: number[]) => sceneSet(name, widths);

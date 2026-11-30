@@ -1,30 +1,40 @@
 ---
-// One blog article (/blog/:slug), in Albanian (lib/blog.ts). The answer first (lede), a sticky contents list beside the
+// One blog article: Albanian at /blog/:slug, an English translation at /en/blog/:slug (lib/blog.ts). A translated pair
+// carries hreflang both ways; an Albanian-only article declares its own language only. The answer first (lede), a sticky contents list beside the
 // sections on wide screens, notes tagged by kind (fact, tip, warning, assumption), tables as schedules, the FAQ as
 // <details>, numbered sources that the [n] markers in the text jump to, then related tools, shop shelves and the
-// other articles. Structured data: BlogPosting, FAQPage, BreadcrumbList.
+// other articles, with the newsletter opt-in under the sources. Structured data: BlogPosting, FAQPage, BreadcrumbList.
 import Site from '../layouts/Site.astro';
 import T from '../components/BlogText.astro';
+import Newsletter from '../components/Newsletter.astro';
 import '../styles/blog-cards.css';
 import '../styles/blog.css';
-import { POSTS, minutes, plain, type Post } from '../lib/blog';
+import { englishOf, minutes, plain, postBySlug, postHref, postLang, postsFor, type Post } from '../lib/blog';
 import { categories } from '../lib/catalog';
 import { date, href } from '../lib/i18n';
 import { lek } from '../lib/money';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const lang = 'sq' as const;
+const lang = postLang(post);
+const sq = lang === 'sq';
+// the other language's version: the original of a translation, or the translation of an original
+const pair = post.translationOf ? postBySlug(post.translationOf) : englishOf(post.slug);
 const site = Astro.site?.origin ?? Astro.url.origin;
-const self = site + href(lang, 'blogPost', { slug: post.slug });
+const self = site + postHref(post);
 const n = post.sources.length;
-const NOTE = { fact: 'Fakt', tip: 'Këshillë', warning: 'Kujdes', assumption: 'Supozim' } as const;
+const W = sq
+  ? { note: { fact: 'Fakt', tip: 'Këshillë', warning: 'Kujdes', assumption: 'Supozim' }, noteDefault: 'Shënim', home: 'Kreu', blog: 'Blogu', crumbs: 'Gjurma', read: 'min lexim', toc: 'Në këtë artikull', faq: 'Pyetje të shpeshta', sources: 'Burimet', next: 'Hapi i radhës', products: 'produkte', from: 'nga', more: 'Lexoni edhe',
+      byline: (d: string) => `Botuar nga BeeD Energy më ${d}. Shifrat janë kontrolluar me burimet e mësipërme; kur një rregull ndryshon, artikulli përditësohet.`, other: 'Read in English' }
+  : { note: { fact: 'Fact', tip: 'Tip', warning: 'Caution', assumption: 'Assumption' }, noteDefault: 'Note', home: 'Home', blog: 'Blog', crumbs: 'Breadcrumb', read: 'min read', toc: 'In this article', faq: 'Frequently asked questions', sources: 'Sources', next: 'Next step', products: 'products', from: 'from', more: 'Read also',
+      byline: (d: string) => `Published by BeeD Energy on ${d}. Translated from the Albanian original, with the same sources; the figures were checked against them, and the article is updated when a rule changes.`, other: 'Lexojeni në shqip' };
+const NOTE = W.note;
 const cats = await categories();
 const shelves = post.shopCategories.flatMap((s) => {
   const c = cats.find((x) => x.slug_en === s);
-  return c ? [{ name: c.name_sq, href: href(lang, 'category', { slug: c.slug_sq }), count: Number(c.product_count) || 0, from: c.min_price ? lek(c.min_price, lang) : null }] : [];
+  return c ? [{ name: sq ? c.name_sq : c.name_en, href: href(lang, 'category', { slug: sq ? c.slug_sq : c.slug_en }), count: Number(c.product_count) || 0, from: c.min_price ? lek(c.min_price, lang) : null }] : [];
 });
-const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+const more = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
 const mins = minutes(post);
 const published = date(`${post.publishedAt}T12:00:00Z`, lang);
 
@@ -35,7 +45,8 @@ const jsonld = [
     '@id': `${self}#article`,
     headline: post.title,
     description: post.description,
-    inLanguage: 'sq',
+    inLanguage: lang,
+    ...(pair ? { [post.translationOf ? 'translationOfWork' : 'workTranslation']: { '@type': 'BlogPosting', url: site + postHref(pair), inLanguage: postLang(pair) } } : {}),
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     mainEntityOfPage: self,
@@ -53,7 +64,7 @@ const jsonld = [
     ? [{
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        inLanguage: 'sq',
+        inLanguage: lang,
         mainEntity: post.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
       }]
     : []),
@@ -61,33 +72,33 @@ const jsonld = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Kreu', item: site + href(lang, 'home') },
-      { '@type': 'ListItem', position: 2, name: 'Blogu', item: site + href(lang, 'blog') },
+      { '@type': 'ListItem', position: 1, name: W.home, item: site + href(lang, 'home') },
+      { '@type': 'ListItem', position: 2, name: W.blog, item: site + href(lang, 'blog') },
       { '@type': 'ListItem', position: 3, name: post.title, item: self },
     ],
   },
 ];
 ---
-<Site lang={lang} title={post.title} bareTitle={post.title.length + 14 > 65} description={post.description} alternate={href('en', 'blog')} current="blog" single ogType="article" jsonld={jsonld}>
+<Site lang={lang} title={post.title} bareTitle={post.title.length + 14 > 65} description={post.description} alternate={pair ? postHref(pair) : href('en', 'blog')} current="blog" single={!pair} ogType="article" jsonld={jsonld}>
   <meta slot="head" property="article:published_time" content={post.publishedAt} />
   <meta slot="head" property="article:section" content={post.tag} />
   <article class="bp" aria-labelledby="bp-h1">
     <header class="wrap bp-head">
-      <nav aria-label="Gjurma">
-        <ol class="crumbs"><li><a href={href(lang, 'home')}>Kreu</a></li><li><a href={href(lang, 'blog')}>Blogu</a></li><li aria-current="page">{post.title}</li></ol>
+      <nav aria-label={W.crumbs}>
+        <ol class="crumbs"><li><a href={href(lang, 'home')}>{W.home}</a></li><li><a href={href(lang, 'blog')}>{W.blog}</a></li><li aria-current="page">{post.title}</li></ol>
       </nav>
-      <p class="bl-meta"><span class="bl-pill bl-pill--sun">{post.tag}</span><time datetime={post.publishedAt}>{published}</time><span>{mins} min lexim</span></p>
+      <p class="bl-meta"><span class="bl-pill bl-pill--sun">{post.tag}</span><time datetime={post.publishedAt}>{published}</time><span>{mins} {W.read}</span>{pair && <a class="bl-pill" href={postHref(pair)} hreflang={postLang(pair)} lang={postLang(pair)}>{W.other}</a>}</p>
       <h1 class="bp-title" id="bp-h1">{post.title}</h1>
       <p class="bp-lede"><T text={post.lede} n={n} /></p>
     </header>
 
     <div class="wrap bp-layout">
       <nav class="bp-toc" aria-labelledby="bp-toc-h">
-        <h2 class="eyebrow" id="bp-toc-h">Në këtë artikull</h2>
+        <h2 class="eyebrow" id="bp-toc-h">{W.toc}</h2>
         <ol>
           {post.sections.map((s) => <li><a href={`#${s.id}`}>{s.h2}</a></li>)}
-          {post.faq.length > 0 && <li><a href="#pyetje">Pyetje të shpeshta</a></li>}
-          <li><a href="#burimet">Burimet</a></li>
+          {post.faq.length > 0 && <li><a href="#pyetje">{W.faq}</a></li>}
+          <li><a href="#burimet">{W.sources}</a></li>
         </ol>
       </nav>
 
@@ -114,7 +125,7 @@ const jsonld = [
                 </div>
               ) : b.type === 'note' ? (
                 <aside class={`bp-note bp-note--${b.kind}`}>
-                  <p class="bp-note__kind mono">{NOTE[b.kind] ?? 'Shënim'}</p>
+                  <p class="bp-note__kind mono">{NOTE[b.kind] ?? W.noteDefault}</p>
                   <p><T text={b.text} n={n} /></p>
                 </aside>
               ) : null,
@@ -124,7 +135,7 @@ const jsonld = [
 
         {post.faq.length > 0 && (
           <section id="pyetje" aria-labelledby="pyetje-h" tabindex="-1" class="bp-faq">
-            <h2 id="pyetje-h">Pyetje të shpeshta</h2>
+            <h2 id="pyetje-h">{W.faq}</h2>
             {post.faq.map((f) => (
               <details>
                 <summary>{f.q}</summary>
@@ -135,19 +146,21 @@ const jsonld = [
         )}
 
         <section id="burimet" aria-labelledby="burimet-h" tabindex="-1" class="bp-sources">
-          <h2 id="burimet-h">Burimet</h2>
+          <h2 id="burimet-h">{W.sources}</h2>
           <ol>
             {post.sources.map((s, i) => <li id={`burimi-${i + 1}`}><a href={s.url} rel="noopener external">{s.label}</a> <span class="bp-host mono">{(() => { try { return new URL(s.url).hostname.replace(/^www\./, ''); } catch { return ''; } })()}</span></li>)}
           </ol>
-          <p class="bp-small">Botuar nga BeeD Energy më {published}. Shifrat janë kontrolluar me burimet e mësipërme; kur një rregull ndryshon, artikulli përditësohet.</p>
+          <p class="bp-small">{W.byline(published)}</p>
         </section>
+
+        <Newsletter lang={lang} source={`blog:${post.slug}`} />
       </div>
     </div>
 
     {(post.related.length > 0 || shelves.length > 0) && (
       <aside class="bp-next on-ink" aria-labelledby="bp-next-h">
         <div class="wrap bp-next__in">
-          <h2 class="bp-next__title" id="bp-next-h">Hapi i radhës</h2>
+          <h2 class="bp-next__title" id="bp-next-h">{W.next}</h2>
           {post.related.length > 0 && (
             <ul class="bp-next__tools" role="list">
               {post.related.map((r) => <li><a class="btn" href={r.href}>{r.label} <span class="arrow" aria-hidden="true">→</span></a></li>)}
@@ -156,7 +169,7 @@ const jsonld = [
           {shelves.length > 0 && (
             <ul class="bp-next__shelves" role="list">
               {shelves.map((s) => (
-                <li><a href={s.href}><span class="bp-shelf__name">{s.name}</span><span class="bp-shelf__meta mono">{s.count} produkte{s.from ? ` · nga ${s.from}` : ''}</span></a></li>
+                <li><a href={s.href}><span class="bp-shelf__name">{s.name}</span><span class="bp-shelf__meta mono">{s.count} {W.products}{s.from ? ` · ${W.from} ${s.from}` : ''}</span></a></li>
               ))}
             </ul>
           )}
@@ -166,15 +179,15 @@ const jsonld = [
 
     {more.length > 0 && (
       <section class="wrap bl-list bp-more" aria-labelledby="bp-more-h">
-        <h2 class="eyebrow" id="bp-more-h">Lexoni edhe</h2>
+        <h2 class="eyebrow" id="bp-more-h">{W.more}</h2>
         <ul class="bl-grid" role="list">
           {more.map((p) => (
             <li>
-              <a class="bl-card" href={href(lang, 'blogPost', { slug: p.slug })}>
-                <span class="bl-meta"><span class="bl-pill">{p.tag}</span><span>{minutes(p)} min lexim</span></span>
+              <a class="bl-card" href={postHref(p)} lang={postLang(p)}>
+                <span class="bl-meta"><span class="bl-pill">{p.tag}</span>{postLang(p) !== lang && <span class="bl-pill">SQ</span>}<span lang={lang}>{minutes(p)} {W.read}</span></span>
                 <span class="bl-card__title">{p.title}</span>
                 <span class="bl-card__text">{plain(p.excerpt)}</span>
-                <span class="bl-card__foot"><span>{date(`${p.publishedAt}T12:00:00Z`, lang)}</span><span class="bl-card__arrow" aria-hidden="true">→</span></span>
+                <span class="bl-card__foot"><span lang={lang}>{date(`${p.publishedAt}T12:00:00Z`, lang)}</span><span class="bl-card__arrow" aria-hidden="true">→</span></span>
               </a>
             </li>
           ))}

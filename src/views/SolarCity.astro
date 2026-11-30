@@ -1,10 +1,16 @@
 ---
 // A city's solar page: PVGIS yield, what a 3/5/10 kWp system produces there, the calculator's own result for a
-// typical household (the same maths as /kalkulatori-diellor), the monthly curve and the sellers based in the city.
+// typical household (the same maths as /kalkulatori-diellor), the monthly curve, and what is the city's own (audit
+// 2026-11-30, "28 near-duplicate pages"): its yield against Tirana and the other cities, its best and weakest month, a
+// 350 kWh household sized by Instruction 3/2019 in its numbers, and delivery there (distance from Tirana, zone,
+// fee range, delivery days, all from the cities table, the delivery settings and the live offers). Sellers based in
+// the city and the installer link show only once there is one; two blog articles close the page.
 import Site from '../layouts/Site.astro';
 import ChatButtons from '../components/ChatButtons.astro';
+import ReadMore from '../components/ReadMore.astro';
 import '../styles/pages.css';
-import { all } from '../lib/db';
+import { all, get } from '../lib/db';
+import { deliverySettings } from '../lib/shop-data';
 import { href, other, type Lang } from '../lib/i18n';
 import { lekLong, num } from '../lib/money';
 import { runCalc, readCalcInput } from '../lib/pages-solar';
@@ -28,6 +34,38 @@ const sellers = await all<any>("SELECT slug, name, kind, phone, verified FROM se
 const others = await all<{ slug: string; name_sq: string; name_en: string }>('SELECT slug, name_sq, name_en FROM cities WHERE pv_yield IS NOT NULL AND id != ? ORDER BY sort, name_sq', city.id);
 const kindWord: Record<string, Record<Lang, string>> = { supplier: { sq: 'Furnitor', en: 'Supplier' }, installer: { sq: 'Instalues', en: 'Installer' }, manufacturer: { sq: 'Prodhues', en: 'Manufacturer' }, contractor: { sq: 'Kompani ndërtimi', en: 'Building company' } };
 const cParam = lang === 'sq' ? 'qyteti' : 'city';
+const hasInstallers = !!(await get(`SELECT 1 FROM sellers WHERE status = 'active' AND kind IN ('installer', 'contractor') LIMIT 1`));
+
+// --- the city's own figures (computed, never typed in) ---
+const pvAll = await all<{ slug: string; name_sq: string; name_en: string; pv_yield: number; lat: number | null; lon: number | null }>('SELECT slug, name_sq, name_en, pv_yield, lat, lon FROM cities WHERE pv_yield IS NOT NULL');
+const nm = (c: { name_sq: string; name_en: string }) => (lang === 'sq' ? c.name_sq : c.name_en);
+const tirana = pvAll.find((c) => c.slug === 'tirane');
+const here = pvAll.find((c) => c.slug === city.slug);
+const diffPct = tirana && city.slug !== 'tirane' ? Math.round(((city.pv_yield - tirana.pv_yield) / tirana.pv_yield) * 100) : null;
+const lowest = pvAll.reduce((a, b) => (b.pv_yield < a.pv_yield ? b : a), pvAll[0]);
+const highest = pvAll.reduce((a, b) => (b.pv_yield > a.pv_yield ? b : a), pvAll[0]);
+const bestM = monthly.length === 12 ? monthly.indexOf(Math.max(...monthly)) : -1;
+const worstM = monthly.length === 12 ? monthly.indexOf(Math.min(...monthly)) : -1;
+// Instruction 3/2019: 1,400 kWh per kWp, so 4,200 kWh a year (350 a month) → 3 kWp; here those 3 kWp make:
+const fam = monthly.length === 12 ? { year: Math.round(3 * city.pv_yield), dec: Math.round(3 * monthly[11]), jul: Math.round(3 * monthly[6]) } : null;
+// straight-line distance from Tirana (haversine), rounded to 5 km
+const km = (() => {
+  if (!tirana || !here || city.slug === 'tirane' || tirana.lat == null || tirana.lon == null || here.lat == null || here.lon == null) return null;
+  const r = (d: number) => (d * Math.PI) / 180;
+  const a = Math.sin(r(here.lat - tirana.lat) / 2) ** 2 + Math.cos(r(tirana.lat)) * Math.cos(r(here.lat)) * Math.sin(r(here.lon - tirana.lon) / 2) ** 2;
+  return Math.max(5, Math.round((6371 * 2 * Math.asin(Math.sqrt(a))) / 5) * 5);
+})();
+// delivery: the basket's own rule (cart.ts) — an offer's fee + the zone surcharge, from sellers that deliver to the zone
+const dset = await deliverySettings();
+const surcharge = dset.zoneSurcharge[String(city.zone)] ?? 0;
+const fees = await all<{ fee_lo: number | null; fee_hi: number | null; free_n: number; lead_lo: number | null; lead_hi: number | null }>(
+  `SELECT MIN(o.delivery_fee_all) AS fee_lo, MAX(o.delivery_fee_all) AS fee_hi, COUNT(o.free_delivery_over_all) AS free_n,
+          MIN(CASE WHEN o.stock_qty > 0 THEN o.lead_days END) AS lead_lo, MAX(CASE WHEN o.stock_qty > 0 THEN o.lead_days END) AS lead_hi
+     FROM offers o JOIN sellers s ON s.id = o.seller_id JOIN products p ON p.id = o.product_id
+    WHERE o.active = 1 AND s.status = 'active' AND p.status = 'published' AND (',' || REPLACE(s.delivery_zones, ' ', '') || ',') LIKE ?`,
+  `%,${city.zone},%`,
+);
+const dv = fees[0]?.fee_lo != null ? fees[0] : null;
 const example = lang === 'sq'
   ? `Një shtëpi që harxhon 400 kWh në muaj në ${name} ka nevojë për rreth ${num(calc.kwp, 1, lang)} kWp (${calc.panels} panele).`
   : `A home using 400 kWh a month in ${name} needs about ${num(calc.kwp, 1, lang)} kWp (${calc.panels} panels).`;
@@ -76,9 +114,42 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h
       </section>
     )}
 
-    <section aria-labelledby="sc-sellers">
-      <h2 class="title" id="sc-sellers">{t.sellers(name)}</h2>
-      {sellers.length === 0 ? <p class="muted">{t.noSellers}</p> : (
+    <section aria-labelledby="sc-local" class="scity__local">
+      <h2 class="title" id="sc-local">{t.localH2(name)}</h2>
+      <p>
+        {diffPct !== null && <>{t.vsTirana(name, num(Math.abs(diffPct), 0, lang), diffPct === 0 ? null : diffPct > 0)}{' '}</>}
+        {pvAll.length > 1 && t.range(pvAll.length, num(Math.round(lowest.pv_yield), 0, lang), nm(lowest), num(Math.round(highest.pv_yield), 0, lang), nm(highest))}
+      </p>
+      {bestM >= 0 && <p>{t.season(t.monthsLong[bestM], num(Math.round(monthly[bestM]), 0, lang), t.monthsLong[worstM], num(Math.round(monthly[worstM]), 0, lang), Math.round((monthly[worstM] / monthly[bestM]) * 100))}</p>}
+      {fam && (
+        <>
+          <h3 class="eyebrow">{t.familyH3}</h3>
+          <p>{t.family(name, num(fam.year, 0, lang), Math.round((fam.year / 4200) * 100), num(fam.dec, 0, lang), num(fam.jul, 0, lang))}</p>
+          <p class="small muted">{lang === 'sq' ? 'Burimet' : 'Sources'}: PVGIS 5.3 (JRC); <a href="https://web.archive.org/web/20250420015647/https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" rel="noopener external" target="_blank">{t.instrSource}</a>.</p>
+        </>
+      )}
+    </section>
+
+    <section aria-labelledby="sc-delivery">
+      <h2 class="title" id="sc-delivery">{t.deliveryH2(name)}</h2>
+      <ul class="scity__facts">
+        {km !== null && <li>{t.distance(name, num(km, 0, lang))}</li>}
+        <li>{t.zoneLine(city.zone, surcharge > 0 ? lekLong(surcharge, lang) : null)}</li>
+        {dv ? (
+          <>
+            <li>{t.fee(lekLong((dv.fee_lo ?? 0) + surcharge, lang), lekLong((dv.fee_hi ?? 0) + surcharge, lang), surcharge > 0)}{dv.free_n > 0 && <> {t.free}</>}</li>
+            {dv.lead_lo != null && dv.lead_hi != null && <li>{t.lead(dv.lead_lo, dv.lead_hi)}</li>}
+          </>
+        ) : (
+          <li><a href={href(lang, 'quote')}>{t.noDelivery}</a></li>
+        )}
+        {dset.pickupAvailable !== false && <li>{t.pickup}</li>}
+      </ul>
+    </section>
+
+    {sellers.length > 0 && (
+      <section aria-labelledby="sc-sellers">
+        <h2 class="title" id="sc-sellers">{t.sellers(name)}</h2>
         <ul class="ins__list">
           {sellers.map((s) => (
             <li class="ins__card">
@@ -88,9 +159,11 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h
             </li>
           ))}
         </ul>
-      )}
-      <p><a class="link-arrow" href={href(lang, 'installers', {}, { [cParam]: city.slug })}><span>{tx(lang).installers.h1}</span><span class="arrow" aria-hidden="true">→</span></a></p>
-    </section>
+        {hasInstallers && <p><a class="link-arrow" href={href(lang, 'installers', {}, { [cParam]: city.slug })}><span>{tx(lang).installers.h1}</span><span class="arrow" aria-hidden="true">→</span></a></p>}
+      </section>
+    )}
+
+    <ReadMore lang={lang} slugs={['sa-prodhon-paneli-diellor-ne-shqiperi', 'sa-kushton-sistemi-diellor-per-shtepi']} id="sc-read" />
 
     <nav aria-labelledby="sc-others">
       <h2 class="eyebrow" id="sc-others">{t.others}</h2>

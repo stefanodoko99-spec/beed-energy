@@ -48,7 +48,7 @@ export async function demoOffers(offerIds: number[]): Promise<Set<number>> {
 
 /** A basket line's picture: the product's main photo, or its brand and model until it has one. */
 export function linePhoto(l: Pick<QuotedLine, 'image' | 'brand' | 'model'>): string {
-  return photoHtml({ src: l.image, brand: l.brand, model: l.model });
+  return photoHtml({ src: l.image, brand: l.brand, model: l.model, sizes: '96px' });
 }
 
 export const productName = (l: { brand: string; model: string; name_sq: string; name_en: string }, lang: Lang) =>
@@ -130,7 +130,7 @@ export async function orderParcels(orderId: number) {
 
 /** An order line's picture; the product may since have been archived, in which case the stand-in shows. */
 export function orderPhoto(it: { image?: string | null; brand?: string | null; model?: string | null; product_name: string }): string {
-  return photoHtml({ src: it.image, brand: it.brand ?? it.product_name, model: it.model ?? '' });
+  return photoHtml({ src: it.image, brand: it.brand ?? it.product_name, model: it.model ?? '', sizes: '96px' });
 }
 
 /**

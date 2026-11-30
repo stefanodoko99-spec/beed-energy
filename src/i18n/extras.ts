@@ -42,7 +42,7 @@ const sq = {
   },
   city: {
     title: (c: string) => `Panele diellore në ${c}: prodhimi dhe kursimi · BeeD Energy`,
-    description: (c: string, y: string) => `Në ${c}, 1 kWp panele prodhon rreth ${y} kWh në vit (PVGIS). Sa prodhon dhe sa kursen një sistem 3, 5 ose 10 kWp, kush i shet dhe kush i instalon.`,
+    description: (c: string, y: string) => `Në ${c}, 1 kWp panele prodhon rreth ${y} kWh në vit (PVGIS). Sa prodhon dhe sa kursen një sistem 3, 5 ose 10 kWp dhe sa kushton dërgesa.`,
     eyebrow: 'Energjia diellore sipas qytetit',
     h1: (c: string) => `Panele diellore në ${c}`,
     lede: (c: string, y: string) => `Në ${c}, çdo kWp panele prodhon rreth ${y} kWh në vit, me pjerrësinë më të mirë (PVGIS 5.3, JRC).`,
@@ -60,6 +60,26 @@ const sq = {
     others: 'Qytete të tjera',
     source: 'Burimi: PVGIS 5.3, Qendra e Përbashkët Kërkimore e Komisionit Europian.',
     list: 'Sipas qytetit',
+    // per-city figures, all computed on the page from the cities table, PVGIS and the shop's delivery settings (audit 2026-11-30)
+    localH2: (c: string) => `Dielli në ${c}, në shifra`,
+    vsTirana: (c: string, pct: string, more: boolean | null) =>
+      more === null ? `Në ${c}, 1 kWp prodhon pothuajse njësoj si në Tiranë.` : `Në ${c}, 1 kWp prodhon rreth ${pct}% ${more ? 'më shumë' : 'më pak'} se në Tiranë.`,
+    range: (n: number, lo: string, loC: string, hi: string, hiC: string) => `Në ${n} qytetet që kemi, prodhimi i 1 kWp shkon nga ${lo} kWh në vit në ${loC} deri në ${hi} kWh në ${hiC}.`,
+    season: (best: string, bestKwh: string, worst: string, worstKwh: string, pct: number) =>
+      `Muaji më i mirë është ${best}, me rreth ${bestKwh} kWh për kWp; më i dobëti është ${worst}, me rreth ${worstKwh} kWh, pra ${pct}% e muajit më të mirë.`,
+    monthsLong: ['janari', 'shkurti', 'marsi', 'prilli', 'maji', 'qershori', 'korriku', 'gushti', 'shtatori', 'tetori', 'nëntori', 'dhjetori'],
+    familyH3: 'Shembull: një familje me 350 kWh në muaj',
+    family: (c: string, kwh: string, pct: number, dec: string, jul: string) =>
+      `Udhëzimi 3/2019 e përmason impiantin me 1 400 kWh për kWp, prandaj një familjeje që harxhon 4 200 kWh në vit i përshtatet një sistem 3 kWp. Në ${c} këto 3 kWp prodhojnë rreth ${kwh} kWh në vit, ${pct}% e konsumit vjetor: rreth ${dec} kWh në dhjetor dhe rreth ${jul} kWh në korrik, kundrejt 350 kWh që familja harxhon çdo muaj (llogaritje jonë).`,
+    instrSource: 'Udhëzimi 3/2019 i Ministrisë së Infrastrukturës dhe Energjisë',
+    deliveryH2: (c: string) => `Dërgesa në ${c}`,
+    distance: (c: string, km: string) => `Nga Tirana deri në ${c} janë rreth ${km} km në vijë ajrore.`,
+    zoneLine: (z: number, s: string | null) => (s ? `Qyteti është në zonën ${z} të dërgesës, me një shtesë prej ${s} për çdo porosi.` : `Qyteti është në zonën ${z} të dërgesës, pa shtesë zone.`),
+    fee: (lo: string, hi: string, withZone: boolean) => (lo === hi ? `Dërgesa kushton ${lo} për porosi${withZone ? ', me shtesën e zonës' : ''}.` : `Dërgesa kushton nga ${lo} deri në ${hi} për porosi, sipas produktit${withZone ? ', me shtesën e zonës të përfshirë' : ''}.`),
+    free: 'Për disa produkte dërgesa është falas mbi një vlerë të caktuar porosie; e shihni te oferta e çdo produkti.',
+    lead: (lo: number, hi: number) => (lo === hi ? `Produktet në stok dorëzohen për ${lo} ditë pune.` : `Produktet në stok dorëzohen për ${lo}–${hi} ditë pune, sipas produktit.`),
+    pickup: 'Porosinë mund ta tërhiqni edhe vetë në magazinë, pa kosto transporti; adresën dhe orarin jua konfirmojmë në telefon.',
+    noDelivery: 'Për këtë qytet dërgesën e caktojmë me ju: kërkoni një ofertë.',
   },
   quiz: {
     title: 'Çfarë sistemi diellor më duhet? Pesë pyetje · BeeD Energy',
@@ -226,7 +246,7 @@ const en: typeof sq = {
   },
   city: {
     title: (c: string) => `Solar panels in ${c}: output and savings · BeeD Energy`,
-    description: (c: string, y: string) => `In ${c}, 1 kWp of panels produces about ${y} kWh a year (PVGIS). What a 3, 5 or 10 kWp system produces and saves, who sells and who installs.`,
+    description: (c: string, y: string) => `In ${c}, 1 kWp of panels produces about ${y} kWh a year (PVGIS). What a 3, 5 or 10 kWp system produces and saves, and what delivery costs.`,
     eyebrow: 'Solar energy by city',
     h1: (c: string) => `Solar panels in ${c}`,
     lede: (c: string, y: string) => `In ${c}, every kWp of panels produces about ${y} kWh a year at the best tilt (PVGIS 5.3, JRC).`,
@@ -244,6 +264,25 @@ const en: typeof sq = {
     others: 'Other cities',
     source: 'Source: PVGIS 5.3, European Commission Joint Research Centre.',
     list: 'By city',
+    localH2: (c: string) => `The sun in ${c}, in figures`,
+    vsTirana: (c: string, pct: string, more: boolean | null) =>
+      more === null ? `In ${c}, 1 kWp produces almost the same as in Tirana.` : `In ${c}, 1 kWp produces about ${pct}% ${more ? 'more' : 'less'} than in Tirana.`,
+    range: (n: number, lo: string, loC: string, hi: string, hiC: string) => `Across the ${n} cities we cover, 1 kWp produces from ${lo} kWh a year in ${loC} to ${hi} kWh in ${hiC}.`,
+    season: (best: string, bestKwh: string, worst: string, worstKwh: string, pct: number) =>
+      `The best month is ${best}, with about ${bestKwh} kWh per kWp; the weakest is ${worst}, with about ${worstKwh} kWh, or ${pct}% of the best month.`,
+    monthsLong: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    familyH3: 'Example: a household using 350 kWh a month',
+    family: (c: string, kwh: string, pct: number, dec: string, jul: string) =>
+      `Instruction 3/2019 sizes a system at 1,400 kWh per kWp, so a household using 4,200 kWh a year suits a 3 kWp system. In ${c} those 3 kWp produce about ${kwh} kWh a year, ${pct}% of the annual use: about ${dec} kWh in December and about ${jul} kWh in July, against the 350 kWh the household uses every month (our arithmetic).`,
+    instrSource: 'Instruction 3/2019 of the Ministry of Infrastructure and Energy',
+    deliveryH2: (c: string) => `Delivery to ${c}`,
+    distance: (c: string, km: string) => `${c} is about ${km} km in a straight line from Tirana.`,
+    zoneLine: (z: number, s: string | null) => (s ? `The city is in delivery zone ${z}, with a surcharge of ${s} per order.` : `The city is in delivery zone ${z}, with no zone surcharge.`),
+    fee: (lo: string, hi: string, withZone: boolean) => (lo === hi ? `Delivery costs ${lo} per order${withZone ? ', zone surcharge included' : ''}.` : `Delivery costs from ${lo} to ${hi} per order, depending on the product${withZone ? ', zone surcharge included' : ''}.`),
+    free: 'Some products ship free above a set order value; each product’s offer shows it.',
+    lead: (lo: number, hi: number) => (lo === hi ? `Products in stock are delivered in ${lo} working ${lo === 1 ? 'day' : 'days'}.` : `Products in stock are delivered in ${lo}–${hi} working days, depending on the product.`),
+    pickup: 'You can also collect your order from the warehouse yourself, with no transport cost; we confirm the address and hours by phone.',
+    noDelivery: 'We arrange delivery to this city with you: request a quote.',
   },
   quiz: {
     title: 'Which solar system do I need? Five questions · BeeD Energy',
