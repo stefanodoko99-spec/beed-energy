@@ -66,7 +66,7 @@ const clientWords = {
 const oneSeller = groups.length === 1 ? sellers.get(groups[0].sellerId) : undefined;
 const trust = await trustInfo(oneSeller ? { name: oneSeller.name, verified: oneSeller.verified } : null);
 const tw = tt(lang);
-const codOver = q.total > trust.codLimit;
+const codOver = trust.codLimit > 0 && q.total > trust.codLimit;
 const cityName_ = city ? cityName(city, lang) : allCities.find((c) => c.zone === 1) ? cityName(allCities.find((c) => c.zone === 1)!, lang) : '';
 ---
 <Site lang={lang} title={t.cart.title} description={t.cart.description} alternate={alternate} current="cart" noindex hideTray nativeScroll>
@@ -253,7 +253,7 @@ const cityName_ = city ? cityName(city, lang) : allCities.find((c) => c.zone ===
             <p class="small muted">{t.cart.methods} {t.sum.allIn}</p>
             {/* cash on delivery has a ceiling: say so here, not first at the payment step (scripts/cart.ts flips the two) */}
             <p class="notice small co-codnote" data-cod-note="over" data-cod-limit={trust.codLimit} hidden={!codOver}>{tw.cod.over(lekLong(trust.codLimit, lang))} <a href={href(lang, 'contact')}>{tw.cod.ask}</a>.</p>
-            <p class="small muted co-codnote" data-cod-note="ok" hidden={codOver}>{tw.cod.ok(lekLong(trust.codLimit, lang))}</p>
+            <p class="small muted co-codnote" data-cod-note="ok" hidden={codOver || trust.codLimit <= 0}>{tw.cod.ok(lekLong(trust.codLimit, lang))}</p>
             <TrustStrip lang={lang} trust={trust} many={groups.length > 1} cod={false} />
             <a class="link-arrow small" href={href(lang, 'shop')}><span>{t.cart.continue}</span></a>
           </div>

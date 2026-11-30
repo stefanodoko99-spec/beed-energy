@@ -10,6 +10,7 @@ import { csrfOk } from '../../lib/auth';
 import { all, audit, run } from '../../lib/db';
 import { date, href } from '../../lib/i18n';
 import { lek } from '../../lib/money';
+import { ANY_PRICE_TARGET } from '../../lib/mail-templates';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
@@ -64,7 +65,7 @@ const shown = rows.filter((r) => kind(r) === state);
               <tr>
                 <th scope="row"><span class="strong">{r.email}</span><span class="sub">{date(r.created_at, lang, true)} · {String(r.lang).toUpperCase()}</span></th>
                 <td><a class="rowlink" href={href(lang, 'product', { slug: r.slug })} target="_blank" rel="noopener">{name}<span class="visually-hidden"> {t.common.newTab}</span></a></td>
-                <td class="num mono">{lek(r.target_all, lang)}</td>
+                <td class="num mono">{r.target_all >= ANY_PRICE_TARGET ? (lang === 'sq' ? 'Kur të ketë çmim' : 'When priced') : lek(r.target_all, lang)}</td>
                 <td class="num mono">{r.now_all !== null ? lek(r.now_all, lang) : <span class="sub">{w.noOffer}</span>}</td>
                 <td>
                   {state === 'sent' ? <St s="handled" label={w.sent} /> : (

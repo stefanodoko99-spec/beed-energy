@@ -382,7 +382,7 @@ export function tplShopBankMissing(o: OrderMail): Promise<Built> {
     subject: `Mungojnë të dhënat bankare · porosia ${o.code}`,
     preheader: `${o.name} zgjodhi transfertë bankare për ${lekLong(o.total_all, 'sq')}, por IBAN-i nuk është vendosur.`,
     heading: 'Dërgojini klientit të dhënat bankare',
-    lead: `${o.name} zgjodhi transfertë bankare për porosinë ${o.code}, por te Cilësimet → Banka nuk ka IBAN. Klientit i thamë se t’i dërgojmë të dhënat së shpejti, në telefon ose me email. Vendoseni IBAN-in që porositë e ardhshme t’i shfaqin vetë.`,
+    lead: `${o.name} zgjodhi transfertë bankare për porosinë ${o.code}, por te Cilësimet → Banka nuk ka IBAN. Klientit i thamë se do t’ia dërgojmë të dhënat së shpejti, në telefon ose me email. Vendoseni IBAN-in, që porositë e ardhshme ta shfaqin vetë.`,
     rows: [['Telefoni', o.phone ?? '—'], ['Email', o.email ?? '—'], ['Shuma', lekLong(o.total_all, 'sq')], ['Përshkrimi', o.code]],
     button: { label: 'Hapeni porosinë në panel', href: `${origin()}/admin/orders/${o.id}` },
   });
