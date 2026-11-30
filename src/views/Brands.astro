@@ -62,7 +62,8 @@ const jsonld = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: s.home, item: site + href(lang, 'home') },
-      { '@type': 'ListItem', position: 2, name: t.crumb, item: site + path },
+      { '@type': 'ListItem', position: 2, name: s.shop, item: site + href(lang, 'shop') },
+      { '@type': 'ListItem', position: 3, name: t.crumb, item: site + path },
     ],
   },
   {

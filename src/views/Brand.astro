@@ -63,8 +63,9 @@ const jsonld: Record<string, unknown>[] = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: s.home, item: site + href(lang, 'home') },
-      { '@type': 'ListItem', position: 2, name: t.crumb, item: site + href(lang, 'brands') },
-      { '@type': 'ListItem', position: 3, name: brand.name, item: site + path },
+      { '@type': 'ListItem', position: 2, name: s.shop, item: site + href(lang, 'shop') },
+      { '@type': 'ListItem', position: 3, name: t.crumb, item: site + href(lang, 'brands') },
+      { '@type': 'ListItem', position: 4, name: brand.name, item: site + path },
     ],
   },
 ];
@@ -87,6 +88,7 @@ if (fact) {
       <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'} class="crumbs">
         <ol>
           <li><a href={href(lang, 'home')}>{s.home}</a></li>
+          <li><a href={href(lang, 'shop')}>{s.shop}</a></li>
           <li><a href={href(lang, 'brands')}>{t.crumb}</a></li>
           <li aria-current="page" translate="no">{brand.name}</li>
         </ol>

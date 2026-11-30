@@ -20,8 +20,8 @@ export const BRAND_FACTS: Record<string, BrandFact> = {
   fronius: {
     site: 'https://www.fronius.com',
     source: 'https://www.fronius.com/en/about-us',
-    sq: 'Fronius është një kompani me seli në Wels të Austrisë, me histori që nga viti 1945. Punon në tri fusha: teknologjinë e saldimit, fotovoltaikën dhe karikimin e baterive. Në fushën e energjisë diellore bën inverterë, sisteme ruajtjeje të energjisë dhe karikues për makina elektrike.',
-    en: 'Fronius is a company based in Wels, Austria, whose history goes back to 1945. It works in three fields: welding technology, photovoltaics and battery charging technology. For solar energy it makes inverters, energy storage systems and EV chargers.',
+    sq: 'Fronius është një kompani me seli në Wels të Austrisë, me histori që nga viti 1945. Punon në teknologjinë e saldimit, në fotovoltaikë dhe në karikimin e baterive. Në fushën e energjisë diellore bën inverterë, sisteme ruajtjeje të energjisë dhe karikues për makina elektrike.',
+    en: 'Fronius is a company based in Wels, Austria, whose history goes back to 1945. It works in welding technology, photovoltaics and battery charging technology. For solar energy it makes inverters, energy storage systems and EV chargers.',
   },
   sma: {
     site: 'https://www.sma.de',
@@ -116,7 +116,7 @@ export const BRAND_FACTS: Record<string, BrandFact> = {
   daikin: {
     site: 'https://www.daikin.com',
     source: 'https://www.daikin.com/corporate/overview/summary',
-    sq: 'Daikin punon kryesisht me klimatizimin: kondicionerë split dhe multi-split, sisteme VRV, çilerë, ventilim dhe pastrues ajri. Ka edhe biznese në kimikate, filtra dhe hidraulikë.',
+    sq: 'Daikin punon kryesisht me klimatizimin: kondicionerë split dhe multi-split, sisteme VRV, çilerë, ventilim dhe pastrues ajri. Ka edhe biznese në kimikate, filtra dhe sisteme hidraulike me vaj.',
     en: 'Daikin works mainly in air conditioning: split and multi-split units, VRV systems, chillers, ventilation and air purifiers. It also has businesses in chemicals, filters and oil hydraulics.',
   },
 };
@@ -155,9 +155,9 @@ const sq = {
   crumb: 'Markat',
   n: sqN,
   index: {
-    title: 'Markat e panelëve, inverterëve dhe pompave',
+    title: 'Markat e paneleve, inverterëve dhe pompave',
     description: (brands: number, products: number) =>
-      `${brands} marka në dyqanin BeeD Energy, nga panelet diellore te izolimi: ${sqN(products)} me çmime me TVSH. Zgjidhni markën dhe shihni modelet e saj.`,
+      `${brands} marka në dyqanin BeeD Energy, nga panelet diellore te izolimi, me ${sqN(products)} gjithsej. Zgjidhni markën dhe shihni modelet e saj me çmime me TVSH.`,
     h1: 'Markat',
     lede: (brands: number, products: number) =>
       `${brands} prodhues, ${sqN(products)}. Çdo markë ka faqen e vet me produktet, çmimet dhe kategoritë ku i gjeni.`,
@@ -180,12 +180,12 @@ const sq = {
         : `${name} te BeeD Energy: ${sqN(n)} (${shelves}) me fletë teknike. Çmimi jepet me ofertë: na shkruani dhe ju përgjigjemi.`,
     subtitle: (n: number, shelves: string) => `${shelves.charAt(0).toUpperCase() + shelves.slice(1)}: ${sqN(n)} në dyqanin tonë, me çmime me TVSH.`,
     subtitleNoPrice: (n: number, shelves: string) => `${shelves.charAt(0).toUpperCase() + shelves.slice(1)}: ${sqN(n)} në dyqanin tonë. Çmimin jua japim me ofertë.`,
-    aboutTitle: (name: string) => `Rreth ${name}`,
+    aboutTitle: (name: string) => `Rreth markës ${name}`,
     source: 'Burimi',
     checked: (d: string) => `kontrolluar më ${d}`,
-    productsTitle: (name: string) => `Produktet ${name}`,
+    productsTitle: (name: string) => `Produktet e markës ${name}`,
     catsTitle: 'Kategoritë',
-    catsText: (name: string) => `Produktet ${name} janë në këto rafte të dyqanit. Në secilin mund t’i krahasoni me markat e tjera.`,
+    catsText: (name: string) => `Produktet e markës ${name} janë në këto rafte të dyqanit. Në secilin mund t’i krahasoni me markat e tjera.`,
     inCat: (n: number) => sqN(n),
     allBrands: 'Të gjitha markat',
     tbProducts: 'Produkte',
@@ -206,7 +206,7 @@ const en: Words = {
   index: {
     title: 'Solar, inverter and heat pump brands',
     description: (brands: number, products: number) =>
-      `${brands} brands in the BeeD Energy shop, from solar panels to insulation: ${enN(products)} with VAT-inclusive prices. Pick a brand to see its models.`,
+      `${brands} brands in the BeeD Energy shop, from solar panels to insulation, ${enN(products)} in all. Pick a brand to see its models and VAT-inclusive prices.`,
     h1: 'Brands',
     lede: (brands: number, products: number) =>
       `${brands} makers, ${enN(products)}. Each brand has its own page with its products, prices and the shelves you find them on.`,
@@ -228,7 +228,7 @@ const en: Words = {
         ? `${name} at BeeD Energy: ${enN(n)} (${shelves}) with VAT-inclusive prices and datasheets. Compare the models or request a quote.`
         : `${name} at BeeD Energy: ${enN(n)} (${shelves}) with datasheets. Prices are given on request: write to us and we will reply.`,
     subtitle: (n: number, shelves: string) => `${shelves.charAt(0).toUpperCase() + shelves.slice(1)}: ${enN(n)} in our shop, prices include VAT.`,
-    subtitleNoPrice: (n: number, shelves: string) => `${shelves.charAt(0).toUpperCase() + shelves.slice(1)}: ${enN(n)} in our shop. We give the price with a quote.`,
+    subtitleNoPrice: (n: number, shelves: string) => `${shelves.charAt(0).toUpperCase() + shelves.slice(1)}: ${enN(n)} in our shop. Prices are given on request.`,
     aboutTitle: (name: string) => `About ${name}`,
     source: 'Source',
     checked: (d: string) => `checked on ${d}`,
