@@ -151,7 +151,6 @@ export function reviewSubmitted(productName: string, rating: number) {
 
 // ---------------------------------------------------------------- price alerts
 
-/** A new price alert: no e-mail (the product page confirms it on screen); kept so callers need not change. */
 /** The newsletter's double opt-in e-mail (lib/newsletter.ts). Capped per address in lib/mail.ts like every e-mail to an
  *  address nobody has confirmed yet. */
 export function newsletterConfirm(subscriberId: number) {
@@ -162,6 +161,7 @@ export function newsletterConfirm(subscriberId: number) {
   });
 }
 
+/** A new price alert: no e-mail (the product page confirms it on screen); kept so callers need not change. */
 export function priceAlertSaved(_productId: number, _email: string, _target: number, _lang: string) {}
 
 /** Sends every alert on this product (or all) whose target the lowest live price has now reached, once each. Called

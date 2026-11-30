@@ -122,7 +122,7 @@ export type Contact = { email: string | null; phone: string | null; address: str
 
 const DAY: Record<string, string> = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday' };
 const DAYS = Object.keys(DAY);
-const HOURS_PART = /^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*) ([01]\d|2[0-3]):([0-5]\d)-([01]\d|2[0-4]):([0-5]\d)$/;
+const HOURS_PART = /^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*) ([01]\d|2[0-3]):([0-5]\d)-((?:[01]\d|2[0-3]):[0-5]\d|24:00)$/;
 /** "Mo-Fr 09:00-17:00; Sa 09:00-13:00" → schema.org OpeningHoursSpecification[]; null when any part does not parse. */
 export function openingHoursSpec(text: string | null | undefined): { '@type': 'OpeningHoursSpecification'; dayOfWeek: string[]; opens: string; closes: string }[] | null {
   const parts = (text ?? '').split(';').map((p) => p.trim().replace(/\s+/g, ' ')).filter(Boolean);
@@ -138,7 +138,7 @@ export function openingHoursSpec(text: string | null | undefined): { '@type': 'O
       const j = DAYS.indexOf(b);
       return i <= j ? DAYS.slice(i, j + 1) : [...DAYS.slice(i), ...DAYS.slice(0, j + 1)];
     });
-    out.push({ '@type': 'OpeningHoursSpecification' as const, dayOfWeek: [...new Set(days)].map((d) => DAY[d]), opens: `${m[2]}:${m[3]}`, closes: `${m[4]}:${m[5]}` });
+    out.push({ '@type': 'OpeningHoursSpecification' as const, dayOfWeek: [...new Set(days)].map((d) => DAY[d]), opens: `${m[2]}:${m[3]}`, closes: m[4] });
   }
   return out;
 }

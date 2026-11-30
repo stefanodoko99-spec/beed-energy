@@ -19,7 +19,7 @@ const sq = {
     loan: 'Kredi nga banka juaj',
     green: 'Programe për efiçencën e energjisë',
     instal: 'Pagesa me këste',
-    math: 'Si ta krahasoni kësti me kursimin',
+    math: 'Si ta krahasoni këstin me kursimin',
     next: 'Hapi i radhës',
   },
   pay: {
