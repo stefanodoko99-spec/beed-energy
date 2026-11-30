@@ -1,0 +1,184 @@
+{
+  "slug": "how-to-choose-a-solar-inverter",
+  "translationOf": "inverteri-si-zgjidhet-madhesia-dhe-lloji",
+  "title": "Solar inverter: how to choose the size and type",
+  "description": "How to choose an inverter: on-grid or hybrid, single or three-phase, how many kW for your panels, MPPTs and the battery, with examples.",
+  "excerpt": "An inverter is chosen according to the panels, the house’s grid connection and the battery you want now or later. Here is how to size it against the panels and what to check on the datasheet.",
+  "tag": "Inverters",
+  "publishedAt": "2026-11-30",
+  "keywords": [
+    "how to choose a solar inverter",
+    "what size inverter do I need",
+    "hybrid or on-grid inverter",
+    "single-phase or three-phase inverter",
+    "panel to inverter ratio",
+    "inverter for solar panels",
+    "MPPT inverter"
+  ],
+  "lede": "You choose an inverter in three steps: the type (on-grid or hybrid, depending on whether you want a battery now or later), the phases (single-phase or three-phase, depending on the house’s connection) and the power, relative to the power of the panels. Makers allow more panels than the inverter’s rated power: Huawei recommends up to 15,000 Wp of panels for the SUN2000-10KTL-M1’s 10,000 W output [1], while the Deye SUN-10K-SG04LP3-EU accepts up to 15,000 W of panels for 10,000 W [2]. Our system builder accepts a panel/inverter ratio from 0.75 to 1.4.",
+  "sections": [
+    {
+      "id": "what-it-does",
+      "h2": "What does an inverter do?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Panels produce direct current (DC); the house and the grid use alternating current (AC). The inverter turns one into the other, tracks the panels’ maximum power point with its MPPTs and, in a hybrid inverter, also manages the battery."
+        },
+        {
+          "type": "p",
+          "text": "It is also the device that protects people and the grid: grid-connected inverters monitor the grid and have anti-islanding protection, as Deye’s datasheet notes [2], so that they do not send power into a line where technicians are working."
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "h2": "On-grid or hybrid?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An on-grid inverter connects only the panels to the house and the grid. A hybrid inverter also has an input for a battery. If you are thinking of adding a battery even a few years from now, choose a hybrid inverter today: replacing the inverter later costs more."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Check the battery voltage it accepts: the Deye SUN-10K-SG04LP3-EU works with 48 V batteries, in the 40–60 V range [2], while the Huawei SUN2000-10KTL-M1 works with high-voltage batteries, 600–980 V [1].",
+            "Check the list of approved batteries: Huawei, for example, allows only its own LUNA2000 batteries with this inverter [1].",
+            "Check the backup function: with Huawei, off-grid supply goes through the BackupBox-B1, up to 3,300 VA [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "For the full comparison between on-grid, hybrid and off-grid systems, read [which system to choose](/en/blog/on-grid-hybrid-or-off-grid-solar); for battery compatibility, [when a battery is worth it](/en/blog/home-battery-for-solar-when-is-it-worth-it)."
+        }
+      ]
+    },
+    {
+      "id": "phases",
+      "h2": "Single-phase or three-phase?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The inverter must match the house’s grid connection. A house with a single-phase supply gets a single-phase inverter; a house with a three-phase supply usually gets a three-phase inverter, which spreads the production over the three phases."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The Huawei SUN2000-10KTL-M1 and the Deye SUN-10K-SG04LP3-EU are three-phase inverters [1][2].",
+            "Deye delivers up to 50% of the rated power on each phase, even when the phases are unbalanced [2]. This matters when large single-phase appliances run on one phase.",
+            "You will find the house’s connection in your contract with OSHEE or from your electrician. The [system builder](/en/build-your-system) checks the inverter’s phases against the house’s supply."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "h2": "How many kW should the inverter be?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start from the panels. The size of the panel array is set by annual consumption: Instruction 3/2019 counts 1,400 kWh a year for every kWp [3]. Then choose the inverter so that the panel/inverter ratio is within the maker’s limits."
+        },
+        {
+          "type": "table",
+          "caption": "Examples with the 0.75–1.4 ratio our system builder uses (our calculation)",
+          "head": ["Annual consumption", "Panels (÷ 1,400 kWh/kWp)", "Inverter within the 0.75–1.4 ratio"],
+          "rows": [
+            ["4,200 kWh", "3 kWp", "2.1–4 kW"],
+            ["7,000 kWh", "5 kWp", "3.6–6.7 kW"],
+            ["8,400 kWh", "6 kWp", "4.3–8 kW"],
+            ["14,000 kWh", "10 kWp", "7.1–13.3 kW"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Why are more panels allowed than the inverter’s power? Panels reach their rated power only under specific conditions; most of the time they produce less. So makers allow a surplus of panels: Huawei recommends up to 15,000 Wp for the 10 kW inverter [1], while Deye accepts up to 15,000 W of panels for the 10 kW model [2]. At the best summer middays the inverter caps production slightly; the loss is usually small compared with the gain in the other hours."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The 0.75–1.4 limits are the rule we use in the system builder, not an official standard. The final limit is always the one in the datasheet of the inverter you choose."
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "h2": "Voltage and MPPTs: what the installer checks",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Panels are connected in strings, and the voltage of each string must be within the inverter’s MPPT window, but never above the maximum input voltage. The installer works this out from the panel datasheet, including for cold winter mornings, when the panels’ voltage rises."
+        },
+        {
+          "type": "table",
+          "caption": "Two 10 kW inverters according to their datasheets",
+          "head": ["Inverter", "MPPT", "MPPT window", "Maximum input voltage"],
+          "rows": [
+            ["Huawei SUN2000-10KTL-M1", "2 [1]", "140–980 V [1]", "1,100 V [1]"],
+            ["Deye SUN-10K-SG04LP3-EU", "2 [2]", "200–650 V [2]", "800 V [2]"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Two MPPTs let you put panels on two sides of the roof (for example east and west), each on its own string.",
+            "Inverters with a high input voltage allow longer strings with less cable; 48 V inverters for low-voltage batteries have a narrower window [1][2]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "before-you-buy",
+      "h2": "What should you check before you buy?",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Type: on-grid or hybrid, and which batteries it is approved with.",
+            "Phases: single-phase or three-phase, according to the house’s connection.",
+            "Power: the panel/inverter ratio within the maker’s limit.",
+            "Voltage: the panel strings within the MPPT window and below the maximum voltage.",
+            "Backup function: whether it has one, with what equipment and how much power it gives without the grid.",
+            "Monitoring and the written warranty, and who handles claims in Albania."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You will find the catalogue’s inverters under [inverters](/en/shop/inverters); each one’s page shows which batteries it works with. To try out combinations, use the [system builder](/en/build-your-system) or look at the [solar packages](/en/solar-packages). The [solar calculator](/en/solar-calculator) works out the panels’ production in your town, with data from PVGIS [4]."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What size inverter do I need for 5 kWp of panels?",
+      "a": "With the 0.75–1.4 ratio our builder uses, an inverter from about 3.6 to 6.7 kW; 5 kW is a common choice. The final limit is the one in the inverter’s datasheet."
+    },
+    {
+      "q": "Can I install more panels than the inverter’s power?",
+      "a": "Yes, within the maker’s limit. Huawei recommends up to 15,000 Wp of panels for the SUN2000-10KTL-M1 inverter with 10,000 W output, and Deye accepts up to 15,000 W for the SUN-10K-SG04LP3-EU."
+    },
+    {
+      "q": "Hybrid or on-grid inverter?",
+      "a": "If you want a battery now or later, choose hybrid. If not, an on-grid inverter costs less. With a hybrid, check the voltage and the list of batteries it accepts."
+    },
+    {
+      "q": "What is an MPPT?",
+      "a": "It is the part of the inverter that keeps a string of panels at the point where it produces most. Two MPPTs give you two independent strings, for example on two sides of the roof."
+    }
+  ],
+  "sources": [
+    { "label": "Huawei SUN2000-10KTL-M1, technical specifications", "url": "https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/" },
+    { "label": "Deye SUN-5-12K-SG04LP3-EU, datasheet", "url": "https://www.deyeinverter.com/deyeinverter/2024/10/21/datasheet_sun-5-12k-sg04lp3_241021_en.pdf" },
+    { "label": "Ministry of Infrastructure and Energy, Instruction no. 3 of 20.6.2019", "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf" },
+    { "label": "European Commission (JRC), PVGIS", "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/" }
+  ],
+  "related": [
+    { "label": "Build your system", "href": "/en/build-your-system" },
+    { "label": "Solar packages", "href": "/en/solar-packages" },
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["inverters", "batteries", "solar-panels"]
+}

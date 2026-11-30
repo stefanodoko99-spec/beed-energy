@@ -1,0 +1,171 @@
+{
+  "slug": "home-insulation-eps-xps-or-stone-wool",
+  "translationOf": "izolimi-i-shtepise-eps-xps-apo-lesh-guri",
+  "title": "Home insulation: EPS, XPS or stone wool?",
+  "description": "EPS, XPS or stone wool for the facade, foundations and terrace: the makers’ λ values and how thick your insulation needs to be.",
+  "excerpt": "EPS is the most common choice for facades, XPS for parts that get wet or carry weight, such as foundations and terraces, and stone wool for facades that need a non-combustible material. Here is how to compare them.",
+  "tag": "Insulation",
+  "publishedAt": "2026-11-30",
+  "keywords": [
+    "home insulation",
+    "polystyrene or stone wool",
+    "EPS or XPS",
+    "facade thermal insulation",
+    "how thick polystyrene for a facade",
+    "stone wool for facades",
+    "graphite polystyrene"
+  ],
+  "lede": "For a house facade, the most common choice is EPS (expanded polystyrene), especially graphite EPS, which insulates about 20% better than white EPS [2]. XPS (extruded polystyrene) withstands moisture and load, so it is used on foundations, plinths and terraces [2]. Stone wool insulates almost as well, but it does not burn (class A1) and lets the wall breathe [1]. Compare them by their λ value: the lower it is, the less thickness you need for the same insulation.",
+  "sections": [
+    {
+      "id": "how-they-compare",
+      "h2": "How do insulation materials compare?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The key figure is thermal conductivity λ (lambda), in W/(m·K): the lower it is, the better the material insulates. The thermal resistance of a layer is R = thickness in metres ÷ λ; the higher R is, the less heat passes through."
+        },
+        {
+          "type": "table",
+          "caption": "Four materials according to the makers’ datasheets; R for 10 cm is our calculation, except for stone wool, where the maker gives it",
+          "head": ["Material", "λ, W/(m·K)", "Reaction to fire", "R for 10 cm, m²K/W"],
+          "rows": [
+            ["White EPS for facades (Austrotherm EPS AF)", "0.039 [2]", "E [2]", "2.56"],
+            ["Graphite EPS for facades (Austrotherm EPS AF PLUS)", "0.031 [2]", "E [2]", "3.23"],
+            ["XPS (Austrotherm XPS TOP 30)", "0.032–0.036, depending on thickness; 0.034 for 10 cm [2]", "E [2]", "2.94"],
+            ["Stone wool for facades (ROCKWOOL Frontrock MAX Plus)", "0.035 [1]", "A1, non-combustible [1]", "2.85 [1]"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For the same insulation as 10 cm of stone wool (R 2.85), you need about 11 cm of white EPS, about 9 cm of graphite EPS or about 10 cm of XPS (our calculation with the values in the table)."
+        }
+      ]
+    },
+    {
+      "id": "eps",
+      "h2": "EPS: the most common choice for facades",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "EPS is expanded polystyrene, about 98% air according to Austrotherm [2]. It is light, easy to work with and the base material of many external wall insulation systems."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Graphite (grey) EPS insulates about 20% better than the equivalent white EPS: λ 0.031 against 0.039 [2]. With the same thickness you get more insulation, or the same insulation with less thickness.",
+            "On a facade it is installed as part of a system: the adhesive, the anchors, the glass-fibre mesh and the finishing render. For example, the Ceresit Ceretherm Aquastatic system uses EPS boards to EN 13163, the adhesive, plastic or steel-core anchors, the mesh and a silicate-silicone render [3].",
+            "Its reaction to fire is class E [2]: it burns, so it is protected by the render and the system details."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "Do not mix different makers’ materials on one facade. The adhesive, mesh and render should belong to the same certified system, so that the warranty and the system’s properties apply."
+        }
+      ]
+    },
+    {
+      "id": "xps",
+      "h2": "XPS: for foundations, plinths and terraces",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "XPS is extruded polystyrene with closed cells, at least 95% according to Austrotherm, so it absorbs very little water and carries heavy loads: XPS TOP 30 has a compressive strength of 300 kPa, about 30 tonnes per m² [2]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Austrotherm recommends it for the slab under the foundation, the sides of foundations, plinths, damp rooms, flat and inverted roofs and terraces [2].",
+            "It insulates slightly better than white EPS, but not better than graphite EPS [2]; it is chosen for its resistance to water and load, not for its insulation.",
+            "For the facade above ground, the usual choice remains EPS or stone wool; XPS is used where the wall touches the ground or gets splashed with water."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stone-wool",
+      "h2": "Stone wool: when fire and noise matter",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Stone wool is a mineral fibre. According to ROCKWOOL’s Albanian-language datasheet, Frontrock MAX Plus has an A1 reaction-to-fire class, a melting point above 1,000 °C and a vapour diffusion resistance of μ = 1 [1]."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "It does not burn, so it is often chosen for tall buildings and for facades where the designer requires a non-combustible material.",
+            "It lets vapour through, which helps walls at risk of moisture from the inside.",
+            "It also improves the wall’s sound insulation, according to ROCKWOOL [1].",
+            "The board has two layers (136 and 70 kg/m³); the harder, marked layer must always face outwards [1]."
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "Fire safety rules for facades depend on the height and type of building. Before choosing the material for an apartment block or a tall building, ask the designer what class is required."
+        }
+      ]
+    },
+    {
+      "id": "how-thick",
+      "h2": "How thick does it need to be?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The thickness depends on the wall you have and how much you want to save. The example below shows why even 5 cm makes a difference, but 10 cm makes more."
+        },
+        {
+          "type": "table",
+          "caption": "Example for a wall with U = 1.5 W/(m²K) before insulation (an assumed value; our calculation with U = 1 ÷ total R)",
+          "head": ["Layer added", "U after insulation, W/(m²K)", "Heat lost through the wall"],
+          "rows": [
+            ["No insulation", "1.50", "100%"],
+            ["5 cm graphite EPS", "0.44", "about 29%"],
+            ["10 cm white EPS", "0.31", "about 21%"],
+            ["10 cm graphite EPS", "0.26", "about 17%"],
+            ["10 cm stone wool", "0.28", "about 19%"]
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "The value U = 1.5 W/(m²K) for the uninsulated wall is chosen only as an example; your wall may be different. The calculation does not include thermal bridges (columns, beams, around windows), where a lot of heat escapes if they are not insulated too."
+        },
+        {
+          "type": "p",
+          "text": "Insulation lowers the need for heating and cooling, so it makes more sense to do it before you choose the size of a [heat pump](/en/blog/how-a-heat-pump-works) or an air conditioner. You will find the materials under [thermal insulation](/en/shop/insulation), for example [ROCKWOOL Frontrock MAX Plus](/en/product/rockwool-frontrock-max-plus-100) and [Austrotherm EPS AF PLUS](/en/product/austrotherm-eps-af-plus-100). For the quantities and price for your house, [request a quote](/en/request-a-quote)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which insulates better: polystyrene or stone wool?",
+      "a": "On the makers’ values, graphite EPS (λ 0.031) insulates slightly better than facade stone wool (λ 0.035), while white EPS (λ 0.039) slightly worse. The big difference is not in the insulation but in fire: stone wool is A1, non-combustible, while EPS is class E."
+    },
+    {
+      "q": "Where is XPS used and where is EPS used?",
+      "a": "XPS absorbs little water and carries weight, so it is used on foundations, plinths, terraces and flat roofs. EPS is the usual choice for the facade above ground."
+    },
+    {
+      "q": "How many cm of polystyrene does a facade need?",
+      "a": "It depends on the wall and how much you want to save. In our example with a wall of U 1.5, 5 cm of graphite EPS cuts the heat lost through the wall to about 29%, while 10 cm cuts it to about 17% (our calculation). A designer can work it out for your wall."
+    },
+    {
+      "q": "What is graphite EPS?",
+      "a": "It is expanded polystyrene with graphite particles, which give it its grey colour. According to Austrotherm it insulates about 20% better than the equivalent white EPS: λ 0.031 against 0.039 W/(m·K)."
+    }
+  ],
+  "sources": [
+    { "label": "ROCKWOOL Frontrock MAX Plus, technical sheet in Albanian (2025-04)", "url": "https://brandportal.rockwool.com/public-assets/8748580/frontrock-max-plus-alb.pdf" },
+    { "label": "Austrotherm, product catalogue 2026 (Serbia)", "url": "https://www.austrotherm.rs/fileadmin/user_upload/RS/Download/Katalozi/Katalog_proizvoda_A5_2026_20260811.pdf" },
+    { "label": "Ceresit Albania, Ceretherm Aquastatic system", "url": "https://www.ceresit.al/zgjidhje-sistemore/sistemet-per-termoizolim/ceretherm-aquastatic.html" }
+  ],
+  "related": [
+    { "label": "Thermal insulation in the shop", "href": "/en/shop/insulation" },
+    { "label": "Heat pumps", "href": "/en/blog/how-a-heat-pump-works" },
+    { "label": "Request a quote", "href": "/en/request-a-quote" }
+  ],
+  "shopCategories": ["insulation", "windows", "heat-pumps"]
+}

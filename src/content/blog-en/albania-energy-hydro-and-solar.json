@@ -1,0 +1,247 @@
+{
+  "slug": "albania-energy-hydro-and-solar",
+  "translationOf": "energjia-ne-shqiperi-hidro-dhe-dielli",
+  "title": "Electricity in Albania: why solar matters",
+  "description": "In 2025, 86.8% of the electricity produced in Albania came from hydropower. How dry years, imports and solar affect households.",
+  "excerpt": "Albania gets almost all its electricity from water, so in dry years it imports more. Here is how that has changed since the large solar plants were built, and what it means for your home.",
+  "tag": "Market",
+  "publishedAt": "2026-11-30",
+  "keywords": [
+    "electricity in Albania",
+    "hydropower plants in Albania",
+    "Albania electricity imports",
+    "solar energy in Albania",
+    "Karavasta solar plant",
+    "Albania electricity tariff 2026",
+    "home solar panels Albania",
+    "battery for power cuts"
+  ],
+  "lede": "Solar energy matters in Albania because the country depends almost entirely on rain: in 2025, 86.8% of the electricity produced in the country came from hydropower plants [1]. In dry years the hydropower plants produce less and Albania buys more electricity abroad. Solar plants, which have grown very quickly since 2020, make the system less dependent on rainfall. For a household, panels on the roof mean less electricity bought from the grid and, with a battery and a hybrid inverter with a backup function, power even when the grid goes down.",
+  "sections": [
+    {
+      "id": "where-electricity-comes-from",
+      "h2": "Where does Albania’s electricity come from?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Almost all of it comes from water. According to INSTAT, in 2025 the country produced 7,467,589 MWh of net electricity: 86.8% from hydropower plants and 13.2% from other renewable producers, mostly solar. Thermal power plants produced nothing [1]."
+        },
+        {
+          "type": "p",
+          "text": "A year earlier the share of hydropower was 93.5% [1]. The fall has two causes: production from other renewable sources almost doubled, from 506,548 MWh to 984,068 MWh, while 2025 was a dry year and the hydropower plants produced less [1][2]. The percentages are calculated from INSTAT’s table."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "The two official sources count solar production differently. INSTAT gives 13.2% for other renewable sources, while ERE counts 832,347 MWh from licensed photovoltaic plants, about 11% [1][2]. The difference of about 150 GWh probably comes from how self-producers are classified, but this has not been verified. These figures should not be added together."
+        },
+        {
+          "type": "p",
+          "text": "At the end of 2025 the country’s power plants had a total installed capacity of 3,475 MW, of which 631 MW was photovoltaic, about 18% [2]. The Drin cascade alone (Fierza, Koman and Vau i Dejës) has 1,350 MW. At the end of 2025 no wind farm was in operation; the first licence for a wind farm, of 3 MW, was granted in November 2025 [2]."
+        }
+      ]
+    },
+    {
+      "id": "dry-years-and-imports",
+      "h2": "What happens in dry years?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In dry years Albania produces much less and buys the electricity it lacks abroad; in wet years it exports the surplus. ERE describes this link clearly in its annual report as well [2]."
+        },
+        {
+          "type": "table",
+          "caption": "Domestic production and cross-border exchanges, in GWh. Source: ERE, Annual Report 2025, table 10 [2]. The “Net imports” column is our calculation (imports minus exports); a negative figure means net exports. For 2025 ERE gives 877 GWh.",
+          "head": ["Year", "Domestic production", "Imports", "Exports", "Net imports"],
+          "rows": [
+            ["2017 (dry)", "4,174", "3,403", "488", "+2,915"],
+            ["2018 (wet)", "8,076", "1,772", "2,685", "−913"],
+            ["2020", "4,892", "3,238", "963", "+2,275"],
+            ["2021 (wet)", "8,432", "2,253", "2,800", "−547"],
+            ["2023", "8,226", "1,922", "2,842", "−920"],
+            ["2024", "7,836", "2,668", "2,334", "+334"],
+            ["2025 (dry)", "7,467", "3,375", "2,497", "+878 (ERE: 877)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In 2017 the country produced 4,174 GWh, and a year later 8,076 GWh, almost twice as much (our calculation, based on ERE’s table) [2]. The same system produces far more or far less depending on rainfall."
+        },
+        {
+          "type": "p",
+          "text": "In 2025 the average inflow into the Fierza reservoir was about 145 m³/s, against a 30-year average of 183 m³/s, about 21% less. The energy reserve in the Drin cascade at the start of the year was 477 GWh, compared with 913 GWh at the start of 2024 [2]. As a result, gross imports rose by 26.5% to 3,375 GWh, while net imports reached 877 GWh [1][2]."
+        },
+        {
+          "type": "note",
+          "kind": "fact",
+          "text": "2026 started differently. In the second quarter domestic production was 2,361 GWh, 34.4% more than in the same quarter of 2025, and the country exported more than it imported [3]. A single quarter does not show how the year will end."
+        }
+      ]
+    },
+    {
+      "id": "growth-of-solar",
+      "h2": "How much has solar grown since 2020?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Very fast. The capacity of photovoltaic plants grew from 21 MW in 2020 to 631 MW at the end of 2025, about 30 times as much (our calculation) [2]."
+        },
+        {
+          "type": "table",
+          "caption": "Licensed photovoltaic plants, according to ERE’s charts. Self-producers’ rooftop panels are not included [2].",
+          "head": ["Year", "Number of plants", "Capacity (MW)", "Production (MWh)"],
+          "rows": [
+            ["2020", "10", "21", "32,265"],
+            ["2021", "11", "23", "40,756"],
+            ["2022", "11", "23", "50,092"],
+            ["2023", "21", "188", "80,874"],
+            ["2024", "40", "449", "484,188"],
+            ["2025", "53", "631", "832,347"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The largest plant by capacity at the end of 2025 was Karavasta Solar in Fier, with 140 MW. It produced 259,224 MWh in 2025 and sells its entire output to KESH [2]. Other plants connected to the transmission grid are Sunny Side Solar (100 MW, in operation since 2025), Spv Blue 1 and Nova Solar (50 MW each) and Erseka Solar Park 1 (20 MW) [2]. ERE had licensed about 981 MW of photovoltaic capacity, while 631 MW was in operation, so there are also projects that have not yet been built [2]."
+        },
+        {
+          "type": "p",
+          "text": "The growth is not only in large plants. At the end of 2025 there were 3,551 self-producers, 1,089 of them households; in 2025 alone the distribution system operator (OSSH) approved 1,135 new self-producers [2]. Law 24/2023 allows households and businesses to install up to 500 kW of renewable capacity for their own needs [4]."
+        }
+      ]
+    },
+    {
+      "id": "targets-for-2030",
+      "h2": "What is Albania aiming for by 2030?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Law 24/2023 sets a target for renewable sources to cover 54.4% of gross final energy consumption in 2030 [4]. According to the European Environment Agency, that share was 46.6% in 2023 [5]."
+        },
+        {
+          "type": "p",
+          "text": "This target concerns all the energy consumed, not just electricity, so it also includes transport and heating. The law is also meant to meet Albania’s obligations under the Energy Community Treaty [4]."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "We did not find in any official source targets in MW for solar or wind energy up to 2030. The approval date of the National Energy and Climate Plan has not been verified either. So we give no such figures here."
+        }
+      ]
+    },
+    {
+      "id": "what-it-means-for-households",
+      "h2": "What does this mean for households?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Rooftop solar panels reduce the amount of electricity you buy from the grid and make you less exposed to tariff changes. If you want power even when the grid goes down, you need a system with a battery."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tariffs for 2026: households using up to 700 kWh a month pay 8.5 ALL/kWh; above that threshold, 9.5 ALL/kWh for the whole month’s consumption. ERE approves the tariffs by decision [6].",
+            "Every kWh you produce and use straight away is a kWh you do not buy from the grid. For households just over the 700 kWh monthly threshold, their own production can help them stay under it, but we have not verified how the OSSH applies the threshold to self-producers.",
+            "Surplus: Instruction 3/2019 (point 17) passed the monthly surplus to the supplier without payment until a price methodology was approved [7]. According to pv magazine, rules issued in May 2026 set the procedure for compensation through net billing, but we have not yet found a published price in ALL/kWh for the electricity you feed into the grid; we have not read these rules ourselves [8].",
+            "Grid connection: you need a bidirectional meter and a production meter, at the customer’s expense, and the OSSH replies within 30 working days [7]. Whether the May 2026 rules have changed this procedure we have not verified: ask the OSSH."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On power cuts: as a rule, a grid-connected (on-grid) inverter switches off when the grid goes down, for the safety of people working on the line. For the house to have power during an outage, you need a hybrid inverter with a battery and a backup function. Check this in the inverter’s technical specifications."
+        },
+        {
+          "type": "note",
+          "kind": "warning",
+          "text": "We have no official data on the number or duration of power cuts by area, so we give no figures. If outages are frequent where you live, that is a reason to consider a system with a battery."
+        },
+        {
+          "type": "note",
+          "kind": "assumption",
+          "text": "ERE’s notice of 8 January 2025 gave the prices of 8.5 and 9.5 ALL/kWh “without VAT”; the 2026 table repeats them without saying so, so we assume the same basis (with 20% VAT: 10.2 and 11.4 ALL/kWh, our calculation). Check it on an OSHEE bill. It is also unclear whether in practice the balance is settled monthly or yearly: Instruction 3/2019 speaks of a monthly balance, while Law 24/2023 speaks of a yearly one [4][7]."
+        }
+      ]
+    },
+    {
+      "id": "how-to-work-it-out",
+      "h2": "How do you work out whether it pays for you?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start from your annual consumption and the town you live in, then compare several offers. Do not count on income from the surplus until a price for self-producers is published."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Estimate production and savings with the [solar calculator](/en/solar-calculator).",
+            "If you are not sure what system you need, fill in the [questionnaire](/en/which-system).",
+            "Look at the [solar packages](/en/solar-packages) with panels, an inverter and, if needed, a battery.",
+            "For an exact price for your roof, [request a quote](/en/request-a-quote) from BeeD Energy or see the list of [installers](/en/installers)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What percentage of Albania’s electricity comes from hydropower?",
+      "a": "According to INSTAT, 86.8% of the electricity produced in Albania in 2025 came from hydropower plants and 13.2% from other renewable sources, mostly solar. In 2024 the share of hydropower was 93.5%."
+    },
+    {
+      "q": "Why does Albania import electricity?",
+      "a": "Because production depends on rainfall. In dry years the hydropower plants produce less and the country buys electricity abroad; in 2025, a dry year, net imports reached 877 GWh."
+    },
+    {
+      "q": "How many solar plants does Albania have?",
+      "a": "According to ERE, at the end of 2025 about 53 photovoltaic plants were in operation, with 631 MW in total. The largest was Karavasta Solar in Fier, with 140 MW. On top of these there were 3,551 self-producers generating electricity for their own needs."
+    },
+    {
+      "q": "Do my solar panels give me power when the grid goes down?",
+      "a": "With a simple grid-connected inverter, usually not, because it switches off when the grid goes down. To have power during outages you need a hybrid inverter with a battery and a backup function."
+    },
+    {
+      "q": "What is Albania’s renewable energy target for 2030?",
+      "a": "Law 24/2023 aims for renewable sources to cover 54.4% of gross final energy consumption in 2030. In 2023 that share was 46.6%, according to the European Environment Agency."
+    }
+  ],
+  "sources": [
+    {
+      "label": "INSTAT, balance of electric power 2025",
+      "url": "https://www.instat.gov.al/media/mngpviyc/balance-of-electric-power-2025.pdf"
+    },
+    {
+      "label": "ERE, Annual Report 2025",
+      "url": "https://www.ere.gov.al/images/files/2026/09/11/Annual_Report_2025.pdf"
+    },
+    {
+      "label": "INSTAT, balance of electric power, Q2 2026",
+      "url": "https://www.instat.gov.al/media/of2fq1vf/balance-of-electric-power-q2_2026.pdf"
+    },
+    {
+      "label": "Law no. 24/2023 on renewable sources (ERE’s translation)",
+      "url": "https://www.ere.gov.al/media/files/2024/01/31/Law_no._24_2023_On_the_promotion_of_the_use_of_energy_from_renewable_sources.pdf"
+    },
+    {
+      "label": "European Environment Agency, Albania: renewable energy sources (2025)",
+      "url": "https://www.eea.europa.eu/en/europe-environment-2025/countries/albania/renewable-energy-sources"
+    },
+    {
+      "label": "ERE, tariffs and prices for 2026",
+      "url": "https://ere.gov.al/media/files/2025/12/24/Tarifat_dhe_%C3%87mimet_e_energjis%C3%AB_Elektrike_dhe_Gazit_natyror_p%C3%ABr_VITIN_2026.pdf"
+    },
+    {
+      "label": "Instruction no. 3 of 20.6.2019 on solar self-producers",
+      "url": "https://ere.gov.al/doc/Udhezim_3_20.06.2019%20(2).pdf"
+    },
+    {
+      "label": "pv magazine, Albania’s solar market (27.08.2026)",
+      "url": "https://www.pv-magazine.com/2026/08/27/albanias-solar-market-shifts-toward-storage-market-integration/"
+    }
+  ],
+  "related": [
+    { "label": "Solar calculator", "href": "/en/solar-calculator" },
+    { "label": "Renewable energy guide", "href": "/en/renewable-energy" },
+    { "label": "Which system do I need?", "href": "/en/which-system" },
+    { "label": "Solar energy in Fier", "href": "/en/solar-energy/fier" }
+  ],
+  "shopCategories": ["solar-panels", "inverters", "batteries"]
+}
