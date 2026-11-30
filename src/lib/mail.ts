@@ -8,6 +8,7 @@
 // Sending never throws and never holds up the page: send() logs, notify() fires and forgets.
 import nodemailer, { type Transporter } from 'nodemailer';
 import { get, run } from './db';
+import { recordAlert } from './ops';
 import { contactSettings } from './pages-db';
 
 export type Mail = { to: string; subject: string; text: string; html: string; kind: string; ref?: string; replyTo?: string };
@@ -88,6 +89,7 @@ export async function send(m: Mail): Promise<'sent' | 'failed' | 'skipped'> {
     const msg = e instanceof Error ? e.message : String(e);
     console.error(`[mail] ${m.kind} to ${to} failed: ${msg}`);
     await log(m.kind, to, subject, m.ref, 'failed', msg.slice(0, 500));
+    await recordAlert('mail', `${m.kind}: ${msg}`); // the overview shows it; the address stays in the e-mail log
     return 'failed';
   }
 }

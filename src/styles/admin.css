@@ -463,6 +463,8 @@ html:has(.adm-savebar) { scroll-padding-bottom: 6.5rem; }
 .todo__title { font-weight: 650; }
 .todo__what { font-size: 0.875rem; color: var(--text-2); }
 .todo__go { white-space: nowrap; min-height: 44px; }
+.todo__n--bad { background: var(--bad); color: #fff; }
+.todo__detail { font: 400 0.8125rem/1.4 var(--font-mono); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .todo__item { grid-template-columns: 2.5rem minmax(0, 1fr); }
   .todo__n { width: 2.5rem; height: 2.5rem; font-size: 1rem; }

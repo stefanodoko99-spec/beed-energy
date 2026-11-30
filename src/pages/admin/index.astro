@@ -2,12 +2,15 @@
 // The overview (2026-11-29, "make the admin more accessible and more easy to understand"): first a plain to-do list,
 // each task with a count, what to do and one button, only when something waits; then quick actions; then the key
 // figures; then low stock, sales per day, orders by status, sales by category, best sellers and catalogue photos.
-// Sellers see only their own lines everywhere.
+// Sellers see only their own lines everywhere. Administrators also see system alerts at the top (a failed e-mail, sweep or
+// backup, lib/ops.ts) and the latest backup with its download button at the bottom (2026-11-30 audit).
 import Admin from '../../layouts/Admin.astro';
 import ColumnChart from './_parts/ColumnChart.astro';
 import BarList from './_parts/BarList.astro';
 import { adminCtx, navCounts } from '../../lib/admin-panel';
-import { get } from '../../lib/db';
+import { audit, get } from '../../lib/db';
+import { csrfOk } from '../../lib/auth';
+import { latest, markAlertsSeen, openAlerts, type AlertKind } from '../../lib/ops';
 import { dashboard, isAdmin } from '../../lib/admin';
 import { date } from '../../lib/i18n';
 import { groupDigits, lek } from '../../lib/money';
@@ -16,6 +19,60 @@ const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
 const { lang, t, user, url, flash } = c;
 const admin = isAdmin(user);
+const sq = lang === 'sq';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  if (admin && csrfOk(user, f) && f.get('op') === 'alerts-seen') {
+    await markAlertsSeen(user.id);
+    await audit(user.id, 'alerts.seen');
+    return Astro.redirect('/admin?ok=alertsSeen', 303);
+  }
+  return Astro.redirect('/admin', 303);
+}
+const alerts = admin ? await openAlerts() : [];
+const backup = admin ? await latest() : null;
+const S = sq
+  ? {
+      alertsH: 'Probleme në sistem',
+      alertsHint: 'Gjëra që dështuan pa i parë njeri. Pasi t’i keni kontrolluar, shënojini si të lexuara.',
+      seen: 'Shëno si të lexuara',
+      seenDone: 'Njoftimet u shënuan si të lexuara.',
+      last: 'Hera e fundit',
+      kinds: {
+        mail: (n: number) => [n === 1 ? 'Një email nuk u dërgua' : `${n} emaile nuk u dërguan`, 'Serveri i postës nuk i pranoi. Gabimi dhe adresa janë te faqja e emaileve.', 'Hap emailet', '/admin/emails'],
+        sweep: (n: number) => [n === 1 ? 'Kontrolli i porosive të papaguara dështoi' : `Kontrolli i porosive të papaguara dështoi ${n} herë`, 'Porositë me kartë që nuk u paguan nuk u anuluan vetë, ndaj stoku i tyre mund të mbetet i zënë.', 'Hap porositë e reja', '/admin/orders?status=new'],
+        backup: (n: number) => [n === 1 ? 'Kopja rezervë e ditës nuk u bë' : `Kopja rezervë e ditës nuk u bë ${n} herë`, 'Faqja do ta provojë sërish pas një ore. Nëse vazhdon, kontrolloni hapësirën e lirë në disk te Hostinger.', '', ''],
+      } as Record<AlertKind, (n: number) => string[]>,
+      backupH: 'Kopja rezervë',
+      backupLede: 'Faqja bën vetë një kopje çdo ditë (bazën e të dhënave dhe fotot) dhe mban 14 më të fundit.',
+      backupLast: (when: string, size: string) => `Kopja e fundit: ${when}, ${size} MB.`,
+      backupNone: 'Ende nuk ka asnjë kopje. E para bëhet vetë brenda një ore.',
+      backupGo: 'Shkarko kopjen e fundit',
+      backupKeep: 'Ruani një kopje edhe jashtë serverit, për shembull në kompjuterin tuaj, të paktën një herë në javë.',
+    }
+  : {
+      alertsH: 'System problems',
+      alertsHint: 'Things that failed while nobody was watching. Once you have checked them, mark them as read.',
+      seen: 'Mark as read',
+      seenDone: 'The alerts were marked as read.',
+      last: 'Last time',
+      kinds: {
+        mail: (n: number) => [n === 1 ? 'An e-mail was not sent' : `${n} e-mails were not sent`, 'The mail server refused them. The error and the address are on the e-mails page.', 'Open e-mails', '/admin/emails'],
+        sweep: (n: number) => [n === 1 ? 'The unpaid-orders check failed' : `The unpaid-orders check failed ${n} times`, 'Card orders nobody paid were not cancelled automatically, so their stock may still be held.', 'Open new orders', '/admin/orders?status=new'],
+        backup: (n: number) => [n === 1 ? 'The daily backup was not made' : `The daily backup was not made ${n} times`, 'The site tries again in an hour. If it keeps failing, check the free disk space at Hostinger.', '', ''],
+      } as Record<AlertKind, (n: number) => string[]>,
+      backupH: 'Backup',
+      backupLede: 'The site makes a copy every day by itself (the database and the photos) and keeps the latest 14.',
+      backupLast: (when: string, size: string) => `Latest copy: ${when}, ${size} MB.`,
+      backupNone: 'There is no copy yet. The first one is made automatically within an hour.',
+      backupGo: 'Download the latest backup',
+      backupKeep: 'Keep a copy off the server too, for example on your computer, at least once a week.',
+    };
+const pageFlash = url.searchParams.get('ok') === 'alertsSeen' ? S.seenDone : flash;
+const mb = (n: number) => {
+  const v = (n / 1048576).toFixed(1);
+  return sq ? v.replace('.', ',') : v;
+};
 const d = await dashboard(user);
 const nc = await navCounts(user);
 const lowStockN = (await get<{ n: number }>(`SELECT COUNT(*) AS n FROM offers WHERE active = 1 AND stock_qty <= 3 ${admin ? '' : 'AND seller_id = ?'}`, ...(admin ? [] : [user.seller_id])))!.n;
@@ -100,7 +157,35 @@ const quick = [
   { label: t.dash.actions.shop, href: lang === 'sq' ? '/' : '/en' },
 ];
 ---
-<Admin lang={lang} t={t} user={user} url={url} title={t.dash.title} section="dashboard" flash={flash} >
+<Admin lang={lang} t={t} user={user} url={url} title={t.dash.title} section="dashboard" flash={pageFlash} >
+  {alerts.length > 0 && (
+    <section class="adm-sec todo" aria-labelledby="h-alerts">
+      <h2 class="adm-h2" id="h-alerts">{S.alertsH}</h2>
+      <p class="small muted todo__hint">{S.alertsHint}</p>
+      <ul class="todo__list" role="list">
+        {alerts.map((a) => {
+          const [title, what, cta, href] = (S.kinds[a.kind] ?? S.kinds.mail)(a.count);
+          return (
+            <li class="todo__item">
+              <span class="todo__n todo__n--bad" aria-hidden="true">{a.count}</span>
+              <span class="todo__body">
+                <span class="todo__title">{title}</span>
+                <span class="todo__what">{what}</span>
+                <span class="todo__what">{S.last}: {date(a.last_at, lang, true)}{a.detail && <> · <code class="todo__detail">{a.detail}</code></>}</span>
+              </span>
+              {cta && <a class="btn btn--s todo__go" href={href}>{cta}<span class="visually-hidden">: {title}</span> <span aria-hidden="true">→</span></a>}
+            </li>
+          );
+        })}
+      </ul>
+      <form method="post" style="margin-top: 0.75rem">
+        <input type="hidden" name="_csrf" value={user.csrf} />
+        <input type="hidden" name="op" value="alerts-seen" />
+        <button class="btn btn--s btn--ghost" type="submit">{S.seen}</button>
+      </form>
+    </section>
+  )}
+
   <section class="adm-sec todo" aria-labelledby="h-todo">
     <h2 class="adm-h2" id="h-todo">{t.dash.todo}</h2>
     {tasks.length === 0 ? (
@@ -220,4 +305,20 @@ const quick = [
       </section>
     )}
   </div>
+
+  {admin && (
+    <section class="adm-sec" aria-labelledby="h-backup">
+      <h2 class="adm-h2" id="h-backup">{S.backupH}</h2>
+      <div class="box stack-m" style="max-width: 40rem">
+        <p>{S.backupLede}</p>
+        {backup ? (
+          <>
+            <p><strong>{S.backupLast(date(new Date(backup.mtimeMs).toISOString(), lang, true), mb(backup.size))}</strong></p>
+            <p><a class="btn btn--s" href="/api/admin/backup" download>{S.backupGo}</a></p>
+            <p class="small muted">{S.backupKeep}</p>
+          </>
+        ) : <p class="adm-empty">{S.backupNone}</p>}
+      </div>
+    </section>
+  )}
 </Admin>

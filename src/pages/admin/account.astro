@@ -1,27 +1,29 @@
 ---
 // Change your own password (2026-11-29). The current password is asked first; the new one needs at least 12 characters
-// and is typed twice. Sessions stay signed in. Audit-logged without the password.
+// and is typed twice. This browser stays signed in; every other session of the account is ended (2026-11-30 audit), so a
+// stolen session dies with the old password. Audit-logged without the password.
 import Admin from '../../layouts/Admin.astro';
 import Field from './_parts/Field.astro';
 import { adminCtx, withQuery } from '../../lib/admin-panel';
-import { csrfOk, hashPassword, verifyPassword } from '../../lib/auth';
+import { csrfOk, endOtherSessions, hashPassword, verifyPassword } from '../../lib/auth';
 import { audit, get, run } from '../../lib/db';
-import { clientKey, rateLimited } from '../../lib/forms';
+import { clientKey } from '../../lib/forms';
+import { persistentLimited } from '../../lib/ops';
 
 const c = adminCtx(Astro);
 if ('redirect' in c) return Astro.redirect(c.redirect, 303);
 const { lang, t, user, url, flash } = c;
 const sq = lang === 'sq';
 const W = sq
-  ? { title: 'Fjalëkalimi', lede: 'Ndryshoni fjalëkalimin me të cilin hyni në panel. Përdorni të paktën 12 shenja; një fjali e shkurtër që e mbani mend është më e sigurt se një fjalë e shkurtër me simbole.', current: 'Fjalëkalimi i tanishëm', next: 'Fjalëkalimi i ri', again: 'Përsëritni fjalëkalimin e ri', hint: 'Të paktën 12 shenja.', save: 'Ndrysho fjalëkalimin', req: '(duhet plotësuar)', wrong: 'Fjalëkalimi i tanishëm nuk është i saktë.', short: 'Fjalëkalimi i ri duhet të ketë të paktën 12 shenja.', mismatch: 'Dy fjalëkalimet e reja nuk përputhen.', same: 'Fjalëkalimi i ri duhet të jetë i ndryshëm nga i tanishmi.', slow: 'Shumë përpjekje. Provoni përsëri pas pak minutash.', csrf: 'Formulari skadoi. Rifreskoni faqen dhe provoni përsëri.', done: 'Fjalëkalimi u ndryshua.', who: 'Llogaria' }
-  : { title: 'Password', lede: 'Change the password you sign in to the panel with. Use at least 12 characters; a short sentence you remember is safer than a short word with symbols.', current: 'Current password', next: 'New password', again: 'Repeat the new password', hint: 'At least 12 characters.', save: 'Change password', req: '(required)', wrong: 'The current password is not correct.', short: 'The new password needs at least 12 characters.', mismatch: 'The two new passwords do not match.', same: 'The new password must differ from the current one.', slow: 'Too many attempts. Try again in a few minutes.', csrf: 'The form expired. Reload the page and try again.', done: 'Password changed.', who: 'Account' };
+  ? { title: 'Fjalëkalimi', lede: 'Ndryshoni fjalëkalimin me të cilin hyni në panel. Përdorni të paktën 12 shenja; një fjali e shkurtër që e mbani mend është më e sigurt se një fjalë e shkurtër me simbole. Pas ndryshimit, çdo pajisje tjetër del nga paneli.', current: 'Fjalëkalimi i tanishëm', next: 'Fjalëkalimi i ri', again: 'Përsëritni fjalëkalimin e ri', hint: 'Të paktën 12 shenja.', save: 'Ndrysho fjalëkalimin', req: '(duhet plotësuar)', wrong: 'Fjalëkalimi i tanishëm nuk është i saktë.', short: 'Fjalëkalimi i ri duhet të ketë të paktën 12 shenja.', mismatch: 'Dy fjalëkalimet e reja nuk përputhen.', same: 'Fjalëkalimi i ri duhet të jetë i ndryshëm nga i tanishmi.', slow: 'Shumë përpjekje. Provoni përsëri pas pak minutash.', csrf: 'Formulari skadoi. Rifreskoni faqen dhe provoni përsëri.', done: 'Fjalëkalimi u ndryshua. Pajisjet e tjera ku ishit të kyçur u nxorën nga paneli.', who: 'Llogaria' }
+  : { title: 'Password', lede: 'Change the password you sign in to the panel with. Use at least 12 characters; a short sentence you remember is safer than a short word with symbols. After the change, every other device is signed out.', current: 'Current password', next: 'New password', again: 'Repeat the new password', hint: 'At least 12 characters.', save: 'Change password', req: '(required)', wrong: 'The current password is not correct.', short: 'The new password needs at least 12 characters.', mismatch: 'The two new passwords do not match.', same: 'The new password must differ from the current one.', slow: 'Too many attempts. Try again in a few minutes.', csrf: 'The form expired. Reload the page and try again.', done: 'Password changed. Any other device you were signed in on has been signed out.', who: 'Account' };
 
 const errors: Record<string, string> = {};
 let formError = '';
 if (Astro.request.method === 'POST') {
   const f = await Astro.request.formData();
   if (!csrfOk(user, f)) formError = W.csrf;
-  else if (rateLimited(`admin-pw:${user.id}:${clientKey(Astro.request, Astro.clientAddress)}`, 8)) formError = W.slow;
+  else if (await persistentLimited(`admin-pw:${user.id}:${clientKey(Astro.request, Astro.clientAddress)}`, 8)) formError = W.slow;
   else {
     const current = String(f.get('current') ?? '');
     const next = String(f.get('next') ?? '');
@@ -33,6 +35,7 @@ if (Astro.request.method === 'POST') {
     else if (next === current) errors.next = W.same;
     if (!Object.keys(errors).length) {
       await run('UPDATE users SET password_hash = ? WHERE id = ?', hashPassword(next), user.id);
+      await endOtherSessions(user.id, Astro.cookies);
       await audit(user.id, 'auth.password', 'user', user.id);
       return Astro.redirect(withQuery('/admin/account', { ok: 'passwordChanged' }), 303);
     }

@@ -4,7 +4,8 @@
 // finds its own group reads only that group, so each one repeats the same Disallow lines.
 import type { APIRoute } from 'astro';
 
-const PRIVATE = ['/admin', '/admin-main', '/api', '/dev', '/arka', '/en/checkout', '/porosia/', '/en/order/', '/oferta/', '/en/quote/'];
+// /admin-main (the sign-in) is not named: Disallow: /admin already covers it as a prefix, and the page sends noindex.
+const PRIVATE = ['/admin', '/api', '/dev', '/arka', '/en/checkout', '/porosia/', '/en/order/', '/oferta/', '/en/quote/'];
 const AI_BOTS = [
   'Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
   'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'meta-externalagent', 'MistralAI-User', 'CCBot',

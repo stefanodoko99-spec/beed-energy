@@ -32,7 +32,27 @@ Useful flags: `npm run seed -- --force` overwrites settings, categories and prod
 ## Hosting: Hostinger (since 2026-11-28)
 The site is a Hostinger Web App deployed from this repository's `main`: every push builds and goes live. Settings in hPanel: application type Astro, Node.js 24, build script `build`, output directory `dist`, entry file `server/entry.mjs`. Environment variables there: `PUBLIC_ORIGIN=https://beedenergy.com` (canonical tags, sitemap, payment return URLs) and `TRUST_PROXY=1` (Hostinger's HTTPS proxy speaks for the visitor's address).
 
-Hostinger replaces the app's folder on every deploy, so the database and the photos live outside it, in the hosting account's home folder: `BEED_DATA_DIR=/home/u203491630/beed-site/beed-energy-data` (`beed.db`, `media/`), set in hPanel › Environment variables, because Hostinger's Node launcher does not run with the account's home as `~`. Back that folder up from the File Manager; it is the whole shop. The domain is registered at Hostinger and uses Hostinger's nameservers.
+Hostinger replaces the app's folder on every deploy, so the database and the photos live outside it, in the hosting account's home folder: `BEED_DATA_DIR=/home/u203491630/beed-site/beed-energy-data` (`beed.db`, `media/`), set in hPanel › Environment variables, because Hostinger's Node launcher does not run with the account's home as `~`. That folder is the whole shop; see Backups below. The domain is registered at Hostinger and uses Hostinger's nameservers.
+
+### Backups
+The site backs itself up once a day: the first request after 24 hours starts it in the background (`src/lib/ops.ts`), and it never holds up a visitor. Each backup is one file, `<data folder>/backups/beed-YYYYMMDD-HHMMSS.tar.gz` (time in UTC), holding a consistent snapshot of `beed.db` (made with `VACUUM INTO`, so orders still in the WAL file are included) and every photo under `media/`. The newest 14 are kept. The folder is outside the app and outside `public/`, and nothing serves it except the overview's **Shkarko kopjen e fundit** button (`/api/admin/backup`, signed-in administrators only). `BEED_AUTO_BACKUP=0` turns the daily backup off; in development it runs only with `BEED_AUTO_BACKUP=1`.
+
+By hand, or as a Hostinger cron job (hPanel › Advanced › Cron Jobs):
+```bash
+BEED_DATA_DIR=/home/u203491630/beed-site/beed-energy-data node scripts/backup.mjs   # --keep 14
+```
+Hostinger's own account backups live on the same server, so download the latest backup from the overview at least once a week and keep it somewhere else.
+
+To restore:
+1. Stop the app in hPanel (so nothing writes to the database while you swap it).
+2. Unpack the backup somewhere new: `mkdir restore && tar -xzf beed-YYYYMMDD-HHMMSS.tar.gz -C restore` (it holds `beed.db` and `media/`).
+3. In the data folder, move the current `beed.db`, `beed.db-wal`, `beed.db-shm` and `media/` aside (do not delete them until the restore is checked), then copy `restore/beed.db` and `restore/media/` in their place. Leave out the old `-wal` and `-shm` files: they belong to the database you replaced.
+4. Start the app, open `/api/health` (should answer `{"ok":true}`) and check the latest orders and a few product photos in the admin.
+
+Test a restore once on your own computer: unpack into a folder and run `BEED_DATA_DIR=<that folder> npm run dev`.
+
+### Monitoring
+`GET /api/health` answers 200 `{"ok":true}` when the database responds and the data folder accepts a write, and 503 otherwise. Point a free uptime monitor (UptimeRobot, Better Stack) at it and at the home page. A failed e-mail, a failed unpaid-orders sweep or a failed daily backup is recorded as an alert and shown at the top of the admin overview until an administrator marks it as read.
 
 Card payments stay off until the POK keys are set as environment variables (`POK_KEY_ID`, `POK_KEY_SECRET`, `POK_MERCHANT_ID`; `POK_ENV=staging` for POK's test API).
 
