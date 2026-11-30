@@ -201,7 +201,7 @@ export function tplOrderUpdate(lang: Lang, o: OrderMail, ev: OrderEvent, note: s
   const T: Record<OrderEvent, { title: string; lead: string; at?: number; stopped?: boolean }> = sq
     ? {
         confirmed: { title: 'Porosia u konfirmua', lead: pickup ? 'E konfirmuam porosinë tuaj. Do t’ju shkruajmë kur të jetë gati për t’u tërhequr.' : 'E konfirmuam porosinë tuaj dhe po e përgatisim. Do t’ju shkruajmë kur të dërgohet.', at: 1 },
-        shipped: { title: pickup ? 'Porosia është gati për t’u tërhequr' : 'Porosia u dërgua', lead: pickup ? 'Porosia juaj është gati për t’u tërhequr te shitësi. Adresën dhe orarin e magazinës jua konfirmojmë në telefon.' : 'Porosia juaj u dërgua dhe është në rrugë. Zakonisht korrieri ju telefonon para dorëzimit.', at: 2 },
+        shipped: { title: pickup ? 'Porosia është gati për t’u tërhequr' : 'Porosia u dërgua', lead: pickup ? 'Porosia juaj është gati për t’u tërhequr në magazinë. Adresën dhe orarin e magazinës jua konfirmojmë në telefon.' : 'Porosia juaj u dërgua dhe është në rrugë. Zakonisht korrieri ju telefonon para dorëzimit.', at: 2 },
         delivered: { title: pickup ? 'Porosia u tërhoq' : 'Porosia u dorëzua', lead: 'Faleminderit që zgjodhët BeeD Energy. Si ju duken produktet? Një vlerësim i shkurtër në faqen e porosisë ndihmon klientët e tjerë.', at: 3 },
         cancelled: { title: 'Porosia u anulua', lead: 'Porosia juaj u anulua. Nëse e keni paguar tashmë, do t’ju kontaktojmë për kthimin e pagesës.', at: 0, stopped: true },
         timeout: { title: 'Porosia u anulua', lead: 'Pagesa me kartë nuk u krye në kohë, prandaj porosia u anulua automatikisht. Nëse ju është tërhequr ndonjë shumë, do t’jua kthejmë. Mund të bëni një porosi të re kur të doni.', at: 0, stopped: true },
@@ -297,7 +297,7 @@ export function tplShopOrder(o: OrderMail): Promise<Built> {
     heading: `Porosi e re ${o.code}`,
     lead: `${o.name} bëri një porosi prej ${lekLong(o.total_all, 'sq')}. Kontrollojeni dhe konfirmojeni në panel.`,
     items: lines(o, 'sq'),
-    rows: [['Telefoni', o.phone ?? '—'], ['Email', o.email ?? '—'], ['Dërgesa', o.delivery_method === 'pickup' ? 'Tërheqje te shitësi' : [o.city, o.address].filter(Boolean).join(', ')], ['Pagesa', PAY.sq[o.payment_method] ?? o.payment_method], ['Gjithsej', lekLong(o.total_all, 'sq')]],
+    rows: [['Telefoni', o.phone ?? '—'], ['Email', o.email ?? '—'], ['Dërgesa', o.delivery_method === 'pickup' ? 'Tërheqje në magazinë' : [o.city, o.address].filter(Boolean).join(', ')], ['Pagesa', PAY.sq[o.payment_method] ?? o.payment_method], ['Gjithsej', lekLong(o.total_all, 'sq')]],
     quote: o.notes ?? undefined,
     button: { label: 'Hapeni në panel', href: `${origin()}/admin/orders/${o.id}` },
   });
