@@ -15,6 +15,7 @@ import { energyLines } from '../lib/energy-line';
 import { ts } from '../i18n/shop';
 import { tc } from '../i18n/common';
 import { tr } from '../i18n/renewables';
+import { tb } from '../i18n/brands';
 import '../styles/shop.css';
 
 interface Props { lang: Lang; }
@@ -63,6 +64,7 @@ const jsonld = [
           <button class="btn" type="submit">{t.search.submit}</button>
         </form>
       </div>
+      <p class="shop-head__brands"><a class="link-arrow" href={href(lang, 'brands')}><span>{tb(lang).shopLink}</span><span class="arrow" aria-hidden="true">→</span></a></p>
     </header>
 
     <div class="wrap">

@@ -1,0 +1,7 @@
+---
+import Brand from '../../../views/Brand.astro';
+import { brandBySlug } from '../../../lib/brands';
+const brand = await brandBySlug(Astro.params.slug ?? '');
+if (!brand) return Astro.rewrite('/404');
+---
+<Brand lang="en" brand={brand} />

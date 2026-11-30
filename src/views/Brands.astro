@@ -1,0 +1,148 @@
+---
+// The brand index: /markat, /en/brands (added 2026-11-30 for more indexable pages and internal links). Every brand with
+// at least one published product (lib/brands.ts brandIndex), A to Z with its product count and shelves, then the same
+// brands listed under each shelf, so every brand page and every shelf is one click away.
+import Site from '../layouts/Site.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import { categories } from '../lib/catalog';
+import { brandIndex } from '../lib/brands';
+import { href, other, type Lang } from '../lib/i18n';
+import { fitDesc, fitTitle } from '../lib/shop-data';
+import { categoryHref, categoryName } from '../lib/energy-nav';
+import { ts } from '../i18n/shop';
+import { shelfWord, tb } from '../i18n/brands';
+import '../styles/shop.css';
+import '../styles/brands.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tb(lang);
+const I = t.index;
+const s = ts(lang);
+const site = Astro.site?.origin ?? Astro.url.origin;
+
+const brands = await brandIndex();
+const allCats = await categories();
+const total = brands.reduce((n, b) => n + b.count, 0);
+const cats = allCats
+  .map((c) => ({ c, brands: brands.filter((b) => b.byCategory.has(c.id)) }))
+  .filter((x) => x.brands.length > 0);
+
+// A to Z: the first letter of the name, without accents
+const letterOf = (name: string) => {
+  const ch = name.normalize('NFD').replace(/[̀-ͯ]/g, '').charAt(0).toUpperCase();
+  return /[A-Z]/.test(ch) ? ch : '#';
+};
+const groups: { letter: string; brands: typeof brands }[] = [];
+for (const b of brands) {
+  const l = letterOf(b.name);
+  const g = groups.at(-1);
+  if (g && g.letter === l) g.brands.push(b);
+  else groups.push({ letter: l, brands: [b] });
+}
+const catName = new Map(allCats.map((c) => [c.id, categoryName(lang, c)]));
+const catOrder = new Map(allCats.map((c, i) => [c.id, i]));
+
+const title = fitTitle([I.title, I.h1]);
+const description = fitDesc(I.description(brands.length, total));
+const path = href(lang, 'brands');
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    inLanguage: lang,
+    url: site + path,
+    publisher: { '@id': `${site}/#org` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: s.home, item: site + href(lang, 'home') },
+      { '@type': 'ListItem', position: 2, name: s.shop, item: site + href(lang, 'shop') },
+      { '@type': 'ListItem', position: 3, name: t.crumb, item: site + path },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: I.azTitle,
+    numberOfItems: brands.length,
+    itemListElement: brands.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: site + href(lang, 'brand', { slug: b.slug }), name: b.name })),
+  },
+];
+---
+<Site lang={lang} title={title} description={description} alternate={href(other(lang), 'brands')} current="shop" jsonld={jsonld}>
+  <div class="shop brands-page">
+    <header class="wrap sheet-head shop-head">
+      <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'} class="crumbs">
+        <ol>
+          <li><a href={href(lang, 'home')}>{s.home}</a></li>
+          <li><a href={href(lang, 'shop')}>{s.shop}</a></li>
+          <li aria-current="page">{t.crumb}</li>
+        </ol>
+      </nav>
+      <h1 class="title title--xl shop-head__title">{I.h1}</h1>
+      <TitleBlock class="shop-head__tb" items={[
+        { label: I.tbBrands, value: brands.length },
+        { label: I.tbProducts, value: total },
+        { label: I.tbCats, value: cats.length },
+      ]} />
+      <p class="lede shop-head__lede">{I.lede(brands.length, total)}</p>
+      {groups.length > 1 && (
+        <nav class="brand-letters" aria-label={I.letters}>
+          <ul role="list">
+            {groups.map((g) => <li><a href={`#l-${g.letter === '#' ? 'num' : g.letter}`}>{g.letter}</a></li>)}
+          </ul>
+        </nav>
+      )}
+    </header>
+
+    <section class="wrap brand-az" aria-labelledby="brand-az-h">
+      <h2 class="title brand-az__title" id="brand-az-h">{I.azTitle}</h2>
+      {groups.map((g) => (
+        <div class="brand-az__group" id={`l-${g.letter === '#' ? 'num' : g.letter}`}>
+          <p class="key brand-az__letter" aria-hidden="true">{g.letter}</p>
+          <ul class="brand-az__list" role="list">
+            {g.brands.map((b) => {
+              const shelves = [...b.byCategory.keys()].sort((x, y) => (catOrder.get(x) ?? 0) - (catOrder.get(y) ?? 0)).map((id) => catName.get(id)).filter(Boolean);
+              return (
+                <li>
+                  <a class="brand-row" href={href(lang, 'brand', { slug: b.slug })}>
+                    <span class="brand-row__name" translate="no">{b.name}</span>
+                    <span class="brand-row__count">{t.n(b.count)}</span>
+                    <span class="brand-row__cats">{shelves.join(' · ')}</span>
+                    <span class="brand-row__arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="wrap brand-bycat" aria-labelledby="brand-bycat-h">
+      <div class="catgroup__head">
+        <h2 class="title catgroup__title" id="brand-bycat-h">{I.byCatTitle}</h2>
+        <p class="muted catgroup__text">{I.byCatText}</p>
+      </div>
+      <div class="brand-bycat__grid">
+        {cats.map(({ c, brands: bs }) => (
+          <section class="brand-bycat__shelf" aria-labelledby={`bc-${c.slug_en}`}>
+            <h3 class="brand-bycat__name" id={`bc-${c.slug_en}`}><a href={categoryHref(lang, c)}>{categoryName(lang, c)}</a></h3>
+            <ul class="brand-chips" role="list">
+              {bs.map((b) => (
+                <li><a class="brand-chip" href={href(lang, 'brand', { slug: b.slug })}><span translate="no">{b.name}</span> <span class="brand-chip__n">{b.byCategory.get(c.id)}</span></a></li>
+              ))}
+            </ul>
+            <a class="link-arrow brand-bycat__all" href={categoryHref(lang, c)}><span>{I.allIn(lang === 'sq' ? categoryName(lang, c) : shelfWord(lang, c))}</span><span class="arrow" aria-hidden="true">→</span></a>
+          </section>
+        ))}
+      </div>
+    </section>
+  </div>
+</Site>

@@ -1,0 +1,156 @@
+---
+// One brand: /markat/:slug, /en/brands/:slug (added 2026-11-30 for more indexable pages and internal links). The
+// brand's published products as the shop's own cards (real prices from the offers, "Kërko ofertë" without one), the
+// shelves it is on, a short "about" only when checked on the maker's own site (i18n/brands.ts BRAND_FACTS, with the
+// source shown), matching blog articles and the other brands on the same shelves. A brand with no priced product is
+// noindex, like a shelf with no priced offer (lib/brands.ts brandIndexable).
+import Site from '../layouts/Site.astro';
+import ProductCard from '../components/ProductCard.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { attributes, categories, type Attr } from '../lib/catalog';
+import { brandIndex, brandIndexable, brandProducts, type BrandEntry } from '../lib/brands';
+import { readCompare } from '../lib/basket';
+import { date, href, other, type Lang } from '../lib/i18n';
+import { fitDesc, fitTitle, price } from '../lib/shop-data';
+import { energyLines } from '../lib/energy-line';
+import { categoryHref, categoryName } from '../lib/energy-nav';
+import { ts } from '../i18n/shop';
+import { BRAND_FACTS, BRAND_FACTS_CHECKED, andList, shelfWord, tb } from '../i18n/brands';
+import '../styles/shop.css';
+import '../styles/brands.css';
+
+interface Props { lang: Lang; brand: BrandEntry }
+const { lang, brand } = Astro.props;
+const t = tb(lang);
+const B = t.brand;
+const s = ts(lang);
+const site = Astro.site?.origin ?? Astro.url.origin;
+const path = href(lang, 'brand', { slug: brand.slug });
+
+const cards = await brandProducts(brand);
+const allCats = await categories();
+// the shelves in the shop's own order, with this brand's product count on each
+const cats = allCats.filter((c) => brand.byCategory.has(c.id)).map((c) => ({ c, n: brand.byCategory.get(c.id) ?? 0 }));
+const catById = new Map(allCats.map((c) => [c.id, c]));
+// the shelves the brand has most products on first, for the title and subtitle
+const shelves = [...cats].sort((a, b) => b.n - a.n).map((x) => shelfWord(lang, x.c));
+const attrsByCat = new Map<number, Attr[]>();
+for (const p of cards) if (!attrsByCat.has(p.category_id)) attrsByCat.set(p.category_id, await attributes(p.category_id));
+const energy = await energyLines(cards, (id) => catById.get(id)?.slug_en, { url: Astro.url, cookies: Astro.cookies, locals: Astro.locals }, lang);
+const compared = new Set(readCompare(Astro.cookies));
+const prices = cards.map((p) => p.min_price).filter((x): x is number => x !== null);
+const priceLo = prices.length ? Math.min(...prices) : null;
+const priced = brandIndexable(brand);
+const fact = BRAND_FACTS[brand.slug] ?? null;
+
+// Other brands on the same shelves: more links between brand pages, the ones sharing most shelves first.
+const others = (await brandIndex())
+  .filter((b) => b.slug !== brand.slug)
+  .map((b) => ({ b, shared: [...b.byCategory.keys()].filter((id) => brand.byCategory.has(id)).length }))
+  .filter((x) => x.shared > 0)
+  .sort((a, b) => b.shared - a.shared || b.b.count - a.b.count || a.b.name.localeCompare(b.b.name))
+  .slice(0, 12)
+  .map((x) => x.b);
+
+const title = fitTitle([B.title(brand.name, andList(lang, shelves.slice(0, 2))), B.title(brand.name, shelves[0] ?? ''), B.titleShort(brand.name), B.titleShorter(brand.name), brand.name]);
+const description = fitDesc(B.description(brand.name, cards.length, shelves.slice(0, 3).join(', '), priced));
+const subtitle = (priced ? B.subtitle : B.subtitleNoPrice)(cards.length, andList(lang, shelves));
+
+const jsonld: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: s.home, item: site + href(lang, 'home') },
+      { '@type': 'ListItem', position: 2, name: s.shop, item: site + href(lang, 'shop') },
+      { '@type': 'ListItem', position: 3, name: t.crumb, item: site + href(lang, 'brands') },
+      { '@type': 'ListItem', position: 4, name: brand.name, item: site + path },
+    ],
+  },
+];
+if (cards.length > 0) {
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: B.productsTitle(brand.name),
+    numberOfItems: cards.length,
+    itemListElement: cards.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + href(lang, 'product', { slug: p.slug }), name: lang === 'sq' ? p.name_sq : p.name_en })),
+  });
+}
+if (fact) {
+  jsonld.push({ '@context': 'https://schema.org', '@type': 'Brand', name: brand.name, url: site + path, sameAs: [fact.site] });
+}
+---
+<Site lang={lang} title={title} description={description} alternate={href(other(lang), 'brand', { slug: brand.slug })} current="shop" jsonld={jsonld} noindex={!priced}>
+  <div class="shop brand-page">
+    <header class="wrap sheet-head shop-head">
+      <nav aria-label={lang === 'sq' ? 'Gjurma' : 'Breadcrumb'} class="crumbs">
+        <ol>
+          <li><a href={href(lang, 'home')}>{s.home}</a></li>
+          <li><a href={href(lang, 'shop')}>{s.shop}</a></li>
+          <li><a href={href(lang, 'brands')}>{t.crumb}</a></li>
+          <li aria-current="page" translate="no">{brand.name}</li>
+        </ol>
+      </nav>
+      <h1 class="title title--xl shop-head__title" translate="no">{brand.name}</h1>
+      <TitleBlock class="shop-head__tb" items={[
+        { label: B.tbProducts, value: cards.length },
+        { label: B.tbCats, value: cats.length },
+        priceLo !== null && { label: B.tbFrom, value: price(priceLo, lang) },
+        fact && { label: B.tbSite, value: new URL(fact.site).host.replace(/^www\./, ''), href: fact.site, external: true, noTranslate: true },
+      ]} />
+      <p class="lede shop-head__lede">{subtitle}</p>
+    </header>
+
+    {fact && (
+      <section class="wrap brand-about" aria-labelledby="brand-about-h">
+        <h2 class="title brand-about__title" id="brand-about-h">{B.aboutTitle(brand.name)}</h2>
+        <p class="brand-about__text">{fact[lang]}</p>
+        <p class="small muted brand-about__src">
+          {B.source}: <a href={fact.source} rel="noopener external" target="_blank">{new URL(fact.source).host.replace(/^www\./, '')}</a> ({B.checked(date(`${BRAND_FACTS_CHECKED}T12:00:00Z`, lang))})
+        </p>
+      </section>
+    )}
+
+    <section class="wrap shop-section" aria-labelledby="brand-products-h">
+      <h2 class="title" id="brand-products-h">{B.productsTitle(brand.name)}</h2>
+      <ul class="results results--wide" role="list">
+        {cards.map((p) => {
+          const c = catById.get(p.category_id);
+          return (
+            <li><ProductCard p={p} lang={lang} category={c?.slug_en} unitLabel={c ? (lang === 'sq' ? c.unit_label_sq : c.unit_label_en) : null} attrs={attrsByCat.get(p.category_id) ?? []} compared={compared.has(p.id)} energy={energy.get(p.id) ?? null} /></li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class="wrap brand-cats" aria-labelledby="brand-cats-h">
+      <div class="catgroup__head">
+        <h2 class="title catgroup__title" id="brand-cats-h">{B.catsTitle}</h2>
+        <p class="muted catgroup__text">{B.catsText(brand.name)}</p>
+      </div>
+      <ul class="brand-chips" role="list">
+        {cats.map(({ c, n }) => (
+          <li><a class="brand-chip" href={categoryHref(lang, c)}><span>{categoryName(lang, c)}</span> <span class="brand-chip__n">{B.inCat(n)}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <ReadMore lang={lang} categories={cats.map((x) => x.c.slug_en)} limit={3} class="wrap" id="brand-read-h" />
+
+    {others.length > 0 && (
+      <section class="wrap brand-others" aria-labelledby="brand-others-h">
+        <div class="catgroup__head">
+          <h2 class="title catgroup__title" id="brand-others-h">{B.other}</h2>
+          <a class="link-arrow" href={href(lang, 'brands')}><span>{B.allBrands}</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="brand-chips" role="list">
+          {others.map((b) => (
+            <li><a class="brand-chip" href={href(lang, 'brand', { slug: b.slug })}><span translate="no">{b.name}</span> <span class="brand-chip__n">{t.n(b.count)}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Site>
