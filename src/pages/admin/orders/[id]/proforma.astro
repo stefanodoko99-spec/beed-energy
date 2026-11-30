@@ -1,0 +1,186 @@
+---
+// Proforma invoice (2026-11-30 audit): one A4 sheet per seller parcel, for business buyers who need a document before
+// their company pays a bank transfer. Seller block from the sellers table (legal name, NIPT, address); buyer name,
+// company and NIPT as given at checkout; each line with and without TVSH (prices are stored VAT included, 20%, the
+// same rule as orders.vat_all); the order code as the payment reference; the bank details from Settings when this
+// parcel is the shop's own, otherwise a line saying they will be sent. Not a fiscal invoice: the fiscalised invoice
+// (with NIVF) is still issued from the fiscal software. Print or "Save as PDF" from the browser.
+import Admin from '../../../../layouts/Admin.astro';
+import Logo from '../../../../components/Logo.astro';
+import { adminCtx, idParam, orderDetail, forbiddenPage } from '../../../../lib/admin-panel';
+import { Forbidden } from '../../../../lib/admin';
+import { all } from '../../../../lib/db';
+import { lek, vatOf, VAT_RATE } from '../../../../lib/money';
+import { date } from '../../../../lib/i18n';
+import { bankDetails, parcelFees } from '../../../../lib/checkout-view';
+
+const c = adminCtx(Astro);
+if ('redirect' in c) return Astro.redirect(c.redirect, 303);
+const { lang, t, user, url } = c;
+const sq = lang === 'sq';
+const id = idParam(Astro.params.id);
+if (!id || id < 0) return Astro.rewrite('/404');
+let o: any;
+try {
+  o = await orderDetail(user, id);
+} catch (e) {
+  if (e instanceof Forbidden) return forbiddenPage(Astro);
+  throw e;
+}
+if (!o) return Astro.rewrite('/404');
+
+const parcels = new Map<number, { name: string; sellerId: number | null; items: any[] }>();
+for (const it of o.items) {
+  const k = it.seller_id ?? 0;
+  if (!parcels.has(k)) parcels.set(k, { name: it.seller_name, sellerId: it.seller_id, items: [] });
+  parcels.get(k)!.items.push(it);
+}
+const sellerIds = [...parcels.values()].map((p) => p.sellerId).filter((v): v is number => v !== null);
+const sellers = new Map(
+  (sellerIds.length
+    ? await all<{ id: number; slug: string; name: string; legal_name: string | null; nipt: string | null; address: string | null; city: string | null; phone: string | null; email: string | null }>(
+        `SELECT s.id, s.slug, s.name, s.legal_name, s.nipt, s.address, c.name_sq AS city, s.phone, s.email FROM sellers s LEFT JOIN cities c ON c.id = s.city_id WHERE s.id IN (${sellerIds.map(() => '?').join(',')})`,
+        ...sellerIds,
+      )
+    : []
+  ).map((s) => [s.id, s]),
+);
+const bank = await bankDetails();
+const feeOf = await parcelFees(o.id, o.delivery_all);
+const city = sq ? o.city_sq : o.city_en;
+const pct = Math.round(VAT_RATE * 100);
+const net = (gross: number) => gross - vatOf(gross);
+
+const W = sq
+  ? {
+      title: 'Faturë proformë',
+      no: 'Nr.',
+      date: 'Data',
+      seller: 'Shitësi',
+      buyer: 'Blerësi',
+      nipt: 'NIPT',
+      product: 'Përshkrimi',
+      qty: 'Sasia',
+      unitNet: 'Çmimi pa TVSH',
+      lineNet: 'Vlera pa TVSH',
+      vat: `TVSH ${pct}%`,
+      lineGross: 'Vlera me TVSH',
+      delivery: 'Transporti',
+      totNet: 'Gjithsej pa TVSH',
+      totVat: `TVSH ${pct}%`,
+      totGross: 'Gjithsej për t’u paguar',
+      pay: 'Pagesa',
+      ref: 'Përshkrimi i pagesës (shkruajeni te transferta)',
+      beneficiary: 'Përfituesi', bankName: 'Banka',
+      bankLater: 'Të dhënat bankare për transfertën do t’jua dërgojmë veçmas.',
+      note: 'Kjo është faturë proformë dhe nuk është faturë tatimore.',
+      print: 'Printo ose ruaj si PDF',
+      tooltip: 'Si PDF: shtypni “Printo” dhe zgjidhni “Ruaj si PDF”.',
+      slip: 'Fleta e paketimit',
+    }
+  : {
+      title: 'Proforma invoice',
+      no: 'No.',
+      date: 'Date',
+      seller: 'Seller',
+      buyer: 'Buyer',
+      nipt: 'NIPT (tax ID)',
+      product: 'Description',
+      qty: 'Qty',
+      unitNet: 'Unit price excl. VAT',
+      lineNet: 'Amount excl. VAT',
+      vat: `VAT ${pct}%`,
+      lineGross: 'Amount incl. VAT',
+      delivery: 'Delivery',
+      totNet: 'Total excl. VAT',
+      totVat: `VAT ${pct}%`,
+      totGross: 'Total to pay',
+      pay: 'Payment',
+      ref: 'Payment reference (write it on the transfer)',
+      beneficiary: 'Beneficiary', bankName: 'Bank',
+      bankLater: 'The bank details for the transfer will be sent to you separately.',
+      note: 'This is a proforma invoice, not a tax invoice.',
+      print: 'Print or save as PDF',
+      tooltip: 'As a PDF: press “Print” and choose “Save as PDF”.',
+      slip: 'Packing slip',
+    };
+const n = parcels.size;
+---
+<Admin lang={lang} t={t} user={user} url={url} title={`${W.title} ${o.code}`} bare hideHead>
+  <div class="slip-tools">
+    <button class="btn" type="button" data-print hidden>{W.print}</button>
+    <a class="btn btn--ghost" href={`/admin/orders/${o.id}`}>{t.order.titleOf(o.code)}</a>
+    <a class="btn btn--ghost" href={`/admin/orders/${o.id}/print`}>{W.slip}</a>
+    <span class="small muted" style="align-self: center">{W.tooltip}</span>
+  </div>
+  <h1 class="visually-hidden">{W.title} {o.code}</h1>
+  {[...parcels.values()].map((p, i) => {
+    const s = p.sellerId !== null ? sellers.get(p.sellerId) : undefined;
+    const lines = p.items.map((it: any) => ({ name: it.product_name, qty: it.qty, gross: it.line_total_all, unitNet: net(it.unit_price_all) }));
+    const fee = feeOf(p.sellerId).fee ?? (n === 1 ? o.delivery_all : 0);
+    const gross = lines.reduce((a: number, l: any) => a + l.gross, 0) + (fee > 0 ? fee : 0);
+    const vat = lines.reduce((a: number, l: any) => a + vatOf(l.gross), 0) + (fee > 0 ? vatOf(fee) : 0);
+    const own = s?.slug === 'beed-energy' || n === 1;
+    const number = n > 1 ? `${o.code}-${i + 1}` : o.code;
+    return (
+      <article class="slip" aria-label={`${W.title} ${number}`}>
+        <header class="slip__head">
+          <div>
+            <p style="margin: 0; color: var(--ink)"><Logo height={26} label="BeeD Energy" /></p>
+            <p class="slip__title" style="font-stretch: 66%; font-weight: 800; text-transform: uppercase; font-size: 2.5rem; line-height: 0.9; margin-top: 0.75rem">{W.title}</p>
+          </div>
+          <div class="slip__code">
+            <div>{W.no} {number}</div>
+            <div class="small muted">{W.date}: {date(o.created_at, lang)}</div>
+          </div>
+        </header>
+        <div class="slip__cols">
+          <div class="slip__box">
+            <h2>{W.seller}</h2>
+            <p><strong>{s?.legal_name || s?.name || p.name}</strong></p>
+            {s?.nipt && <p class="mono">{W.nipt} {s.nipt}</p>}
+            {(s?.address || s?.city) && <p>{[s?.address, s?.city && !(s?.address ?? '').includes(s.city) ? s.city : null].filter(Boolean).join(', ')}</p>}
+            {(s?.phone || s?.email) && <p class="small">{[s?.phone, s?.email].filter(Boolean).join(' · ')}</p>}
+          </div>
+          <div class="slip__box">
+            <h2>{W.buyer}</h2>
+            <p><strong>{o.company || o.name}</strong></p>
+            {o.company && <p>{o.name}</p>}
+            {o.nipt && <p class="mono">{W.nipt} {o.nipt}</p>}
+            <p>{o.address}{city ? `, ${city}` : ''}</p>
+            <p class="small">{[o.phone, o.email].filter(Boolean).join(' · ')}</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr><th scope="col">{W.product}</th><th scope="col" class="num">{W.qty}</th><th scope="col" class="num">{W.unitNet}</th><th scope="col" class="num">{W.lineNet}</th><th scope="col" class="num">{W.vat}</th><th scope="col" class="num">{W.lineGross}</th></tr></thead>
+            <tbody>
+              {lines.map((l: any) => (
+                <tr><th scope="row" style="font-weight: 500" translate="no">{l.name}</th><td class="num mono">{l.qty}</td><td class="num price">{lek(l.unitNet, lang)}</td><td class="num price">{lek(net(l.gross), lang)}</td><td class="num price">{lek(vatOf(l.gross), lang)}</td><td class="num price">{lek(l.gross, lang)}</td></tr>
+              ))}
+              {fee > 0 && <tr><th scope="row" style="font-weight: 500">{W.delivery}</th><td class="num mono">1</td><td class="num price">{lek(net(fee), lang)}</td><td class="num price">{lek(net(fee), lang)}</td><td class="num price">{lek(vatOf(fee), lang)}</td><td class="num price">{lek(fee, lang)}</td></tr>}
+            </tbody>
+            <tfoot>
+              <tr><th scope="row" colspan="5" class="num">{W.totNet}</th><td class="num price">{lek(gross - vat, lang)}</td></tr>
+              <tr><th scope="row" colspan="5" class="num">{W.totVat}</th><td class="num price">{lek(vat, lang)}</td></tr>
+              <tr><th scope="row" colspan="5" class="num">{W.totGross}</th><td class="num price"><strong>{lek(gross, lang)}</strong></td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="slip__box">
+          <h2>{W.pay}</h2>
+          <p>{W.ref}: <strong class="mono">{o.code}</strong></p>
+          {own && bank ? (
+            <>
+              {bank.beneficiary && <p>{W.beneficiary}: {bank.beneficiary}</p>}
+              {bank.bank && <p>{W.bankName}: {bank.bank}</p>}
+              <p class="mono">IBAN {bank.iban}</p>
+              {bank.swift && <p class="mono">SWIFT {bank.swift}</p>}
+            </>
+          ) : <p>{W.bankLater}</p>}
+        </div>
+        <p class="small muted">{W.note}</p>
+      </article>
+    );
+  })}
+</Admin>

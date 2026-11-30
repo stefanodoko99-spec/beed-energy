@@ -55,7 +55,11 @@ const back = (() => {
 })();
 ---
 <Admin lang={lang} t={t} user={user} url={url} title={t.offers.title} section="offers" flash={flash} sheet={[[t.offers.totalLabel, total]]}>
-  <div slot="head" class="adm-head-tools"><a class="btn" href="/admin/offers/new">{t.common.addPrice}</a></div>
+  <div slot="head" class="adm-head-tools">
+    <a class="btn" href="/admin/offers/new">{t.common.addPrice}</a>
+    <a class="btn btn--ghost" href="/admin/offers/export.csv" download>{lang === 'sq' ? 'Shkarko CSV' : 'Download CSV'}</a>
+    <a class="btn btn--ghost" href="/admin/offers/import">{lang === 'sq' ? 'Importo nga CSV' : 'Import from CSV'}</a>
+  </div>
   <form class="adm-filters" method="get" action="/admin/offers" role="search">
     {admin && (
       <div class="field">

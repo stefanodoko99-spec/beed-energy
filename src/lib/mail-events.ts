@@ -9,6 +9,7 @@ import { all, get, run } from './db';
 import { alreadySent, notify, send, shopAddress, validAddress } from './mail';
 import { href } from './i18n';
 import { bankDetails } from './checkout-view';
+import { alertCancelUrl, listUnsubscribeHeaders } from './mail-links';
 import { L, eventForStatus, origin, type OrderEvent, type OrderMail, type QuoteMail, tplAlertDue, tplOrderPlaced, tplOrderUpdate, tplQuoteAnswer, tplShopNotice, tplShopOrder, tplTest } from './mail-templates';
 
 // ---------------------------------------------------------------- orders
@@ -46,7 +47,7 @@ export function orderPlaced(orderId: number) {
   });
 }
 
-async function sendUpdate(orderId: number, ev: OrderEvent, note: string | null, key: string) {
+export async function sendUpdate(orderId: number, ev: OrderEvent, note: string | null, key: string) {
   const d = await orderData(orderId);
   if (!d || !validAddress(d.o.email)) return;
   if (ev === 'paid' && d.o.status === 'cancelled') return;
@@ -167,11 +168,14 @@ export function sendDueAlerts(productId?: number) {
     );
     for (const a of due) {
       if (a.now_all === null || a.now_all > a.target_all || !validAddress(a.email)) continue;
+      // the sweep retries a failed alert every few minutes: give up for the day after 3 failures
+      if (((await get<{ n: number }>("SELECT COUNT(*) AS n FROM email_log WHERE kind = 'alert-due' AND ref = ? AND status = 'failed' AND created_at >= datetime('now', '-1 day')", `alert:${a.id}`))?.n ?? 0) >= 3) continue;
       // claim it first, so two jobs running at once never send the same alert twice
       const claimed = await run("UPDATE price_alerts SET notified_at = datetime('now') WHERE id = ? AND notified_at IS NULL", a.id);
       if (claimed.changes !== 1) continue;
       const l = L(a.lang);
-      const status = await send({ to: a.email, ...(await tplAlertDue(l, l === 'sq' ? a.name_sq : a.name_en, a.slug, a.now_all, a.target_all)), kind: 'alert-due', ref: `alert:${a.id}` });
+      const cancel = await alertCancelUrl(a.id, a.email, l);
+      const status = await send({ to: a.email, ...(await tplAlertDue(l, l === 'sq' ? a.name_sq : a.name_en, a.slug, a.now_all, a.target_all, cancel)), kind: 'alert-due', ref: `alert:${a.id}`, headers: listUnsubscribeHeaders(cancel) });
       if (status !== 'sent') await run('UPDATE price_alerts SET notified_at = NULL WHERE id = ?', a.id); // try again next time
     }
   });

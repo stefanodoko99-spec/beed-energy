@@ -11,6 +11,7 @@ import { adminCtx, navCounts } from '../../lib/admin-panel';
 import { audit, get } from '../../lib/db';
 import { csrfOk } from '../../lib/auth';
 import { latest, markAlertsSeen, openAlerts, type AlertKind } from '../../lib/ops';
+import { FLAG_AFTER_DAYS, failedLastWeek } from '../../lib/mail-ops';
 import { dashboard, isAdmin } from '../../lib/admin';
 import { date } from '../../lib/i18n';
 import { groupDigits, lek } from '../../lib/money';
@@ -31,6 +32,38 @@ if (Astro.request.method === 'POST') {
 }
 const alerts = admin ? await openAlerts() : [];
 const backup = admin ? await latest() : null;
+// Follow-ups (2026-11-30 audit): failed e-mails of the last 7 days (red), bank transfers still awaited, quotes open for
+// more than 24 hours and answered quotes where the customer has not replied. Admin only; each shows only above zero.
+const failedMail = admin ? await failedLastWeek() : 0;
+const followN = async (sql: string) => (admin ? ((await get<{ n: number }>(sql))?.n ?? 0) : 0);
+const transferN = await followN("SELECT COUNT(*) AS n FROM orders WHERE payment_method = 'bank' AND payment_status = 'pending' AND status != 'cancelled'");
+const transferOldN = await followN(`SELECT COUNT(*) AS n FROM orders WHERE payment_method = 'bank' AND payment_status = 'pending' AND status != 'cancelled' AND created_at <= datetime('now', '-${FLAG_AFTER_DAYS} days')`);
+const quoteOldN = await followN("SELECT COUNT(*) AS n FROM quote_requests WHERE status = 'open' AND created_at <= datetime('now', '-24 hours')");
+const quoteWaitN = await followN(
+  `SELECT COUNT(*) AS n FROM quote_requests q WHERE q.status = 'answered'
+      AND (SELECT m.author_role FROM messages m WHERE m.thread_type = 'rfq' AND m.thread_id = q.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) IN ('admin', 'seller')`,
+);
+const F = sq
+  ? {
+      h: 'Për t’u ndjekur',
+      mail: (n: number) => [n === 1 ? '1 email dështoi këtë javë' : `${n} emaile dështuan këtë javë`, 'Serveri i postës nuk i pranoi në 7 ditët e fundit. Te faqja e emaileve mund t’i dërgoni përsëri.', 'Hapni emailet', '/admin/emails#em-log'],
+      transfer: (n: number, old: number) => [n === 1 ? '1 porosi pret transfertën bankare' : `${n} porosi presin transfertën bankare`, old ? `${old === 1 ? (n === 1 ? 'Pret' : '1 prej tyre pret') : `${old} prej tyre presin`} prej më shumë se ${FLAG_AFTER_DAYS} ditësh: kontrolloni bankën, telefononi klientin ose anulojeni porosinë. Faqja nuk i anulon vetë.` : 'Kur të mbërrijë pagesa, shënojeni porosinë si të paguar.', 'Shikoni porositë', '/admin/orders?pay=awaiting'],
+      quoteOld: (n: number) => [n === 1 ? '1 kërkesë pa përgjigje prej më shumë se 24 orësh' : `${n} kërkesa pa përgjigje prej më shumë se 24 orësh`, 'Klientët që presin shumë shpesh blejnë diku tjetër.', 'Përgjigjuni', '/admin/quotes?status=open'],
+      quoteWait: (n: number) => [n === 1 ? '1 ofertë pret përgjigjen e klientit' : `${n} oferta presin përgjigjen e klientit`, 'U përgjigjët, por klienti ende nuk ka shkruar. Pas 5 ditësh faqja i dërgon një kujtesë të vetme.', 'Shikoni ofertat', '/admin/quotes?status=answered'],
+    }
+  : {
+      h: 'To follow up',
+      mail: (n: number) => [n === 1 ? '1 e-mail failed this week' : `${n} e-mails failed this week`, 'The mail server refused them in the last 7 days. You can send them again from the e-mails page.', 'Open e-mails', '/admin/emails#em-log'],
+      transfer: (n: number, old: number) => [n === 1 ? '1 order is waiting for a bank transfer' : `${n} orders are waiting for a bank transfer`, old ? `${old === 1 ? (n === 1 ? 'It has waited' : '1 of them has waited') : `${old} of them have waited`} more than ${FLAG_AFTER_DAYS} days: check the bank, call the customer or cancel the order. The site does not cancel them.` : 'When the payment arrives, mark the order as paid.', 'See the orders', '/admin/orders?pay=awaiting'],
+      quoteOld: (n: number) => [n === 1 ? '1 request unanswered for more than 24 hours' : `${n} requests unanswered for more than 24 hours`, 'Customers who wait long often buy elsewhere.', 'Answer', '/admin/quotes?status=open'],
+      quoteWait: (n: number) => [n === 1 ? '1 quote is waiting for the customer' : `${n} quotes are waiting for the customer`, 'You answered, but the customer has not written back. After 5 days the site sends them a single reminder.', 'See the quotes', '/admin/quotes?status=answered'],
+    };
+const follow = [
+  ...(failedMail ? [{ n: failedMail, bad: true, parts: F.mail(failedMail) }] : []),
+  ...(transferN ? [{ n: transferN, bad: transferOldN > 0, parts: F.transfer(transferN, transferOldN) }] : []),
+  ...(quoteOldN ? [{ n: quoteOldN, bad: false, parts: F.quoteOld(quoteOldN) }] : []),
+  ...(quoteWaitN ? [{ n: quoteWaitN, bad: false, parts: F.quoteWait(quoteWaitN) }] : []),
+];
 const S = sq
   ? {
       alertsH: 'Probleme në sistem',
@@ -183,6 +216,21 @@ const quick = [
         <input type="hidden" name="op" value="alerts-seen" />
         <button class="btn btn--s btn--ghost" type="submit">{S.seen}</button>
       </form>
+    </section>
+  )}
+
+  {follow.length > 0 && (
+    <section class="adm-sec todo" aria-labelledby="h-follow">
+      <h2 class="adm-h2" id="h-follow">{F.h}</h2>
+      <ul class="todo__list" role="list">
+        {follow.map(({ n, bad, parts: [title, what, cta, href] }) => (
+          <li class="todo__item">
+            <span class:list={['todo__n', { 'todo__n--bad': bad }]} aria-hidden="true">{n}</span>
+            <span class="todo__body"><span class="todo__title">{title}</span><span class="todo__what">{what}</span></span>
+            <a class="btn btn--s todo__go" href={href}>{cta}<span class="visually-hidden">: {title}</span> <span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 

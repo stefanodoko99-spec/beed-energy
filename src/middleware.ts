@@ -5,6 +5,7 @@ import { contentSecurityPolicy } from './lib/csp';
 import { isHttps } from './lib/origin';
 import { maybeSweepUnpaidCardOrders } from './lib/orders';
 import { maybeMaintenance } from './lib/ops';
+import { maybeMailSweep } from './lib/mail-ops';
 import { paymentMode } from './lib/payments';
 import { rememberQueryCity } from './lib/city-pref';
 import { displayFor, withDisplay } from './lib/currency';
@@ -29,6 +30,9 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   void maybeSweepUnpaidCardOrders();
   // Hourly, after the response: expired sessions and old rate-limit rows out, the daily backup (lib/ops.ts).
   maybeMaintenance();
+  // Every 10 minutes, after the response: payment and quote reminders, due price alerts, one retry of a failed
+  // order e-mail (lib/mail-ops.ts). Nothing runs while no mail server is configured.
+  maybeMailSweep();
 
   const isLogin = pathname === LOGIN || pathname === `${LOGIN}/`;
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/') || isLogin;
